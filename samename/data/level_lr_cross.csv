@@ -9,17 +9,25 @@ cyrillic+latin,CONFLICT,116,2060,0.0765,42,515,0.104
 cyrillic+latin,DIFFERENT,284,4130,0.0932,81,1038,0.0989
 han+latin (zh),EXACT,0,0,0.995,0,0,1.02
 han+latin (zh),FOLD_EQUAL,0,0,0.995,0,0,1.02
-han+latin (zh),VARIANT,5790,6,886,1404,2,575
-han+latin (zh),TYPO,14,3,4.12,3,0,7.16
+han+latin (zh),VARIANT,5803,6,888,1405,2,575
+han+latin (zh),TYPO,12,2,4.97,3,0,7.16
 han+latin (zh),COMPATIBLE,25,1,16.9,2,0,5.11
 han+latin (zh),SURNAME_ONLY,0,0,0.995,0,0,1.02
-han+latin (zh),CONFLICT,373,6308,0.0589,73,1551,0.0485
-han+latin (zh),DIFFERENT,259,108,2.38,57,21,2.74
+han+latin (zh),CONFLICT,367,6317,0.0579,76,1553,0.0504
+han+latin (zh),DIFFERENT,254,100,2.52,53,19,2.81
 han+latin (ja),EXACT,0,0,2.43,0,0,2.26
 han+latin (ja),FOLD_EQUAL,0,0,2.43,0,0,2.26
-han+latin (ja),VARIANT,2251,23,233,607,10,131
-han+latin (ja),TYPO,126,27,11.2,23,8,6.24
-han+latin (ja),COMPATIBLE,3,1,5.67,0,0,2.26
+han+latin (ja),VARIANT,2412,49,118,635,20,70
+han+latin (ja),TYPO,0,0,2.43,0,0,2.26
+han+latin (ja),COMPATIBLE,3,0,17,0,0,2.26
 han+latin (ja),SURNAME_ONLY,1,0,7.28,1,0,6.77
-han+latin (ja),CONFLICT,165,6256,0.0642,34,1536,0.0507
-han+latin (ja),DIFFERENT,97,112,2.1,35,27,2.91
+han+latin (ja),CONFLICT,143,6258,0.0557,33,1534,0.0493
+han+latin (ja),DIFFERENT,84,112,1.82,31,27,2.59
+korean+latin,EXACT,0,0,4.01,0,0,3.77
+korean+latin,FOLD_EQUAL,0,0,4.01,0,0,3.77
+korean+latin,VARIANT,875,6,540,235,2,355
+korean+latin,TYPO,1,0,12,0,0,3.77
+korean+latin,COMPATIBLE,2,0,20,0,0,3.77
+korean+latin,SURNAME_ONLY,0,0,4.01,0,0,3.77
+korean+latin,CONFLICT,135,4249,0.128,30,1046,0.11
+korean+latin,DIFFERENT,99,203,1.96,24,43,2.12

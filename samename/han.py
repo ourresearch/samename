@@ -16,12 +16,16 @@ import unicodedata
 from .text import DATA, fold
 
 HAN = re.compile(r"[㐀-鿿\U00020000-\U0003134f]")
+HANGUL = re.compile("[\uac00-\ud7a3]")
+HAN_OR_HANGUL = re.compile("[\u3400-\u9fff\U00020000-\U0003134f\uac00-\ud7a3]")
 SYSTEMS = ("pinyin", "taiwan", "cantonese", "hokkien")
 
 
 @functools.lru_cache(maxsize=1)
 def _tables():
-    t = {s: {} for s in SYSTEMS}
+    t = {s: {} for s in SYSTEMS + ("korean",)}
+    for r in csv.reader(open(os.path.join(DATA, "korean_spellings.tsv"), encoding="utf-8"), delimiter="\t"):
+        t["korean"][r[0]] = set(r[1].split())
     for name in ("cantonese", "hokkien"):
         for r in csv.DictReader(open(os.path.join(DATA, f"han_{name}.csv"), encoding="utf-8")):
             t[name].setdefault(r["char"], set()).update(r["spellings"].split())
@@ -141,8 +145,9 @@ def _fit(chars, words, inits, sur_sys, given_sys):
 
 def fit(han, latin, system):
     """'full' / 'initials' (+ '+extra' when one Western given name is left over) if the Latin name spells the Han
-    name in this system, else None"""
-    chars = tuple(c for c in han if HAN.match(c))
+    name in this system, else None. system 'korean' also reads Hangul syllables."""
+    rx = HAN_OR_HANGUL if system == "korean" else HAN
+    chars = tuple(c for c in han if rx.match(c))
     if not 2 <= len(chars) <= 4:
         return None
     words, inits = latin_parts(latin)
@@ -168,23 +173,24 @@ def fits(han, latin):
     return {s: m for s in SYSTEMS if (m := fit(han, latin, s))}
 
 
-def partial(han, latin):
+def partial(han, latin, systems=SYSTEMS):
     """When the full name does not fit: 'SURNAME_ONLY' (the Latin name is just the surname), 'COMPATIBLE' (surname
     plus initials whose first letter starts a reading of the first given character: 石琴琴 / Q. Shi), 'CONFLICT' (the
     surname fits, the given parts do not), or None (no surname fit)."""
-    chars = tuple(c for c in han if HAN.match(c))
+    rx = HAN_OR_HANGUL if "korean" in systems else HAN
+    chars = tuple(c for c in han if rx.match(c))
     if not 2 <= len(chars) <= 4:
         return None
     words, inits = latin_parts(latin)
     for sl in ((1, 2) if len(chars) >= 3 else (1,)):
         sur, given = chars[:sl], chars[sl:]
         for k, w in enumerate(words):
-            if not any(_spell(sur, w, s) for s in SYSTEMS):
+            if not any(_spell(sur, w, s) for s in systems):
                 continue
             rest = words[:k] + words[k + 1:]
             if not rest and not inits:
                 return "SURNAME_ONLY"
-            if not rest and given and any(sp[:1] == inits[0] for s in SYSTEMS for sp in spellings(given[0], s)):
+            if not rest and given and any(sp[:1] == inits[0] for s in systems for sp in spellings(given[0], s)):
                 return "COMPATIBLE"
             return "CONFLICT"
     return None

@@ -56,6 +56,24 @@ CASES = [
     ("Elisabeth-Jane Milne", "EJ Milne", "COMPATIBLE"),             # capital initials
     ("Chen Chen", "C. Chen", "COMPATIBLE"),
     ("Qian Lu", "Lu, Quan", "CONFLICT"),                            # two pinyin surnames are not a typo
+    # Korean (Hangul and Hanja; #2844 EXPLORE § 14)
+    ("韓光勲", "Kwanghoon Han", "VARIANT"),
+    ("김광훈", "Kwang-Hoon Kim", "VARIANT"),
+    ("김광훈", "金光勳", "VARIANT"),
+    ("이민호", "Minho Lee", "VARIANT"),
+    ("김세영", "Seyoung Kim", "VARIANT"),                            # 영 as Young
+    ("김태희", "Taehee Kim", "VARIANT"),                             # 희 as Hee
+    ("최수진", "S.J. Choi", "COMPATIBLE"),
+    ("김광훈", "Kwangho Kim", "CONFLICT"),
+    # any reading of a kanji / Han character (Nick, 3 Dec 2026)
+    ("山下 真", "Makoto Yamashita", "VARIANT"),
+    ("山下 真", "Shin Yamashita", "VARIANT"),
+    ("王长志", "Chang Zhi Wang", "VARIANT"),                          # 长 chang / zhang (#2579)
+    # middle-name typos: one letter or an OCR confusion, never the first given name
+    ("Juan Carlos Hernandez Lopez", "Juan Carlos Hemandez Lopez", "TYPO"),
+    ("Maria Lucia Silva", "Maria Luiza Silva", "CONFLICT"),
+    ("Márcio Chaves da Silva", "Márcia Chaves da Silva", "CONFLICT"),       # gendered first names, not a typo
+    ("Le Thi Huong", "Le Thi Hong Van", "CONFLICT"),                        # Vietnamese: the name after Thi is the first
     ("王宏远", "Wang Hongyuan", "VARIANT"),
     ("吴慧盈", "Huiying Goh", {"VARIANT", "TYPO"}),                   # Singapore: Hokkien surname + pinyin
     ("Mohammed Ali", "Muhammad Ali", "VARIANT"),

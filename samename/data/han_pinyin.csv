@@ -805,6 +805,7 @@ char,spellings,taiwan
 㟠,gang,gaang gang ganq kang
 㟢,qi,chi chih chii chyi ci
 㟤,lu,lhu lo lu luh luu
+㟥,cen 㟥,cen tsen tsern
 㟦,yun,iun yeun yun yunn yvn
 㟧,e,e e2 e3 ee eh er o
 㟨,duan,doan duan duann tuan
@@ -895,6 +896,7 @@ char,spellings,taiwan
 㡊,qia,chea chia chiah chya cia
 㡋,an ye,aan an ann arn ie ye yee yeh
 㡌,mao,mao mau maw mhau
+㡎,shan 㡎,shaan shan shann sharn
 㡏,shu tou xu,hsu hsv sheu shiu shiuh shiwu shu shuh shuu shwu syu too tou tour tow
 㡑,jiao qiao,cheau chiao chiau chiaw chyau ciao jeau jiao jiau jiaw jyau
 㡒,zhun,chun jhun joen juen juenn
@@ -1080,6 +1082,7 @@ char,spellings,taiwan
 㤪,yuan,iuan yeuan yuan yuann yvan
 㤫,de,de der te
 㤬,hui,hoei huei huey hui hwei
+㤭,jiao 㤭,chiao jeau jiao jiau jiaw jyau
 㤮,guang,goang guang guanq kuang
 㤯,jiong,chiung jeong jiong jionq jyong
 㤰,zuo,tso tzoo tzuo tzuoh tzwo zuo
@@ -1161,6 +1164,7 @@ char,spellings,taiwan
 㦅,chai di die,chae chai chair chay dee di die dieh dih dii dye dyi ti tieh
 㦆,hu xia,hsia hu huh huu hwu shea shia shiah shya sia
 㦇,lu,lhu lo lu luh luu
+㦈,ai 㦈,ae ai air ay
 㦉,yi,i yi yih yii
 㦊,hua,hua huah hwa
 㦋,zha,cha ja jaa jah jar jha
@@ -1239,6 +1243,7 @@ char,spellings,taiwan
 㧘,zi,tzu tzy tzyh tzyr tzyy zih
 㧙,bi bie,bee bi bie bieh bih bii bye byi pi pieh
 㧚,wa,ua wa wah woa
+㧛,lan 㧛,laan lan lann
 㧜,lie,lee lhie lie lieh
 㧟,kuai,koai kuai kuay
 㧡,hai wei,hae hai hair hay uei wei wey woei
@@ -1937,7 +1942,7 @@ char,spellings,taiwan
 㴑,su,su suh suu swu
 㴒,yi,i yi yih yii
 㴓,shai,shae shai shay
-㴔,se xi yi,hsi i se seh shi shih shii shyi si yi yih yii
+㴔,ji se xi yi,chi hsi i ji jih jii jyi se seh shi shih shii shyi si yi yih yii
 㴕,ji,chi ji jih jii jyi
 㴖,luo,lhuo lo loo luo luoh
 㴗,you,iou yeou yiow yo you yu
@@ -2998,6 +3003,7 @@ char,spellings,taiwan
 䇗,zhong,chung jhong jong jonq joong
 䇘,hu,hu huh huu hwu
 䇙,yin,in yiin yin yinn
+䇚,pu 䇚,pu puh puu pwu
 䇛,zhi,chih jhih jy jyh jyr jyy
 䇜,qian,chean chian chiann chien chyan cian
 䇞,gan,gaan gan gann kan
@@ -3428,7 +3434,7 @@ char,spellings,taiwan
 䎯,han,haan han hann harn
 䎰,zuo,tso tzoo tzuo tzuoh tzwo zuo
 䎱,ba bei,ba baa bah bar beei bei bey pa pei
-䎲,zhe,che je jee jeh jer jhe
+䎲,yi zhe,che i je jee jeh jer jhe yi yih yii
 䎳,wa,ua wa wah woa
 䎴,geng sheng,geeng geng genq keng sheeng sheng shenq sherng
 䎵,bi,bi bih bii byi pi
@@ -4079,6 +4085,7 @@ char,spellings,taiwan
 䙽,xie,hsieh shee shie shieh shye sie
 䙾,shi,shih shy shyh shyr shyy
 䙿,wei,uei wei wey woei
+䚀,chen 䚀,cheen chen chenn chern
 䚂,he,he hee heh her ho hoh
 䚃,you,iou yeou yiow yo you yu
 䚄,lu,lhu lo lu luh luu
@@ -4157,6 +4164,7 @@ char,spellings,taiwan
 䛐,ci,cih tsy tsyh tsyr tsyy tzu
 䛑,mi,mhi mi mih mii
 䛒,bian,bean bian biann pien
+䛓,jian 䛓,chien jean jian jiann
 䛔,na,na naa nah nha
 䛕,yu,iu iwu yeu yu yue yuh yv
 䛖,e,e e2 e3 ee eh er o
@@ -4366,7 +4374,7 @@ char,spellings,taiwan
 䞳,bo,bo boh boo bor po
 䞴,zhao,chao jao jau jaur jaw jhao
 䞵,jue zhuo,cho chueh chveh jeue jhuo jiue jiueh juo juoh jwo jyue
-䞶,tang,taang tang tanq tarng
+䞶,tang ti,taang tang tanq tarng ti tih tii tyi
 䞷,jue,chueh chveh jeue jiue jiueh jyue
 䞸,fu,fu fuh fuu fwu
 䞹,huang,hoang huang huanq hwang
@@ -4546,7 +4554,7 @@ char,spellings,taiwan
 䡳,si,sih ssu sy syh syr syy
 䡴,chong,chong chonq choong chorng chung
 䡵,sui,soei suei suey sui swei
-䡶,bei,beei bei bey pei
+䡶,bei pi,beei bei bey pei pi pih pii pyi
 䡷,kai ke,kae kai kay ke kee keh ker ko
 䡹,zhi,chih jhih jy jyh jyr jyy
 䡺,wei,uei wei wey woei
@@ -5512,6 +5520,7 @@ char,spellings,taiwan
 䲚,lai,lae lai lay
 䲛,meng,meeng meng menq mheng mong
 䲜,ye,ie ye yee yeh
+䲝,chang 䲝,chaang chang chanq charng
 䲞,li,lee lhi li lih lii
 䲟,yin,in yiin yin yinn
 䲠,chun,choen chuen chun chwen
@@ -5667,7 +5676,7 @@ char,spellings,taiwan
 䵁,qiang,cheang chiang chianq chyang ciang
 䵂,zhi,chih jhih jy jyh jyr jyy
 䵃,huang kuang,hoang huang huanq hwang koang kuang kuanq kwang
-䵄,bi,bi bih bii byi pi
+䵄,bi feng,bi bih bii byi feeng feng fenq ferng fong pi
 䵅,ao,ao au aur aw
 䵆,meng,meeng meng menq mheng mong
 䵇,xian,hsien shean shian shiann shyan sian
@@ -5870,7 +5879,7 @@ char,spellings,taiwan
 乘,cheng sheng,cheeng cheng chenq cherng sheeng sheng shenq sherng
 乙,jue yi,chueh chveh i jeue jiue jiueh jyue yi yih yii
 乚,yin,in yiin yin yinn
-乛,ya,ia ya yah yea
+乛,ya yi,i ia ya yah yea yi yih yii
 乜,mie nie,mhie mie mieh nee nhie nie nieh
 九,jiu,chiu jeou jiou jiow jyou
 乞,qi,chi chih chii chyi ci
@@ -5903,7 +5912,7 @@ char,spellings,taiwan
 乹,gan,gaan gan gann kan
 乺,suo,so soo suo suoh swo
 乻,yu,iu iwu yeu yu yue yuh yv
-乼,cui,cuei tsoei tsuei tsuey tsui
+乼,cui zhu,chu cuei jhu ju juh juu jwu tsoei tsuei tsuey tsui
 乽,zhe,che je jee jeh jer jhe
 乾,gan qian,chean chian chiann chien chyan cian gaan gan gann kan
 乿,luan zhi,chih jhih jy jyh jyr jyy loan luan luann
@@ -5914,7 +5923,7 @@ char,spellings,taiwan
 亄,yi,i yi yih yii
 亅,jue,chueh chveh jeue jiue jiueh jyue
 了,le liao,le leau leh lhe lhiau liao liau liaw
-亇,ma,ma maa mah mha
+亇,ge ma,ge gee geh ger ko ma maa mah mha
 予,yu zhu,chu iu iwu jhu ju juh juu jwu yeu yu yue yuh yv
 争,zheng,cheng jeeng jeng jenq jheng
 亊,shi,shih shy shyh shyr shyy
@@ -6079,7 +6088,7 @@ char,spellings,taiwan
 伩,xin,hsin shiin shin shinn shyin sin
 伪,wei,uei wei wey woei
 伫,zhu,chu jhu ju juh juu jwu
-伬,ze,tse tze tzeh tzer ze
+伬,chi ze,chih chy chyh chyr chyy tse tze tzeh tzer ze
 伭,xian,hsien shean shian shiann shyan sian
 伮,nu,nu nuh nuu
 伯,ba bai bo mo,ba baa bae bah bai bair bar bay bo boh boo bor mho mo moh moo pa pai po
@@ -6137,7 +6146,7 @@ char,spellings,taiwan
 佣,yong,iong yeong yionq yong yung
 佤,wa,ua wa wah woa
 佥,qian,chean chian chiann chien chyan cian
-佦,shi,shih shy shyh shyr shyy
+佦,shi you,iou shih shy shyh shyr shyy yeou yiow yo you yu
 佧,ka,ka kaa
 佨,bao,bao bau baur baw pao
 佩,pei,peei pei peir pey
@@ -6807,7 +6816,7 @@ char,spellings,taiwan
 刃,ren,jen reen ren renn
 刄,ren,jen reen ren renn
 刅,chuang,choang chuang chuanq chwang
-分,fen,feen fen fenn fern
+分,ban fen,baan ban bann feen fen fenn fern pan
 切,qi qie,chee chi chie chieh chih chii chye chyi ci cie
 刈,yi,i yi yih yii
 刉,ji,chi ji jih jii jyi
@@ -7403,7 +7412,7 @@ char,spellings,taiwan
 呗,bai bei,bae bai bair bay beei bei bey pai pei
 员,yuan yun,iuan iun yeuan yeun yuan yuann yun yunn yvan yvn
 呙,guo,goo guo guoh gwo kuo
-呚,wen,uen wen wenn woen wun
+呚,qi wen,chi chih chii chyi ci uen wen wenn woen wun
 呛,qiang,cheang chiang chianq chyang ciang
 呜,wu,u wu wuh wuu
 呝,e,e e2 e3 ee eh er o
@@ -7469,7 +7478,7 @@ char,spellings,taiwan
 咙,long,lhong long lonq loong lung
 咚,dong,dong donq doong tung
 咛,ning,niing ning ninq
-咜,ta,ta taa tah tar
+咜,ta tuo,ta taa tah tar to too tuo tuoh two
 咝,si,sih ssu sy syh syr syy
 咞,xian,hsien shean shian shiann shyan sian
 咟,huo,ho hoo huo huoh hwo
@@ -7606,7 +7615,7 @@ char,spellings,taiwan
 唢,suo,so soo suo suoh swo
 唣,zao,tsao tzao tzau tzaur tzaw zao
 唤,huan,hoan huan huann hwan
-唥,lang,laang lang lanq lhang
+唥,lang leng,laang lang lanq leeng leng lenq lhang lheng
 唦,sha,sha shaa shah shar
 唧,ji jie,chi chieh jee ji jie jieh jih jii jye jyi
 唨,zu,tsu tzu tzuh tzuu tzwu zu
@@ -7807,7 +7816,7 @@ char,spellings,taiwan
 嗬,he,he hee heh her ho hoh
 嗭,zhi,chih jhih jy jyh jyr jyy
 嗮,sai,sae sai say
-嗯,n ng,
+嗯,en n ng,een en enn
 嗰,ge,ge gee geh ger ko
 嗱,na,na naa nah nha
 嗲,dia die,dea dee dia die dieh dye tia tieh
@@ -7980,7 +7989,7 @@ char,spellings,taiwan
 嚙,nie yao,iau nee nhie nie nieh yao yau yaw yeau
 嚚,yin,in yiin yin yinn
 嚛,hu yo,hu huh huu hwu io yo
-嚜,ma me mei,ma maa mah me meei mei mey mha mhe
+嚜,ma me mei mo,ma maa mah me meei mei mey mha mhe mho mo moh moo
 嚝,hong,hong honq hoong horng hung
 嚞,zhe,che je jee jeh jer jhe
 嚟,li,lee lhi li lih lii
@@ -8030,7 +8039,7 @@ char,spellings,taiwan
 囋,can za zan,can tsa tsaan tsan tsann tsarn tza tzaa tzaan tzah tzan tzann tzar tzarn za zan
 囌,su,su suh suu swu
 囍,xi,hsi shi shih shii shyi si
-囎,zen,tsen tzeen tzen tzenn zen
+囎,zen zeng,tsen tseng tzeen tzeeng tzen tzeng tzenn tzenq zen zeng
 囏,jian,chien jean jian jiann
 囐,e nie yan za,e e2 e3 ee eh er ian nee nhie nie nieh o tsa tza tzaa tzah tzar yan yann yean yen za
 囑,zhu,chu jhu ju juh juu jwu
@@ -8038,7 +8047,7 @@ char,spellings,taiwan
 囓,nie,nee nhie nie nieh
 囔,nang,naang nang nanq nhang
 囕,lan,laan lan lann
-囖,lo,lo
+囖,lo luo,lhuo lo loo luo luoh
 囗,guo wei,goo guo guoh gwo kuo uei wei wey woei
 囘,hui,hoei huei huey hui hwei
 囙,yin,in yiin yin yinn
@@ -9852,8 +9861,8 @@ char,spellings,taiwan
 巩,gong,gong gonq goong kung
 巪,ju,chu chv jeu jiu jiuh jiwu jyu
 巫,wu,u wu wuh wuu
-巬,pu,pu puh puu pwu
-巭,pu,pu puh puu pwu
+巬,gu pu,gu guh guu gwu ku pu puh puu pwu
+巭,gu pu,gu guh guu gwu ku pu puh puu pwu
 差,cha chai ci cuo jie,cha chaa chae chah chai chair char chay chieh cih cuo jee jie jieh jye tso tsoo tsuo tsuoh tswo tsy tsyh tsyr tsyy tzu
 巯,qiu,cheou chiou chiow chiu chyou ciou
 巰,qiu,cheou chiou chiow chiu chyou ciou
@@ -10276,7 +10285,7 @@ char,spellings,taiwan
 徑,jing,ching jiing jing jinq
 徒,tu,tu tuh tuu twu
 従,cong,cong tsong tsonq tsoong tsorng tsung
-徔,zhi,chih jhih jy jyh jyr jyy
+徔,cong zhi,chih cong jhih jy jyh jyr jyy tsong tsonq tsoong tsorng tsung
 徕,lai,lae lai lay
 徖,cong,cong tsong tsonq tsoong tsorng tsung
 得,de dei,de deei dei der te tei
@@ -10445,7 +10454,7 @@ char,spellings,taiwan
 怺,yong,iong yeong yionq yong yung
 总,zong,tsung tzong tzonq tzoong zong
 怼,dui,doei duei duey tui
-怽,mo,mho mo moh moo
+怽,mi mo,mhi mho mi mih mii mo moh moo
 怾,zhi,chih jhih jy jyh jyr jyy
 怿,yi,i yi yih yii
 恀,shi,shih shy shyh shyr shyy
@@ -10503,7 +10512,7 @@ char,spellings,taiwan
 恴,de,de der te
 恵,hui,hoei huei huey hui hwei
 恶,e wu,e e2 e3 ee eh er o u wu wuh wuu
-恷,xiao,hsiao sheau shiau shiaw shyau siao
+恷,qiu xiao,cheou chiou chiow chiu chyou ciou hsiao sheau shiau shiaw shyau siao
 恸,tong,tong tonq toong torng tung
 恹,yan,ian yan yann yean yen
 恺,kai,kae kai kay
@@ -11031,7 +11040,7 @@ char,spellings,taiwan
 抄,chao suo,chao chau chaur chaw so soo suo suoh swo
 抅,ju,chu chv jeu jiu jiuh jiwu jyu
 抆,wen,uen wen wenn woen wun
-抇,hu,hu huh huu hwu
+抇,gu hu,gu guh guu gwu hu huh huu hwu ku
 抈,yue,iue yeue yue yueh yveh
 抉,jue,chueh chveh jeue jiue jiueh jyue
 把,ba pa,ba baa bah bar pa paa pah par
@@ -13060,13 +13069,13 @@ char,spellings,taiwan
 橲,xi,hsi shi shih shii shyi si
 橳,sheng,sheeng sheng shenq sherng
 橴,zi,tzu tzy tzyh tzyr tzyy zih
-橵,san,saan san sann
+橵,san zan,saan san sann tsan tzaan tzan tzann tzarn zan
 橶,ji,chi ji jih jii jyi
 橷,dou,doo dou dow tou
 橸,jing,ching jiing jing jinq
 橹,lu,lhu lo lu luh luu
-橺,jian,chien jean jian jiann
-橻,chu,chu chuh chuu chwu
+橺,jian xian,chien hsien jean jian jiann shean shian shiann shyan sian
+橻,chu cu,chu chuh chuu chwu cu tsu tsuh tsuu tswu
 橼,yuan,iuan yeuan yuan yuann yvan
 橽,ta,ta taa tah tar
 橾,qiao sao shu,cheau chiao chiau chiaw chyau ciao sao sau saw shu shuh shuu shwu
@@ -13188,7 +13197,7 @@ char,spellings,taiwan
 櫲,yu,iu iwu yeu yu yue yuh yv
 櫳,long,lhong long lonq loong lung
 櫴,lai,lae lai lay
-櫵,jiao,chiao jeau jiao jiau jiaw jyau
+櫵,jiao qiao,cheau chiao chiau chiaw chyau ciao jeau jiao jiau jiaw jyau
 櫶,xian,hsien shean shian shiann shyan sian
 櫷,gui,goei guei guey kuei
 櫸,ju,chu chv jeu jiu jiuh jiwu jyu
@@ -13230,7 +13239,7 @@ char,spellings,taiwan
 欜,nang,naang nang nanq nhang
 欝,yu,iu iwu yeu yu yue yuh yv
 欞,ling,lhing liing ling linq
-欟,guang,goang guang guanq kuang
+欟,guan guang,goan goang guan guang guann guanq kuan kuang
 欠,qian,chean chian chiann chien chyan cian
 次,ci zi,cih tsy tsyh tsyr tsyy tzu tzy tzyh tzyr tzyy zih
 欢,huan,hoan huan huann hwan
@@ -13255,7 +13264,7 @@ char,spellings,taiwan
 欵,kuan,koan kuan
 欶,shuo sou,sho shuo shuoh shwo soo sou sow
 欷,xi,hsi shi shih shii shyi si
-欸,ai ei xie ê,ae ai air ay eei ei eir ey hsieh shee shie shieh shye sie
+欸,ai e ei xie ê,ae ai air ay e e2 e3 ee eei eh ei eir er ey hsieh o shee shie shieh shye sie
 欹,qi yi,chi chih chii chyi ci i yi yih yii
 欺,qi,chi chih chii chyi ci
 欻,chua hu xu,ch`ua choa chua chuah hsu hsv hu huh huu hwu sheu shiu shiuh shiwu shu syu
@@ -13485,7 +13494,7 @@ char,spellings,taiwan
 氛,fen,feen fen fenn fern
 氜,ri yang,iang jih rih ryh yang yanq yeang
 氝,nei,neei nei ney
-氞,bin,biin bin binn pin
+氞,bin nei,biin bin binn neei nei ney pin
 氟,fu,fu fuh fuu fwu
 氠,shen,sheen shen shenn shern
 氡,dong,dong donq doong tung
@@ -14377,7 +14386,7 @@ char,spellings,taiwan
 澗,jian,chien jean jian jiann
 澘,shan,shaan shan shann sharn
 澙,xi,hsi shi shih shii shyi si
-澚,yu,iu iwu yeu yu yue yuh yv
+澚,ao yu,ao au aur aw iu iwu yeu yu yue yuh yv
 澛,lu,lhu lo lu luh luu
 澜,lan,laan lan lann
 澝,ning,niing ning ninq
@@ -14525,7 +14534,7 @@ char,spellings,taiwan
 瀫,hu,hu huh huu hwu
 瀬,lai,lae lai lay
 瀭,shu,shu shuh shuu shwu
-瀮,ling,lhing liing ling linq
+瀮,lian ling,lean lhing lian liann lien liing ling linq
 瀯,ying,ing yiing ying yinq
 瀰,mi ni,mhi mi mih mii nhi ni nih nii
 瀱,ji,chi ji jih jii jyi
@@ -14798,7 +14807,7 @@ char,spellings,taiwan
 焽,xiong,hsiung sheong shiong shionq shyong syong
 焾,nian,nean nhian nian niann nien
 焿,geng,geeng geng genq keng
-煀,wei,uei wei wey woei
+煀,qu wei,cheu chiu chiuh chiwu chu chv cyu uei wei wey woei
 煁,chen,cheen chen chenn chern
 煂,he,he hee heh her ho hoh
 煃,kui,koei kuei kuey kwei
@@ -14853,7 +14862,7 @@ char,spellings,taiwan
 煴,wen yun,iun uen wen wenn woen wun yeun yun yunn yvn
 煵,nan,naan nan nann nhan
 煶,shi,shih shy shyh shyr shyy
-煷,liang,leang liang lianq
+煷,huo liang,ho hoo huo huoh hwo leang liang lianq
 煸,bian,bean bian biann pien
 煹,gou,goo gou gow kou
 煺,tui,toei tuei tuey tui twei
@@ -14955,7 +14964,7 @@ char,spellings,taiwan
 燚,yi,i yi yih yii
 燛,jiong,chiung jeong jiong jionq jyong
 燜,men,men menn mhen
-燝,jing,ching jiing jing jinq
+燝,jing zhu,ching chu jhu jiing jing jinq ju juh juu jwu
 燞,jiao,chiao jeau jiao jiau jiaw jyau
 營,cuo ying,cuo ing tso tsoo tsuo tsuoh tswo yiing ying yinq
 燠,ao yu,ao au aur aw iu iwu yeu yu yue yuh yv
@@ -15022,7 +15031,7 @@ char,spellings,taiwan
 爝,jiao jue,chiao chueh chveh jeau jeue jiao jiau jiaw jiue jiueh jyau jyue
 爞,chong tong,chong chonq choong chorng chung tong tonq toong torng tung
 爟,guan,goan guan guann kuan
-爠,ju,chu chv jeu jiu jiuh jiwu jyu
+爠,ju qu,cheu chiu chiuh chiwu chu chv cyu jeu jiu jiuh jiwu jyu
 爡,che,che chee cheh cher
 爢,mi,mhi mi mih mii
 爣,tang,taang tang tanq tarng
@@ -15741,7 +15750,7 @@ char,spellings,taiwan
 瓭,dan,daan dan dann tan
 瓮,weng,ueng weng wenq woeng wong
 瓯,ou,oo ou our ow
-瓲,wa,ua wa wah woa
+瓲,tunwa wa,ua wa wah woa
 瓳,hu,hu huh huu hwu
 瓴,ling,lhing liing ling linq
 瓵,yi,i yi yih yii
@@ -16111,7 +16120,7 @@ char,spellings,taiwan
 癣,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
 癤,jie,chieh jee jie jieh jye
 癥,zheng,cheng jeeng jeng jenq jheng
-癦,me,me mhe
+癦,me meng,me meeng meng menq mhe mheng mong
 癧,li,lee lhi li lih lii
 癨,huo,ho hoo huo huoh hwo
 癩,la lai,la laa lae lah lai lay lha
@@ -16609,7 +16618,7 @@ char,spellings,taiwan
 硕,shuo,sho shuo shuoh shwo
 硖,xia,hsia shea shia shiah shya sia
 硗,qiao,cheau chiao chiau chiaw chyau ciao
-硘,qing,chiing ching chinq chying cing
+硘,hui qing,chiing ching chinq chying cing hoei huei huey hui hwei
 硙,wei,uei wei wey woei
 硚,qiao,cheau chiao chiau chiaw chyau ciao
 硛,yi,i yi yih yii
@@ -17126,7 +17135,7 @@ char,spellings,taiwan
 穚,jiao,chiao jeau jiao jiau jiaw jyau
 穛,bo zhuo,bo boh boo bor cho jhuo juo juoh jwo po
 穜,tong zhong,chung jhong jong jonq joong tong tonq toong torng tung
-穝,zui,tsui tzoei tzuei tzuey tzwei zuei
+穝,zui zuo,tso tsui tzoei tzoo tzuei tzuey tzuo tzuoh tzwei tzwo zuei zuo
 穞,lu lv lyu,leu liu liuh lu lv lyu
 穟,sui,soei suei suey sui swei
 穠,nong,nong nonq noong nung
@@ -17346,7 +17355,7 @@ char,spellings,taiwan
 笶,shi,shih shy shyh shyr shyy
 笷,mao,mao mau maw mhau
 笸,po,po poh poo por
-笹,ti,ti tih tii tyi
+笹,shi ti,shih shy shyh shyr shyy ti tih tii tyi
 笺,jian,chien jean jian jiann
 笻,qiong,chiong chionq chiung chyong cyong
 笼,long,lhong long lonq loong lung
@@ -17499,7 +17508,7 @@ char,spellings,taiwan
 篏,qian,chean chian chiann chien chyan cian
 篐,gu,gu guh guu gwu ku
 篑,kui,koei kuei kuey kwei
-篒,shi,shih shy shyh shyr shyy
+篒,shi yi,i shih shy shyh shyr shyy yi yih yii
 篓,lou,lhou loo lou low
 篔,xun yun,hsun hsvn iun shiun shiunn shyun syun yeun yun yunn yvn
 篕,he,he hee heh her ho hoh
@@ -17688,7 +17697,7 @@ char,spellings,taiwan
 粌,yin,in yiin yin yinn
 粍,zhe,che je jee jeh jer jhe
 粎,mi,mhi mi mih mii
-粏,tai,tae tai tair tay
+粏,ta tai,ta taa tae tah tai tair tar tay
 粐,hu,hu huh huu hwu
 粑,ba,ba baa bah bar pa
 粒,li,lee lhi li lih lii
@@ -17839,7 +17848,7 @@ char,spellings,taiwan
 紣,cui,cuei tsoei tsuei tsuey tsui
 紤,jiu,chiu jeou jiou jiow jyou
 紥,za zha,cha ja jaa jah jar jha tsa tza tzaa tzah tzar za
-紦,ba,ba baa bah bar pa
+紦,ba ha,ba baa bah bar ha haa hah har pa
 紧,jin,chin jiin jin jinn
 紨,fu,fu fuh fuu fwu
 紩,zhi,chih jhih jy jyh jyr jyy
@@ -18014,7 +18023,7 @@ char,spellings,taiwan
 緒,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 緓,ying,ing yiing ying yinq
 緔,shang,shaang shang shanq
-緕,qi,chi chih chii chyi ci
+緕,qi zi,chi chih chii chyi ci tzu tzy tzyh tzyr tzyy zih
 緖,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 緗,xiang,hsiang sheang shiang shianq shyang siang
 緘,jian,chien jean jian jiann
@@ -18133,7 +18142,7 @@ char,spellings,taiwan
 繉,hun,hoen huen huenn hun hwen
 繊,xian,hsien shean shian shiann shyan sian
 繋,ji,chi ji jih jii jyi
-繌,sha,sha shaa shah shar
+繌,sha zong,sha shaa shah shar tsung tzong tzonq tzoong zong
 繍,xiu,hsiu sheou shiou shiow shyou siou
 繎,ran,jan raan ran rann
 繏,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
@@ -18160,7 +18169,7 @@ char,spellings,taiwan
 繤,zuan,tsuan tzoan tzuan tzuann zuan
 繥,xi,hsi shi shih shii shyi si
 繦,qiang,cheang chiang chianq chyang ciang
-繧,yun,iun yeun yun yunn yvn
+繧,wen yun,iun uen wen wenn woen wun yeun yun yunn yvn
 繨,da,da daa dah dar ta
 繩,min sheng ying,ing miin min sheeng sheng shenq sherng yiing ying yinq
 繪,gui hui,goei guei guey hoei huei huey hui hwei kuei
@@ -18373,7 +18382,7 @@ char,spellings,taiwan
 缹,fou,foo fou four
 缺,kui que,chiue chiueh chueh chveh chyue cyue koei kuei kuey kwei
 缻,fou,foo fou four
-缼,qi,chi chih chii chyi ci
+缼,qi que,chi chih chii chiue chiueh chueh chveh chyi chyue ci cyue
 缽,bo,bo boh boo bor po
 缾,ping,piing ping pinq pying
 缿,xiang,hsiang sheang shiang shianq shyang siang
@@ -18621,7 +18630,7 @@ char,spellings,taiwan
 耱,mo,mho mo moh moo
 耲,huai,huai huay hwai
 耳,er reng,eel el ell er erh erl jeng reng renq rheng
-耴,yi,i yi yih yii
+耴,yi zhe,che i je jee jeh jer jhe yi yih yii
 耵,ding,diing ding dinq ting
 耶,xie ye,hsieh ie shee shie shieh shye sie ye yee yeh
 耷,da zhe,che da daa dah dar je jee jeh jer jhe ta
@@ -19736,7 +19745,7 @@ char,spellings,taiwan
 蒌,lou,lhou loo lou low
 蒍,e hua kui wei,e e2 e3 ee eh er hua huah hwa koei kuei kuey kwei o uei wei wey woei
 蒎,pai,pae pai pair pay
-蒏,you,iou yeou yiow yo you yu
+蒏,yong you,iong iou yeong yeou yionq yiow yo yong you yu yung
 蒐,hui sou,hoei huei huey hui hwei soo sou sow
 蒑,yin,in yiin yin yinn
 蒒,shi,shih shy shyh shyr shyy
@@ -20490,7 +20499,7 @@ char,spellings,taiwan
 蝾,rong,jung rhong rong ronq roong
 蝿,ying,ing yiing ying yinq
 螀,jiang,chiang jeang jiang jianq
-螁,ban,baan ban bann pan
+螁,ban tui,baan ban bann pan toei tuei tuey tui twei
 螂,lang,laang lang lanq lhang
 螃,bang pang,baang bang banq paang pang panq parng
 螄,si,sih ssu sy syh syr syy
@@ -20530,7 +20539,7 @@ char,spellings,taiwan
 螦,sao,sao sau saw
 螧,qi,chi chih chii chyi ci
 螨,man,maan man mann mhan
-螩,tiao,teau tiao tiau tiaw tyau
+螩,dao tiao,dao dau daur daw tao teau tiao tiau tiaw tyau
 螪,shang,shaang shang shanq
 螫,shi zhe,che je jee jeh jer jhe shih shy shyh shyr shyy
 螬,cao,cao tsao tsau tsaur tsaw
@@ -20813,7 +20822,7 @@ char,spellings,taiwan
 裁,cai,cai tsae tsai tsair tsay
 裂,lie,lee lhie lie lieh
 裃,ka,ka kaa
-裄,xing,hsing shiing shing shinq shying sing
+裄,hang xing,haang hang hanq harng hsing shiing shing shinq shying sing
 装,zhuang,chuang jhuang joang juang juanq
 裆,dang,daang dang danq tang
 裇,xu,hsu hsv sheu shiu shiuh shiwu shu syu
@@ -21275,7 +21284,7 @@ char,spellings,taiwan
 誏,lang,laang lang lanq lhang
 誐,e,e e2 e3 ee eh er o
 誑,kuang,koang kuang kuanq kwang
-誒,ei xi yi ê,eei ei eir ey hsi i shi shih shii shyi si yi yih yii
+誒,e ei xi yi ê,e e2 e3 ee eei eh ei eir er ey hsi i o shi shih shii shyi si yi yih yii
 誓,shi,shih shy shyh shyr shyy
 誔,ting,tiing ting tinq tying
 誕,dan,daan dan dann tan
@@ -23492,7 +23501,7 @@ char,spellings,taiwan
 錸,lai,lae lai lay
 錹,ken,keen ken kenn
 錺,fang,faang fang fanq farng
-錻,wu,u wu wuh wuu
+錻,bu wu,bu buh buu bwu pu u wu wuh wuu
 錼,nai,nae nai nay
 錽,jian wan,chien jean jian jiann uan wan wann woan
 錾,zan,tsan tzaan tzan tzann tzarn zan
@@ -23567,7 +23576,7 @@ char,spellings,taiwan
 鎃,pai,pae pai pair pay
 鎄,ai,ae ai air ay
 鎅,jie,chieh jee jie jieh jye
-鎆,qian,chean chian chiann chien chyan cian
+鎆,jian qian,chean chian chiann chien chyan cian jean jian jiann
 鎇,mei,meei mei mey
 鎈,cha suo,cha chaa chah char so soo suo suoh swo
 鎉,da ta,da daa dah dar ta taa tah tar
@@ -23674,7 +23683,7 @@ char,spellings,taiwan
 鏮,kang,kaang kang kanq karng
 鏯,shuang,shoang shuang shuanq
 鏰,beng,beeng beng benq berng bong peng
-鏱,zhang,chang jaang jang janq jhang
+鏱,jin zhang,chang chin jaang jang janq jhang jiin jin jinn
 鏲,qian,chean chian chiann chien chyan cian
 鏳,cheng,cheeng cheng chenq cherng
 鏴,lu,lhu lo lu luh luu
@@ -24983,7 +24992,7 @@ char,spellings,taiwan
 餋,juan,chuan chvan jeuan jiuan jiuann jyuan
 餌,er,eel el ell er erh erl
 餍,yan,ian yan yann yean yen
-餎,le,le leh lhe
+餎,ge le,ge gee geh ger ko le leh lhe
 餏,xi,hsi shi shih shii shyi si
 餐,can sun,can soen suen suenn sun tsaan tsan tsann tsarn
 餑,bo,bo boh boo bor po
@@ -26093,7 +26102,7 @@ char,spellings,taiwan
 鵡,wu,u wu wuh wuu
 鵢,shen,sheen shen shenn shern
 鵣,chi lai,chih chy chyh chyr chyy lae lai lay
-鵤,jiao,chiao jeau jiao jiau jiaw jyau
+鵤,jiao zan,chiao jeau jiao jiau jiaw jyau tsan tzaan tzan tzann tzarn zan
 鵥,pan,paan pan pann parn
 鵦,lu,lhu lo lu luh luu
 鵧,pi,pi pih pii pyi
@@ -26249,7 +26258,7 @@ char,spellings,taiwan
 鷽,xue,hsueh hsveh sheue shiue shiueh shyue syue
 鷾,yi,i yi yih yii
 鷿,pi,pi pih pii pyi
-鸀,chu zhu,chu chuh chuu chwu jhu ju juh juu jwu
+鸀,chu shu zhu,chu chuh chuu chwu jhu ju juh juu jwu shu shuh shuu shwu
 鸁,luo,lhuo lo loo luo luoh
 鸂,qi xi,chi chih chii chyi ci hsi shi shih shii shyi si
 鸃,yi,i yi yih yii
@@ -26440,7 +26449,7 @@ char,spellings,taiwan
 麼,me,me mhe
 麽,ma me mo,ma maa mah me mha mhe mho mo moh moo
 麾,hui,hoei huei huey hui hwei
-麿,mi,mhi mi mih mii
+麿,mi mo,mhi mho mi mih mii mo moh moo
 黀,zou,tsou tzoo tzou tzow zou
 黁,nun,nuen nuenn nun
 黂,fen,feen fen fenn fern
@@ -26854,6 +26863,7 @@ char,spellings,taiwan
 𠆶,dan,daan dan dann tan
 𠇋,dan,daan dan dann tan
 𠇏,tao,tao tau taur taw
+𠇐,yu 𠇐,iu iwu yeu yu yue yuh yv
 𠇒,gong,gong gonq goong kung
 𠇗,kua,koa kua kuah
 𠇘,chu,chu chuh chuu chwu
@@ -26862,6 +26872,7 @@ char,spellings,taiwan
 𠇳,shi,shih shy shyh shyr shyy
 𠇵,gan,gaan gan gann kan
 𠇷,sheng,sheeng sheng shenq sherng
+𠇹,jing 𠇹,ching jiing jing jinq
 𠈁,tuo,to too tuo tuoh two
 𠈅,shou,shoo shou shour show
 𠈊,nie,nee nhie nie nieh
@@ -27332,6 +27343,7 @@ char,spellings,taiwan
 𠡜,ke,ke kee keh ker ko
 𠡝,yi,i yi yih yii
 𠡞,mo,mho mo moh moo
+𠡠,chi 𠡠,chih chy chyh chyr chyy
 𠡡,can,can tsaan tsan tsann tsarn
 𠡣,geng,geeng geng genq keng
 𠡤,ke,ke kee keh ker ko
@@ -27629,6 +27641,7 @@ char,spellings,taiwan
 𠰛,gao hu,gao gau gaw hu huh huu hwu kao
 𠰜,e,e e2 e3 ee eh er o
 𠰴,shi,shih shy shyh shyr shyy
+𠰷,lu 𠰷,lhu lo lu luh luu
 𠰹,tuo,to too tuo tuoh two
 𠰺,dai,dae dai day tai
 𠰻,wai,uai wai way woai
@@ -27694,6 +27707,7 @@ char,spellings,taiwan
 𠳌,qia,chea chia chiah chya cia
 𠳎,si,sih ssu sy syh syr syy
 𠳐,bang,baang bang banq pang
+𠳞,que 𠳞,chiue chiueh chueh chveh chyue cyue
 𠳬,jing,ching jiing jing jinq
 𠳭,ke,ke kee keh ker ko
 𠳳,ai,ae ai air ay
@@ -28103,6 +28117,7 @@ char,spellings,taiwan
 𡈓,yuan,iuan yeuan yuan yuann yvan
 𡈗,mo,mho mo moh moo
 𡈙,you,iou yeou yiow yo you yu
+𡈛,yuan 𡈛,iuan yeuan yuan yuann yvan
 𡈞,wu,u wu wuh wuu
 𡈠,zhang,chang jaang jang janq jhang
 𡈣,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
@@ -28142,6 +28157,7 @@ char,spellings,taiwan
 𡊅,bian fen,bean bian biann feen fen fenn fern pien
 𡊉,mo,mho mo moh moo
 𡊍,shu,shu shuh shuu shwu
+𡊑,xi 𡊑,hsi shi shih shii shyi si
 𡊛,ao,ao au aur aw
 𡊝,pi,pi pih pii pyi
 𡊞,ping,piing ping pinq pying
@@ -28160,6 +28176,7 @@ char,spellings,taiwan
 𡋙,hui,hoei huei huey hui hwei
 𡋚,ji,chi ji jih jii jyi
 𡋟,gao,gao gau gaw kao
+𡋤,jin 𡋤,chin jiin jin jinn
 𡋧,you,iou yeou yiow yo you yu
 𡋨,cha,cha chaa chah char
 𡋩,de,de der te
@@ -28446,6 +28463,7 @@ char,spellings,taiwan
 𡝧,xi,hsi shi shih shii shyi si
 𡝩,yao,iau yao yau yaw yeau
 𡝫,chan,chaan chan chann charn
+𡞋,can 𡞋,can tsaan tsan tsann tsarn
 𡞘,xie,hsieh shee shie shieh shye sie
 𡞙,mie,mhie mie mieh
 𡞚,keng,keeng keng
@@ -28493,6 +28511,7 @@ char,spellings,taiwan
 𡠚,bi,bi bih bii byi pi
 𡠜,mo,mho mo moh moo
 𡠞,fu,fu fuh fuu fwu
+𡠟,zhu 𡠟,chu jhu ju juh juu jwu
 𡠥,qiang,cheang chiang chianq chyang ciang
 𡠹,zhi,chih jhih jy jyh jyr jyy
 𡠼,sou,soo sou sow
@@ -28561,6 +28580,7 @@ char,spellings,taiwan
 𡥎,ci zi,cih tsy tsyh tsyr tsyy tzu tzy tzyh tzyr tzyy zih
 𡥞,bei ji,beei bei bey chi ji jih jii jyi pei
 𡥦,jin ni,chin jiin jin jinn nhi ni nih nii
+𡥧,jin 𡥧,chin jiin jin jinn
 𡥨,jin ni,chin jiin jin jinn nhi ni nih nii
 𡥩,ti,ti tih tii tyi
 𡥶,ju ru,chu chv jeu jiu jiuh jiwu ju jyu ru ruh ruu
@@ -28830,6 +28850,7 @@ char,spellings,taiwan
 𡵚,jie,chieh jee jie jieh jye
 𡵛,fu,fu fuh fuu fwu
 𡵜,yong,iong yeong yionq yong yung
+𡵝,zong 𡵝,tsung tzong tzonq tzoong zong
 𡵞,feng,feeng feng fenq ferng fong
 𡵬,mu,mu muh muu
 𡵶,se,se seh
@@ -28936,6 +28957,7 @@ char,spellings,taiwan
 𡹹,hu,hu huh huu hwu
 𡹼,an yan,aan an ann arn ian yan yann yean yen
 𡹾,bing,biing bing binq ping
+𡺃,qiang 𡺃,cheang chiang chianq chyang ciang
 𡺇,duo,doo duo duoh dwo to
 𡺐,zhu,chu jhu ju juh juu jwu
 𡺑,die,dee die dieh dye tieh
@@ -29015,6 +29037,7 @@ char,spellings,taiwan
 𡽉,ji,chi ji jih jii jyi
 𡽊,cheng,cheeng cheng chenq cherng
 𡽖,xie,hsieh shee shie shieh shye sie
+𡽗,xian 𡽗,hsien shean shian shiann shyan sian
 𡽛,zui,tsui tzoei tzuei tzuey tzwei zuei
 𡽜,an,aan an ann arn
 𡽝,hao,hao hau haur haw
@@ -29073,6 +29096,7 @@ char,spellings,taiwan
 𡿧,zai,tsai tzae tzai tzay zai
 𡿨,quan,cheuan chiuan chiuann chuan chvan chyuan cyuan
 𡿩,lie,lee lhie lie lieh
+𡿪,lie 𡿪,lee lhie lie lieh
 𡿯,yu,iu iwu yeu yu yue yuh yv
 𡿰,huang,hoang huang huanq hwang
 𡿺,nao,nao nau naw nhau
@@ -29618,6 +29642,7 @@ char,spellings,taiwan
 𢗉,ne,ne neh
 𢗊,jia xie,chia hsieh jea jia jiah jya shee shie shieh shye sie
 𢗎,yi,i yi yih yii
+𢗓,yu 𢗓,iu iwu yeu yu yue yuh yv
 𢗫,fu,fu fuh fuu fwu
 𢗭,she,she shee sheh sher
 𢗯,yuan,iuan yeuan yuan yuann yvan
@@ -29639,6 +29664,7 @@ char,spellings,taiwan
 𢘋,te,te teh
 𢘌,hong,hong honq hoong horng hung
 𢘍,bi fu,bi bih bii byi fu fuh fuu fwu pi
+𢘙,long 𢘙,lhong long lonq loong lung
 𢘝,ni,nhi ni nih nii
 𢘟,qiao,cheau chiao chiau chiaw chyau ciao
 𢘧,ruan,juan roan ruan ruann
@@ -29652,6 +29678,8 @@ char,spellings,taiwan
 𢙅,xi,hsi shi shih shii shyi si
 𢙇,yi,i yi yih yii
 𢙐,nao,nao nau naw nhau
+𢙑,mai 𢙑,mae mai may
+𢙒,xiao 𢙒,hsiao sheau shiau shiaw shyau siao
 𢙓,wei,uei wei wey woei
 𢙮,kan,kaan kan kann
 𢙱,long,lhong long lonq loong lung
@@ -29777,6 +29805,7 @@ char,spellings,taiwan
 𢟳,lu lv lyu,leu liu liuh lu lv lyu
 𢟴,tui,toei tuei tuey tui twei
 𢟵,bi,bi bih bii byi pi
+𢟼,meng 𢟼,meeng meng menq mheng mong
 𢟾,hui,hoei huei huey hui hwei
 𢟿,huan,hoan huan huann hwan
 𢠛,kuo,kuo kuoh
@@ -29897,6 +29926,7 @@ char,spellings,taiwan
 𢧇,shu,shu shuh shuu shwu
 𢧈,zhuo,cho jhuo juo juoh jwo
 𢧏,shi,shih shy shyh shyr shyy
+𢧐,zhan 𢧐,chan jaan jan jann jarn jhan
 𢧑,ti,ti tih tii tyi
 𢧖,zha,cha ja jaa jah jar jha
 𢧗,zhan,chan jaan jan jann jarn jhan
@@ -29973,6 +30003,7 @@ char,spellings,taiwan
 𢪍,jia jie,chia chieh jea jee jia jiah jie jieh jya jye
 𢪎,xue,hsueh hsveh sheue shiue shiueh shyue syue
 𢪏,gu hu,gu guh guu gwu hu huh huu hwu ku
+𢪓,yu 𢪓,iu iwu yeu yu yue yuh yv
 𢪥,you,iou yeou yiow yo you yu
 𢪦,nu,nu nuh nuu
 𢪧,ye,ie ye yee yeh
@@ -29985,6 +30016,7 @@ char,spellings,taiwan
 𢫐,jie,chieh jee jie jieh jye
 𢫓,nu,nu nuh nuu
 𢫔,quan shan,cheuan chiuan chiuann chuan chvan chyuan cyuan shaan shan shann sharn
+𢫘,lu 𢫘,lhu lo lu luh luu
 𢫢,jia,chia jea jia jiah jya
 𢫧,zhou,chou jhou joo jou jour jow
 𢫨,reng rong,jeng jung reng renq rheng rhong rong ronq roong
@@ -30001,6 +30033,7 @@ char,spellings,taiwan
 𢫻,nie,nee nhie nie nieh
 𢫿,xian,hsien shean shian shiann shyan sian
 𢬀,hong,hong honq hoong horng hung
+𢬍,ye 𢬍,ie ye yee yeh
 𢬫,ting,tiing ting tinq tying
 𢬬,jin,chin jiin jin jinn
 𢬱,jie,chieh jee jie jieh jye
@@ -30399,6 +30432,7 @@ char,spellings,taiwan
 𣂵,zhuan,chuan jhuan joan juan juann jwan
 𣂻,kou ou,koo kou kow oo ou our ow
 𣂽,wo,uo wo woo wuoh
+𣃁,zhu 𣃁,chu jhu ju juh juu jwu
 𣃄,xin,hsin shiin shin shinn shyin sin
 𣃅,ruan,juan roan ruan ruann
 𣃈,zhuo,cho jhuo juo juoh jwo
@@ -30490,6 +30524,7 @@ char,spellings,taiwan
 𣈎,wei,uei wei wey woei
 𣈠,bian,bean bian biann pien
 𣈡,ti,ti tih tii tyi
+𣈣,ying 𣈣,ing yiing ying yinq
 𣈥,tu,tu tuh tuu twu
 𣈶,geng,geeng geng genq keng
 𣉄,chi,chih chy chyh chyr chyy
@@ -30509,6 +30544,7 @@ char,spellings,taiwan
 𣉩,ya,ia ya yah yea
 𣉪,huang,hoang huang huanq hwang
 𣉮,bin,biin bin binn pin
+𣉼,ai 𣉼,ae ai air ay
 𣉾,ou,oo ou our ow
 𣉿,cao,cao tsao tsau tsaur tsaw
 𣊁,ao,ao au aur aw
@@ -30594,6 +30630,7 @@ char,spellings,taiwan
 𣏟,pai,pae pai pair pay
 𣏠,xiao,hsiao sheau shiau shiaw shyau siao
 𣏡,ji,chi ji jih jii jyi
+𣏢,tuan 𣏢,toan tuan tuann twan
 𣏶,qi,chi chih chii chyi ci
 𣏷,he,he hee heh her ho hoh
 𣏺,kong,kong konq koong kung
@@ -30605,6 +30642,7 @@ char,spellings,taiwan
 𣐏,nian,nean nhian nian niann nien
 𣐑,ci,cih tsy tsyh tsyr tsyy tzu
 𣐓,yi,i yi yih yii
+𣐕,jing 𣐕,ching jiing jing jinq
 𣐤,jiu,chiu jeou jiou jiow jyou
 𣐫,yang,iang yang yanq yeang
 𣐬,li,lee lhi li lih lii
@@ -30616,6 +30654,7 @@ char,spellings,taiwan
 𣑁,chong,chong chonq choong chorng chung
 𣑂,hu,hu huh huu hwu
 𣑃,zhua,chua jhua joa jua
+𣑝,tuan 𣑝,toan tuan tuann twan
 𣑦,qiong,chiong chionq chiung chyong cyong
 𣑧,duo,doo duo duoh dwo to
 𣑸,tong,tong tonq toong torng tung
@@ -30627,6 +30666,8 @@ char,spellings,taiwan
 𣒅,zhen,chen jeen jen jenn jern jhen
 𣒆,qiao,cheau chiao chiau chiaw chyau ciao
 𣒇,tu,tu tuh tuu twu
+𣒌,guo 𣒌,goo guo guoh gwo kuo
+𣒗,que 𣒗,chiue chiueh chueh chveh chyue cyue
 𣒷,han,haan han hann harn
 𣒸,kuang,koang kuang kuanq kwang
 𣒹,suo,so soo suo suoh swo
@@ -30649,6 +30690,7 @@ char,spellings,taiwan
 𣓗,hu,hu huh huu hwu
 𣓛,you,iou yeou yiow yo you yu
 𣓝,meng,meeng meng menq mheng mong
+𣓿,lao 𣓿,lao lau law lhau
 𣔐,zhi,chih jhih jy jyh jyr jyy
 𣔓,bi,bi bih bii byi pi
 𣔗,shen,sheen shen shenn shern
@@ -30681,6 +30723,7 @@ char,spellings,taiwan
 𣕍,sun,soen suen suenn sun
 𣕎,xian,hsien shean shian shiann shyan sian
 𣕏,zhuan,chuan jhuan joan juan juann jwan
+𣕲,heng 𣕲,heng henq herng
 𣕾,bi chou,bi bih bii byi choo chou chour chow pi
 𣖄,qiao,cheau chiao chiau chiaw chyau ciao
 𣖅,ti,ti tih tii tyi
@@ -30710,6 +30753,7 @@ char,spellings,taiwan
 𣖾,bei,beei bei bey pei
 𣖿,zhi,chih jhih jy jyh jyr jyy
 𣗁,dun za,doen duen duenn dun tsa tun tza tzaa tzah tzar za
+𣗊,man 𣗊,maan man mann mhan
 𣗋,dang,daang dang danq tang
 𣗐,reng,jeng reng renq rheng
 𣗲,gan,gaan gan gann kan
@@ -30719,6 +30763,7 @@ char,spellings,taiwan
 𣗹,yang,iang yang yanq yeang
 𣗺,ku,ku kuh kuu kwu
 𣗻,zhi,chih jhih jy jyh jyr jyy
+𣘐,ji 𣘐,chi ji jih jii jyi
 𣘖,jian,chien jean jian jiann
 𣘗,ni,nhi ni nih nii
 𣘘,shen zhen,chen jeen jen jenn jern jhen sheen shen shenn shern
@@ -30775,6 +30820,7 @@ char,spellings,taiwan
 𣚖,an,aan an ann arn
 𣚘,yi,i yi yih yii
 𣚙,jian,chien jean jian jiann
+𣚚,zhu 𣚚,chu jhu ju juh juu jwu
 𣚜,song,song sonq soong sorng sung
 𣚝,wo,uo wo woo wuoh
 𣚟,se,se seh
@@ -31111,6 +31157,7 @@ char,spellings,taiwan
 𣨶,hui,hoei huei huey hui hwei
 𣨺,gu,gu guh guu gwu ku
 𣨻,kao,kao kau kaw
+𣨼,ti 𣨼,ti tih tii tyi
 𣨾,xing,hsing shiing shing shinq shying sing
 𣨿,hun,hoen huen huenn hun hwen
 𣩀,bian,bean bian biann pien
@@ -31263,6 +31310,7 @@ char,spellings,taiwan
 𣯐,rong,jung rhong rong ronq roong
 𣯚,ta,ta taa tah tar
 𣯜,sou,soo sou sow
+𣯣,men 𣯣,men menn mhen
 𣯤,li,lee lhi li lih lii
 𣯧,cui sui,cuei soei suei suey sui swei tsoei tsuei tsuey tsui
 𣯨,zong,tsung tzong tzonq tzoong zong
@@ -31274,6 +31322,7 @@ char,spellings,taiwan
 𣯱,pei,peei pei peir pey
 𣯴,bi,bi bih bii byi pi
 𣯵,di,di dih dii dyi ti
+𣯶,san 𣯶,saan san sann
 𣯸,qu,cheu chiu chiuh chiwu chu chv cyu
 𣯹,qiao,cheau chiao chiau chiaw chyau ciao
 𣯻,fen,feen fen fenn fern
@@ -31311,6 +31360,7 @@ char,spellings,taiwan
 𣱓,hao xiao,hao hau haur haw hsiao sheau shiau shiaw shyau siao
 𣱗,ji,chi ji jih jii jyi
 𣱜,yin,in yiin yin yinn
+𣱝,dong 𣱝,dong donq doong tung
 𣱦,fen,feen fen fenn fern
 𣱧,zhong,chung jhong jong jonq joong
 𣱫,gu,gu guh guu gwu ku
@@ -31346,6 +31396,7 @@ char,spellings,taiwan
 𣲾,guai,goai guai guay kuai
 𣳀,zhi,chih jhih jy jyh jyr jyy
 𣳃,ji,chi ji jih jii jyi
+𣳆,ping 𣳆,piing ping pinq pying
 𣳜,fan,faan fan fann farn
 𣳟,jie,chieh jee jie jieh jye
 𣳠,hai mu,hae hai hair hay mu muh muu
@@ -31502,6 +31553,7 @@ char,spellings,taiwan
 𣽳,ruan,juan roan ruan ruann
 𣽴,wei,uei wei wey woei
 𣽷,si,sih ssu sy syh syr syy
+𣾍,lian 𣾍,lean lian liann lien
 𣾤,qi,chi chih chii chyi ci
 𣾦,zhang,chang jaang jang janq jhang
 𣿅,dong,dong donq doong tung
@@ -31624,6 +31676,7 @@ char,spellings,taiwan
 𤆞,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 𤆟,si,sih ssu sy syh syr syy
 𤆡,wu,u wu wuh wuu
+𤆢,lun 𤆢,lhuen loen luen luenn lun
 𤆮,fu,fu fuh fuu fwu
 𤆰,shi,shih shy shyh shyr shyy
 𤆳,hui,hoei huei huey hui hwei
@@ -31636,6 +31689,7 @@ char,spellings,taiwan
 𤇜,min,miin min
 𤇞,ge,ge gee geh ger ko
 𤇠,hu,hu huh huu hwu
+𤇭,long 𤇭,lhong long lonq loong lung
 𤇯,ao en,ao au aur aw een en enn
 𤇰,fa,fa faa fah far
 𤇳,xu xue,hsu hsueh hsv hsveh sheu sheue shiu shiue shiueh shiuh shiwu shu shyue syu syue
@@ -31714,6 +31768,7 @@ char,spellings,taiwan
 𤎯,zeng,tseng tzeeng tzeng tzenq zeng
 𤎱,juan,chuan chvan jeuan jiuan jiuann jyuan
 𤎲,hu,hu huh huu hwu
+𤎻,xiao 𤎻,hsiao sheau shiau shiaw shyau siao
 𤏗,shen,sheen shen shenn shern
 𤏘,huo,ho hoo huo huoh hwo
 𤏜,kui,koei kuei kuey kwei
@@ -31902,6 +31957,7 @@ char,spellings,taiwan
 𤙤,fu,fu fuh fuu fwu
 𤙩,jie,chieh jee jie jieh jye
 𤙭,fu,fu fuh fuu fwu
+𤙯,lao 𤙯,lao lau law lhau
 𤙰,te,te teh
 𤙱,she,she shee sheh sher
 𤙴,chao,chao chau chaur chaw
@@ -32018,6 +32074,7 @@ char,spellings,taiwan
 𤝛,tuo,to too tuo tuoh two
 𤝞,chu,chu chuh chuu chwu
 𤝟,fei fu,feei fei feir fey fu fuh fuu fwu
+𤝢,ze 𤝢,tse tze tzeh tzer ze
 𤝧,bao,bao bau baur baw pao
 𤝬,di,di dih dii dyi ti
 𤝭,cai,cai tsae tsai tsair tsay
@@ -32033,6 +32090,7 @@ char,spellings,taiwan
 𤝽,lu lv lyu,leu liu liuh lu lv lyu
 𤝿,kuang,koang kuang kuanq kwang
 𤞂,zhi,chih jhih jy jyh jyr jyy
+𤞃,hui 𤞃,hoei huei huey hui hwei
 𤞇,kuang wa,koang kuang kuanq kwang ua wa wah woa
 𤞈,di,di dih dii dyi ti
 𤞉,shu,shu shuh shuu shwu
@@ -32503,6 +32561,7 @@ char,spellings,taiwan
 𤶀,jiao,chiao jeau jiao jiau jiaw jyau
 𤶁,lao,lao lau law lhau
 𤶈,xi,hsi shi shih shii shyi si
+𤶊,gui 𤶊,goei guei guey kuei
 𤶋,bo,bo boh boo bor po
 𤶓,zhi,chih jhih jy jyh jyr jyy
 𤶕,tun,toen tuen tuenn tun twen
@@ -32612,6 +32671,7 @@ char,spellings,taiwan
 𤹵,dui,doei duei duey tui
 𤹷,dao,dao dau daur daw tao
 𤹸,qi,chi chih chii chyi ci
+𤹺,e 𤹺,e e2 e3 ee eh er o
 𤺀,shuai,shoai shuai shuay
 𤺃,jiao xiao yao,chiao hsiao iau jeau jiao jiau jiaw jyau sheau shiau shiaw shyau siao yao yau yaw yeau
 𤺄,tong zhong,chung jhong jong jonq joong tong tonq toong torng tung
@@ -32641,6 +32701,7 @@ char,spellings,taiwan
 𤻅,wei,uei wei wey woei
 𤻆,wan,uan wan wann woan
 𤻇,chu,chu chuh chuu chwu
+𤻊,tui 𤻊,toei tuei tuey tui twei
 𤻌,wo,uo wo woo wuoh
 𤻖,bi,bi bih bii byi pi
 𤻘,yin,in yiin yin yinn
@@ -32744,6 +32805,7 @@ char,spellings,taiwan
 𤿩,que,chiue chiueh chueh chveh chyue cyue
 𤿫,chuo,cho chuo chuoh
 𤿭,fu,fu fuh fuu fwu
+𤿲,fu 𤿲,fu fuh fuu fwu
 𤿳,qin,chiin chin chinn chyin cin
 𤿴,lu,lhu lo lu luh luu
 𤿵,que,chiue chiueh chueh chveh chyue cyue
@@ -33138,6 +33200,7 @@ char,spellings,taiwan
 𥎘,ruan,juan roan ruan ruann
 𥎛,gui,goei guei guey kuei
 𥎜,rong,jung rhong rong ronq roong
+𥎝,zuan 𥎝,tsuan tzoan tzuan tzuann zuan
 𥎟,mao,mao mau maw mhau
 𥎡,qin,chiin chin chinn chyin cin
 𥎢,cuan,cuan tsuan tsuann tswan
@@ -33299,6 +33362,7 @@ char,spellings,taiwan
 𥕙,hei,hei
 𥕢,cao,cao tsao tsau tsaur tsaw
 𥕣,zhe,che je jee jeh jer jhe
+𥕤,ke 𥕤,ke kee keh ker ko
 𥕦,gun,goen guenn gun kun
 𥕰,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 𥕱,peng,peeng peng penq perng pong
@@ -33467,6 +33531,7 @@ char,spellings,taiwan
 𥞚,ru,ju ru ruh ruu
 𥞛,duo,doo duo duoh dwo to
 𥞜,jiang,chiang jeang jiang jianq
+𥞦,jia 𥞦,chia jea jia jiah jya
 𥞧,heng,heng henq herng
 𥞩,beng he,beeng beng benq berng bong he hee heh her ho hoh peng
 𥞪,mi mo,mhi mho mi mih mii mo moh moo
@@ -33476,6 +33541,7 @@ char,spellings,taiwan
 𥞵,jia,chia jea jia jiah jya
 𥞺,zhuo,cho jhuo juo juoh jwo
 𥞼,xiu,hsiu sheou shiou shiow shyou siou
+𥟂,lai 𥟂,lae lai lay
 𥟃,he,he hee heh her ho hoh
 𥟅,qiao,cheau chiao chiau chiaw chyau ciao
 𥟍,fei,feei fei feir fey
@@ -33697,6 +33763,7 @@ char,spellings,taiwan
 𥩤,hai,hae hai hair hay
 𥩱,fa,fa faa fah far
 𥩲,hai,hae hai hair hay
+𥩺,lie 𥩺,lee lhie lie lieh
 𥪀,bu,bu buh buu bwu pu
 𥪁,ping,piing ping pinq pying
 𥪂,lie,lee lhie lie lieh
@@ -33742,7 +33809,7 @@ char,spellings,taiwan
 𥫸,shui,shoei shuei shuey shui shwei
 𥫹,chen,cheen chen chenn chern
 𥫼,huang,hoang huang huanq hwang
-𥫽,shi,shih shy shyh shyr shyy
+𥫽,chi shi,chih chy chyh chyr chyy shih shy shyh shyr shyy
 𥬀,yun,iun yeun yun yunn yvn
 𥬆,long,lhong long lonq loong lung
 𥬈,man,maan man mann mhan
@@ -34485,6 +34552,7 @@ char,spellings,taiwan
 𦍒,ta,ta taa tah tar
 𦍓,tun,toen tuen tuenn tun twen
 𦍕,yang,iang yang yanq yeang
+𦍠,li 𦍠,lee lhi li lih lii
 𦍦,duo,doo duo duoh dwo to
 𦍧,ci,cih tsy tsyh tsyr tsyy tzu
 𦍩,gu,gu guh guu gwu ku
@@ -34869,6 +34937,7 @@ char,spellings,taiwan
 𦝝,huan,hoan huan huann hwan
 𦝞,ting,tiing ting tinq tying
 𦝟,chan,chaan chan chann charn
+𦝠,luo 𦝠,lhuo lo loo luo luoh
 𦝢,kui,koei kuei kuey kwei
 𦝣,ke qia,chea chia chiah chya cia ke kee keh ker ko
 𦝤,ban,baan ban bann pan
@@ -35397,6 +35466,7 @@ char,spellings,taiwan
 𦳾,ru,ju ru ruh ruu
 𦳿,cou,cou tsoo tsou tsour tsow
 𦴀,zhi,chih jhih jy jyh jyr jyy
+𦴇,qiong 𦴇,chiong chionq chiung chyong cyong
 𦴉,hu,hu huh huu hwu
 𦴊,yang,iang yang yanq yeang
 𦴌,jun,chun chvn jeun jiun jiunn jyun
@@ -35536,6 +35606,7 @@ char,spellings,taiwan
 𦻁,dan,daan dan dann tan
 𦻃,huan,hoan huan huann hwan
 𦻅,sa,sa saa sah
+𦻕,yin 𦻕,in yiin yin yinn
 𦼆,rui,jui roei ruei ruey
 𦼇,wu,u wu wuh wuu
 𦼈,ju,chu chv jeu jiu jiuh jiwu jyu
@@ -35838,6 +35909,7 @@ char,spellings,taiwan
 𧉊,fu,fu fuh fuu fwu
 𧉍,ji,chi ji jih jii jyi
 𧉎,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𧉐,shuang 𧉐,shoang shuang shuanq
 𧉑,tai,tae tai tair tay
 𧉓,du,du duh duu dwu tu
 𧉗,yuan,iuan yeuan yuan yuann yvan
@@ -36004,6 +36076,8 @@ char,spellings,taiwan
 𧏋,qiu,cheou chiou chiow chiu chyou ciou
 𧏑,ping,piing ping pinq pying
 𧏓,liu,leou lhiou liou liow liu
+𧏖,pin 𧏖,piin pin pinn pyin
+𧏗,ci 𧏗,cih tsy tsyh tsyr tsyy tzu
 𧏥,jie,chieh jee jie jieh jye
 𧏧,hui,hoei huei huey hui hwei
 𧏫,sha,sha shaa shah shar
@@ -36050,6 +36124,7 @@ char,spellings,taiwan
 𧑌,yi,i yi yih yii
 𧑍,hua,hua huah hwa
 𧑎,cui,cuei tsoei tsuei tsuey tsui
+𧑏,zhu 𧑏,chu jhu ju juh juu jwu
 𧑐,yu,iu iwu yeu yu yue yuh yv
 𧑑,beng,beeng beng benq berng bong peng
 𧑒,tun,toen tuen tuenn tun twen
@@ -36309,6 +36384,7 @@ char,spellings,taiwan
 𧜤,yi,i yi yih yii
 𧜦,su,su suh suu swu
 𧜧,chuang,choang chuang chuanq chwang
+𧜭,shu 𧜭,shu shuh shuu shwu
 𧜱,cui,cuei tsoei tsuei tsuey tsui
 𧜲,tuo,to too tuo tuoh two
 𧜵,xie,hsieh shee shie shieh shye sie
@@ -36329,6 +36405,7 @@ char,spellings,taiwan
 𧝗,dun,doen duen duenn dun tun
 𧝘,bao,bao bau baur baw pao
 𧝜,liao,leau lhiau liao liau liaw
+𧝝,lai 𧝝,lae lai lay
 𧝤,si,sih ssu sy syh syr syy
 𧝪,biao,beau biao biau biaw piao
 𧝫,xie,hsieh shee shie shieh shye sie
@@ -36344,6 +36421,7 @@ char,spellings,taiwan
 𧞐,zhuo,cho jhuo juo juoh jwo
 𧞑,meng,meeng meng menq mheng mong
 𧞒,hu,hu huh huu hwu
+𧞔,jie 𧞔,chieh jee jie jieh jye
 𧞕,lie,lee lhie lie lieh
 𧞝,jie,chieh jee jie jieh jye
 𧞞,xiong,hsiung sheong shiong shionq shyong syong
@@ -36500,6 +36578,7 @@ char,spellings,taiwan
 𧤠,zhe,che je jee jeh jer jhe
 𧤡,zhi,chih jhih jy jyh jyr jyy
 𧤣,na,na naa nah nha
+𧤤,xi 𧤤,hsi shi shih shii shyi si
 𧤨,jian,chien jean jian jiann
 𧤮,yao,iau yao yau yaw yeau
 𧤯,guo yue,goo guo guoh gwo iue kuo yeue yue yueh yveh
@@ -36509,6 +36588,7 @@ char,spellings,taiwan
 𧤼,jue,chueh chveh jeue jiue jiueh jyue
 𧤽,jian yue,chien iue jean jian jiann yeue yue yueh yveh
 𧥄,ji,chi ji jih jii jyi
+𧥅,xi 𧥅,hsi shi shih shii shyi si
 𧥆,su,su suh suu swu
 𧥈,jian,chien jean jian jiann
 𧥊,kun,koen kuen kuenn kun
@@ -37002,7 +37082,9 @@ char,spellings,taiwan
 𧹌,zi,tzu tzy tzyh tzyr tzyy zih
 𧹐,luo,lhuo lo loo luo luoh
 𧹑,gui,goei guei guey kuei
+𧹒,mai 𧹒,mae mai may
 𧹓,cheng,cheeng cheng chenq cherng
+𧹔,zhang 𧹔,chang jaang jang janq jhang
 𧹕,ju,chu chv jeu jiu jiuh jiwu jyu
 𧹖,tian,tean tian tiann tien tyan
 𧹗,wan,uan wan wann woan
@@ -37098,7 +37180,7 @@ char,spellings,taiwan
 𧼫,yu,iu iwu yeu yu yue yuh yv
 𧼬,cui,cuei tsoei tsuei tsuey tsui
 𧼭,qiu sou su,cheou chiou chiow chiu chyou ciou soo sou sow su suh suu swu
-𧼮,ti,ti tih tii tyi
+𧼮,tang ti,taang tang tanq tarng ti tih tii tyi
 𧼯,shu yu,iu iwu shu shuh shuu shwu yeu yu yue yuh yv
 𧼰,zha,cha ja jaa jah jar jha
 𧼱,bi fu,bi bih bii byi fu fuh fuu fwu pi
@@ -37135,6 +37217,7 @@ char,spellings,taiwan
 𧽩,qiang,cheang chiang chianq chyang ciang
 𧽫,lian,lean lian liann lien
 𧽲,li,lee lhi li lih lii
+𧽵,zong 𧽵,tsung tzong tzonq tzoong zong
 𧽶,e,e e2 e3 ee eh er o
 𧽷,su,su suh suu swu
 𧽸,gui jue,chueh chveh goei guei guey jeue jiue jiueh jyue kuei
@@ -37193,6 +37276,7 @@ char,spellings,taiwan
 𧿘,sheng,sheeng sheng shenq sherng
 𧿙,wan,uan wan wann woan
 𧿚,fen,feen fen fenn fern
+𧿛,zong 𧿛,tsung tzong tzonq tzoong zong
 𧿝,xi,hsi shi shih shii shyi si
 𧿞,zi,tzu tzy tzyh tzyr tzyy zih
 𧿠,di hu,di dih dii dyi hu huh huu hwu ti
@@ -37213,6 +37297,7 @@ char,spellings,taiwan
 𧿼,gua,goa gua guah gwa kua
 𧿽,po,po poh poo por
 𨀀,ni nian,nean nhi nhian ni nian niann nien nih nii
+𨀁,long 𨀁,lhong long lonq loong lung
 𨀄,wa,ua wa wah woa
 𨀅,yan,ian yan yann yean yen
 𨀔,chou,choo chou chour chow
@@ -37350,6 +37435,7 @@ char,spellings,taiwan
 𨅔,can,can tsaan tsan tsann tsarn
 𨅗,bi,bi bih bii byi pi
 𨅘,peng,peeng peng penq perng pong
+𨅛,zhu 𨅛,chu jhu ju juh juu jwu
 𨅝,cheng,cheeng cheng chenq cherng
 𨅣,qiao,cheau chiao chiau chiaw chyau ciao
 𨅤,ji,chi ji jih jii jyi
@@ -37898,6 +37984,7 @@ char,spellings,taiwan
 𨝐,shen,sheen shen shenn shern
 𨝑,guan,goan guan guann kuan
 𨝓,piao,peau piao piau piaw pyau
+𨝕,gai 𨝕,gae gai gay kai
 𨝖,li,lee lhi li lih lii
 𨝘,hu,hu huh huu hwu
 𨝛,tu,tu tuh tuu twu
@@ -37982,6 +38069,7 @@ char,spellings,taiwan
 𨠤,nong song,nong nonq noong nung song sonq soong sorng sung
 𨠥,wei,uei wei wey woei
 𨠦,xiao,hsiao sheau shiau shiaw shyau siao
+𨠨,ji 𨠨,chi ji jih jii jyi
 𨠬,hao,hao hau haur haw
 𨠭,yan,ian yan yann yean yen
 𨠶,yi,i yi yih yii
@@ -38001,6 +38089,7 @@ char,spellings,taiwan
 𨡑,chou,choo chou chour chow
 𨡒,tao,tao tau taur taw
 𨡗,zha,cha ja jaa jah jar jha
+𨡙,dan 𨡙,daan dan dann tan
 𨡞,mian,mean mian miann mien
 𨡡,wu,u wu wuh wuu
 𨡢,yin,in yiin yin yinn
@@ -38015,6 +38104,7 @@ char,spellings,taiwan
 𨡲,chou,choo chou chour chow
 𨡴,you,iou yeou yiow yo you yu
 𨡸,zhuo,cho jhuo juo juoh jwo
+𨡺,kui 𨡺,koei kuei kuey kwei
 𨡻,sou,soo sou sow
 𨢂,yin,in yiin yin yinn
 𨢅,zui,tsui tzoei tzuei tzuey tzwei zuei
@@ -38138,6 +38228,7 @@ char,spellings,taiwan
 𨧪,sao,sao sau saw
 𨧫,zi,tzu tzy tzyh tzyr tzyy zih
 𨧭,zheng,cheng jeeng jeng jenq jheng
+𨧮,mi 𨧮,mhi mi mih mii
 𨧰,zu,tsu tzu tzuh tzuu tzwu zu
 𨧱,qu,cheu chiu chiuh chiwu chu chv cyu
 𨧳,chi,chih chy chyh chyr chyy
@@ -39401,6 +39492,7 @@ char,spellings,taiwan
 𩗜,wei,uei wei wey woei
 𩗝,hui,hoei huei huey hui hwei
 𩗞,sa,sa saa sah
+𩗡,chou 𩗡,choo chou chour chow
 𩗢,hong,hong honq hoong horng hung
 𩗣,sou,soo sou sow
 𩗤,han,haan han hann harn
@@ -39690,6 +39782,7 @@ char,spellings,taiwan
 𩡓,weng,ueng weng wenq woeng wong
 𩡔,hai,hae hai hair hay
 𩡕,peng,peeng peng penq perng pong
+𩡖,yi 𩡖,i yi yih yii
 𩡝,tan,taan tan tann tarn
 𩡟,bie,bee bie bieh bye pieh
 𩡠,xiang,hsiang sheang shiang shianq shyang siang
@@ -39868,7 +39961,9 @@ char,spellings,taiwan
 𩧳,zhou,chou jhou joo jou jour jow
 𩧴,quan,cheuan chiuan chiuann chuan chvan chyuan cyuan
 𩧵,jie,chieh jee jie jieh jye
+𩧸,li 𩧸,lee lhi li lih lii
 𩧺,ju,chu chv jeu jiu jiuh jiwu jyu
+𩧻,wan 𩧻,uan wan wann woan
 𩧼,ben,been ben benn pen
 𩧿,bi,bi bih bii byi pi
 𩨀,ge,ge gee geh ger ko
@@ -39919,6 +40014,7 @@ char,spellings,taiwan
 𩩀,nao,nao nau naw nhau
 𩩄,yan,ian yan yann yean yen
 𩩅,tong,tong tonq toong torng tung
+𩩈,kuai 𩩈,koai kuai kuay
 𩩋,jing xing,ching hsing jiing jing jinq shiing shing shinq shying sing
 𩩌,gun,goen guenn gun kun
 𩩍,ping,piing ping pinq pying
@@ -40027,6 +40123,7 @@ char,spellings,taiwan
 𩬻,duo,doo duo duoh dwo to
 𩬼,cong,cong tsong tsonq tsoong tsorng tsung
 𩬽,bao,bao bau baur baw pao
+𩬾,ya 𩬾,ia ya yah yea
 𩭇,li,lee lhi li lih lii
 𩭊,ju,chu chv jeu jiu jiuh jiwu jyu
 𩭋,kun wen,koen kuen kuenn kun uen wen wenn woen wun
@@ -40052,6 +40149,7 @@ char,spellings,taiwan
 𩭲,di,di dih dii dyi ti
 𩭳,huo,ho hoo huo huoh hwo
 𩭷,min,miin min
+𩭹,san 𩭹,saan san sann
 𩭺,fu,fu fuh fuu fwu
 𩭼,bao,bao bau baur baw pao
 𩭽,ke,ke kee keh ker ko
@@ -40130,6 +40228,7 @@ char,spellings,taiwan
 𩰬,guo wai,goo guo guoh gwo kuo uai wai way woai
 𩰭,guo,goo guo guoh gwo kuo
 𩰯,hu,hu huh huu hwu
+𩰰,jing 𩰰,ching jiing jing jinq
 𩰲,fei li,feei fei feir fey lee lhi li lih lii
 𩰳,xie,hsieh shee shie shieh shye sie
 𩰴,er,eel el ell er erh erl
@@ -40236,6 +40335,7 @@ char,spellings,taiwan
 𩴇,shai,shae shai shay
 𩴈,mei,meei mei mey
 𩴉,yun,iun yeun yun yunn yvn
+𩴌,gan 𩴌,gaan gan gann kan
 𩴍,shou,shoo shou shour show
 𩴐,lu lv lyu,leu liu liuh lu lv lyu
 𩴑,you,iou yeou yiow yo you yu
@@ -40470,6 +40570,7 @@ char,spellings,taiwan
 𩾊,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 𩾋,zhong,chung jhong jong jonq joong
 𩾌,kang,kaang kang kanq karng
+𩾎,you 𩾎,iou yeou yiow yo you yu
 𩾒,xiao,hsiao sheau shiau shiaw shyau siao
 𩾓,xiao,hsiao sheau shiau shiaw shyau siao
 𩾔,ci,cih tsy tsyh tsyr tsyy tzu
@@ -40919,6 +41020,7 @@ char,spellings,taiwan
 𪎉,xian,hsien shean shian shiann shyan sian
 𪎊,chao,chao chau chaur chaw
 𪎋,tie,tee tie tieh toeh tye
+𪎌,lai 𪎌,lae lai lay
 𪎒,shuo,sho shuo shuoh shwo
 𪎔,mi,mhi mi mih mii
 𪎗,mi,mhi mi mih mii
@@ -41015,6 +41117,7 @@ char,spellings,taiwan
 𪑂,cha,cha chaa chah char
 𪑃,shan,shaan shan shann sharn
 𪑄,lu,lhu lo lu luh luu
+𪑅,hui 𪑅,hoei huei huey hui hwei
 𪑆,yu,iu iwu yeu yu yue yuh yv
 𪑈,yan,ian yan yann yean yen
 𪑉,wan,uan wan wann woan
@@ -41303,326 +41406,1520 @@ char,spellings,taiwan
 𪛊,yin,in yiin yin yinn
 𪛎,pi,pi pih pii pyi
 𪛒,lian,lean lian liann lien
+𪜎,qiao 𪜎,cheau chiao chiau chiaw chyau ciao
 𪞝,duo,doo duo duoh dwo to
+𪟎,jian 𪟎,chien jean jian jiann
 𪟝,ji,chi ji jih jii jyi
+𪠀,ku 𪠀,ku kuh kuu kwu
+𪠏,yan 𪠏,ian yan yann yean yen
+𪠟,zhen 𪠟,chen jeen jen jenn jern jhen
+𪠡,sa 𪠡,sa saa sah
 𪠳,che,che chee cheh cher
+𪠵,lun 𪠵,lhuen loen luen luenn lun
+𪠸,hu 𪠸,hu huh huu hwu
+𪠽,dang 𪠽,daang dang danq tang
+𪡀,qiao 𪡀,cheau chiao chiau chiaw chyau ciao
+𪡃,mai 𪡃,mae mai may
 𪡈,bai,bae bai bair bay pai
+𪡋,yan 𪡋,ian yan yann yean yen
 𪡏,zhan,chan jaan jan jann jarn jhan
+𪡛,he 𪡛,he hee heh her ho hoh
+𪡞,kui 𪡞,koei kuei kuey kwei
+𪡺,lai 𪡺,lae lai lay
+𪢌,lan 𪢌,laan lan lann
+𪢒,shu 𪢒,shu shuh shuu shwu
+𪢕,chuo 𪢕,cho chuo chuoh
+𪢠,lan 𪢠,laan lan lann
 𪢮,luan,loan luan luann
+𪣆,dong 𪣆,dong donq doong tung
+𪣒,huan 𪣒,hoan huan huann hwan
 𪣝,zao,tsao tzao tzau tzaur tzaw zao
 𪣻,lou,lhou loo lou low
 𪤗,liao,leau lhiau liao liau liaw
+𪤚,lin 𪤚,lhin liin lin linn
+𪥠,reng 𪥠,jeng reng renq rheng
+𪥫,shuang 𪥫,shoang shuang shuanq
+𪥰,ning 𪥰,niing ning ninq
+𪥿,du 𪥿,du duh duu dwu tu
+𪧀,ying 𪧀,ing yiing ying yinq
+𪧘,ju 𪧘,chu chv jeu jiu jiuh jiwu jyu
 𪨇,tui,toei tuei tuey tui twei
 𪨊,song,song sonq soong sorng sung
 𪨗,jue,chueh chveh jeue jiue jiueh jyue
 𪨧,lun,lhuen loen luen luenn lun
+𪨩,ya 𪨩,ia ya yah yea
 𪨰,qu,cheu chiu chiuh chiwu chu chv cyu
 𪨶,she,she shee sheh sher
+𪨷,yan 𪨷,ian yan yann yean yen
+𪨹,tuo 𪨹,to too tuo tuoh two
+𪩇,lou 𪩇,lhou loo lou low
+𪩎,ying 𪩎,ing yiing ying yinq
 𪩘,yan,ian yan yann yean yen
+𪩛,nie 𪩛,nee nhie nie nieh
+𪩸,fen 𪩸,feen fen fenn fern
+𪪑,qiao 𪪑,cheau chiao chiau chiaw chyau ciao
 𪪝,yong,iong yeong yionq yong yung
+𪪞,qiang 𪪞,cheang chiang chianq chyang ciang
+𪪴,ze 𪪴,tse tze tzeh tzer ze
+𪫌,long 𪫌,lhong long lonq loong lung
+𪫡,li 𪫡,lee lhi li lih lii
+𪫷,chou 𪫷,choo chou chour chow
+𪫸,que 𪫸,chiue chiueh chueh chveh chyue cyue
+𪫺,xian 𪫺,hsien shean shian shiann shyan sian
+𪬚,pin 𪬚,piin pin pinn pyin
+𪭝,wei 𪭝,uei wei wey woei
+𪭢,chuang 𪭢,choang chuang chuanq chwang
+𪭧,er 𪭧,eel el ell er erh erl
+𪭯,guai 𪭯,goai guai guay kuai
+𪭵,liang 𪭵,leang liang lianq
+𪭾,xian 𪭾,hsien shean shian shiann shyan sian
+𪮃,can 𪮃,can tsaan tsan tsann tsarn
 𪮋,xiao,hsiao sheau shiau shiaw shyau siao
+𪮖,jue 𪮖,chueh chveh jeue jiue jiueh jyue
+𪮶,la 𪮶,la laa lah lha
+𪯋,shan 𪯋,shaan shan shann sharn
+𪰶,fei 𪰶,feei fei feir fey
+𪱥,fen 𪱥,feen fen fenn fern
 𪱷,bei,beei bei bey pei
+𪲎,ji 𪲎,chi ji jih jii jyi
+𪲔,li 𪲔,lee lhi li lih lii
+𪲛,ji 𪲛,chi ji jih jii jyi
+𪲮,fei 𪲮,feei fei feir fey
+𪳍,she 𪳍,she shee sheh sher
+𪴙,cuan 𪴙,cuan tsuan tsuann tswan
+𪴯,e 𪴯,e e2 e3 ee eh er o
+𪵑,xiao 𪵑,hsiao sheau shiau shiaw shyau siao
+𪵣,xi 𪵣,hsi shi shih shii shyi si
+𪵱,li 𪵱,lee lhi li lih lii
+𪶄,shi 𪶄,shih shy shyh shyr shyy
+𪶒,luo 𪶒,lhuo lo loo luo luoh
+𪷍,qing 𪷍,chiing ching chinq chying cing
 𪷽,zan,tsan tzaan tzan tzann tzarn zan
+𪸕,xi 𪸕,hsi shi shih shii shyi si
+𪸩,hui 𪸩,hoei huei huey hui hwei
+𪹀,yi 𪹀,i yi yih yii
+𪹳,zhu 𪹳,chu jhu ju juh juu jwu
+𪹹,ta 𪹹,ta taa tah tar
+𪺣,dao 𪺣,dao dau daur daw tao
+𪺭,qiao 𪺭,cheau chiao chiau chiaw chyau ciao
+𪺷,cang 𪺷,cang tsaang tsang tsanq tsarng
 𪺹,nu,nu nuh nuu
+𪺻,nong 𪺻,nong nonq noong nung
+𪺽,yin 𪺽,in yiin yin yinn
 𪻐,cong,cong tsong tsonq tsoong tsorng tsung
+𪻨,du 𪻨,du duh duu dwu tu
+𪻲,kun 𪻲,koen kuen kuenn kun
+𪻺,gui 𪻺,goei guei guey kuei
+𪼋,bi 𪼋,bi bih bii byi pi
 𪽇,ke,ke kee keh ker ko
+𪽪,zhang 𪽪,chang jaang jang janq jhang
+𪽭,jian 𪽭,chien jean jian jiann
+𪽮,lu 𪽮,lhu lo lu luh luu
+𪽴,she 𪽴,she shee sheh sher
+𪽷,yi 𪽷,i yi yih yii
 𪾔,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 𪾢,xian,hsien shean shian shiann shyan sian
 𪾦,lu,lhu lo lu luh luu
+𪾸,pin 𪾸,piin pin pinn pyin
+𪿊,ya 𪿊,ia ya yah yea
+𪿫,pao 𪿫,pao pau paur paw
+𫀌,shi 𫀌,shih shy shyh shyr shyy
+𫀓,min 𫀓,miin min
+𫀨,jian 𫀨,chien jean jian jiann
+𫀬,chu 𫀬,chu chuh chuu chwu
+𫀮,dang 𫀮,daang dang danq tang
+𫁂,ba 𫁂,ba baa bah bar pa
+𫁟,zhuan 𫁟,chuan jhuan joan juan juann jwan
 𫁡,li,lee lhi li lih lii
+𫁲,wu 𫁲,u wu wuh wuu
+𫁳,wei 𫁳,uei wei wey woei
+𫁷,shuang 𫁷,shoang shuang shuanq
+𫂃,min 𫂃,miin min
+𫂆,gui 𫂆,goei guei guey kuei
 𫂈,fei,feei fei feir fey
+𫂖,ai 𫂖,ae ai air ay
 𫂙,su,su suh suu swu
+𫂿,sa 𫂿,sa saa sah
+𫃗,jiu 𫃗,chiu jeou jiou jiow jyou
 𫃜,kou,koo kou kow
+𫄙,jiu 𫄙,chiu jeou jiou jiow jyou
+𫄚,hu 𫄚,hu huh huu hwu
 𫄛,jin,chin jiin jin jinn
+𫄜,mao 𫄜,mao mau maw mhau
+𫄝,diao 𫄝,deau diao diau diaw tiao
+𫄞,bi 𫄞,bi bih bii byi pi
 𫄟,shi,shih shy shyh shyr shyy
+𫄠,huan 𫄠,hoan huan huann hwan
+𫄡,dong 𫄡,dong donq doong tung
+𫄢,fu 𫄢,fu fuh fuu fwu
+𫄣,nong 𫄣,nong nonq noong nung
 𫄤,da,da daa dah dar ta
 𫄥,li xi,hsi lee lhi li lih lii shi shih shii shyi si
+𫄦,jie 𫄦,chieh jee jie jieh jye
 𫄧,yan,ian yan yann yean yen
 𫄨,chi,chih chy chyh chyr chyy
+𫄩,fan 𫄩,faan fan fann farn
+𫄪,sang 𫄪,saang sang sanq
+𫄫,li 𫄫,lee lhi li lih lii
+𫄬,xie 𫄬,hsieh shee shie shieh shye sie
+𫄭,fu 𫄭,fu fuh fuu fwu
+𫄮,ting 𫄮,tiing ting tinq tying
+𫄰,bang 𫄰,baang bang banq pang
+𫄱,se 𫄱,se seh
+𫄲,mu 𫄲,mu muh muu
+𫄳,xi 𫄳,hsi shi shih shii shyi si
+𫄴,lu lv lyu 𫄴,leu liu liuh lu lv lyu
+𫄵,beng 𫄵,beeng beng benq berng bong peng
+𫄶,qiang 𫄶,cheang chiang chianq chyang ciang
 𫄷,yi,i yi yih yii
 𫄸,xun,hsun hsvn shiun shiunn shyun syun
+𫄹,zui 𫄹,tsui tzoei tzuei tzuey tzwei zuei
+𫅅,ji 𫅅,chi ji jih jii jyi
+𫅗,fen 𫅗,feen fen fenn fern
+𫅭,pin 𫅭,piin pin pinn pyin
+𫅼,lian 𫅼,lean lian liann lien
+𫆏,ni 𫆏,nhi ni nih nii
 𫇦,ying,ing yiing ying yinq
+𫇪,gang 𫇪,gaang gang ganq kang
 𫇭,wei,uei wei wey woei
+𫇴,chu 𫇴,chu chuh chuu chwu
+𫇽,nong 𫇽,nong nonq noong nung
+𫈉,jian 𫈉,chien jean jian jiann
+𫈎,qing 𫈎,chiing ching chinq chying cing
+𫈟,chen 𫈟,cheen chen chenn chern
 𫈰,qia,chea chia chiah chya cia
+𫈵,jue 𫈵,chueh chveh jeue jiue jiueh jyue
 𫉁,ai,ae ai air ay
+𫉄,shu 𫉄,shu shuh shuu shwu
+𫊪,chang 𫊪,chaang chang chanq charng
+𫊮,lu 𫊮,lhu lo lu luh luu
+𫊱,jian 𫊱,chien jean jian jiann
+𫊸,jiao 𫊸,chiao jeau jiao jiau jiaw jyau
+𫊻,xun 𫊻,hsun hsvn shiun shiunn shyun syun
+𫋇,xiao 𫋇,hsiao sheau shiau shiaw shyau siao
 𫋌,te,te teh
 𫋐,gong,gong gonq goong kung
+𫋲,ou 𫋲,oo ou our ow
+𫋷,ze 𫋷,tse tze tzeh tzer ze
+𫋹,rao 𫋹,jao rao rau raw
+𫋻,gui 𫋻,goei guei guey kuei
 𫌀,ji,chi ji jih jii jyi
+𫌇,zhe 𫌇,che je jee jeh jer jhe
+𫌋,shu 𫌋,shu shuh shuu shwu
 𫌨,luo,lhuo lo loo luo luoh
+𫌪,mi 𫌪,mhi mi mih mii
+𫌫,lian 𫌫,lean lian liann lien
+𫌭,wei 𫌭,uei wei wey woei
+𫌯,jiao 𫌯,chiao jeau jiao jiau jiaw jyau
+𫍐,pin 𫍐,piin pin pinn pyin
 𫍙,yi,i yi yih yii
+𫍚,yao 𫍚,iau yao yau yaw yeau
+𫍛,fen 𫍛,feen fen fenn fern
+𫍜,qu 𫍜,cheu chiu chiuh chiwu chu chv cyu
+𫍞,hu 𫍞,hu huh huu hwu
 𫍟,yi,i yi yih yii
+𫍠,yuan 𫍠,iuan yeuan yuan yuann yvan
+𫍡,tuo 𫍡,to too tuo tuoh two
 𫍢,nao,nao nau naw nhau
 𫍣,tong,tong tonq toong torng tung
+𫍤,jiao 𫍤,chiao jeau jiao jiau jiaw jyau
+𫍥,tiao 𫍥,teau tiao tiau tiaw tyau
+𫍦,nong 𫍦,nong nonq noong nung
+𫍧,chi 𫍧,chih chy chyh chyr chyy
+𫍨,zhen 𫍨,chen jeen jen jenn jern jhen
+𫍩,hua 𫍩,hua huah hwa
+𫍪,ji 𫍪,chi ji jih jii jyi
+𫍫,yan 𫍫,ian yan yann yean yen
+𫍬,wang 𫍬,uang wang wanq woang
+𫍮,qu 𫍮,cheu chiu chiuh chiwu chu chv cyu
 𫍯,xian,hsien shean shian shiann shyan sian
 𫍰,xi,hsi shi shih shii shyi si
+𫍱,zhuan 𫍱,chuan jhuan joan juan juann jwan
 𫍲,xiao,hsiao sheau shiau shiaw shyau siao
+𫍳,zhong 𫍳,chung jhong jong jonq joong
+𫍴,lou 𫍴,lhou loo lou low
+𫍵,ao 𫍵,ao au aur aw
+𫍶,zhi 𫍶,chih jhih jy jyh jyr jyy
+𫍷,kui 𫍷,koei kuei kuey kwei
+𫍸,shan 𫍸,shaan shan shann sharn
+𫍹,jie 𫍹,chieh jee jie jieh jye
+𫍺,sha 𫍺,sha shaa shah shar
 𫍻,xi,hsi shi shih shii shyi si
+𫍼,zhong 𫍼,chung jhong jong jonq joong
 𫍽,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𫍾,ning 𫍾,niing ning ninq
+𫍿,jian 𫍿,chien jean jian jiann
+𫎆,zong 𫎆,tsung tzong tzonq tzoong zong
+𫎌,ju 𫎌,chu chv jeu jiu jiuh jiwu jyu
+𫎦,long 𫎦,lhong long lonq loong lung
+𫎧,gou 𫎧,goo gou gow kou
+𫎨,lian 𫎨,lean lian liann lien
+𫎩,chen 𫎩,cheen chen chenn chern
+𫎪,chen 𫎪,cheen chen chenn chern
 𫎫,dan,daan dan dann tan
 𫎬,gan,gaan gan gann kan
+𫎭,cheng 𫎭,cheeng cheng chenq cherng
+𫎱,li 𫎱,lee lhi li lih lii
+𫎳,bi 𫎳,bi bih bii byi pi
+𫎺,can 𫎺,can tsaan tsan tsann tsarn
+𫏃,chang 𫏃,chaang chang chanq charng
+𫏆,bo 𫏆,bo boh boo bor po
 𫏋,jue qiao,cheau chiao chiau chiaw chueh chveh chyau ciao jeue jiue jiueh jyue
+𫏌,lai 𫏌,lae lai lay
 𫏐,zan,tsan tzaan tzan tzann tzarn zan
+𫏑,luo 𫏑,lhuo lo loo luo luoh
+𫏕,qing 𫏕,chiing ching chinq chying cing
+𫏨,xian 𫏨,hsien shean shian shiann shyan sian
 𫐄,yue,iue yeue yue yueh yveh
+𫐅,shan 𫐅,shaan shan shann sharn
 𫐆,kuai,koai kuai kuay
+𫐇,na 𫐇,na naa nah nha
+𫐈,ba 𫐈,ba baa bah bar pa
 𫐉,ling,lhing liing ling linq
+𫐊,fan 𫐊,faan fan fann farn
+𫐋,zhi 𫐋,chih jhih jy jyh jyr jyy
+𫐌,ping 𫐌,piing ping pinq pying
+𫐍,tian 𫐍,tean tian tiann tien tyan
+𫐎,yi 𫐎,i yi yih yii
+𫐏,zhou 𫐏,chou jhou joo jou jour jow
 𫐐,ni,nhi ni nih nii
 𫐑,guan,goan guan guann kuan
+𫐒,hong 𫐒,hong honq hoong horng hung
 𫐓,bu rou,bu buh buu bwu jou pu roo rou row
+𫐔,ke 𫐔,ke kee keh ker ko
+𫐕,wei 𫐕,uei wei wey woei
 𫐖,jiao,chiao jeau jiao jiau jiaw jyau
+𫐗,bu 𫐗,bu buh buu bwu pu
 𫐘,kan,kaan kan kann
+𫐙,lei 𫐙,leei lei ley lhei
+𫐷,lou 𫐷,lhou loo lou low
+𫑘,zhuan 𫑘,chuan jhuan joan juan juann jwan
 𫑡,meng,meeng meng menq mheng mong
+𫑷,yan 𫑷,ian yan yann yean yen
 𫒶,han,haan han hann harn
+𫓥,ba 𫓥,ba baa bah bar pa
+𫓦,zi 𫓦,tzu tzy tzyh tzyr tzyy zih
 𫓧,fu,fu fuh fuu fwu
+𫓨,guo 𫓨,goo guo guoh gwo kuo
 𫓩,cong,cong tsong tsonq tsoong tsorng tsung
+𫓪,qian 𫓪,chean chian chiann chien chyan cian
+𫓬,za 𫓬,tsa tza tzaa tzah tzar za
+𫓭,yang 𫓭,iang yang yanq yeang
+𫓮,liu 𫓮,leou lhiou liou liow liu
 𫓯,ji,chi ji jih jii jyi
+𫓰,xu 𫓰,hsu hsv sheu shiu shiuh shiwu shu syu
+𫓱,qiao 𫓱,cheau chiao chiau chiaw chyau ciao
+𫓲,jun 𫓲,chun chvn jeun jiun jiunn jyun
+𫓴,mao 𫓴,mao mau maw mhau
+𫓵,shen 𫓵,sheen shen shenn shern
 𫓶,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𫓸,wan 𫓸,uan wan wann woan
 𫓹,ji,chi ji jih jii jyi
+𫓺,lu 𫓺,lhu lo lu luh luu
+𫓻,nie 𫓻,nee nhie nie nieh
+𫓼,he 𫓼,he hee heh her ho hoh
+𫓽,cong 𫓽,cong tsong tsonq tsoong tsorng tsung
+𫓾,yu 𫓾,iu iwu yeu yu yue yuh yv
+𫔀,lian 𫔀,lean lian liann lien
+𫔁,fen 𫔁,feen fen fenn fern
+𫔂,di 𫔂,di dih dii dyi ti
+𫔄,rou 𫔄,jou roo rou row
+𫔅,suo 𫔅,so soo suo suoh swo
+𫔆,ba 𫔆,ba baa bah bar pa
+𫔇,bi 𫔇,bi bih bii byi pi
+𫔈,shuo 𫔈,sho shuo shuoh shwo
+𫔊,xiu 𫔊,hsiu sheou shiou shiow shyou siou
+𫔋,kuan 𫔋,koan kuan
+𫔌,san 𫔌,saan san sann
 𫔍,fan,faan fan fann farn
 𫔎,jue,chueh chveh jeue jiue jiueh jyue
+𫔏,chan 𫔏,chaan chan chann charn
+𫔑,zhan 𫔑,chan jaan jan jann jarn jhan
+𫔔,xi 𫔔,hsi shi shih shii shyi si
+𫔖,nong 𫔖,nong nonq noong nung
+𫔭,kai 𫔭,kae kai kay
+𫔯,dou 𫔯,doo dou dow tou
+𫔰,bian 𫔰,bean bian biann pien
+𫔱,lan 𫔱,laan lan lann
+𫔲,xiao 𫔲,hsiao sheau shiau shiaw shyau siao
+𫔴,lin 𫔴,lhin liin lin linn
+𫔵,zhi 𫔵,chih jhih jy jyh jyr jyy
 𫔶,nie,nee nhie nie nieh
+𫕥,yun 𫕥,iun yeun yun yunn yvn
 𫖃,hui,hoei huei huey hui hwei
+𫖅,long 𫖅,lhong long lonq loong lung
+𫖇,xue 𫖇,hsueh hsveh sheue shiue shiueh shyue syue
+𫖑,qin 𫖑,chiin chin chinn chyin cin
+𫖒,bi 𫖒,bi bih bii byi pi
+𫖓,bing 𫖓,biing bing binq ping
 𫖔,bai,bae bai bair bay pai
+𫖕,gou 𫖕,goo gou gow kou
+𫖖,zheng 𫖖,cheng jeeng jeng jenq jheng
+𫖪,ku 𫖪,ku kuh kuu kwu
+𫖫,zhen 𫖫,chen jeen jen jenn jern jhen
+𫖬,zhen 𫖬,chen jeen jen jenn jern jhen
 𫖮,yi,i yi yih yii
 𫖯,fu,fu fuh fuu fwu
+𫖰,duo 𫖰,doo duo duoh dwo to
+𫖱,gen 𫖱,geen gen genn gern ken
+𫖲,hun 𫖲,hoen huen huenn hun hwen
 𫖳,yun,iun yeun yun yunn yvn
+𫖴,ze 𫖴,tse tze tzeh tzer ze
+𫖵,yue 𫖵,iue yeue yue yueh yveh
+𫖶,qian 𫖶,chean chian chiann chien chyan cian
+𫖸,yuan 𫖸,iuan yeuan yuan yuann yvan
+𫖹,cu 𫖹,cu tsu tsuh tsuu tswu
+𫖺,fan 𫖺,faan fan fann farn
+𫗇,yu 𫗇,iu iwu yeu yu yue yuh yv
+𫗈,bo 𫗈,bo boh boo bor po
+𫗉,beng 𫗉,beeng beng benq berng bong peng
+𫗊,an 𫗊,aan an ann arn
+𫗋,se 𫗋,se seh
+𫗚,jian 𫗚,chien jean jian jiann
+𫗞,zhan 𫗞,chan jaan jan jann jarn jhan
+𫗟,yuan 𫗟,iuan yeuan yuan yuann yvan
 𫗠,zhang,chang jaang jang janq jhang
+𫗢,zuo 𫗢,tso tzoo tzuo tzuoh tzwo zuo
+𫗣,bi 𫗣,bi bih bii byi pi
+𫗤,shi 𫗤,shih shy shyh shyr shyy
+𫗥,yun 𫗥,iun yeun yun yunn yvn
 𫗦,bu,bu buh buu bwu pu
 𫗧,su,su suh suu swu
+𫗨,lang 𫗨,laang lang lanq lhang
 𫗩,luo,lhuo lo loo luo luoh
+𫗪,wei 𫗪,uei wei wey woei
 𫗫,hu,hu huh huu hwu
+𫗬,nuan 𫗬,noan nuan nuann
+𫗭,wei 𫗭,uei wei wey woei
 𫗮,huang,hoang huang huanq hwang
+𫗯,hou 𫗯,hoo hou hour how
 𫗰,dui,doei duei duey tui
+𫗱,lian 𫗱,lean lian liann lien
+𫗳,qiang 𫗳,cheang chiang chianq chyang ciang
 𫗴,zhan,chan jaan jan jann jarn jhan
+𫗵,xiang 𫗵,hsiang sheang shiang shianq shyang siang
+𫘛,han 𫘛,haan han hann harn
 𫘜,wen,uen wen wenn woen wun
 𫘝,jue,chueh chveh jeue jiue jiueh jyue
 𫘞,tuo,to too tuo tuoh two
+𫘟,po 𫘟,po poh poo por
+𫘠,zhi 𫘠,chih jhih jy jyh jyr jyy
+𫘡,jiong 𫘡,chiung jeong jiong jionq jyong
 𫘣,han,haan han hann harn
 𫘤,ai,ae ai air ay
+𫘥,kun 𫘥,koen kuen kuenn kun
 𫘦,tao,tao tau taur taw
 𫘧,lu,lhu lo lu luh luu
 𫘨,ti,ti tih tii tyi
+𫘩,huang 𫘩,hoang huang huanq hwang
 𫘪,yuan,iuan yeuan yuan yuann yvan
+𫘫,yan 𫘫,ian yan yann yean yen
 𫘬,xi,hsi shi shih shii shyi si
 𫘭,shuang,shoang shuang shuanq
+𫘮,zhe 𫘮,che je jee jeh jer jhe
+𫘯,ceng 𫘯,ceng tseng tsenq tserng
+𫘰,zhan 𫘰,chan jaan jan jann jarn jhan
+𫘱,xi 𫘱,hsi shi shih shii shyi si
+𫘽,kuo 𫘽,kuo kuoh
 𫚈,xu,hsu hsv sheu shiu shiuh shiwu shu syu
 𫚉,hong,hong honq hoong horng hung
+𫚊,yang 𫚊,iang yang yanq yeang
+𫚋,zhuan 𫚋,chuan jhuan joan juan juann jwan
+𫚌,sha 𫚌,sha shaa shah shar
+𫚍,fen 𫚍,feen fen fenn fern
+𫚎,bing 𫚎,biing bing binq ping
+𫚏,qiao 𫚏,cheau chiao chiau chiaw chyau ciao
+𫚐,yang 𫚐,iang yang yanq yeang
+𫚑,bi 𫚑,bi bih bii byi pi
 𫚒,fu,fu fuh fuu fwu
+𫚓,lie 𫚓,lee lhie lie lieh
 𫚔,hui,hoei huei huey hui hwei
 𫚕,shi,shih shy shyh shyr shyy
 𫚖,ci,cih tsy tsyh tsyr tsyy tzu
+𫚗,ge 𫚗,ge gee geh ger ko
 𫚙,pu,pu puh puu pwu
+𫚚,zhe 𫚚,che je jee jeh jer jhe
+𫚛,tuo 𫚛,to too tuo tuoh two
+𫚜,gui 𫚜,goei guei guey kuei
+𫚝,hua 𫚝,hua huah hwa
+𫚞,li 𫚞,lee lhi li lih lii
+𫚡,zhou 𫚡,chou jhou joo jou jour jow
+𫚢,yan 𫚢,ian yan yann yean yen
+𫚣,bian 𫚣,bean bian biann pien
+𫚤,zi 𫚤,tzu tzy tzyh tzyr tzyy zih
 𫚥,xia,hsia shea shia shiah shya sia
+𫚦,yong 𫚦,iong yeong yionq yong yung
+𫚧,qiu 𫚧,cheou chiou chiow chiu chyou ciou
+𫚨,bu 𫚨,bu buh buu bwu pu
+𫚪,yu 𫚪,iu iwu yeu yu yue yuh yv
+𫚫,sao 𫚫,sao sau saw
 𫚭,lie,lee lhie lie lieh
+𫛚,jian 𫛚,chien jean jian jiann
 𫛛,zhi,chih jhih jy jyh jyr jyy
+𫛜,fou 𫛜,foo fou four
+𫛝,huan 𫛝,hoan huan huann hwan
 𫛞,jue,chueh chveh jeue jiue jiueh jyue
+𫛟,long 𫛟,lhong long lonq loong lung
+𫛠,zha 𫛠,cha ja jaa jah jar jha
+𫛡,fu 𫛡,fu fuh fuu fwu
 𫛢,ning,niing ning ninq
 𫛣,yu,iu iwu yeu yu yue yuh yv
+𫛤,jia 𫛤,chia jea jia jiah jya
+𫛥,jia 𫛥,chia jea jia jiah jya
+𫛦,wu 𫛦,u wu wuh wuu
+𫛨,pi 𫛨,pi pih pii pyi
+𫛩,yan 𫛩,ian yan yann yean yen
+𫛪,ru 𫛪,ju ru ruh ruu
+𫛫,yuan 𫛫,iuan yeuan yuan yuann yvan
+𫛬,tu 𫛬,tu tuh tuu twu
 𫛭,kuang,koang kuang kuanq kwang
+𫛮,bie 𫛮,bee bie bieh bye pieh
+𫛯,fang 𫛯,faang fang fanq farng
+𫛰,qi 𫛰,chi chih chii chyi ci
+𫛱,zhuo 𫛱,cho jhuo juo juoh jwo
+𫛲,diao 𫛲,deau diao diau diaw tiao
 𫛳,fu,fu fuh fuu fwu
+𫛴,ti 𫛴,ti tih tii tyi
+𫛵,qu 𫛵,cheu chiu chiuh chiwu chu chv cyu
 𫛶,chi,chih chy chyh chyr chyy
+𫛷,hu 𫛷,hu huh huu hwu
 𫛸,ti,ti tih tii tyi
+𫛺,hou 𫛺,hoo hou hour how
+𫛻,duo 𫛻,doo duo duoh dwo to
+𫛼,kui 𫛼,koei kuei kuey kwei
+𫛽,li 𫛽,lee lhi li lih lii
+𫛾,chu 𫛾,chu chuh chuu chwu
+𫜀,chen 𫜀,cheen chen chenn chern
+𫜁,bi 𫜁,bi bih bii byi pi
+𫜂,zhang 𫜂,chang jaang jang janq jhang
+𫜃,yin 𫜃,in yiin yin yinn
+𫜄,zun 𫜄,tsun tzoen tzuen tzuenn tzwen zun
+𫜅,huan 𫜅,hoan huan huann hwan
+𫜊,wen 𫜊,uen wen wenn woen wun
+𫜑,feng 𫜑,feeng feng fenq ferng fong
+𫜒,tuo 𫜒,to too tuo tuoh two
+𫜔,pi 𫜔,pi pih pii pyi
+𫜕,ku 𫜕,ku kuh kuu kwu
+𫜙,ying 𫜙,ing yiing ying yinq
+𫜟,cu 𫜟,cu tsu tsuh tsuu tswu
 𫜨,ba,ba baa bah bar pa
+𫜩,nie 𫜩,nee nhie nie nieh
+𫜪,yao 𫜪,iau yao yau yaw yeau
 𫜬,ze,tse tze tzeh tzer ze
+𫜭,chu 𫜭,chu chuh chuu chwu
+𫜮,yan 𫜮,ian yan yann yean yen
+𫜯,jie 𫜯,chieh jee jie jieh jye
+𫜰,ya 𫜰,ia ya yah yea
+𫜲,long 𫜲,lhong long lonq loong lung
+𫜳,ran 𫜳,jan raan ran rann
 𫜷,shou,shoo shou shour show
 𫜸,hua,hua huah hwa
+𫝈,hun 𫝈,hoen huen huenn hun hwen
+𫝋,shu 𫝋,shu shuh shuu shwu
+𫝜,za 𫝜,tsa tza tzaa tzah tzar za
+𫝦,bei 𫝦,beei bei bey pei
+𫝧,shu 𫝧,shu shuh shuu shwu
+𫝨,hui 𫝨,hoei huei huey hui hwei
+𫝩,chou 𫝩,choo chou chour chow
+𫝪,gong 𫝪,gong gonq goong kung
+𫝫,lai 𫝫,lae lai lay
+𫝬,kui 𫝬,koei kuei kuey kwei
+𫝭,ying 𫝭,ing yiing ying yinq
+𫝮,lan 𫝮,laan lan lann
+𫝵,dao 𫝵,dao dau daur daw tao
+𫞅,xun 𫞅,hsun hsvn shiun shiunn shyun syun
+𫞗,min 𫞗,miin min
+𫞚,zi 𫞚,tzu tzy tzyh tzyr tzyy zih
+𫞛,zhu 𫞛,chu jhu ju juh juu jwu
+𫞝,jue 𫞝,chueh chveh jeue jiue jiueh jyue
+𫞠,ling 𫞠,lhing liing ling linq
+𫞡,rong 𫞡,jung rhong rong ronq roong
+𫞢,zhi 𫞢,chih jhih jy jyh jyr jyy
+𫞣,chan 𫞣,chaan chan chann charn
+𫞥,bei 𫞥,beei bei bey pei
+𫞦,ji 𫞦,chi ji jih jii jyi
+𫞧,lao 𫞧,lao lau law lhau
+𫞨,lan 𫞨,laan lan lann
 𫞩,men,men menn mhen
+𫞷,kuai 𫞷,koai kuai kuay
+𫟃,ren 𫟃,jen reen ren renn
+𫟄,hong 𫟄,hong honq hoong horng hung
 𫟅,liang,leang liang lianq
+𫟆,chong 𫟆,chong chonq choong chorng chung
+𫟑,ling 𫟑,lhing liing ling linq
+𫟕,ji 𫟕,chi ji jih jii jyi
+𫟞,zhi 𫟞,chih jhih jy jyh jyr jyy
+𫟟,pan 𫟟,paan pan pann parn
+𫟠,chan 𫟠,chaan chan chann charn
+𫟡,cong 𫟡,cong tsong tsonq tsoong tsorng tsung
+𫟢,tan 𫟢,taan tan tann tarn
+𫟤,tuo 𫟤,to too tuo tuoh two
+𫟥,keng 𫟥,keeng keng
 𫟦,sui,soei suei suey sui swei
+𫟫,li 𫟫,lee lhi li lih lii
+𫟬,zhi 𫟬,chih jhih jy jyh jyr jyy
+𫟲,qiu 𫟲,cheou chiou chiow chiu chyou ciou
+𫟳,si 𫟳,sih ssu sy syh syr syy
+𫟴,fen 𫟴,feen fen fenn fern
+𫟵,yun 𫟵,iun yeun yun yunn yvn
+𫟶,shan 𫟶,shaan shan shann sharn
 𫟷,li,lee lhi li lih lii
+𫟸,shi 𫟸,shih shy shyh shyr shyy
 𫟹,hong,hong honq hoong horng hung
+𫟺,kai 𫟺,kae kai kay
+𫟻,zhou 𫟻,chou jhou joo jou jour jow
 𫟼,da,da daa dah dar ta
+𫟽,zu 𫟽,tsu tzu tzuh tzuu tzwu zu
+𫟾,zu 𫟾,tsu tzu tzuh tzuu tzwu zu
+𫟿,cha 𫟿,cha chaa chah char
+𫠀,cu 𫠀,cu tsu tsuh tsuu tswu
+𫠁,he 𫠁,he hee heh her ho hoh
+𫠂,ling 𫠂,lhing liing ling linq
+𫠅,ge 𫠅,ge gee geh ger ko
 𫠆,kui,koei kuei kuey kwei
+𫠇,xin 𫠇,hsin shiin shin shinn shyin sin
+𫠈,bi 𫠈,bi bih bii byi pi
 𫠊,xuan,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𫠋,lu 𫠋,lhu lo lu luh luu
+𫠌,bang 𫠌,baang bang banq pang
+𫠏,mu 𫠏,mu muh muu
+𫠐,han 𫠐,haan han hann harn
+𫠑,sou 𫠑,soo sou sow
+𫠒,zhang 𫠒,chang jaang jang janq jhang
 𫠜,ni,nhi ni nih nii
 𫠥,lou,lhou loo lou low
 𫠦,suo,so soo suo suoh swo
 𫡑,yin,in yiin yin yinn
+𫡬,wo 𫡬,uo wo woo wuoh
+𫡶,dan 𫡶,daan dan dann tan
 𫢒,long,lhong long lonq loong lung
+𫢔,gui 𫢔,goei guei guey kuei
+𫢘,dui 𫢘,doei duei duey tui
+𫢙,dong 𫢙,dong donq doong tung
+𫢪,lian 𫢪,lean lian liann lien
+𫢬,lao 𫢬,lao lau law lhau
+𫢭,wei 𫢭,uei wei wey woei
 𫢸,dan,daan dan dann tan
+𫢹,chong 𫢹,chong chonq choong chorng chung
+𫢺,can 𫢺,can tsaan tsan tsann tsarn
+𫣉,lan 𫣉,laan lan lann
+𫣊,ai 𫣊,ae ai air ay
+𫣛,qian 𫣛,chean chian chiann chien chyan cian
+𫣫,su 𫣫,su suh suu swu
+𫤸,mao 𫤸,mao mau maw mhau
+𫤽,gan 𫤽,gaan gan gann kan
+𫥍,yan 𫥍,ian yan yann yean yen
+𫥳,li 𫥳,lee lhi li lih lii
+𫥵,li 𫥵,lee lhi li lih lii
+𫥺,ye 𫥺,ie ye yee yeh
+𫥼,ya 𫥼,ia ya yah yea
+𫦁,suo 𫦁,so soo suo suoh swo
+𫦅,xiao 𫦅,hsiao sheau shiau shiaw shyau siao
+𫦉,lou 𫦉,lhou loo lou low
+𫦌,jue 𫦌,chueh chveh jeue jiue jiueh jyue
+𫦩,liang 𫦩,leang liang lianq
+𫦳,jue 𫦳,chueh chveh jeue jiue jiueh jyue
 𫧯,xie,hsieh shee shie shieh shye sie
+𫧿,du 𫧿,du duh duu dwu tu
+𫨆,xia 𫨆,hsia shea shia shiah shya sia
+𫩕,hong 𫩕,hong honq hoong horng hung
+𫩚,gang 𫩚,gaang gang ganq kang
+𫩛,cong 𫩛,cong tsong tsonq tsoong tsorng tsung
+𫩤,ye 𫩤,ie ye yee yeh
+𫩥,huo 𫩥,ho hoo huo huoh hwo
+𫩩,chu 𫩩,chu chuh chuu chwu
+𫩫,ye 𫩫,ie ye yee yeh
+𫩯,hai 𫩯,hae hai hair hay
+𫩺,jin 𫩺,chin jiin jin jinn
+𫪀,guo 𫪀,goo guo guoh gwo kuo
+𫪁,lai 𫪁,lae lai lay
+𫪂,yan 𫪂,ian yan yann yean yen
+𫪃,li 𫪃,lee lhi li lih lii
+𫪄,jian 𫪄,chien jean jian jiann
+𫪘,ou 𫪘,oo ou our ow
+𫪚,zan 𫪚,tsan tzaan tzan tzann tzarn zan
+𫪧,jiao 𫪧,chiao jeau jiao jiau jiaw jyau
+𫪪,zhi 𫪪,chih jhih jy jyh jyr jyy
+𫪺,ti 𫪺,ti tih tii tyi
+𫪽,jin 𫪽,chin jiin jin jinn
 𫫇,e,e e2 e3 ee eh er o
 𫫦,dan,daan dan dann tan
+𫫵,lu lv lyu 𫫵,leu liu liuh lu lv lyu
+𫫾,pin 𫫾,piin pin pinn pyin
+𫬐,sai 𫬐,sae sai say
+𫬙,gun 𫬙,goen guenn gun kun
+𫬟,die 𫬟,dee die dieh dye tieh
+𫭞,zhuan 𫭞,chuan jhuan joan juan juann jwan
 𫭟,ou qu,cheu chiu chiuh chiwu chu chv cyu oo ou our ow
 𫭢,lun,lhuen loen luen luenn lun
+𫭨,fa 𫭨,fa faa fah far
+𫭪,qiao 𫭪,cheau chiao chiau chiaw chyau ciao
+𫭮,ce 𫭮,ce tse tseh
+𫭯,xun 𫭯,hsun hsvn shiun shiunn shyun syun
+𫭲,yan 𫭲,ian yan yann yean yen
 𫭼,lao,lao lau law lhau
 𫮃,shan,shaan shan shann sharn
+𫮅,chen 𫮅,cheen chen chenn chern
+𫮜,yin 𫮜,in yiin yin yinn
 𫮬,jiang,chiang jeang jiang jianq
+𫯒,nong 𫯒,nong nonq noong nung
+𫯥,huo 𫯥,ho hoo huo huoh hwo
+𫯶,yun 𫯶,iun yeun yun yunn yvn
 𫰂,duo,doo duo duoh dwo to
+𫰍,wei 𫰍,uei wei wey woei
 𫰛,xing,hsing shiing shing shinq shying sing
 𫰡,hua,hua huah hwa
+𫰢,hui 𫰢,hoei huei huey hui hwei
+𫰨,mai 𫰨,mae mai may
+𫰰,xian 𫰰,hsien shean shian shiann shyan sian
+𫰹,gui 𫰹,goei guei guey kuei
+𫱕,lan 𫱕,laan lan lann
+𫱿,qia 𫱿,chea chia chiah chya cia
+𫲗,zan 𫲗,tsan tzaan tzan tzann tzarn zan
+𫲸,feng 𫲸,feeng feng fenq ferng fong
+𫳃,ya 𫳃,ia ya yah yea
 𫵒,tui,toei tuei tuey tui twei
 𫵘,bi,bi bih bii byi pi
+𫵵,yang 𫵵,iang yang yanq yeang
 𫵷,li,lee lhi li lih lii
+𫵸,keng 𫵸,keeng keng
 𫶇,die,dee die dieh dye tieh
+𫶊,lan 𫶊,laan lan lann
+𫶕,ying 𫶕,ing yiing ying yinq
+𫶲,keng 𫶲,keeng keng
+𫷅,kun 𫷅,koen kuen kuenn kun
+𫷈,xu 𫷈,hsu hsv sheu shiu shiuh shiwu shu syu
+𫷉,xian 𫷉,hsien shean shian shiann shyan sian
+𫷌,lan 𫷌,laan lan lann
+𫷬,lai 𫷬,lae lai lay
+𫷮,yin 𫷮,in yiin yin yinn
 𫷷,xin,hsin shiin shin shinn shyin sin
+𫷹,lou 𫷹,lhou loo lou low
+𫷾,ying 𫷾,ing yiing ying yinq
 𫸩,kou,koo kou kow
+𫹮,yu 𫹮,iu iwu yeu yu yue yuh yv
+𫹴,wei 𫹴,uei wei wey woei
+𫹼,dong 𫹼,dong donq doong tung
+𫹽,shang 𫹽,shaang shang shanq
+𫺁,qie 𫺁,chee chie chieh chye cie
+𫺂,qie 𫺂,chee chie chieh chye cie
+𫺆,hua 𫺆,hua huah hwa
+𫺊,qi 𫺊,chi chih chii chyi ci
+𫺌,gong 𫺌,gong gonq goong kung
+𫺓,men 𫺓,men menn mhen
+𫺘,lao 𫺘,lao lau law lhau
+𫺪,yang 𫺪,iang yang yanq yeang
+𫺷,nan 𫺷,naan nan nann nhan
+𫻁,xi 𫻁,hsi shi shih shii shyi si
 𫼛,diao,deau diao diau diaw tiao
 𫼝,chou,choo chou chour chow
+𫼣,pie 𫼣,pee pie pieh
+𫼤,ze 𫼤,tse tze tzeh tzer ze
+𫼥,hai 𫼥,hae hai hair hay
+𫼧,hua 𫼧,hua huah hwa
+𫼫,bi 𫼫,bi bih bii byi pi
+𫼮,nang 𫼮,naang nang nanq nhang
+𫼱,gang 𫼱,gaang gang ganq kang
+𫼵,lu 𫼵,lhu lo lu luh luu
+𫼶,suo 𫼶,so soo suo suoh swo
+𫽀,na 𫽀,na naa nah nha
+𫽁,lian 𫽁,lean lian liann lien
+𫽇,huo 𫽇,ho hoo huo huoh hwo
+𫽊,jiao 𫽊,chiao jeau jiao jiau jiaw jyau
+𫽋,luo 𫽋,lhuo lo loo luo luoh
+𫽐,jian 𫽐,chien jean jian jiann
+𫽙,kang 𫽙,kaang kang kanq karng
+𫽣,jiang 𫽣,chiang jeang jiang jianq
+𫽥,qian 𫽥,chean chian chiann chien chyan cian
+𫽧,fei 𫽧,feei fei feir fey
 𫽮,dang,daang dang danq tang
+𫽲,niao 𫽲,neau niao niau niaw
+𫽳,bi 𫽳,bi bih bii byi pi
+𫾁,yan 𫾁,ian yan yann yean yen
+𫾃,su 𫾃,su suh suu swu
+𫾲,li 𫾲,lee lhi li lih lii
+𫿗,shu 𫿗,shu shuh shuu shwu
+𬀥,huo 𬀥,ho hoo huo huoh hwo
 𬀩,wei,uei wei wey woei
 𬀪,xian,hsien shean shian shiann shyan sian
+𬀮,dui 𬀮,doei duei duey tui
+𬀱,kai 𬀱,kae kai kay
 𬀷,shang,shaang shang shanq
 𬁠,xiang,hsiang sheang shiang shianq shyang siang
+𬁵,ou 𬁵,oo ou our ow
+𬁺,ya 𬁺,ia ya yah yea
+𬁽,sun 𬁽,soen suen suenn sun
+𬂀,run 𬂀,jun roen ruen ruenn run
+𬂂,luo 𬂂,lhuo lo loo luo luoh
+𬂅,dan 𬂅,daan dan dann tan
+𬂉,sheng 𬂉,sheeng sheng shenq sherng
+𬂠,mo 𬂠,mho mo moh moo
 𬂩,jia,chia jea jia jiah jya
+𬂮,sha 𬂮,sha shaa shah shar
+𬂰,nong 𬂰,nong nonq noong nung
+𬃀,gui 𬃀,goei guei guey kuei
 𬃊,zhi,chih jhih jy jyh jyr jyy
+𬃘,er 𬃘,eel el ell er erh erl
+𬃦,jian 𬃦,chien jean jian jiann
+𬃫,xian 𬃫,hsien shean shian shiann shyan sian
+𬃮,fei 𬃮,feei fei feir fey
+𬃲,lin 𬃲,lhin liin lin linn
+𬃳,yan 𬃳,ian yan yann yean yen
 𬄩,yin,in yiin yin yinn
+𬅢,xia 𬅢,hsia shea shia shiah shya sia
+𬅥,gua 𬅥,goa gua guah gwa kua
+𬅫,pen 𬅫,peen pen penn pern
 𬆛,nao,nao nau naw nhau
+𬆦,ji 𬆦,chi ji jih jii jyi
 𬆮,kou,koo kou kow
+𬆾,mao 𬆾,mao mau maw mhau
+𬇃,jian 𬇃,chien jean jian jiann
+𬇄,bin 𬇄,biin bin binn pin
+𬇇,die 𬇇,dee die dieh dye tieh
 𬇕,wan,uan wan wann woan
 𬇘,tuan,toan tuan tuann twan
 𬇙,bei pei,beei bei bey peei pei peir pey
+𬇰,men 𬇰,men menn mhen
 𬇹,guo,goo guo guoh gwo kuo
+𬈁,tan 𬈁,taan tan tann tarn
+𬈕,fei 𬈕,feei fei feir fey
+𬈜,ying 𬈜,ing yiing ying yinq
 𬈧,se,se seh
+𬈱,po 𬈱,po poh poo por
+𬈾,hua 𬈾,hua huah hwa
+𬉂,fen 𬉂,feen fen fenn fern
+𬉇,sha 𬉇,sha shaa shah shar
+𬉋,wei 𬉋,uei wei wey woei
+𬉠,lan 𬉠,laan lan lann
 𬉧,han,haan han hann harn
 𬉼,ou,oo ou our ow
+𬊂,chao 𬊂,chao chau chaur chaw
 𬊈,xun,hsun hsvn shiun shiunn shyun syun
+𬊉,da 𬊉,da daa dah dar ta
+𬊍,chou 𬊍,choo chou chour chow
+𬊎,gong 𬊎,gong gonq goong kung
+𬊖,mei 𬊖,meei mei mey
+𬊗,jian 𬊗,chien jean jian jiann
 𬊤,chan,chaan chan chann charn
+𬊦,shan 𬊦,shaan shan shann sharn
+𬊵,tang 𬊵,taang tang tanq tarng
+𬊶,lan 𬊶,laan lan lann
+𬊺,wei 𬊺,uei wei wey woei
+𬊾,ran 𬊾,jan raan ran rann
+𬋃,lian 𬋃,lean lian liann lien
+𬋍,lai 𬋍,lae lai lay
 𬌗,he,he hee heh her ho hoh
+𬌝,chu 𬌝,chu chuh chuu chwu
+𬌮,yao 𬌮,iau yao yau yaw yeau
+𬌷,shan 𬌷,shaan shan shann sharn
 𬍙,zhan,chan jaan jan jann jarn jhan
 𬍛,li,lee lhi li lih lii
 𬍡,dang,daang dang danq tang
 𬍤,xun,hsun hsvn shiun shiunn shyun syun
 𬎆,ying,ing yiing ying yinq
+𬎑,lan 𬎑,laan lan lann
+𬎧,cong 𬎧,cong tsong tsonq tsoong tsorng tsung
+𬏜,ma 𬏜,ma maa mah mha
+𬏟,ji 𬏟,chi ji jih jii jyi
+𬏦,fei 𬏦,feei fei feir fey
+𬏫,wen 𬏫,uen wen wenn woen wun
+𬏮,guo 𬏮,goo guo guoh gwo kuo
+𬏷,fen 𬏷,feen fen fenn fern
 𬐚,hai,hae hai hair hay
+𬐠,yang 𬐠,iang yang yanq yeang
+𬑆,gun 𬑆,goen guenn gun kun
+𬑇,chang 𬑇,chaang chang chanq charng
+𬑍,chou 𬑍,choo chou chour chow
+𬑏,ying 𬑏,ing yiing ying yinq
+𬑒,kou 𬑒,koo kou kow
+𬑓,ye 𬑓,ie ye yee yeh
 𬑔,zhong,chung jhong jong jonq joong
-𬑗,jian,chien jean jian jiann
+𬑕,hun 𬑕,hoen huen huenn hun hwen
+𬑗,jian xian,chien hsien jean jian jiann shean shian shiann shyan sian
+𬑙,mai 𬑙,mae mai may
 𬑡,chou,choo chou chour chow
+𬑧,mian 𬑧,mean mian miann mien
+𬒆,ye 𬒆,ie ye yee yeh
+𬒇,lan 𬒇,laan lan lann
 𬒈,que,chiue chiueh chueh chveh chyue cyue
+𬒍,yun 𬒍,iun yeun yun yunn yvn
+𬒎,keng 𬒎,keeng keng
 𬒔,geng,geeng geng genq keng
+𬒕,su 𬒕,su suh suu swu
 𬒗,lan,laan lan lann
 𬒘,xin,hsin shiin shin shinn shyin sin
+𬓠,ji 𬓠,chi ji jih jii jyi
 𬓫,qiu,cheou chiou chiow chiu chyou ciou
+𬓱,ben 𬓱,been ben benn pen
+𬓸,shai 𬓸,shae shai shay
 𬓼,tui,toei tuei tuey tui twei
+𬔯,ou 𬔯,oo ou our ow
 𬕂,gong long,gong gonq goong kung lhong long lonq loong lung
+𬕄,shi 𬕄,shih shy shyh shyr shyy
+𬕊,jian 𬕊,chien jean jian jiann
+𬕛,ku 𬕛,ku kuh kuu kwu
+𬕦,ou 𬕦,oo ou our ow
+𬕬,ling 𬕬,lhing liing ling linq
+𬖃,zuan 𬖃,tsuan tzoan tzuan tzuann zuan
+𬖑,xian 𬖑,hsien shean shian shiann shyan sian
+𬖖,chou 𬖖,choo chou chour chow
+𬖘,shi 𬖘,shih shy shyh shyr shyy
+𬖠,lou 𬖠,lhou loo lou low
+𬖮,xian 𬖮,hsien shean shian shiann shyan sian
 𬘓,xun,hsun hsvn shiun shiunn shyun syun
+𬘔,mie 𬘔,mhie mie mieh
+𬘕,qiu 𬘕,cheou chiou chiow chiu chyou ciou
 𬘖,jian,chien jean jian jiann
 𬘘,dan,daan dan dann tan
+𬘙,yue 𬘙,iue yeue yue yueh yveh
+𬘚,wa 𬘚,ua wa wah woa
+𬘛,qu 𬘛,cheu chiu chiuh chiwu chu chv cyu
 𬘜,zhan,chan jaan jan jann jarn jhan
 𬘝,zhen,chen jeen jen jenn jern jhen
+𬘞,diao 𬘞,deau diao diau diaw tiao
+𬘟,xian 𬘟,hsien shean shian shiann shyan sian
+𬘠,gai 𬘠,gae gai gay kai
 𬘡,yin,in yiin yin yinn
 𬘢,kuang,koang kuang kuanq kwang
+𬘤,lu lv lyu 𬘤,leu liu liuh lu lv lyu
+𬘥,quan 𬘥,cheuan chiuan chiuann chuan chvan chyuan cyuan
+𬘦,pai 𬘦,pae pai pair pay
+𬘧,ji 𬘧,chi ji jih jii jyi
+𬘨,zhi 𬘨,chih jhih jy jyh jyr jyy
 𬘩,ting,tiing ting tinq tying
+𬘪,lian 𬘪,lean lian liann lien
 𬘫,huan,hoan huan huann hwan
 𬘬,qian,chean chian chiann chien chyan cian
 𬘭,chen lin,cheen chen chenn chern lhin liin lin linn
+𬘮,mi 𬘮,mhi mi mih mii
 𬘯,zhun,chun jhun joen juen juenn
+𬘰,ruan 𬘰,juan roan ruan ruann
+𬘱,yao 𬘱,iau yao yau yaw yeau
+𬘲,zha 𬘲,cha ja jaa jah jar jha
+𬘳,xu 𬘳,hsu hsv sheu shiu shiuh shiwu shu syu
 𬘵,geng,geeng geng genq keng
+𬘶,qiu 𬘶,cheou chiou chiow chiu chyou ciou
+𬘷,cuo 𬘷,cuo tso tsoo tsuo tsuoh tswo
+𬘸,ni 𬘸,nhi ni nih nii
+𬘺,tao 𬘺,tao tau taur taw
+𬘻,xia 𬘻,hsia shea shia shiah shya sia
+𬘼,sui 𬘼,soei suei suey sui swei
+𬘽,zhi 𬘽,chih jhih jy jyh jyr jyy
+𬘾,shuang 𬘾,shoang shuang shuanq
+𬙁,yan 𬙁,ian yan yann yean yen
 𬙂,yan,ian yan yann yean yen
+𬙃,qian 𬙃,chean chian chiann chien chyan cian
+𬙅,zhu 𬙅,chu jhu ju juh juu jwu
 𬙆,fan,faan fan fann farn
+𬙇,ran 𬙇,jan raan ran rann
+𬙈,lin 𬙈,lhin liin lin linn
+𬙉,dan 𬙉,daan dan dann tan
 𬙊,mo,mho mo moh moo
 𬙋,xiang,hsiang sheang shiang shianq shyang siang
+𬙎,lu 𬙎,lhu lo lu luh luu
+𬙝,bi 𬙝,bi bih bii byi pi
+𬙭,wei 𬙭,uei wei wey woei
+𬚄,su 𬚄,su suh suu swu
 𬛸,nie,nee nhie nie nieh
+𬛹,dang 𬛹,daang dang danq tang
+𬛼,yu 𬛼,iu iwu yeu yu yue yuh yv
+𬜔,da 𬜔,da daa dah dar ta
+𬜥,lan 𬜥,laan lan lann
+𬜧,fa 𬜧,fa faa fah far
+𬜨,hui 𬜨,hoei huei huey hui hwei
 𬜬,man,maan man mann mhan
 𬜯,liang,leang liang lianq
+𬜸,huai 𬜸,huai huay hwai
+𬜾,xian 𬜾,hsien shean shian shiann shyan sian
+𬜿,guo 𬜿,goo guo guoh gwo kuo
+𬝁,yu 𬝁,iu iwu yeu yu yue yuh yv
+𬝃,lao 𬝃,lao lau law lhau
+𬝊,si 𬝊,sih ssu sy syh syr syy
+𬝋,jie 𬝋,chieh jee jie jieh jye
+𬝠,zei 𬝠,tsei tzeir zei
+𬝯,pin 𬝯,piin pin pinn pyin
+𬝴,ran 𬝴,jan raan ran rann
+𬞋,jian 𬞋,chien jean jian jiann
+𬞕,lan 𬞕,laan lan lann
+𬞘,tui 𬞘,toei tuei tuey tui twei
 𬞟,pin,piin pin pinn pyin
+𬞣,sen 𬞣,seen sen
+𬞫,lan 𬞫,laan lan lann
 𬟁,yi,i yi yih yii
+𬟪,xi 𬟪,hsi shi shih shii shyi si
+𬟺,cong 𬟺,cong tsong tsonq tsoong tsorng tsung
 𬟽,dong,dong donq doong tung
+𬠃,bi 𬠃,bi bih bii byi pi
+𬠅,dang 𬠅,daang dang danq tang
+𬠈,gong 𬠈,gong gonq goong kung
+𬠐,si 𬠐,sih ssu sy syh syr syy
+𬠠,zei 𬠠,tsei tzeir zei
+𬠷,tuo 𬠷,to too tuo tuoh two
+𬡇,niao 𬡇,neau niao niau niaw
+𬡍,diao 𬡍,deau diao diau diaw tiao
+𬡎,zhou 𬡎,chou jhou joo jou jour jow
+𬡒,jia 𬡒,chia jea jia jiah jya
+𬡓,die 𬡓,dee die dieh dye tieh
+𬡔,shi 𬡔,shih shy shyh shyr shyy
+𬡕,sha 𬡕,sha shaa shah shar
+𬡠,luo 𬡠,lhuo lo loo luo luoh
+𬡷,zan 𬡷,tsan tzaan tzan tzann tzarn zan
+𬡻,chan 𬡻,chaan chan chann charn
+𬢇,ha 𬢇,ha haa hah har
+𬢈,dong 𬢈,dong donq doong tung
+𬢉,ci 𬢉,cih tsy tsyh tsyr tsyy tzu
 𬢊,si,sih ssu sy syh syr syy
+𬢋,tiao 𬢋,teau tiao tiau tiaw tyau
+𬢌,zhi 𬢌,chih jhih jy jyh jyr jyy
+𬢎,du 𬢎,du duh duu dwu tu
+𬢏,dan 𬢏,daan dan dann tan
+𬢐,qi 𬢐,chi chih chii chyi ci
+𬢑,ying 𬢑,ing yiing ying yinq
+𬢒,ming 𬢒,miing ming minq
+𬢔,deng 𬢔,deeng deng denq teng
+𬢪,zhou 𬢪,chou jhou joo jou jour jow
+𬢯,ying 𬢯,ing yiing ying yinq
+𬢳,can 𬢳,can tsaan tsan tsann tsarn
 𬣀,wei,uei wei wey woei
 𬣙,xu,hsu hsv sheu shiu shiuh shiwu shu syu
+𬣚,kou 𬣚,koo kou kow
+𬣛,zhi 𬣛,chih jhih jy jyh jyr jyy
+𬣜,hao 𬣜,hao hau haur haw
+𬣝,jun 𬣝,chun chvn jeun jiun jiunn jyun
 𬣞,zhu,chu jhu ju juh juu jwu
+𬣟,tou 𬣟,too tou tour tow
+𬣠,gan 𬣠,gaan gan gann kan
 𬣡,jian,chien jean jian jiann
+𬣢,ta 𬣢,ta taa tah tar
+𬣣,zhu 𬣣,chu jhu ju juh juu jwu
+𬣤,juan 𬣤,chuan chvan jeuan jiuan jiuann jyuan
+𬣥,tao 𬣥,tao tau taur taw
+𬣦,ao 𬣦,ao au aur aw
+𬣧,fei 𬣧,feei fei feir fey
+𬣨,ya 𬣨,ia ya yah yea
+𬣩,wei 𬣩,uei wei wey woei
+𬣪,hui 𬣪,hoei huei huey hui hwei
+𬣬,hui 𬣬,hoei huei huey hui hwei
+𬣭,dang 𬣭,daang dang danq tang
+𬣮,ming 𬣮,miing ming minq
+𬣯,ren 𬣯,jen reen ren renn
+𬣰,hui 𬣰,hoei huei huey hui hwei
+𬣱,chou 𬣱,choo chou chour chow
+𬣲,bing 𬣲,biing bing binq ping
 𬣳,hen,heen hen henn hern
+𬣶,zha 𬣶,cha ja jaa jah jar jha
+𬣷,su 𬣷,su suh suu swu
+𬣸,han 𬣸,haan han hann harn
+𬣹,cu 𬣹,cu tsu tsuh tsuu tswu
+𬣻,ting 𬣻,tiing ting tinq tying
+𬣼,lang 𬣼,laang lang lanq lhang
+𬣽,lian 𬣽,lean lian liann lien
+𬣾,zha 𬣾,cha ja jaa jah jar jha
+𬣿,lao 𬣿,lao lau law lhau
+𬤀,xia 𬤀,hsia shea shia shiah shya sia
+𬤁,tao 𬤁,tao tau taur taw
+𬤂,tan 𬤂,taan tan tann tarn
+𬤄,can 𬤄,can tsaan tsan tsann tsarn
+𬤅,ji 𬤅,chi ji jih jii jyi
+𬤆,gun 𬤆,goen guenn gun kun
 𬤇,yin,in yiin yin yinn
+𬤉,hui 𬤉,hoei huei huey hui hwei
 𬤊,shi,shih shy shyh shyr shyy
+𬤋,cong 𬤋,cong tsong tsonq tsoong tsorng tsung
+𬤌,cha 𬤌,cha chaa chah char
+𬤍,huang 𬤍,hoang huang huanq hwang
+𬤎,xuan 𬤎,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𬤏,duo 𬤏,doo duo duoh dwo to
 𬤐,ge,ge gee geh ger ko
+𬤑,ge 𬤑,ge gee geh ger ko
+𬤒,ge 𬤒,ge gee geh ger ko
+𬤓,chi 𬤓,chih chy chyh chyr chyy
+𬤕,ta 𬤕,ta taa tah tar
+𬤖,gun 𬤖,goen guenn gun kun
+𬤘,chi 𬤘,chih chy chyh chyr chyy
+𬤙,hu 𬤙,hu huh huu hwu
+𬤚,ying 𬤚,ing yiing ying yinq
+𬤛,chan 𬤛,chaan chan chann charn
+𬤜,zha 𬤜,cha ja jaa jah jar jha
 𬤝,hui,hoei huei huey hui hwei
+𬤞,yi 𬤞,i yi yih yii
+𬤟,liao 𬤟,leau lhiau liao liau liaw
+𬤠,yan 𬤠,ian yan yann yean yen
+𬤡,ao 𬤡,ao au aur aw
+𬤢,zun 𬤢,tsun tzoen tzuen tzuenn tzwen zun
+𬤣,dui 𬤣,doei duei duey tui
+𬤤,zeng 𬤤,tseng tzeeng tzeng tzenq zeng
 𬤥,zhuan,chuan jhuan joan juan juann jwan
+𬤦,yi 𬤦,i yi yih yii
+𬤨,zao 𬤨,tsao tzao tzau tzaur tzaw zao
+𬤩,ai 𬤩,ae ai air ay
+𬤪,ta 𬤪,ta taa tah tar
+𬤫,hao 𬤫,hao hau haur haw
+𬤬,tuan 𬤬,toan tuan tuann twan
+𬤭,hui 𬤭,hoei huei huey hui hwei
+𬤮,zan 𬤮,tsan tzaan tzan tzann tzarn zan
+𬤯,jian 𬤯,chien jean jian jiann
 𬤰,huan,hoan huan huann hwan
+𬤱,tui 𬤱,toei tuei tuey tui twei
+𬥄,zhe 𬥄,che je jee jeh jer jhe
+𬥈,mao 𬥈,mao mau maw mhau
+𬥳,chuang 𬥳,choang chuang chuanq chwang
+𬥴,han 𬥴,haan han hann harn
+𬥵,yi 𬥵,i yi yih yii
+𬥶,bi 𬥶,bi bih bii byi pi
+𬥷,zheng 𬥷,cheng jeeng jeng jenq jheng
+𬥸,chuan 𬥸,choan chuan chuann chwan
+𬥺,yan 𬥺,ian yan yann yean yen
+𬥻,ruan 𬥻,juan roan ruan ruann
+𬥼,zhuan 𬥼,chuan jhuan joan juan juann jwan
+𬥽,hou 𬥽,hoo hou hour how
+𬥾,lan 𬥾,laan lan lann
+𬥿,zhan 𬥿,chan jaan jan jann jarn jhan
+𬦅,tang 𬦅,taang tang tanq tarng
+𬦆,tuan 𬦆,toan tuan tuann twan
+𬦣,li 𬦣,lee lhi li lih lii
+𬦥,bei 𬦥,beei bei bey pei
+𬦧,lun 𬦧,lhuen loen luen luenn lun
+𬦩,zou 𬦩,tsou tzoo tzou tzow zou
+𬦫,duo 𬦫,doo duo duoh dwo to
+𬦯,xie 𬦯,hsieh shee shie shieh shye sie
+𬦴,bing 𬦴,biing bing binq ping
+𬦵,zhang 𬦵,chang jaang jang janq jhang
+𬦻,guan 𬦻,goan guan guann kuan
 𬧀,qiang,cheang chiang chianq chyang ciang
+𬧃,teng 𬧃,teng tenq terng
+𬧑,nian 𬧑,nean nhian nian niann nien
+𬧚,dian 𬧚,dean dian diann dyan tien
+𬧢,long 𬧢,lhong long lonq loong lung
+𬧤,lao 𬧤,lao lau law lhau
+𬧩,guo 𬧩,goo guo guoh gwo kuo
+𬨁,mao 𬨁,mao mau maw mhau
 𬨂,qi,chi chih chii chyi ci
+𬨄,yang 𬨄,iang yang yanq yeang
+𬨅,nian 𬨅,nean nhian nian niann nien
+𬨆,gong 𬨆,gong gonq goong kung
+𬨇,kai 𬨇,kae kai kay
+𬨈,wan 𬨈,uan wan wann woan
+𬨉,tian 𬨉,tean tian tiann tien tyan
+𬨋,zang 𬨋,tsang tzaang tzang tzanq zang
+𬨌,pi 𬨌,pi pih pii pyi
+𬨍,ge 𬨍,ge gee geh ger ko
 𬨎,you,iou yeou yiow yo you yu
+𬨏,xu 𬨏,hsu hsv sheu shiu shiuh shiwu shu syu
+𬨐,hui 𬨐,hoei huei huey hui hwei
+𬨑,sang 𬨑,saang sang sanq
+𬨒,guang 𬨒,goang guang guanq kuang
+𬨓,chao 𬨓,chao chau chaur chaw
+𬨔,pi 𬨔,pi pih pii pyi
+𬩎,huo 𬩎,ho hoo huo huoh hwo
 𬩽,xun,hsun hsvn shiun shiunn shyun syun
+𬩾,lai 𬩾,lae lai lay
+𬪍,mao 𬪍,mao mau maw mhau
+𬪧,yu 𬪧,iu iwu yeu yu yue yuh yv
+𬪨,zhan 𬪨,chan jaan jan jann jarn jhan
 𬪩,nong,nong nonq noong nung
+𬪺,guang 𬪺,goang guang guanq kuang
+𬬇,zhe 𬬇,che je jee jeh jer jhe
+𬬧,han 𬬧,haan han hann harn
+𬬨,hua 𬬨,hua huah hwa
 𬬩,yi,i yi yih yii
+𬬪,kou 𬬪,koo kou kow
 𬬫,pi,pi pih pii pyi
+𬬬,wei 𬬬,uei wei wey woei
 𬬭,lun,lhuen loen luen luenn lun
 𬬮,chang,chaang chang chanq charng
+𬬯,ren 𬬯,jen reen ren renn
+𬬰,qiang 𬬰,cheang chiang chianq chyang ciang
 𬬱,jin,chin jiin jin jinn
-𬬲,pi,pi pih pii pyi
+𬬲,pi zhao,chao jao jau jaur jaw jhao pi pih pii pyi
+𬬳,qi 𬬳,chi chih chii chyi ci
+𬬵,chen 𬬵,cheen chen chenn chern
+𬬷,shi 𬬷,shih shy shyh shyr shyy
 𬬸,shu,shu shuh shuu shwu
 𬬹,shen,sheen shen shenn shern
 𬬺,chu ju,chu chuh chuu chv chwu jeu jiu jiuh jiwu jyu
 𬬻,lu,lhu lo lu luh luu
+𬬽,zuo 𬬽,tso tzoo tzuo tzuoh tzwo zuo
+𬬾,ning 𬬾,niing ning ninq
 𬬿,zhao,chao jao jau jaur jaw jhao
+𬭀,si 𬭀,sih ssu sy syh syr syy
 𬭁,mu,mu muh muu
+𬭂,hong 𬭂,hong honq hoong horng hung
+𬭃,pi 𬭃,pi pih pii pyi
+𬭅,xiang 𬭅,hsiang sheang shiang shianq shyang siang
+𬭆,duo 𬭆,doo duo duoh dwo to
+𬭇,guo 𬭇,goo guo guoh gwo kuo
+𬭈,cha 𬭈,cha chaa chah char
+𬭉,ji 𬭉,chi ji jih jii jyi
 𬭊,du,du duh duu dwu tu
+𬭌,hua 𬭌,hua huah hwa
+𬭍,han 𬭍,haan han hann harn
 𬭎,hong,hong honq hoong horng hung
+𬭏,yang 𬭏,iang yang yanq yeang
+𬭑,zi 𬭑,tzu tzy tzyh tzyr tzyy zih
+𬭓,tian 𬭓,tean tian tiann tien tyan
+𬭔,chuo 𬭔,cho chuo chuoh
+𬭕,diao 𬭕,deau diao diau diaw tiao
+𬭖,peng 𬭖,peeng peng penq perng pong
+𬭗,nei 𬭗,neei nei ney
 𬭚,chun dui,choen chuen chun chwen doei duei duey tui
 𬭛,bo,bo boh boo bor po
+𬭜,lei 𬭜,leei lei ley lhei
+𬭝,san 𬭝,saan san sann
+𬭞,da 𬭞,da daa dah dar ta
+𬭟,cou 𬭟,cou tsoo tsou tsour tsow
+𬭠,cha 𬭠,cha chaa chah char
+𬭡,zhao 𬭡,chao jao jau jaur jaw jhao
+𬭢,gui 𬭢,goei guei guey kuei
 𬭣,xian,hsien shean shian shiann shyan sian
 𬭤,hou,hoo hou hour how
+𬭥,zong 𬭥,tsung tzong tzonq tzoong zong
+𬭦,nou 𬭦,noo nou now
+𬭨,chui 𬭨,choei chuei chuey chui chwei
 𬭩,weng,ueng weng wenq woeng wong
+𬭪,xia 𬭪,hsia shea shia shiah shya sia
+𬭫,zhan 𬭫,chan jaan jan jann jarn jhan
 𬭬,hui wei,hoei huei huey hui hwei uei wei wey woei
+𬭭,qi 𬭭,chi chih chii chyi ci
 𬭯,pie,pee pie pieh
+𬭰,yi 𬭰,i yi yih yii
 𬭲,suo,so soo suo suoh swo
 𬭳,xi,hsi shi shih shii shyi si
 𬭴,jie,chieh jee jie jieh jye
 𬭶,hei,hei
+𬭷,cheng 𬭷,cheeng cheng chenq cherng
 𬭸,lin,lhin liin lin linn
+𬭺,biao 𬭺,beau biao biau biaw piao
+𬭻,jiao 𬭻,chiao jeau jiao jiau jiaw jyau
 𬭼,sui,soei suei suey sui swei
+𬭽,bi 𬭽,bi bih bii byi pi
+𬭿,ji 𬭿,chi ji jih jii jyi
+𬮁,bo 𬮁,bo boh boo bor po
+𬮃,zuan 𬮃,tsuan tzoan tzuan tzuann zuan
+𬮄,jiao 𬮄,chiao jeau jiao jiau jiaw jyau
+𬮘,huo 𬮘,ho hoo huo huoh hwo
+𬮟,lin 𬮟,lhin liin lin linn
+𬮠,xia 𬮠,hsia shea shia shiah shya sia
+𬮡,ma 𬮡,ma maa mah mha
+𬮢,hong 𬮢,hong honq hoong horng hung
+𬮣,kuang 𬮣,koang kuang kuanq kwang
 𬮤,ge he,ge gee geh ger he hee heh her ho hoh ko
+𬮥,chu 𬮥,chu chuh chuu chwu
+𬮨,huo 𬮨,ho hoo huo huoh hwo
+𬮩,qi 𬮩,chi chih chii chyi ci
+𬮪,sha 𬮪,sha shaa shah shar
+𬮭,kui 𬮭,koei kuei kuey kwei
+𬮯,que 𬮯,chiue chiueh chueh chveh chyue cyue
+𬮰,e 𬮰,e e2 e3 ee eh er o
 𬮱,yin,in yiin yin yinn
+𬮲,yao 𬮲,iau yao yau yaw yeau
+𬮳,ban 𬮳,baan ban bann pan
+𬮴,an 𬮴,aan an ann arn
+𬮵,xian 𬮵,hsien shean shian shiann shyan sian
+𬮹,deng 𬮹,deeng deng denq teng
+𬮺,ma 𬮺,ma maa mah mha
+𬮻,wu 𬮻,u wu wuh wuu
 𬮿,gai qi,chi chih chii chyi ci gae gai gay kai
 𬯀,ji,chi ji jih jii jyi
 𬯅,xia,hsia shea shia shiah shya sia
 𬯎,tui,toei tuei tuey tui twei
 𬰃,mu,mu muh muu
+𬰡,luo 𬰡,lhuo lo loo luo luoh
+𬰣,jian 𬰣,chien jean jian jiann
+𬰤,zhou 𬰤,chou jhou joo jou jour jow
+𬰥,liang 𬰥,leang liang lianq
+𬰱,jian 𬰱,chien jean jian jiann
+𬰳,die 𬰳,dee die dieh dye tieh
+𬰶,sui 𬰶,soei suei suey sui swei
+𬰷,chan 𬰷,chaan chan chann charn
+𬰸,yu 𬰸,iu iwu yeu yu yue yuh yv
+𬰺,ye 𬰺,ie ye yee yeh
+𬱓,qiu 𬱓,cheou chiou chiow chiu chyou ciou
+𬱔,you 𬱔,iou yeou yiow yo you yu
+𬱕,mo 𬱕,mho mo moh moo
 𬱖,di,di dih dii dyi ti
+𬱗,dan 𬱗,daan dan dann tan
+𬱙,pan 𬱙,paan pan pann parn
+𬱛,zhuan 𬱛,chuan jhuan joan juan juann jwan
+𬱜,lei 𬱜,leei lei ley lhei
+𬱝,gen 𬱝,geen gen genn gern ken
 𬱟,wei,uei wei wey woei
+𬱠,gua 𬱠,goa gua guah gwa kua
+𬱢,wen 𬱢,uen wen wenn woen wun
+𬱣,cen 𬱣,cen tsen tsern
+𬱥,hong 𬱥,hong honq hoong horng hung
 𬱦,qi,chi chih chii chyi ci
+𬱪,yi 𬱪,i yi yih yii
+𬱫,ding 𬱫,diing ding dinq ting
+𬱬,san 𬱬,saan san sann
+𬱭,po 𬱭,po poh poo por
+𬱮,ao 𬱮,ao au aur aw
+𬱯,shou 𬱯,shoo shou shour show
+𬱰,pi 𬱰,pi pih pii pyi
+𬱱,zhan 𬱱,chan jaan jan jann jarn jhan
+𬱳,yu 𬱳,iu iwu yeu yu yue yuh yv
+𬱵,wei 𬱵,uei wei wey woei
+𬱷,xue 𬱷,hsueh hsveh sheue shiue shiueh shyue syue
+𬱸,xue 𬱸,hsueh hsveh sheue shiue shiueh shyue syue
+𬱼,kai 𬱼,kae kai kay
+𬱽,xuan 𬱽,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𬱿,guo 𬱿,goo guo guoh gwo kuo
+𬲀,hu 𬲀,hu huh huu hwu
+𬲅,liao 𬲅,leau lhiau liao liau liaw
+𬲆,yu 𬲆,iu iwu yeu yu yue yuh yv
+𬲕,jian 𬲕,chien jean jian jiann
 𬲜,cheng,cheeng cheng chenq cherng
+𬲦,si 𬲦,sih ssu sy syh syr syy
+𬲪,song 𬲪,song sonq soong sorng sung
+𬲫,nian 𬲫,nean nhian nian niann nien
+𬲭,jie 𬲭,chieh jee jie jieh jye
+𬲮,di 𬲮,di dih dii dyi ti
+𬲯,gou 𬲯,goo gou gow kou
+𬲰,shang 𬲰,shaang shang shanq
+𬲲,ning 𬲲,niing ning ninq
+𬲳,yi 𬲳,i yi yih yii
+𬲴,man 𬲴,maan man mann mhan
+𬲶,ci 𬲶,cih tsy tsyh tsyr tsyy tzu
+𬲷,en 𬲷,een en enn
+𬲸,guo 𬲸,goo guo guoh gwo kuo
+𬲹,mang 𬲹,maang mang manq mhang
+𬲺,bao 𬲺,bao bau baur baw pao
+𬲻,ti 𬲻,ti tih tii tyi
+𬲼,ye 𬲼,ie ye yee yeh
+𬲾,hu 𬲾,hu huh huu hwu
+𬳀,yi 𬳀,i yi yih yii
+𬳁,yao 𬳁,iau yao yau yaw yeau
+𬳂,zhui 𬳂,chui jhuei joei juei juey
+𬳃,bi 𬳃,bi bih bii byi pi
+𬳅,sui 𬳅,soei suei suey sui swei
+𬳆,jian 𬳆,chien jean jian jiann
+𬳉,da 𬳉,da daa dah dar ta
+𬳊,tao 𬳊,tao tau taur taw
+𬳋,xi 𬳋,hsi shi shih shii shyi si
+𬳌,qiu 𬳌,cheou chiou chiow chiu chyou ciou
+𬳍,tang 𬳍,taang tang tanq tarng
+𬳐,chong 𬳐,chong chonq choong chorng chung
+𬳑,ying 𬳑,ing yiing ying yinq
+𬳒,deng 𬳒,deeng deng denq teng
+𬳓,yong 𬳓,iong yeong yionq yong yung
+𬳔,mo 𬳔,mho mo moh moo
+𬳟,fen 𬳟,feen fen fenn fern
 𬳲,chan,chaan chan chann charn
 𬳳,fan,faan fan fann farn
+𬳴,peng 𬳴,peeng peng penq perng pong
 𬳵,pi,pi pih pii pyi
 𬳶,jiong,chiung jeong jiong jionq jyong
+𬳷,gua 𬳷,goa gua guah gwa kua
+𬳸,wo 𬳸,uo wo woo wuoh
+𬳻,kuang 𬳻,koang kuang kuanq kwang
 𬳽,shen,sheen shen shenn shern
+𬳾,chi 𬳾,chih chy chyh chyr chyy
 𬳿,tu,tu tuh tuu twu
+𬴀,liang 𬴀,leang liang lianq
+𬴁,an 𬴁,aan an ann arn
 𬴂,fei,feei fei feir fey
 𬴃,huo,ho hoo huo huoh hwo
+𬴅,peng 𬴅,peeng peng penq perng pong
+𬴆,qi 𬴆,chi chih chii chyi ci
+𬴇,chi 𬴇,chih chy chyh chyr chyy
 𬴊,lin,lhin liin lin linn
+𬴋,tie 𬴋,tee tie tieh toeh tye
+𬴌,meng 𬴌,meeng meng menq mheng mong
+𬴍,biao 𬴍,beau biao biau biaw piao
+𬴎,tuo 𬴎,to too tuo tuoh two
+𬴏,jian 𬴏,chien jean jian jiann
 𬴐,huan,hoan huan huann hwan
+𬴨,nao 𬴨,nao nau naw nhau
+𬴩,nong 𬴩,nong nonq noong nung
 𬵨,mi,mhi mi mih mii
+𬶀,jie 𬶀,chieh jee jie jieh jye
+𬶁,ren 𬶁,jen reen ren renn
+𬶂,du 𬶂,du duh duu dwu tu
+𬶄,diao 𬶄,deau diao diau diaw tiao
+𬶆,bang 𬶆,baang bang banq pang
+𬶇,jie 𬶇,chieh jee jie jieh jye
+𬶉,wu 𬶉,u wu wuh wuu
+𬶊,geng 𬶊,geeng geng genq keng
 𬶋,ju,chu chv jeu jiu jiuh jiwu jyu
+𬶌,dai 𬶌,dae dai day tai
 𬶍,tuo,to too tuo tuoh two
+𬶎,jie 𬶎,chieh jee jie jieh jye
 𬶏,wei,uei wei wey woei
 𬶐,zhao,chao jao jau jaur jaw jhao
+𬶓,ting 𬶓,tiing ting tinq tying
+𬶔,kao 𬶔,kao kau kaw
+𬶕,ti 𬶕,ti tih tii tyi
+𬶗,lao 𬶗,lao lau law lhau
+𬶛,shan 𬶛,shaan shan shann sharn
+𬶞,hu 𬶞,hu huh huu hwu
 𬶟,la,la laa lah lha
 𬶠,lian,lean lian liann lien
+𬶢,xing 𬶢,hsing shiing shing shinq shying sing
+𬶣,zha 𬶣,cha ja jaa jah jar jha
+𬶤,ti 𬶤,ti tih tii tyi
+𬶦,you 𬶦,iou yeou yiow yo you yu
+𬶧,rou 𬶧,jou roo rou row
 𬶨,ji,chi ji jih jii jyi
+𬶪,ni 𬶪,nhi ni nih nii
+𬶫,huang 𬶫,hoang huang huanq hwang
+𬶬,qu 𬶬,cheu chiu chiuh chiwu chu chv cyu
 𬶭,ji,chi ji jih jii jyi
 𬶮,xi,hsi shi shih shii shyi si
+𬶯,guo 𬶯,goo guo guoh gwo kuo
+𬶱,jing 𬶱,ching jiing jing jinq
+𬶲,xiang 𬶲,hsiang sheang shiang shianq shyang siang
+𬶴,pu 𬶴,pu puh puu pwu
+𬶵,guan 𬶵,goan guan guann kuan
+𬶺,guan 𬶺,goan guan guann kuan
+𬶻,ba 𬶻,ba baa bah bar pa
 𬷕,bu,bu buh buu bwu pu
+𬷼,yi 𬷼,i yi yih yii
+𬷽,xiao 𬷽,hsiao sheau shiau shiaw shyau siao
+𬷾,hong 𬷾,hong honq hoong horng hung
+𬸀,wen 𬸀,uen wen wenn woen wun
+𬸁,ou 𬸁,oo ou our ow
+𬸂,ge 𬸂,ge gee geh ger ko
 𬸅,chu,chu chuh chuu chwu
+𬸆,sheng 𬸆,sheeng sheng shenq sherng
+𬸈,chi 𬸈,chih chy chyh chyr chyy
+𬸉,qiong 𬸉,chiong chionq chiung chyong cyong
+𬸊,ren 𬸊,jen reen ren renn
+𬸌,sha 𬸌,sha shaa shah shar
+𬸍,chou 𬸍,choo chou chour chow
+𬸎,li 𬸎,lee lhi li lih lii
+𬸏,lang 𬸏,laang lang lanq lhang
+𬸐,chuang 𬸐,choang chuang chuanq chwang
+𬸑,yue 𬸑,iue yeue yue yueh yveh
+𬸒,qi 𬸒,chi chih chii chyi ci
+𬸕,ying 𬸕,ing yiing ying yinq
+𬸖,yan 𬸖,ian yan yann yean yen
 𬸘,yan,ian yan yann yean yen
+𬸙,miao 𬸙,meau mhiau miao miau miaw
 𬸚,yue,iue yeue yue yueh yveh
+𬸛,huang 𬸛,hoang huang huanq hwang
+𬸜,pian 𬸜,pean pian piann pien pyan
+𬸝,an 𬸝,aan an ann arn
+𬸞,lu lv lyu 𬸞,leu liu liuh lu lv lyu
+𬸠,ge 𬸠,ge gee geh ger ko
+𬸡,lan 𬸡,laan lan lann
+𬸢,gao 𬸢,gao gau gaw kao
 𬸣,xian,hsien shean shian shiann shyan sian
+𬸤,piao 𬸤,peau piao piau piaw pyau
+𬸥,chong 𬸥,chong chonq choong chorng chung
 𬸦,zhuo,cho jhuo juo juoh jwo
+𬸧,yan 𬸧,ian yan yann yean yen
+𬸨,qi 𬸨,chi chih chii chyi ci
+𬸩,ao 𬸩,ao au aur aw
 𬸪,fan,faan fan fann farn
+𬸬,kou 𬸬,koo kou kow
+𬸭,ya 𬸭,ia ya yah yea
+𬸮,kui 𬸮,koei kuei kuey kwei
+𬸯,pi 𬸯,pi pih pii pyi
+𬸰,he 𬸰,he hee heh her ho hoh
 𬸱,qu,cheu chiu chiuh chiwu chu chv cyu
+𬸵,zhan 𬸵,chan jaan jan jann jarn jhan
+𬸶,chang 𬸶,chaang chang chanq charng
+𬸷,cou 𬸷,cou tsoo tsou tsour tsow
+𬸸,bian 𬸸,bean bian biann pien
+𬸹,gan 𬸹,gaan gan gann kan
+𬸾,qi 𬸾,chi chih chii chyi ci
+𬹅,cai 𬹅,cai tsae tsai tsair tsay
+𬹇,bo 𬹇,bo boh boo bor po
+𬹉,hun 𬹉,hoen huen huenn hun hwen
+𬹋,hun 𬹋,hoen huen huenn hun hwen
+𬹌,nie 𬹌,nee nhie nie nieh
+𬹍,mo 𬹍,mho mo moh moo
+𬹎,shan 𬹎,shaan shan shann sharn
+𬹕,zhen 𬹕,chen jeen jen jenn jern jhen
+𬹖,nong 𬹖,nong nonq noong nung
+𬹗,lai 𬹗,lae lai lay
+𬹘,teng 𬹘,teng tenq terng
+𬹣,zhu 𬹣,chu jhu ju juh juu jwu
+𬹺,ya 𬹺,ia ya yah yea
+𬹻,na 𬹻,na naa nah nha
 𬹼,xie,hsieh shee shie shieh shye sie
+𬹽,hang 𬹽,haang hang hanq harng
+𬺀,zha 𬺀,cha ja jaa jah jar jha
+𬺁,zhi 𬺁,chih jhih jy jyh jyr jyy
+𬺂,nie 𬺂,nee nhie nie nieh
+𬺃,ai 𬺃,ae ai air ay
+𬺄,kuo 𬺄,kuo kuoh
+𬺅,chan 𬺅,chaan chan chann charn
+𬺇,cuo 𬺇,cuo tso tsoo tsuo tsuoh tswo
 𬺈,yi,i yi yih yii
+𬺉,ze 𬺉,tse tze tzeh tzer ze
+𬺊,yun 𬺊,iun yeun yun yunn yvn
+𬺋,zu 𬺋,tsu tzu tzuh tzuu tzwu zu
+𬺌,ya 𬺌,ia ya yah yea
+𬺍,jian 𬺍,chien jean jian jiann
+𬺎,ci 𬺎,cih tsy tsyh tsyr tsyy tzu
+𬺏,bo 𬺏,bo boh boo bor po
+𬺒,yin 𬺒,in yiin yin yinn
 𬺓,chu,chu chuh chuu chwu
+𬺔,jin 𬺔,chin jiin jin jinn
+𬺕,cha 𬺕,cha chaa chah char
+𬺖,jue 𬺖,chueh chveh jeue jiue jiueh jyue
+𬺜,long 𬺜,lhong long lonq loong lung
+𬺟,yao 𬺟,iau yao yau yaw yeau
 𭀖,li,lee lhi li lih lii
-𭄛,jian,chien jean jian jiann
+𭄛,jian zuan,chien jean jian jiann tsuan tzoan tzuan tzuann zuan
+𭇜,po 𭇜,po poh poo por
+𭇯,liu 𭇯,leou lhiou liou liow liu
+𭈈,mu 𭈈,mu muh muu
+𭈉,ying 𭈉,ing yiing ying yinq
+𭈮,huan 𭈮,hoan huan huann hwan
+𭉨,zui 𭉨,tsui tzoei tzuei tzuey tzwei zuei
+𭊸,la 𭊸,la laa lah lha
+𭎂,zong 𭎂,tsung tzong tzonq tzoong zong
+𭎜,dao 𭎜,dao dau daur daw tao
+𭏦,ai 𭏦,ae ai air ay
+𭏸,wei 𭏸,uei wei wey woei
 𭕆,suo,so soo suo suoh swo
+𭗡,ke 𭗡,ke kee keh ker ko
 𭘓,hu,hu huh huu hwu
 𭚦,guo,goo guo guoh gwo kuo
+𭝋,ling 𭝋,lhing liing ling linq
+𭞄,ai 𭞄,ae ai air ay
+𭠙,pu 𭠙,pu puh puu pwu
+𭡜,shen 𭡜,sheen shen shenn shern
 𭣇,dian,dean dian diann dyan tien
+𭣧,yi 𭣧,i yi yih yii
+𭤎,li 𭤎,lee lhi li lih lii
 𭤰,yu,iu iwu yeu yu yue yuh yv
+𭧋,tang 𭧋,taang tang tanq tarng
+𭩚,yi 𭩚,i yi yih yii
+𭩛,men 𭩛,men menn mhen
+𭩰,fa 𭩰,fa faa fah far
 𭪆,zhua,chua jhua joa jua
+𭫀,kui 𭫀,koei kuei kuey kwei
+𭫙,di 𭫙,di dih dii dyi ti
+𭭈,ya 𭭈,ia ya yah yea
+𭰎,dang 𭰎,daang dang danq tang
+𭰒,sha 𭰒,sha shaa shah shar
 𭱊,hong,hong honq hoong horng hung
+𭲫,zhu 𭲫,chu jhu ju juh juu jwu
+𭴊,mo 𭴊,mho mo moh moo
 𭹜,luo,lhuo lo loo luo luoh
+𭻔,lai 𭻔,lae lai lay
+𮀤,lao 𮀤,lao lau law lhau
+𮀲,geng 𮀲,geeng geng genq keng
+𮅆,bi 𮅆,bi bih bii byi pi
 𮆏,lan,laan lan lann
+𮇤,ling 𮇤,lhing liing ling linq
+𮉠,qiu 𮉠,cheou chiou chiow chiu chyou ciou
 𮉡,lu,lhu lo lu luh luu
 𮉢,zhi,chih jhih jy jyh jyr jyy
+𮉣,zuo 𮉣,tso tzoo tzuo tzuoh tzwo zuo
 𮉤,gua,goa gua guah gwa kua
 𮉧,liang,leang liang lianq
 𮉨,gua,goa gua guah gwa kua
 𮉪,zou,tsou tzoo tzou tzow zou
 𮉫,rui,jui roei ruei ruey
 𮉬,cui,cuei tsoei tsuei tsuey tsui
+𮉮,sui 𮉮,soei suei suey sui swei
 𮉯,cai,cai tsae tsai tsair tsay
+𮏺,du 𮏺,du duh duu dwu tu
+𮐚,fan 𮐚,faan fan fann farn
 𮐨,ying,ing yiing ying yinq
 𮔂,jie,chieh jee jie jieh jye
 𮔅,fu,fu fuh fuu fwu
@@ -41631,25 +42928,43 @@ char,spellings,taiwan
 𮖱,xie,hsieh shee shie shieh shye sie
 𮙊,yin,in yiin yin yinn
 𮙋,du,du duh duu dwu tu
+𮛗,tang 𮛗,taang tang tanq tarng
+𮜶,dao 𮜶,dao dau daur daw tao
 𮝴,gu,gu guh guu gwu ku
 𮝵,er,eel el ell er erh erl
+𮝷,fen 𮝷,feen fen fenn fern
 𮝸,chun,choen chuen chun chwen
 𮝹,huan,hoan huan huann hwan
 𮝺,ge,ge gee geh ger ko
 𮠞,qiang,cheang chiang chianq chyang ciang
+𮠳,chen 𮠳,cheen chen chenn chern
+𮡈,ke 𮡈,ke kee keh ker ko
 𮣲,gang,gaang gang ganq kang
 𮣳,hong,hong honq hoong horng hung
 𮣴,chan,chaan chan chann charn
 𮣵,zhui,chui jhuei joei juei juey
 𮣶,lu lv lyu,leu liu liuh lu lv lyu
 𮣷,ju,chu chv jeu jiu jiuh jiwu jyu
+𮤫,men 𮤫,men menn mhen
+𮤬,chu 𮤬,chu chuh chuu chwu
+𮤯,rui 𮤯,jui roei ruei ruey
 𮤲,bi,bi bih bii byi pi
+𮤸,e 𮤸,e e2 e3 ee eh er o
 𮧴,chang,chaang chang chanq charng
 𮧵,wei,uei wei wey woei
+𮨴,feng 𮨴,feeng feng fenq ferng fong
+𮨵,liu 𮨵,leou lhiou liou liow liu
 𮩛,bi,bi bih bii byi pi
+𮩜,hai 𮩜,hae hai hair hay
+𮩝,ai 𮩝,ae ai air ay
+𮩞,yi 𮩞,i yi yih yii
+𮪡,mang 𮪡,maang mang manq mhang
+𮪢,hai 𮪢,hae hai hair hay
 𮪣,zong,tsung tzong tzonq tzoong zong
+𮪤,cao 𮪤,cao tsao tsau tsaur tsaw
 𮪥,dun,doen duen duenn dun tun
 𮫂,ning,niing ning ninq
+𮬛,xu 𮬛,hsu hsv sheu shiu shiuh shiwu shu syu
 𮬜,yi,i yi yih yii
 𮬝,gui,goei guei guey kuei
 𮬞,can,can tsaan tsan tsann tsarn
@@ -41659,39 +42974,1240 @@ char,spellings,taiwan
 𮬢,weng,ueng weng wenq woeng wong
 𮬣,xian,hsien shean shian shiann shyan sian
 𮬤,zhen,chen jeen jen jenn jern jhen
+𮭡,jie 𮭡,chieh jee jie jieh jye
+𮭢,yao 𮭢,iau yao yau yaw yeau
+𮭤,mie 𮭤,mhie mie mieh
 𮭥,gong,gong gonq goong kung
 𮭦,chen,cheen chen chenn chern
 𮭨,yan,ian yan yann yean yen
 𮭪,shuang,shoang shuang shuanq
 𮭰,gang,gaang gang ganq kang
+𮮇,mou 𮮇,mhou moo mou mow
 𮯙,ke qia,chea chia chiah chya cia ke kee keh ker ko
+𮯴,ni 𮯴,nhi ni nih nii
+𮯸,li 𮯸,lee lhi li lih lii
+𮰄,chong 𮰄,chong chonq choong chorng chung
+𮰉,ping 𮰉,piing ping pinq pying
+𮰔,wei 𮰔,uei wei wey woei
+𮰸,yi 𮰸,i yi yih yii
+𮰽,yue 𮰽,iue yeue yue yueh yveh
+𮰾,lan 𮰾,laan lan lann
+𮰿,qie 𮰿,chee chie chieh chye cie
+𮱁,jin 𮱁,chin jiin jin jinn
+𮱇,lian 𮱇,lean lian liann lien
+𮱊,luo 𮱊,lhuo lo loo luo luoh
+𮱐,wan 𮱐,uan wan wann woan
+𮱒,niao 𮱒,neau niao niau niaw
+𮱠,jun 𮱠,chun chvn jeun jiun jiunn jyun
+𮱣,tui 𮱣,toei tuei tuey tui twei
+𮱩,yun 𮱩,iun yeun yun yunn yvn
+𮱯,dan 𮱯,daan dan dann tan
+𮱵,qiao 𮱵,cheau chiao chiau chiaw chyau ciao
+𮲁,qian 𮲁,chean chian chiann chien chyan cian
+𮲃,le 𮲃,le leh lhe
+𮲄,tong 𮲄,tong tonq toong torng tung
+𮲇,guo 𮲇,goo guo guoh gwo kuo
+𮲚,wan 𮲚,uan wan wann woan
+𮲝,yao 𮲝,iau yao yau yaw yeau
+𮲟,xu 𮲟,hsu hsv sheu shiu shiuh shiwu shu syu
+𮲮,shuang 𮲮,shoang shuang shuanq
+𮲰,bi 𮲰,bi bih bii byi pi
+𮲲,qing 𮲲,chiing ching chinq chying cing
+𮲶,jian 𮲶,chien jean jian jiann
+𮳆,he 𮳆,he hee heh her ho hoh
+𮳎,lan 𮳎,laan lan lann
+𮳏,xian 𮳏,hsien shean shian shiann shyan sian
+𮳖,yan 𮳖,ian yan yann yean yen
+𮳗,shu 𮳗,shu shuh shuu shwu
+𮳜,yi 𮳜,i yi yih yii
+𮳠,feng 𮳠,feeng feng fenq ferng fong
+𮳢,zhu 𮳢,chu jhu ju juh juu jwu
+𮳧,qiao 𮳧,cheau chiao chiau chiaw chyau ciao
+𮳳,zong 𮳳,tsung tzong tzonq tzoong zong
+𮳴,ye 𮳴,ie ye yee yeh
+𮴔,ye 𮴔,ie ye yee yeh
+𮴕,qing 𮴕,chiing ching chinq chying cing
+𮴨,cong 𮴨,cong tsong tsonq tsoong tsorng tsung
+𮴼,yan 𮴼,ian yan yann yean yen
+𮴿,tian 𮴿,tean tian tiann tien tyan
+𮵅,xi 𮵅,hsi shi shih shii shyi si
+𮵑,nao 𮵑,nao nau naw nhau
+𮵠,yi 𮵠,i yi yih yii
+𮵮,diao 𮵮,deau diao diau diaw tiao
+𮵱,lai 𮵱,lae lai lay
+𮵿,cha 𮵿,cha chaa chah char
+𮶁,guan 𮶁,goan guan guann kuan
+𮶂,feng 𮶂,feeng feng fenq ferng fong
+𮶃,tao 𮶃,tao tau taur taw
+𮶔,wei 𮶔,uei wei wey woei
+𮶙,jian 𮶙,chien jean jian jiann
+𮶬,jian 𮶬,chien jean jian jiann
+𮷅,dong 𮷅,dong donq doong tung
+𮷇,luo 𮷇,lhuo lo loo luo luoh
+𮷈,ji 𮷈,chi ji jih jii jyi
+𮷊,bo 𮷊,bo boh boo bor po
+𮷍,zhu 𮷍,chu jhu ju juh juu jwu
+𮷗,dai 𮷗,dae dai day tai
+𮷚,zang 𮷚,tsang tzaang tzang tzanq zang
+𮷛,hong 𮷛,hong honq hoong horng hung
+𮷝,tao 𮷝,tao tau taur taw
+𮷣,yuan 𮷣,iuan yeuan yuan yuann yvan
+𮷨,li 𮷨,lee lhi li lih lii
+𮷸,yuan 𮷸,iuan yeuan yuan yuann yvan
+𮷻,liu 𮷻,leou lhiou liou liow liu
+𮸀,lian 𮸀,lean lian liann lien
+𮸈,jun 𮸈,chun chvn jeun jiun jiunn jyun
+𮸊,chan 𮸊,chaan chan chann charn
+𮸌,shi 𮸌,shih shy shyh shyr shyy
+𮸏,cuan 𮸏,cuan tsuan tsuann tswan
+𮸐,fang 𮸐,faang fang fanq farng
+𮸕,fu 𮸕,fu fuh fuu fwu
+𮸗,xian 𮸗,hsien shean shian shiann shyan sian
+𮸛,kai 𮸛,kae kai kay
+𮸞,qi 𮸞,chi chih chii chyi ci
+𮸟,chang 𮸟,chaang chang chanq charng
+𮸠,xian 𮸠,hsien shean shian shiann shyan sian
+𮸥,xie 𮸥,hsieh shee shie shieh shye sie
+𮸦,fu 𮸦,fu fuh fuu fwu
+𮸧,que 𮸧,chiue chiueh chueh chveh chyue cyue
+𮸮,xie 𮸮,hsieh shee shie shieh shye sie
+𮸹,gu 𮸹,gu guh guu gwu ku
+𮸼,biao 𮸼,beau biao biau biaw piao
+𮸽,fei 𮸽,feei fei feir fey
+𮹀,pin 𮹀,piin pin pinn pyin
+𮹂,fei 𮹂,feei fei feir fey
+𮹅,mo 𮹅,mho mo moh moo
+𮹋,zhou 𮹋,chou jhou joo jou jour jow
+𮹌,wen 𮹌,uen wen wenn woen wun
+𮹘,ying 𮹘,ing yiing ying yinq
+𮹙,he 𮹙,he hee heh her ho hoh
+𮹜,yan 𮹜,ian yan yann yean yen
+𮹝,ta 𮹝,ta taa tah tar
 灰,hui,hoei huei huey hui hwei
 𰀡,qian,chean chian chiann chien chyan cian
 𰀢,jian,chien jean jian jiann
 𰁜,luan,loan luan luann
+𰁧,song 𰁧,song sonq soong sorng sung
+𰁸,dang 𰁸,daang dang danq tang
+𰁾,fu 𰁾,fu fuh fuu fwu
+𰂋,xian 𰂋,hsien shean shian shiann shyan sian
+𰂎,xian 𰂎,hsien shean shian shiann shyan sian
+𰂏,yu 𰂏,iu iwu yeu yu yue yuh yv
+𰂗,di 𰂗,di dih dii dyi ti
+𰂜,tui 𰂜,toei tuei tuey tui twei
+𰂦,lu lv lyu 𰂦,leu liu liuh lu lv lyu
+𰂭,si 𰂭,sih ssu sy syh syr syy
+𰃆,zan 𰃆,tsan tzaan tzan tzann tzarn zan
 𰃮,xue,hsueh hsveh sheue shiue shiueh shyue syue
-𰃷,chuang,choang chuang chuanq chwang
+𰃷,cang chuang,cang choang chuang chuanq chwang tsaang tsang tsanq tsarng
+𰃻,bi 𰃻,bi bih bii byi pi
+𰃿,du 𰃿,du duh duu dwu tu
+𰄁,shen 𰄁,sheen shen shenn shern
+𰄞,tuan 𰄞,toan tuan tuann twan
+𰅔,lu lv lyu 𰅔,leu liu liuh lu lv lyu
+𰅥,du 𰅥,du duh duu dwu tu
+𰅦,dan 𰅦,daan dan dann tan
+𰅻,xia 𰅻,hsia shea shia shiah shya sia
+𰆕,wei 𰆕,uei wei wey woei
+𰆚,lan 𰆚,laan lan lann
+𰇀,gai 𰇀,gae gai gay kai
+𰇎,dong 𰇎,dong donq doong tung
+𰇕,jia 𰇕,chia jea jia jiah jya
+𰇖,hong 𰇖,hong honq hoong horng hung
+𰇘,ji 𰇘,chi ji jih jii jyi
+𰇡,he 𰇡,he hee heh her ho hoh
+𰇣,xi 𰇣,hsi shi shih shii shyi si
+𰇲,tan 𰇲,taan tan tann tarn
+𰇼,shan 𰇼,shaan shan shann sharn
+𰈆,lan 𰈆,laan lan lann
+𰈇,chang 𰈇,chaang chang chanq charng
+𰈊,dian 𰈊,dean dian diann dyan tien
+𰈍,chen 𰈍,cheen chen chenn chern
+𰈓,lan 𰈓,laan lan lann
+𰈯,za 𰈯,tsa tza tzaa tzah tzar za
+𰈶,mo 𰈶,mho mo moh moo
+𰉁,yan 𰉁,ian yan yann yean yen
+𰉄,za 𰉄,tsa tza tzaa tzah tzar za
+𰉘,wei 𰉘,uei wei wey woei
+𰉙,gang 𰉙,gaang gang ganq kang
+𰉚,xian 𰉚,hsien shean shian shiann shyan sian
+𰉣,yi 𰉣,i yi yih yii
+𰉥,jia 𰉥,chia jea jia jiah jya
+𰉩,que 𰉩,chiue chiueh chueh chveh chyue cyue
+𰉪,ye 𰉪,ie ye yee yeh
+𰉱,jian 𰉱,chien jean jian jiann
+𰉽,xue 𰉽,hsueh hsveh sheue shiue shiueh shyue syue
+𰊂,zhi 𰊂,chih jhih jy jyh jyr jyy
+𰊅,zhan 𰊅,chan jaan jan jann jarn jhan
+𰊈,qiang 𰊈,cheang chiang chianq chyang ciang
+𰊑,xian 𰊑,hsien shean shian shiann shyan sian
+𰊛,kui 𰊛,koei kuei kuey kwei
+𰊟,man 𰊟,maan man mann mhan
+𰊡,yan 𰊡,ian yan yann yean yen
+𰊢,qian 𰊢,chean chian chiann chien chyan cian
+𰋖,lou 𰋖,lhou loo lou low
+𰋸,dang 𰋸,daang dang danq tang
+𰋹,zhuan 𰋹,chuan jhuan joan juan juann jwan
+𰋽,yan 𰋽,ian yan yann yean yen
+𰋾,bi 𰋾,bi bih bii byi pi
+𰌀,ying 𰌀,ing yiing ying yinq
+𰌂,zheng 𰌂,cheng jeeng jeng jenq jheng
+𰌆,qian 𰌆,chean chian chiann chien chyan cian
+𰌇,ze 𰌇,tse tze tzeh tzer ze
+𰌉,yun 𰌉,iun yeun yun yunn yvn
+𰌙,lan 𰌙,laan lan lann
+𰌦,ya 𰌦,ia ya yah yea
+𰌷,wei 𰌷,uei wei wey woei
+𰎌,song 𰎌,song sonq soong sorng sung
+𰎎,long 𰎎,lhong long lonq loong lung
+𰎏,dong 𰎏,dong donq doong tung
+𰎐,lu 𰎐,lhu lo lu luh luu
+𰎑,ye 𰎑,ie ye yee yeh
+𰎔,yao 𰎔,iau yao yau yaw yeau
+𰎖,ze 𰎖,tse tze tzeh tzer ze
+𰎛,kuai 𰎛,koai kuai kuay
+𰎞,nao 𰎞,nao nau naw nhau
+𰎠,yan 𰎠,ian yan yann yean yen
+𰎢,wei 𰎢,uei wei wey woei
+𰎫,yue 𰎫,iue yeue yue yueh yveh
+𰎹,yan 𰎹,ian yan yann yean yen
+𰏁,cuan 𰏁,cuan tsuan tsuann tswan
+𰏓,wu 𰏓,u wu wuh wuu
+𰏕,san 𰏕,saan san sann
+𰏜,lou 𰏜,lhou loo lou low
+𰏟,lan 𰏟,laan lan lann
+𰏲,ma 𰏲,ma maa mah mha
+𰏶,kuai 𰏶,koai kuai kuay
+𰏼,dai 𰏼,dae dai day tai
+𰐾,kuang 𰐾,koang kuang kuanq kwang
+𰑁,tuan 𰑁,toan tuan tuann twan
+𰑄,lun 𰑄,lhuen loen luen luenn lun
+𰑔,zhi 𰑔,chih jhih jy jyh jyr jyy
+𰑕,yan 𰑕,ian yan yann yean yen
+𰑙,liu 𰑙,leou lhiou liou liow liu
+𰑟,gong 𰑟,gong gonq goong kung
+𰑥,xian 𰑥,hsien shean shian shiann shyan sian
+𰑧,can 𰑧,can tsaan tsan tsann tsarn
+𰑪,sheng 𰑪,sheeng sheng shenq sherng
+𰑫,luo 𰑫,lhuo lo loo luo luoh
+𰑬,zhi 𰑬,chih jhih jy jyh jyr jyy
+𰑵,di 𰑵,di dih dii dyi ti
+𰑸,yi 𰑸,i yi yih yii
+𰑿,tang 𰑿,taang tang tanq tarng
+𰒆,man 𰒆,maan man mann mhan
+𰒒,chi 𰒒,chih chy chyh chyr chyy
+𰒖,miao 𰒖,meau mhiau miao miau miaw
+𰓄,cheng 𰓄,cheeng cheng chenq cherng
+𰓆,wu 𰓆,u wu wuh wuu
+𰓔,shan 𰓔,shaan shan shann sharn
+𰓙,ye 𰓙,ie ye yee yeh
+𰓜,zhi 𰓜,chih jhih jy jyh jyr jyy
+𰓟,za 𰓟,tsa tza tzaa tzah tzar za
+𰓧,sun 𰓧,soen suen suenn sun
+𰓬,li 𰓬,lee lhi li lih lii
+𰓱,keng 𰓱,keeng keng
+𰓷,ruan 𰓷,juan roan ruan ruann
+𰓻,gui 𰓻,goei guei guey kuei
+𰓼,chan 𰓼,chaan chan chann charn
+𰔇,di 𰔇,di dih dii dyi ti
+𰔋,gui 𰔋,goei guei guey kuei
+𰔲,qian 𰔲,chean chian chiann chien chyan cian
+𰔶,yu 𰔶,iu iwu yeu yu yue yuh yv
+𰕁,xun 𰕁,hsun hsvn shiun shiunn shyun syun
+𰕅,qu 𰕅,cheu chiu chiuh chiwu chu chv cyu
+𰕈,jiao 𰕈,chiao jeau jiao jiau jiaw jyau
+𰕐,xie 𰕐,hsieh shee shie shieh shye sie
+𰕭,kuai 𰕭,koai kuai kuay
+𰖈,yan 𰖈,ian yan yann yean yen
+𰖠,nan 𰖠,naan nan nann nhan
+𰖩,li 𰖩,lee lhi li lih lii
+𰗆,hui 𰗆,hoei huei huey hui hwei
+𰗓,huang 𰗓,hoang huang huanq hwang
+𰗖,lun 𰗖,lhuen loen luen luenn lun
+𰗙,chou 𰗙,choo chou chour chow
+𰗚,xie 𰗚,hsieh shee shie shieh shye sie
+𰗛,zhai 𰗛,chai jae jai jair jay jhai
+𰗜,yan 𰗜,ian yan yann yean yen
+𰗡,chan 𰗡,chaan chan chann charn
+𰗢,hui 𰗢,hoei huei huey hui hwei
 𰗣,za,tsa tza tzaa tzah tzar za
+𰗦,jin 𰗦,chin jiin jin jinn
+𰗨,shi 𰗨,shih shy shyh shyr shyy
+𰗬,qian 𰗬,chean chian chiann chien chyan cian
+𰗵,shen 𰗵,sheen shen shenn shern
+𰗹,su 𰗹,su suh suu swu
+𰗺,fen 𰗺,feen fen fenn fern
+𰘀,dai 𰘀,dae dai day tai
+𰘈,ju 𰘈,chu chv jeu jiu jiuh jiwu jyu
+𰘓,qing 𰘓,chiing ching chinq chying cing
+𰘠,yan 𰘠,ian yan yann yean yen
+𰘣,mian 𰘣,mean mian miann mien
+𰘩,xiao 𰘩,hsiao sheau shiau shiaw shyau siao
+𰘳,lai 𰘳,lae lai lay
+𰘶,su 𰘶,su suh suu swu
+𰘸,sou 𰘸,soo sou sow
+𰙋,wu 𰙋,u wu wuh wuu
+𰙎,han 𰙎,haan han hann harn
+𰙑,xiao 𰙑,hsiao sheau shiau shiaw shyau siao
+𰙕,lou 𰙕,lhou loo lou low
+𰚔,ning 𰚔,niing ning ninq
+𰚦,lu lv lyu 𰚦,leu liu liuh lu lv lyu
+𰚪,ran 𰚪,jan raan ran rann
+𰚱,ye 𰚱,ie ye yee yeh
+𰛊,ma 𰛊,ma maa mah mha
+𰛏,cong 𰛏,cong tsong tsonq tsoong tsorng tsung
+𰛒,dong 𰛒,dong donq doong tung
+𰛛,shan 𰛛,shaan shan shann sharn
+𰛡,bi 𰛡,bi bih bii byi pi
+𰛣,zhi 𰛣,chih jhih jy jyh jyr jyy
+𰛤,zhi 𰛤,chih jhih jy jyh jyr jyy
+𰛥,ai 𰛥,ae ai air ay
+𰛦,hui 𰛦,hoei huei huey hui hwei
+𰛩,shan 𰛩,shaan shan shann sharn
+𰛪,luan 𰛪,loan luan luann
+𰛮,lu 𰛮,lhu lo lu luh luu
+𰛲,lian 𰛲,lean lian liann lien
+𰛵,xian 𰛵,hsien shean shian shiann shyan sian
+𰛽,ding 𰛽,diing ding dinq ting
+𰜐,lan 𰜐,laan lan lann
+𰜜,qin 𰜜,chiin chin chinn chyin cin
+𰜝,yang 𰜝,iang yang yanq yeang
+𰜢,he 𰜢,he hee heh her ho hoh
+𰜨,jian 𰜨,chien jean jian jiann
+𰜳,ying 𰜳,ing yiing ying yinq
+𰝅,ying 𰝅,ing yiing ying yinq
+𰝋,yin 𰝋,in yiin yin yinn
+𰝍,hui 𰝍,hoei huei huey hui hwei
+𰝗,jian 𰝗,chien jean jian jiann
+𰝟,xian 𰝟,hsien shean shian shiann shyan sian
+𰝤,xian 𰝤,hsien shean shian shiann shyan sian
+𰝾,chui 𰝾,choei chuei chuey chui chwei
+𰞇,yi 𰞇,i yi yih yii
+𰞍,jie 𰞍,chieh jee jie jieh jye
+𰞤,jian 𰞤,chien jean jian jiann
+𰞲,bi 𰞲,bi bih bii byi pi
+𰞷,zao 𰞷,tsao tzao tzau tzaur tzaw zao
+𰞻,fen 𰞻,feen fen fenn fern
 𰟘,yan,ian yan yann yean yen
+𰠛,jian 𰠛,chien jean jian jiann
+𰠫,gang 𰠫,gaang gang ganq kang
+𰠲,keng 𰠲,keeng keng
+𰠴,yao 𰠴,iau yao yau yaw yeau
+𰠹,pai 𰠹,pae pai pair pay
+𰡄,lu 𰡄,lhu lo lu luh luu
+𰡊,xiao 𰡊,hsiao sheau shiau shiaw shyau siao
+𰡋,hui 𰡋,hoei huei huey hui hwei
+𰡎,lai 𰡎,lae lai lay
+𰡏,wo 𰡏,uo wo woo wuoh
+𰡔,chan 𰡔,chaan chan chann charn
+𰡞,ben 𰡞,been ben benn pen
+𰡢,ying 𰡢,ing yiing ying yinq
+𰡩,qi 𰡩,chi chih chii chyi ci
+𰡰,che 𰡰,che chee cheh cher
+𰡵,lu 𰡵,lhu lo lu luh luu
+𰡻,nao 𰡻,nao nau naw nhau
+𰡽,shu 𰡽,shu shuh shuu shwu
+𰢄,su 𰢄,su suh suu swu
+𰢢,wu 𰢢,u wu wuh wuu
+𰢤,ying 𰢤,ing yiing ying yinq
+𰢦,lou 𰢦,lhou loo lou low
+𰣦,wei 𰣦,uei wei wey woei
+𰣩,ning 𰣩,niing ning ninq
+𰣬,ji 𰣬,chi ji jih jii jyi
+𰣯,xian 𰣯,hsien shean shian shiann shyan sian
+𰣶,tui 𰣶,toei tuei tuey tui twei
+𰣼,ji 𰣼,chi ji jih jii jyi
+𰣽,luan 𰣽,loan luan luann
+𰤓,tang 𰤓,taang tang tanq tarng
+𰤕,li 𰤕,lee lhi li lih lii
+𰤨,ta 𰤨,ta taa tah tar
+𰤫,du 𰤫,du duh duu dwu tu
+𰤬,du 𰤬,du duh duu dwu tu
+𰥊,kan 𰥊,kaan kan kann
+𰥒,cong 𰥒,cong tsong tsonq tsoong tsorng tsung
 𰥛,fen,feen fen fenn fern
+𰥞,ying 𰥞,ing yiing ying yinq
+𰥠,man 𰥠,maan man mann mhan
+𰥢,xi 𰥢,hsi shi shih shii shyi si
+𰥣,keng 𰥣,keeng keng
+𰥨,xian 𰥨,hsien shean shian shiann shyan sian
+𰥪,gui 𰥪,goei guei guey kuei
+𰥭,meng 𰥭,meeng meng menq mheng mong
+𰥹,tang 𰥹,taang tang tanq tarng
+𰦜,ba 𰦜,ba baa bah bar pa
+𰦦,li 𰦦,lee lhi li lih lii
+𰦨,hui 𰦨,hoei huei huey hui hwei
+𰦭,long 𰦭,lhong long lonq loong lung
+𰦰,ze 𰦰,tse tze tzeh tzer ze
+𰦴,ya 𰦴,ia ya yah yea
+𰦷,lao 𰦷,lao lau law lhau
+𰦾,yan 𰦾,ian yan yann yean yen
+𰦿,tuo 𰦿,to too tuo tuoh two
+𰧃,jian 𰧃,chien jean jian jiann
+𰧇,xian 𰧇,hsien shean shian shiann shyan sian
 𰧉,zhi,chih jhih jy jyh jyr jyy
+𰧎,qin 𰧎,chiin chin chinn chyin cin
+𰧔,jian 𰧔,chien jean jian jiann
+𰧘,zhu 𰧘,chu jhu ju juh juu jwu
+𰧰,yang 𰧰,iang yang yanq yeang
+𰧻,gui 𰧻,goei guei guey kuei
+𰧾,nong 𰧾,nong nonq noong nung
+𰨖,ti 𰨖,ti tih tii tyi
+𰨜,kuang 𰨜,koang kuang kuanq kwang
+𰨦,ji 𰨦,chi ji jih jii jyi
+𰨳,zi 𰨳,tzu tzy tzyh tzyr tzyy zih
+𰩅,long 𰩅,lhong long lonq loong lung
+𰩏,tiao 𰩏,teau tiao tiau tiaw tyau
+𰩓,cheng 𰩓,cheeng cheng chenq cherng
+𰩧,xu 𰩧,hsu hsv sheu shiu shiuh shiwu shu syu
+𰩮,tuan 𰩮,toan tuan tuann twan
+𰩲,lu 𰩲,lhu lo lu luh luu
+𰩸,jiao 𰩸,chiao jeau jiao jiau jiaw jyau
+𰩹,dang 𰩹,daang dang danq tang
+𰩺,yue 𰩺,iue yeue yue yueh yveh
+𰩻,zhua 𰩻,chua jhua joa jua
+𰪊,zhong 𰪊,chung jhong jong jonq joong
+𰪏,lu 𰪏,lhu lo lu luh luu
+𰪣,ying 𰪣,ing yiing ying yinq
+𰪫,tuan 𰪫,toan tuan tuann twan
+𰪭,zhang 𰪭,chang jaang jang janq jhang
+𰪶,tuan 𰪶,toan tuan tuann twan
+𰫋,men 𰫋,men menn mhen
+𰫖,lan 𰫖,laan lan lann
+𰫼,zheng 𰫼,cheng jeeng jeng jenq jheng
+𰫽,fou 𰫽,foo fou four
+𰬀,ji 𰬀,chi ji jih jii jyi
+𰬃,lie 𰬃,lee lhie lie lieh
+𰬅,fu 𰬅,fu fuh fuu fwu
+𰬆,qu 𰬆,cheu chiu chiuh chiwu chu chv cyu
+𰬇,zhu 𰬇,chu jhu ju juh juu jwu
+𰬈,xian 𰬈,hsien shean shian shiann shyan sian
+𰬉,tuo 𰬉,to too tuo tuoh two
+𰬋,hong 𰬋,hong honq hoong horng hung
+𰬌,geng 𰬌,geeng geng genq keng
+𰬍,xie 𰬍,hsieh shee shie shieh shye sie
+𰬎,bi 𰬎,bi bih bii byi pi
+𰬏,zhu 𰬏,chu jhu ju juh juu jwu
+𰬐,qiao 𰬐,cheau chiao chiau chiaw chyau ciao
+𰬑,zheng 𰬑,cheng jeeng jeng jenq jheng
+𰬒,ci 𰬒,cih tsy tsyh tsyr tsyy tzu
+𰬓,gai 𰬓,gae gai gay kai
+𰬔,beng 𰬔,beeng beng benq berng bong peng
+𰬖,cheng 𰬖,cheeng cheng chenq cherng
+𰬗,qiu 𰬗,cheou chiou chiow chiu chyou ciou
+𰬘,fu 𰬘,fu fuh fuu fwu
+𰬙,chen 𰬙,cheen chen chenn chern
+𰬚,yun 𰬚,iun yeun yun yunn yvn
+𰬛,zhen 𰬛,chen jeen jen jenn jern jhen
+𰬜,mian 𰬜,mean mian miann mien
+𰬞,qin 𰬞,chiin chin chinn chyin cin
+𰬟,yu 𰬟,iu iwu yeu yu yue yuh yv
+𰬠,hua 𰬠,hua huah hwa
+𰬡,qie 𰬡,chee chie chieh chye cie
+𰬢,qi 𰬢,chi chih chii chyi ci
+𰬣,xi 𰬣,hsi shi shih shii shyi si
+𰬤,bi 𰬤,bi bih bii byi pi
+𰬥,zong 𰬥,tsung tzong tzonq tzoong zong
+𰬦,hu 𰬦,hu huh huu hwu
+𰬧,tian 𰬧,tean tian tiann tien tyan
+𰬩,xiu 𰬩,hsiu sheou shiou shiow shyou siou
+𰬪,shan 𰬪,shaan shan shann sharn
+𰬫,zhi 𰬫,chih jhih jy jyh jyr jyy
+𰬬,miao 𰬬,meau mhiau miao miau miaw
+𰬭,beng 𰬭,beeng beng benq berng bong peng
+𰬮,qian 𰬮,chean chian chiann chien chyan cian
+𰬯,zong 𰬯,tsung tzong tzonq tzoong zong
+𰬰,zong 𰬰,tsung tzong tzonq tzoong zong
+𰬱,suo 𰬱,so soo suo suoh swo
+𰬲,quan 𰬲,cheuan chiuan chiuann chuan chvan chyuan cyuan
+𰬳,ni 𰬳,nhi ni nih nii
+𰬴,zai 𰬴,tsai tzae tzai tzay zai
+𰬵,xuan 𰬵,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𰬶,qie 𰬶,chee chie chieh chye cie
+𰬷,san 𰬷,saan san sann
+𰬸,sui 𰬸,soei suei suey sui swei
+𰬹,zuan 𰬹,tsuan tzoan tzuan tzuann zuan
+𰬺,zun 𰬺,tsun tzoen tzuen tzuenn tzwen zun
+𰬻,yu 𰬻,iu iwu yeu yu yue yuh yv
+𰬼,la 𰬼,la laa lah lha
+𰬽,xie 𰬽,hsieh shee shie shieh shye sie
+𰬾,lian 𰬾,lean lian liann lien
+𰬿,pu 𰬿,pu puh puu pwu
+𰭀,you 𰭀,iou yeou yiow yo you yu
+𰭁,cong 𰭁,cong tsong tsonq tsoong tsorng tsung
+𰭄,guan 𰭄,goan guan guann kuan
+𰭔,juan 𰭔,chuan chvan jeuan jiuan jiuann jyuan
+𰭚,lou 𰭚,lhou loo lou low
+𰭢,sha 𰭢,sha shaa shah shar
+𰭣,dao 𰭣,dao dau daur daw tao
+𰭹,long 𰭹,lhong long lonq loong lung
+𰮅,xiang 𰮅,hsiang sheang shiang shianq shyang siang
+𰮇,hu 𰮇,hu huh huu hwu
+𰮙,zhu 𰮙,chu jhu ju juh juu jwu
+𰮝,xiao 𰮝,hsiao sheau shiau shiaw shyau siao
+𰮲,sou 𰮲,soo sou sow
+𰯋,ni 𰯋,nhi ni nih nii
+𰯎,man 𰯎,maan man mann mhan
 𰯲,jian,chien jean jian jiann
+𰰆,tan 𰰆,taan tan tann tarn
+𰰋,shuang 𰰋,shoang shuang shuanq
+𰰌,zhou 𰰌,chou jhou joo jou jour jow
+𰰏,dai 𰰏,dae dai day tai
+𰰑,lou 𰰑,lhou loo lou low
+𰰠,xu 𰰠,hsu hsv sheu shiu shiuh shiwu shu syu
+𰰢,tang 𰰢,taang tang tanq tarng
+𰰤,qiu 𰰤,cheou chiou chiow chiu chyou ciou
+𰰨,lun 𰰨,lhuen loen luen luenn lun
+𰰮,kui 𰰮,koei kuei kuey kwei
+𰰱,dui 𰰱,doei duei duey tui
+𰰳,shi 𰰳,shih shy shyh shyr shyy
+𰰴,qi 𰰴,chi chih chii chyi ci
+𰰵,sha 𰰵,sha shaa shah shar
+𰰶,za 𰰶,tsa tza tzaa tzah tzar za
+𰰷,fu 𰰷,fu fuh fuu fwu
+𰰹,liu 𰰹,leou lhiou liou liow liu
+𰰺,she 𰰺,she shee sheh sher
+𰰾,ke 𰰾,ke kee keh ker ko
+𰱀,gong 𰱀,gong gonq goong kung
+𰱇,jian 𰱇,chien jean jian jiann
+𰱈,yong 𰱈,iong yeong yionq yong yung
+𰱉,meng 𰱉,meeng meng menq mheng mong
+𰱌,na 𰱌,na naa nah nha
+𰱍,fen 𰱍,feen fen fenn fern
+𰱐,xu 𰱐,hsu hsv sheu shiu shiuh shiwu shu syu
+𰱑,jian 𰱑,chien jean jian jiann
+𰱛,zhong 𰱛,chung jhong jong jonq joong
+𰱝,xiang 𰱝,hsiang sheang shiang shianq shyang siang
+𰱟,fen 𰱟,feen fen fenn fern
+𰱦,fu 𰱦,fu fuh fuu fwu
+𰱩,lu lv lyu 𰱩,leu liu liuh lu lv lyu
+𰱮,lu lv lyu 𰱮,leu liu liuh lu lv lyu
+𰱯,bei 𰱯,beei bei bey pei
 𰱱,ci,cih tsy tsyh tsyr tsyy tzu
+𰱲,zhi 𰱲,chih jhih jy jyh jyr jyy
+𰱾,lai 𰱾,lae lai lay
+𰲁,tui 𰲁,toei tuei tuey tui twei
+𰲂,teng 𰲂,teng tenq terng
+𰲒,lei 𰲒,leei lei ley lhei
+𰲟,wu 𰲟,u wu wuh wuu
+𰲠,zhan 𰲠,chan jaan jan jann jarn jhan
+𰲫,wu 𰲫,u wu wuh wuu
+𰲬,che 𰲬,che chee cheh cher
+𰲮,qian 𰲮,chean chian chiann chien chyan cian
+𰲯,zong 𰲯,tsung tzong tzonq tzoong zong
+𰲰,lun 𰲰,lhuen loen luen luenn lun
+𰲲,gui 𰲲,goei guei guey kuei
+𰲳,zhan 𰲳,chan jaan jan jann jarn jhan
+𰲴,long 𰲴,lhong long lonq loong lung
+𰲵,ze 𰲵,tse tze tzeh tzer ze
+𰲶,xing 𰲶,hsing shiing shing shinq shying sing
+𰲸,e 𰲸,e e2 e3 ee eh er o
+𰲹,yi 𰲹,i yi yih yii
+𰲺,guo 𰲺,goo guo guoh gwo kuo
+𰲻,da 𰲻,da daa dah dar ta
+𰳁,ji 𰳁,chi ji jih jii jyi
+𰳂,jian 𰳂,chien jean jian jiann
+𰳄,chen 𰳄,cheen chen chenn chern
+𰳊,fei 𰳊,feei fei feir fey
+𰳗,ying 𰳗,ing yiing ying yinq
+𰳚,wei 𰳚,uei wei wey woei
+𰳲,long 𰳲,lhong long lonq loong lung
+𰳵,yi 𰳵,i yi yih yii
+𰳸,dui 𰳸,doei duei duey tui
+𰳹,yan 𰳹,ian yan yann yean yen
+𰳺,nong 𰳺,nong nonq noong nung
+𰳼,shi 𰳼,shih shy shyh shyr shyy
+𰴂,sen 𰴂,seen sen
+𰴕,mie 𰴕,mhie mie mieh
+𰴖,shao 𰴖,shao shau shaur shaw
+𰴗,li 𰴗,lee lhi li lih lii
+𰴘,jian 𰴘,chien jean jian jiann
+𰴙,jun 𰴙,chun chvn jeun jiun jiunn jyun
+𰴚,lou 𰴚,lhou loo lou low
+𰴛,dou 𰴛,doo dou dow tou
+𰴜,qu 𰴜,cheu chiu chiuh chiwu chu chv cyu
+𰴝,luo 𰴝,lhuo lo loo luo luoh
+𰴞,qu 𰴞,cheu chiu chiuh chiwu chu chv cyu
+𰴢,li 𰴢,lee lhi li lih lii
+𰴣,xue 𰴣,hsueh hsveh sheue shiue shiueh shyue syue
+𰴤,dai 𰴤,dae dai day tai
+𰴯,ying 𰴯,ing yiing ying yinq
+𰵊,jiao 𰵊,chiao jeau jiao jiau jiaw jyau
+𰵌,yang 𰵌,iang yang yanq yeang
+𰵍,zhun 𰵍,chun jhun joen juen juenn
+𰵎,you 𰵎,iou yeou yiow yo you yu
+𰵏,chao 𰵏,chao chau chaur chaw
+𰵐,fan 𰵐,faan fan fann farn
+𰵑,e 𰵑,e e2 e3 ee eh er o
+𰵒,chen 𰵒,cheen chen chenn chern
+𰵓,xu 𰵓,hsu hsv sheu shiu shiuh shiwu shu syu
+𰵔,yi 𰵔,i yi yih yii
+𰵖,yi 𰵖,i yi yih yii
+𰵗,yang 𰵗,iang yang yanq yeang
+𰵙,die 𰵙,dee die dieh dye tieh
+𰵚,ling 𰵚,lhing liing ling linq
+𰵛,gou 𰵛,goo gou gow kou
+𰵜,tao 𰵜,tao tau taur taw
 𰵝,he,he hee heh her ho hoh
+𰵞,yong 𰵞,iong yeong yionq yong yung
+𰵠,nao 𰵠,nao nau naw nhau
+𰵡,keng 𰵡,keeng keng
+𰵢,jia 𰵢,chia jea jia jiah jya
+𰵣,he 𰵣,he hee heh her ho hoh
+𰵤,e 𰵤,e e2 e3 ee eh er o
+𰵥,yi 𰵥,i yi yih yii
+𰵦,xiao 𰵦,hsiao sheau shiau shiaw shyau siao
+𰵧,zhi 𰵧,chih jhih jy jyh jyr jyy
+𰵨,zhan 𰵨,chan jaan jan jann jarn jhan
+𰵩,bu 𰵩,bu buh buu bwu pu
+𰵫,dou 𰵫,doo dou dow tou
+𰵬,bie 𰵬,bee bie bieh bye pieh
+𰵭,chan 𰵭,chaan chan chann charn
+𰵮,e 𰵮,e e2 e3 ee eh er o
+𰵯,shua 𰵯,shoa shua shuah
+𰵰,xing 𰵰,hsing shiing shing shinq shying sing
+𰵱,chen 𰵱,cheen chen chenn chern
+𰵲,qi 𰵲,chi chih chii chyi ci
+𰵳,zhuo 𰵳,cho jhuo juo juoh jwo
 𰵴,chu,chu chuh chuu chwu
+𰵵,ni 𰵵,nhi ni nih nii
+𰵶,zhui 𰵶,chui jhuei joei juei juey
+𰵷,zhuo 𰵷,cho jhuo juo juoh jwo
+𰵸,ta 𰵸,ta taa tah tar
+𰵹,nie 𰵹,nee nhie nie nieh
+𰵺,yuan 𰵺,iuan yeuan yuan yuann yvan
+𰵻,hua 𰵻,hua huah hwa
+𰵼,huo 𰵼,ho hoo huo huoh hwo
+𰵽,tao 𰵽,tao tau taur taw
+𰵾,xi 𰵾,hsi shi shih shii shyi si
+𰵿,he 𰵿,he hee heh her ho hoh
+𰶀,yu 𰶀,iu iwu yeu yu yue yuh yv
+𰶁,yi 𰶁,i yi yih yii
+𰶂,cong 𰶂,cong tsong tsonq tsoong tsorng tsung
+𰶃,xi 𰶃,hsi shi shih shii shyi si
+𰶄,zha 𰶄,cha ja jaa jah jar jha
+𰶅,hao 𰶅,hao hau haur haw
+𰶆,han 𰶆,haan han hann harn
+𰶇,tuo 𰶇,to too tuo tuoh two
+𰶈,chi 𰶈,chih chy chyh chyr chyy
+𰶉,tan 𰶉,taan tan tann tarn
+𰶊,yi 𰶊,i yi yih yii
+𰶌,nou 𰶌,noo nou now
+𰶍,juan 𰶍,chuan chvan jeuan jiuan jiuann jyuan
+𰶎,se 𰶎,se seh
+𰶏,yao 𰶏,iau yao yau yaw yeau
+𰶑,long 𰶑,lhong long lonq loong lung
+𰶔,du 𰶔,du duh duu dwu tu
+𰶨,mi 𰶨,mhi mi mih mii
+𰶬,lou 𰶬,lhou loo lou low
+𰷞,te 𰷞,te teh
 𰷠,yi,i yi yih yii
+𰷡,wan 𰷡,uan wan wann woan
+𰷢,chi 𰷢,chih chy chyh chyr chyy
+𰷤,sui 𰷤,soei suei suey sui swei
 𰷥,cong,cong tsong tsonq tsoong tsorng tsung
+𰷦,fei 𰷦,feei fei feir fey
+𰷧,jin 𰷧,chin jiin jin jinn
+𰷨,kui 𰷨,koei kuei kuey kwei
+𰷩,sheng 𰷩,sheeng sheng shenq sherng
+𰷪,yi 𰷪,i yi yih yii
+𰷫,biao 𰷫,beau biao biau biaw piao
+𰷬,zhuan 𰷬,chuan jhuan joan juan juann jwan
+𰷭,zang 𰷭,tsang tzaang tzang tzanq zang
+𰷮,xuan 𰷮,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𰷴,li 𰷴,lee lhi li lih lii
+𰷵,qiao 𰷵,cheau chiao chiau chiaw chyau ciao
+𰷶,qiao 𰷶,cheau chiao chiau chiaw chyau ciao
+𰷸,du 𰷸,du duh duu dwu tu
+𰸇,shuang 𰸇,shoang shuang shuanq
+𰸈,die 𰸈,dee die dieh dye tieh
+𰸊,gui 𰸊,goei guei guey kuei
+𰸎,chan 𰸎,chaan chan chann charn
+𰸐,xi 𰸐,hsi shi shih shii shyi si
+𰸔,lian 𰸔,lean lian liann lien
+𰸚,dai 𰸚,dae dai day tai
+𰸛,chi 𰸛,chih chy chyh chyr chyy
+𰸞,tui 𰸞,toei tuei tuey tui twei
+𰹀,duo 𰹀,doo duo duoh dwo to
+𰹲,wei 𰹲,uei wei wey woei
+𰹳,chun 𰹳,choen chuen chun chwen
+𰹴,fan 𰹴,faan fan fann farn
+𰹵,yi 𰹵,i yi yih yii
+𰹶,kuang 𰹶,koang kuang kuanq kwang
+𰹷,yue 𰹷,iue yeue yue yueh yveh
+𰹸,tun 𰹸,toen tuen tuenn tun twen
+𰹺,fan 𰹺,faan fan fann farn
+𰹻,ba 𰹻,ba baa bah bar pa
+𰹼,zhan 𰹼,chan jaan jan jann jarn jhan
+𰹽,peng 𰹽,peeng peng penq perng pong
+𰹾,xian 𰹾,hsien shean shian shiann shyan sian
+𰹿,rong 𰹿,jung rhong rong ronq roong
+𰺀,di 𰺀,di dih dii dyi ti
+𰺁,qu 𰺁,cheu chiu chiuh chiwu chu chv cyu
+𰺂,pao 𰺂,pao pau paur paw
+𰺃,dui 𰺃,doei duei duey tui
+𰺄,gong 𰺄,gong gonq goong kung
+𰺅,ju 𰺅,chu chv jeu jiu jiuh jiwu jyu
+𰺆,hong 𰺆,hong honq hoong horng hung
+𰺇,wan 𰺇,uan wan wann woan
+𰺈,yin 𰺈,in yiin yin yinn
+𰺉,qian 𰺉,chean chian chiann chien chyan cian
+𰺊,ling 𰺊,lhing liing ling linq
+𰺋,zhe 𰺋,che je jee jeh jer jhe
+𰺌,lu 𰺌,lhu lo lu luh luu
+𰺍,guo 𰺍,goo guo guoh gwo kuo
+𰺎,pai 𰺎,pae pai pair pay
+𰺏,peng 𰺏,peeng peng penq perng pong
+𰺐,kan 𰺐,kaan kan kann
+𰺑,yuan 𰺑,iuan yeuan yuan yuann yvan
+𰺒,chuan 𰺒,choan chuan chuann chwan
+𰺓,fu 𰺓,fu fuh fuu fwu
+𰺔,zong 𰺔,tsung tzong tzonq tzoong zong
+𰺕,duo 𰺕,doo duo duoh dwo to
+𰺖,zhen 𰺖,chen jeen jen jenn jern jhen
+𰺗,jian 𰺗,chien jean jian jiann
+𰺘,keng 𰺘,keeng keng
+𰺙,se 𰺙,se seh
+𰺚,er 𰺚,eel el ell er erh erl
+𰺛,lao 𰺛,lao lau law lhau
+𰺜,fan 𰺜,faan fan fann farn
+𰺝,chong 𰺝,chong chonq choong chorng chung
+𰺞,zhan 𰺞,chan jaan jan jann jarn jhan
+𰺟,ji 𰺟,chi ji jih jii jyi
+𰺠,nie 𰺠,nee nhie nie nieh
+𰺡,xia 𰺡,hsia shea shia shiah shya sia
+𰺢,luo 𰺢,lhuo lo loo luo luoh
+𰺣,lin 𰺣,lhin liin lin linn
+𰺤,min 𰺤,miin min
+𰺨,huo 𰺨,ho hoo huo huoh hwo
+𰺭,chen 𰺭,cheen chen chenn chern
+𰺲,dang 𰺲,daang dang danq tang
+𰺷,rao 𰺷,jao rao rau raw
+𰻆,di 𰻆,di dih dii dyi ti
 𰻝,biang,biang bianq byang piang
 𰻞,biang,biang bianq byang piang
+𰻡,xu 𰻡,hsu hsv sheu shiu shiuh shiwu shu syu
+𰻦,wei 𰻦,uei wei wey woei
+𰻮,qiao 𰻮,cheau chiao chiau chiaw chyau ciao
+𰻳,bi 𰻳,bi bih bii byi pi
+𰼅,yi 𰼅,i yi yih yii
+𰼋,lao 𰼋,lao lau law lhau
+𰼏,lan 𰼏,laan lan lann
+𰼑,mi 𰼑,mhi mi mih mii
+𰼻,qing 𰼻,chiing ching chinq chying cing
+𰽕,ji 𰽕,chi ji jih jii jyi
+𰽖,ba 𰽖,ba baa bah bar pa
+𰽗,hua 𰽗,hua huah hwa
+𰽘,di 𰽘,di dih dii dyi ti
+𰽚,kuang 𰽚,koang kuang kuanq kwang
+𰽛,qiao 𰽛,cheau chiao chiau chiaw chyau ciao
+𰽜,ou 𰽜,oo ou our ow
+𰽝,li 𰽝,lee lhi li lih lii
+𰽞,e 𰽞,e e2 e3 ee eh er o
+𰽠,zhi 𰽠,chih jhih jy jyh jyr jyy
+𰽡,ri 𰽡,jih rih ryh
+𰽢,xian 𰽢,hsien shean shian shiann shyan sian
+𰽣,yin 𰽣,in yiin yin yinn
+𰽥,bing 𰽥,biing bing binq ping
+𰽦,long 𰽦,lhong long lonq loong lung
+𰽧,pi 𰽧,pi pih pii pyi
+𰽨,zhai 𰽨,chai jae jai jair jay jhai
+𰽩,ka 𰽩,ka kaa
+𰽫,sheng 𰽫,sheeng sheng shenq sherng
+𰽬,he 𰽬,he hee heh her ho hoh
+𰽭,gou 𰽭,goo gou gow kou
+𰽮,fu 𰽮,fu fuh fuu fwu
+𰽯,zhu 𰽯,chu jhu ju juh juu jwu
+𰽰,ban 𰽰,baan ban bann pan
+𰽱,fu 𰽱,fu fuh fuu fwu
+𰽲,ji 𰽲,chi ji jih jii jyi
+𰽳,qin 𰽳,chiin chin chinn chyin cin
+𰽴,kua 𰽴,koa kua kuah
+𰽵,guang 𰽵,goang guang guanq kuang
+𰽶,tong 𰽶,tong tonq toong torng tung
+𰽷,hui 𰽷,hoei huei huey hui hwei
+𰽸,pi 𰽸,pi pih pii pyi
+𰽹,chi 𰽹,chih chy chyh chyr chyy
+𰽺,gui 𰽺,goei guei guey kuei
+𰽻,ren 𰽻,jen reen ren renn
+𰽼,bing 𰽼,biing bing binq ping
+𰽽,rong 𰽽,jung rhong rong ronq roong
+𰽾,guo 𰽾,goo guo guoh gwo kuo
+𰽿,zhe 𰽿,che je jee jeh jer jhe
+𰾀,bo 𰾀,bo boh boo bor po
+𰾁,hong 𰾁,hong honq hoong horng hung
+𰾃,zhuo 𰾃,cho jhuo juo juoh jwo
+𰾄,mei 𰾄,meei mei mey
+𰾅,han 𰾅,haan han hann harn
+𰾆,yu 𰾆,iu iwu yeu yu yue yuh yv
+𰾇,tun 𰾇,toen tuen tuenn tun twen
+𰾈,sha 𰾈,sha shaa shah shar
+𰾊,cong 𰾊,cong tsong tsonq tsoong tsorng tsung
+𰾌,jian 𰾌,chien jean jian jiann
+𰾍,biao 𰾍,beau biao biau biaw piao
+𰾎,pi 𰾎,pi pih pii pyi
+𰾏,tao 𰾏,tao tau taur taw
+𰾐,fei 𰾐,feei fei feir fey
+𰾑,qian 𰾑,chean chian chiann chien chyan cian
+𰾒,guan 𰾒,goan guan guann kuan
+𰾓,ta 𰾓,ta taa tah tar
+𰾕,ye 𰾕,ie ye yee yeh
+𰾖,duo 𰾖,doo duo duoh dwo to
+𰾗,zhen 𰾗,chen jeen jen jenn jern jhen
+𰾘,chen 𰾘,cheen chen chenn chern
+𰾙,yu 𰾙,iu iwu yeu yu yue yuh yv
+𰾚,wei 𰾚,uei wei wey woei
+𰾛,jie 𰾛,chieh jee jie jieh jye
+𰾜,duan 𰾜,doan duan duann tuan
+𰾝,sheng 𰾝,sheeng sheng shenq sherng
+𰾞,zong 𰾞,tsung tzong tzonq tzoong zong
+𰾟,fu 𰾟,fu fuh fuu fwu
+𰾡,hong 𰾡,hong honq hoong horng hung
+𰾢,shi 𰾢,shih shy shyh shyr shyy
+𰾤,xia 𰾤,hsia shea shia shiah shya sia
+𰾥,kui 𰾥,koei kuei kuey kwei
+𰾦,zuan 𰾦,tsuan tzoan tzuan tzuann zuan
+𰾩,ye 𰾩,ie ye yee yeh
+𰾪,ya 𰾪,ia ya yah yea
+𰾫,jian 𰾫,chien jean jian jiann
+𰾬,da 𰾬,da daa dah dar ta
+𰾭,ai 𰾭,ae ai air ay
+𰾮,lian 𰾮,lean lian liann lien
+𰾯,tang 𰾯,taang tang tanq tarng
+𰾰,cui 𰾰,cuei tsoei tsuei tsuey tsui
+𰾱,zong 𰾱,tsung tzong tzonq tzoong zong
+𰾲,lu 𰾲,lhu lo lu luh luu
+𰾳,lan 𰾳,laan lan lann
+𰾴,si 𰾴,sih ssu sy syh syr syy
+𰾶,hui 𰾶,hoei huei huey hui hwei
+𰾷,zan 𰾷,tsan tzaan tzan tzann tzarn zan
+𰾸,ding 𰾸,diing ding dinq ting
+𰾹,juan 𰾹,chuan chvan jeuan jiuan jiuann jyuan
+𰾻,tian 𰾻,tean tian tiann tien tyan
+𰾼,quan 𰾼,cheuan chiuan chiuann chuan chvan chyuan cyuan
+𰾽,zhu 𰾽,chu jhu ju juh juu jwu
+𰾾,nie 𰾾,nee nhie nie nieh
+𰾿,la 𰾿,la laa lah lha
+𰿁,ao 𰿁,ao au aur aw
+𰿂,xu 𰿂,hsu hsv sheu shiu shiuh shiwu shu syu
+𰿃,mie 𰿃,mhie mie mieh
+𰿄,lei 𰿄,leei lei ley lhei
+𰿆,zuan 𰿆,tsuan tzoan tzuan tzuann zuan
+𰿇,zha 𰿇,cha ja jaa jah jar jha
+𰿈,jian 𰿈,chien jean jian jiann
+𰿉,lei 𰿉,leei lei ley lhei
+𰿊,luo 𰿊,lhuo lo loo luo luoh
+𰿦,zhen 𰿦,chen jeen jen jenn jern jhen
+𰿨,guan 𰿨,goan guan guann kuan
+𰿩,xia 𰿩,hsia shea shia shiah shya sia
+𰿪,xie 𰿪,hsieh shee shie shieh shye sie
+𰿫,wei 𰿫,uei wei wey woei
+𰿬,peng 𰿬,peeng peng penq perng pong
+𰿰,zuan 𰿰,tsuan tzoan tzuan tzuann zuan
+𰿳,sha 𰿳,sha shaa shah shar
+𰿴,ya 𰿴,ia ya yah yea
+𰿵,yu 𰿵,iu iwu yeu yu yue yuh yv
+𰿹,guang 𰿹,goang guang guanq kuang
+𰿺,tang 𰿺,taang tang tanq tarng
+𰿻,xi 𰿻,hsi shi shih shii shyi si
+𰿾,pi 𰿾,pi pih pii pyi
+𱀑,zhi 𱀑,chih jhih jy jyh jyr jyy
+𱀡,fen 𱀡,feen fen fenn fern
+𱁒,dui 𱁒,doei duei duey tui
+𱁞,wan 𱁞,uan wan wann woan
+𱁱,yang 𱁱,iang yang yanq yeang
+𱁳,duo 𱁳,doo duo duoh dwo to
+𱁴,bi 𱁴,bi bih bii byi pi
+𱁶,qian 𱁶,chean chian chiann chien chyan cian
+𱁷,du 𱁷,du duh duu dwu tu
+𱁹,gui 𱁹,goei guei guey kuei
+𱁺,lou 𱁺,lhou loo lou low
+𱁽,lan 𱁽,laan lan lann
+𱁾,lan 𱁾,laan lan lann
+𱂃,sa 𱂃,sa saa sah
+𱂄,mei 𱂄,meei mei mey
+𱂅,bi 𱂅,bi bih bii byi pi
+𱂆,ge 𱂆,ge gee geh ger ko
+𱂇,quan 𱂇,cheuan chiuan chiuann chuan chvan chyuan cyuan
+𱂈,yun 𱂈,iun yeun yun yunn yvn
+𱂉,qiao 𱂉,cheau chiao chiau chiaw chyau ciao
+𱂊,she 𱂊,she shee sheh sher
+𱂋,du 𱂋,du duh duu dwu tu
+𱂌,hu 𱂌,hu huh huu hwu
+𱂍,dui 𱂍,doei duei duey tui
+𱂎,xie 𱂎,hsieh shee shie shieh shye sie
+𱂐,yun 𱂐,iun yeun yun yunn yvn
+𱂠,duo 𱂠,doo duo duoh dwo to
+𱂡,ku 𱂡,ku kuh kuu kwu
+𱂢,zhuo 𱂢,cho jhuo juo juoh jwo
+𱂣,yao 𱂣,iau yao yau yaw yeau
+𱂤,hui 𱂤,hoei huei huey hui hwei
+𱂥,e 𱂥,e e2 e3 ee eh er o
+𱂦,ping 𱂦,piing ping pinq pying
+𱂧,lei 𱂧,leei lei ley lhei
 𱂨,e,e e2 e3 ee eh er o
+𱂩,fu 𱂩,fu fuh fuu fwu
+𱂫,yan 𱂫,ian yan yann yean yen
+𱂬,kui 𱂬,koei kuei kuey kwei
+𱂭,chui 𱂭,choei chuei chuey chui chwei
+𱂮,pi 𱂮,pi pih pii pyi
 𱂯,cui,cuei tsoei tsuei tsuey tsui
+𱂰,han 𱂰,haan han hann harn
 𱂱,kan,kaan kan kann
+𱂲,sai 𱂲,sae sai say
+𱂳,gao 𱂳,gao gau gaw kao
+𱂴,jiang 𱂴,chiang jeang jiang jianq
+𱂵,kui 𱂵,koei kuei kuey kwei
+𱂶,xin 𱂶,hsin shiin shin shinn shyin sin
+𱂷,zhan 𱂷,chan jaan jan jann jarn jhan
+𱂸,bin 𱂸,biin bin binn pin
+𱂺,piao 𱂺,peau piao piau piaw pyau
 𱂻,qiao,cheau chiao chiau chiaw chyau ciao
+𱃔,biao 𱃔,beau biao biau biaw piao
+𱃕,xia 𱃕,hsia shea shia shiah shya sia
+𱃖,you 𱃖,iou yeou yiow yo you yu
+𱃗,tai 𱃗,tae tai tair tay
+𱃘,lie 𱃘,lee lhie lie lieh
+𱃙,liu 𱃙,leou lhiou liou liow liu
+𱃚,li 𱃚,lee lhi li lih lii
+𱃜,rui 𱃜,jui roei ruei ruey
+𱃝,xiu 𱃝,hsiu sheou shiou shiow shyou siou
+𱃞,yu 𱃞,iu iwu yeu yu yue yuh yv
+𱃟,xi 𱃟,hsi shi shih shii shyi si
+𱃠,biao 𱃠,beau biao biau biaw piao
+𱃱,xi 𱃱,hsi shi shih shii shyi si
+𱃲,yu 𱃲,iu iwu yeu yu yue yuh yv
+𱃳,bo 𱃳,bo boh boo bor po
+𱃴,fan 𱃴,faan fan fann farn
+𱃵,ying 𱃵,ing yiing ying yinq
+𱃷,ban 𱃷,baan ban bann pan
+𱃸,zhi 𱃸,chih jhih jy jyh jyr jyy
+𱃹,en 𱃹,een en enn
 𱃺,tian,tean tian tiann tien tyan
+𱃼,fen 𱃼,feen fen fenn fern
+𱃽,e 𱃽,e e2 e3 ee eh er o
+𱃾,bu 𱃾,bu buh buu bwu pu
+𱃿,tan 𱃿,taan tan tann tarn
+𱄀,fen 𱄀,feen fen fenn fern
+𱄁,tou 𱄁,too tou tour tow
+𱄃,jian 𱄃,chien jean jian jiann
+𱄄,hui 𱄄,hoei huei huey hui hwei
+𱄆,xi 𱄆,hsi shi shih shii shyi si
+𱄇,shang 𱄇,shaang shang shanq
+𱄈,meng 𱄈,meeng meng menq mheng mong
+𱄉,en 𱄉,een en enn
+𱄊,zan 𱄊,tsan tzaan tzan tzann tzarn zan
+𱄼,zhu 𱄼,chu jhu ju juh juu jwu
+𱄽,zhe 𱄽,che je jee jeh jer jhe
+𱄾,guang 𱄾,goang guang guanq kuang
+𱄿,du 𱄿,du duh duu dwu tu
+𱅀,bao 𱅀,bao bau baur baw pao
+𱅁,zhi 𱅁,chih jhih jy jyh jyr jyy
+𱅂,sa 𱅂,sa saa sah
+𱅃,ju 𱅃,chu chv jeu jiu jiuh jiwu jyu
+𱅄,ba 𱅄,ba baa bah bar pa
+𱅅,long 𱅅,lhong long lonq loong lung
+𱅇,zhen 𱅇,chen jeen jen jenn jern jhen
 𱅈,bi,bi bih bii byi pi
+𱅉,rong 𱅉,jung rhong rong ronq roong
+𱅊,zhi 𱅊,chih jhih jy jyh jyr jyy
+𱅋,er 𱅋,eel el ell er erh erl
+𱅍,xu 𱅍,hsu hsv sheu shiu shiuh shiwu shu syu
+𱅎,fu 𱅎,fu fuh fuu fwu
+𱅏,tao 𱅏,tao tau taur taw
+𱅐,bo 𱅐,bo boh boo bor po
+𱅓,bo 𱅓,bo boh boo bor po
+𱅔,song 𱅔,song sonq soong sorng sung
+𱅕,lai 𱅕,lae lai lay
+𱅖,xuan 𱅖,hsuan hsvan sheuan shiuan shiuann shyuan syuan
+𱅗,e 𱅗,e e2 e3 ee eh er o
+𱅙,tui 𱅙,toei tuei tuey tui twei
+𱅚,she 𱅚,she shee sheh sher
+𱅛,tuo 𱅛,to too tuo tuoh two
+𱅜,yao 𱅜,iau yao yau yaw yeau
+𱅝,pian 𱅝,pean pian piann pien pyan
+𱅞,xia 𱅞,hsia shea shia shiah shya sia
+𱅟,rou 𱅟,jou roo rou row
+𱅠,han 𱅠,haan han hann harn
+𱅡,gui 𱅡,goei guei guey kuei
+𱅢,cheng 𱅢,cheeng cheng chenq cherng
+𱅣,tao 𱅣,tao tau taur taw
+𱅤,pin 𱅤,piin pin pinn pyin
+𱅦,huang 𱅦,hoang huang huanq hwang
+𱅧,xu 𱅧,hsu hsv sheu shiu shiuh shiwu shu syu
+𱅩,xi 𱅩,hsi shi shih shii shyi si
+𱅪,dian 𱅪,dean dian diann dyan tien
+𱅫,yu 𱅫,iu iwu yeu yu yue yuh yv
+𱅬,yan 𱅬,ian yan yann yean yen
+𱅮,xiao 𱅮,hsiao sheau shiau shiaw shyau siao
+𱆀,qian 𱆀,chean chian chiann chien chyan cian
+𱆁,qian 𱆁,chean chian chiann chien chyan cian
+𱆃,kui 𱆃,koei kuei kuey kwei
+𱆄,fei 𱆄,feei fei feir fey
+𱆅,lan 𱆅,laan lan lann
+𱆆,man 𱆆,maan man mann mhan
+𱆈,zuan 𱆈,tsuan tzoan tzuan tzuann zuan
+𱆌,shang 𱆌,shaang shang shanq
+𱆍,chao 𱆍,chao chau chaur chaw
+𱆙,chao 𱆙,chao chau chaur chaw
+𱆚,kui 𱆚,koei kuei kuey kwei
+𱆛,chou 𱆛,choo chou chour chow
 𱆥,dan,daan dan dann tan
+𱇍,ya 𱇍,ia ya yah yea
+𱇏,tuo 𱇏,to too tuo tuoh two
+𱇐,yuan 𱇐,iuan yeuan yuan yuann yvan
+𱇑,bei 𱇑,beei bei bey pei
+𱇒,pi 𱇒,pi pih pii pyi
+𱇓,hu 𱇓,hu huh huu hwu
+𱇔,na 𱇔,na naa nah nha
+𱇕,yu 𱇕,iu iwu yeu yu yue yuh yv
+𱇖,ban 𱇖,baan ban bann pan
+𱇗,lun 𱇗,lhuen loen luen luenn lun
+𱇘,hang 𱇘,haang hang hanq harng
+𱇙,shen 𱇙,sheen shen shenn shern
+𱇚,mo 𱇚,mho mo moh moo
+𱇛,wei 𱇛,uei wei wey woei
+𱇜,qu 𱇜,cheu chiu chiuh chiwu chu chv cyu
+𱇝,pi 𱇝,pi pih pii pyi
+𱇞,shan 𱇞,shaan shan shann sharn
+𱇟,xia 𱇟,hsia shea shia shiah shya sia
+𱇠,qiu 𱇠,cheou chiou chiow chiu chyou ciou
+𱇡,xing 𱇡,hsing shiing shing shinq shying sing
+𱇢,gun 𱇢,goen guenn gun kun
+𱇣,bo 𱇣,bo boh boo bor po
+𱇤,you 𱇤,iou yeou yiow yo you yu
+𱇥,geng 𱇥,geeng geng genq keng
+𱇦,ku 𱇦,ku kuh kuu kwu
+𱇧,yi 𱇧,i yi yih yii
+𱇨,shu 𱇨,shu shuh shuu shwu
+𱇩,jiao 𱇩,chiao jeau jiao jiau jiaw jyau
+𱇪,luo 𱇪,lhuo lo loo luo luoh
+𱇫,ru 𱇫,ju ru ruh ruu
+𱇬,yi 𱇬,i yi yih yii
+𱇭,lai 𱇭,lae lai lay
+𱇮,mang 𱇮,maang mang manq mhang
+𱇯,shao 𱇯,shao shau shaur shaw
+𱇰,ye 𱇰,ie ye yee yeh
+𱇱,tiao 𱇱,teau tiao tiau tiaw tyau
+𱇲,fu 𱇲,fu fuh fuu fwu
+𱇳,suo 𱇳,so soo suo suoh swo
+𱇴,na 𱇴,na naa nah nha
+𱇵,ji 𱇵,chi ji jih jii jyi
+𱇶,lu 𱇶,lhu lo lu luh luu
+𱇷,cuo 𱇷,cuo tso tsoo tsuo tsuoh tswo
+𱇸,ying 𱇸,ing yiing ying yinq
+𱇹,zhi 𱇹,chih jhih jy jyh jyr jyy
+𱇺,ji 𱇺,chi ji jih jii jyi
+𱇻,xian 𱇻,hsien shean shian shiann shyan sian
+𱇼,jiu 𱇼,chiu jeou jiou jiow jyou
+𱇽,ju 𱇽,chu chv jeu jiu jiuh jiwu jyu
+𱇾,zong 𱇾,tsung tzong tzonq tzoong zong
+𱇿,su 𱇿,su suh suu swu
+𱈀,ju 𱈀,chu chv jeu jiu jiuh jiwu jyu
+𱈁,shan 𱈁,shaan shan shann sharn
+𱈂,yu 𱈂,iu iwu yeu yu yue yuh yv
+𱈃,wei 𱈃,uei wei wey woei
+𱈄,hou 𱈄,hoo hou hour how
+𱈅,zong 𱈅,tsung tzong tzonq tzoong zong
+𱈆,lou 𱈆,lhou loo lou low
+𱈇,geng 𱈇,geeng geng genq keng
+𱈈,geng 𱈈,geeng geng genq keng
+𱈉,qian 𱈉,chean chian chiann chien chyan cian
+𱈊,liu 𱈊,leou lhiou liou liow liu
+𱈋,hao 𱈋,hao hau haur haw
+𱈌,xiu 𱈌,hsiu sheou shiou shiow shyou siou
+𱈍,ruo 𱈍,jo ruo ruoh
+𱈎,sang 𱈎,saang sang sanq
+𱈏,zhu 𱈏,chu jhu ju juh juu jwu
+𱈐,zhuan 𱈐,chuan jhuan joan juan juann jwan
+𱈑,hui 𱈑,hoei huei huey hui hwei
+𱈒,si 𱈒,sih ssu sy syh syr syy
+𱈓,xun 𱈓,hsun hsvn shiun shiunn shyun syun
+𱈔,cen 𱈔,cen tsen tsern
+𱈕,fan 𱈕,faan fan fann farn
+𱈖,lai 𱈖,lae lai lay
+𱈗,ru 𱈗,ju ru ruh ruu
+𱈘,chang 𱈘,chaang chang chanq charng
+𱈙,mie 𱈙,mhie mie mieh
+𱈚,e 𱈚,e e2 e3 ee eh er o
+𱈛,meng 𱈛,meeng meng menq mheng mong
+𱈜,xian 𱈜,hsien shean shian shiann shyan sian
+𱉇,yi 𱉇,i yi yih yii
+𱉈,diao 𱉈,deau diao diau diaw tiao
+𱉊,gan 𱉊,gaan gan gann kan
+𱉋,han 𱉋,haan han hann harn
+𱉌,yi 𱉌,i yi yih yii
+𱉍,yu 𱉍,iu iwu yeu yu yue yuh yv
+𱉎,fu 𱉎,fu fuh fuu fwu
+𱉏,tuan 𱉏,toan tuan tuann twan
+𱉐,ju 𱉐,chu chv jeu jiu jiuh jiwu jyu
+𱉑,ban 𱉑,baan ban bann pan
+𱉒,huan 𱉒,hoan huan huann hwan
+𱉓,hu 𱉓,hu huh huu hwu
 𱉔,jue,chueh chveh jeue jiue jiueh jyue
+𱉕,ge 𱉕,ge gee geh ger ko
+𱉖,pi 𱉖,pi pih pii pyi
+𱉗,dan 𱉗,daan dan dann tan
+𱉘,ju 𱉘,chu chv jeu jiu jiuh jiwu jyu
+𱉙,zhi 𱉙,chih jhih jy jyh jyr jyy
+𱉚,die 𱉚,dee die dieh dye tieh
+𱉛,zhi 𱉛,chih jhih jy jyh jyr jyy
+𱉜,fu 𱉜,fu fuh fuu fwu
+𱉝,bi 𱉝,bi bih bii byi pi
+𱉞,wu 𱉞,u wu wuh wuu
+𱉟,ze 𱉟,tse tze tzeh tzer ze
+𱉠,jing 𱉠,ching jiing jing jinq
+𱉡,bian 𱉡,bean bian biann pien
+𱉢,yao 𱉢,iau yao yau yaw yeau
+𱉣,song 𱉣,song sonq soong sorng sung
+𱉤,gui 𱉤,goei guei guey kuei
+𱉥,jia 𱉥,chia jea jia jiah jya
+𱉦,lao 𱉦,lao lau law lhau
+𱉧,yuan 𱉧,iuan yeuan yuan yuann yvan
+𱉨,ya 𱉨,ia ya yah yea
+𱉩,ti 𱉩,ti tih tii tyi
+𱉪,ai 𱉪,ae ai air ay
+𱉫,zhu 𱉫,chu jhu ju juh juu jwu
+𱉬,jiao 𱉬,chiao jeau jiao jiau jiaw jyau
+𱉭,gui 𱉭,goei guei guey kuei
+𱉮,luo 𱉮,lhuo lo loo luo luoh
+𱉯,yang 𱉯,iang yang yanq yeang
+𱉰,yu 𱉰,iu iwu yeu yu yue yuh yv
+𱉱,kun 𱉱,koen kuen kuenn kun
+𱉲,mou 𱉲,mhou moo mou mow
+𱉳,mai 𱉳,mae mai may
+𱉴,yang 𱉴,iang yang yanq yeang
+𱉵,lai 𱉵,lae lai lay
+𱉶,han 𱉶,haan han hann harn
+𱉷,yi 𱉷,i yi yih yii
+𱉸,tu 𱉸,tu tuh tuu twu
+𱉹,xi 𱉹,hsi shi shih shii shyi si
+𱉺,fu 𱉺,fu fuh fuu fwu
+𱉻,tuo 𱉻,to too tuo tuoh two
+𱉼,ji 𱉼,chi ji jih jii jyi
+𱉽,ji 𱉽,chi ji jih jii jyi
+𱉾,jun 𱉾,chun chvn jeun jiun jiunn jyun
+𱉿,jun 𱉿,chun chvn jeun jiun jiunn jyun
+𱊀,lu 𱊀,lhu lo lu luh luu
+𱊁,qi 𱊁,chi chih chii chyi ci
+𱊂,ming 𱊂,miing ming minq
+𱊃,li 𱊃,lee lhi li lih lii
+𱊄,yi 𱊄,i yi yih yii
+𱊅,zhui 𱊅,chui jhuei joei juei juey
+𱊆,tu 𱊆,tu tuh tuu twu
+𱊇,ju 𱊇,chu chv jeu jiu jiuh jiwu jyu
 𱊈,yi,i yi yih yii
+𱊊,kong 𱊊,kong konq koong kung
+𱊋,jian 𱊋,chien jean jian jiann
+𱊌,ju 𱊌,chu chv jeu jiu jiuh jiwu jyu
+𱊍,duo 𱊍,doo duo duoh dwo to
+𱊎,zi 𱊎,tzu tzy tzyh tzyr tzyy zih
+𱊏,fu 𱊏,fu fuh fuu fwu
+𱊐,jie 𱊐,chieh jee jie jieh jye
+𱊑,chun 𱊑,choen chuen chun chwen
+𱊒,yuan 𱊒,iuan yeuan yuan yuann yvan
+𱊓,mo 𱊓,mho mo moh moo
+𱊕,ti 𱊕,ti tih tii tyi
+𱊖,tu 𱊖,tu tuh tuu twu
+𱊗,rou 𱊗,jou roo rou row
+𱊘,chuan 𱊘,choan chuan chuann chwan
+𱊙,zhen 𱊙,chen jeen jen jenn jern jhen
+𱊚,tian 𱊚,tean tian tiann tien tyan
+𱊛,sun 𱊛,soen suen suenn sun
+𱊜,niao 𱊜,neau niao niau niaw
+𱊝,tang 𱊝,taang tang tanq tarng
+𱊟,xia 𱊟,hsia shea shia shiah shya sia
+𱊠,tu 𱊠,tu tuh tuu twu
+𱊡,yao 𱊡,iau yao yau yaw yeau
+𱊢,ji 𱊢,chi ji jih jii jyi
+𱊣,an 𱊣,aan an ann arn
+𱊤,yong 𱊤,iong yeong yionq yong yung
+𱊥,shang 𱊥,shaang shang shanq
+𱊦,yi 𱊦,i yi yih yii
+𱊧,jue 𱊧,chueh chveh jeue jiue jiueh jyue
+𱊩,tu 𱊩,tu tuh tuu twu
+𱊪,ling 𱊪,lhing liing ling linq
+𱊫,yu 𱊫,iu iwu yeu yu yue yuh yv
+𱊬,chu 𱊬,chu chuh chuu chwu
+𱊭,yu 𱊭,iu iwu yeu yu yue yuh yv
+𱊮,luo 𱊮,lhuo lo loo luo luoh
+𱊯,ji 𱊯,chi ji jih jii jyi
+𱊰,yi 𱊰,i yi yih yii
+𱊱,di 𱊱,di dih dii dyi ti
+𱊲,bu 𱊲,bu buh buu bwu pu
+𱊳,lei 𱊳,leei lei ley lhei
+𱊵,yue 𱊵,iue yeue yue yueh yveh
+𱊺,lu 𱊺,lhu lo lu luh luu
+𱊻,lu 𱊻,lhu lo lu luh luu
+𱊼,chuai 𱊼,choai chuai chuay chwai
+𱊽,huai 𱊽,huai huay hwai
+𱋆,shan 𱋆,shaan shan shann sharn
+𱋇,he 𱋇,he hee heh her ho hoh
+𱋈,kuang 𱋈,koang kuang kuanq kwang
+𱋊,mo 𱋊,mho mo moh moo
+𱋋,qu 𱋋,cheu chiu chiuh chiwu chu chv cyu
+𱋍,tou 𱋍,too tou tour tow
+𱋎,hua 𱋎,hua huah hwa
+𱋐,qu 𱋐,cheu chiu chiuh chiwu chu chv cyu
+𱋓,ge 𱋓,ge gee geh ger ko
+𱋔,bing 𱋔,biing bing binq ping
+𱋕,chao 𱋕,chao chau chaur chaw
+𱋖,fu 𱋖,fu fuh fuu fwu
+𱋗,fu 𱋗,fu fuh fuu fwu
+𱋘,sha 𱋘,sha shaa shah shar
+𱋙,guo 𱋙,goo guo guoh gwo kuo
+𱋜,chao 𱋜,chao chau chaur chaw
+𱋝,bu 𱋝,bu buh buu bwu pu
+𱋡,lou 𱋡,lhou loo lou low
+𱋢,chao 𱋢,chao chau chaur chaw
+𱋪,zhi 𱋪,chih jhih jy jyh jyr jyy
+𱋫,kuang 𱋫,koang kuang kuanq kwang
+𱋬,lian 𱋬,lean lian liann lien
+𱋮,meng 𱋮,meeng meng menq mheng mong
+𱋱,fen 𱋱,feen fen fenn fern
+𱋴,chan 𱋴,chaan chan chann charn
+𱋶,lu 𱋶,lhu lo lu luh luu
+𱋾,cu 𱋾,cu tsu tsuh tsuu tswu
+𱋿,qu 𱋿,cheu chiu chiuh chiwu chu chv cyu
+𱌀,yang 𱌀,iang yang yanq yeang
+𱌁,qu 𱌁,cheu chiu chiuh chiwu chu chv cyu
+𱌃,wa 𱌃,ua wa wah woa
+𱌄,zhi 𱌄,chih jhih jy jyh jyr jyy
+𱌅,mi 𱌅,mhi mi mih mii
+𱌆,meng 𱌆,meeng meng menq mheng mong
+𱌇,bie 𱌇,bee bie bieh bye pieh
+𱌈,ma 𱌈,ma maa mah mha
+𱌉,bi 𱌉,bi bih bii byi pi
+𱌊,chang 𱌊,chaang chang chanq charng
+𱌏,hun 𱌏,hoen huen huenn hun hwen
+𱌖,nong 𱌖,nong nonq noong nung
+𱌗,ji 𱌗,chi ji jih jii jyi
+𱌘,zi 𱌘,tzu tzy tzyh tzyr tzyy zih
+𱌙,zi 𱌙,tzu tzy tzyh tzyr tzyy zih
+𱌫,yan 𱌫,ian yan yann yean yen
+𱌬,ze 𱌬,tse tze tzeh tzer ze
+𱌭,zou 𱌭,tsou tzoo tzou tzow zou
+𱌮,chu 𱌮,chu chuh chuu chwu
+𱌯,chi 𱌯,chih chy chyh chyr chyy
+𱌰,yao 𱌰,iau yao yau yaw yeau
+𱌱,xie 𱌱,hsieh shee shie shieh shye sie
+𱌲,quan 𱌲,cheuan chiuan chiuann chuan chvan chyuan cyuan
+𱌳,yun 𱌳,iun yeun yun yunn yvn
+𱌴,zhai 𱌴,chai jae jai jair jay jhai
+𱌵,zhan 𱌵,chan jaan jan jann jarn jhan
+𱌶,zou 𱌶,tsou tzoo tzou tzow zou
+𱌷,yi 𱌷,i yi yih yii
+𱌸,ji 𱌸,chi ji jih jii jyi
+𱌹,ou 𱌹,oo ou our ow
+𱌺,dian 𱌺,dean dian diann dyan tien
+𱌽,yi 𱌽,i yi yih yii
+𱍁,gong 𱍁,gong gonq goong kung
+𱍂,da 𱍂,da daa dah dar ta
+𱍄,ran 𱍄,jan raan ran rann
+𱍅,gou 𱍅,goo gou gow kou
+𱍆,jiao 𱍆,chiao jeau jiao jiau jiaw jyau
+𱍇,tong 𱍇,tong tonq toong torng tung
+𱍈,bie 𱍈,bee bie bieh bye pieh
 𱍐,qi,chi chih chii chyi ci
 𱍕,pa,pa paa pah par
 𱍛,ao,ao au aur aw
@@ -41910,7 +44426,8 @@ char,spellings,taiwan
 𲍏,xian,hsien shean shian shiann shyan sian
 𲍐,mi,mhi mi mih mii
 𲍗,huan,hoan huan huann hwan
-𲍭,zhun,chun jhun joen juen juenn
+𲍛,tun 𲍛,toen tuen tuenn tun twen
+𲍭,tun zhun,chun jhun joen juen juenn toen tuen tuenn tun twen
 𲍮,fang,faang fang fanq farng
 𲍯,jian,chien jean jian jiann
 𲍰,mi,mhi mi mih mii

@@ -5,6 +5,8 @@ mostly one person printed twice. So the negatives here are other people who shar
   cyrillic+latin  positives: one ORCID iD printing a Cyrillic and a Latin name (set P). Negatives: the Cyrillic name vs
                   up to 3 Latin names printed with OTHER ORCID iDs that share a surname token once transliterated
                   (Cyrillic family key of #2597's table).
+  korean+latin    ORCID records stating a Hangul (or, with a KR affiliation, Hanja) name and a Latin name
+                  (gold/ORCID_ko_eval.jsonl), same construction as below.
   han+latin zh / ja   ORCID records stating a Han name and a Latin name (gold/ORCID_han_eval.jsonl: zh groups;
                   gold/ORCID_ja_eval.jsonl: ja group): own pair vs other records' Latin names with the same family
                   spelling.
@@ -79,6 +81,11 @@ def main():
     sets["cyrillic+latin"] = ([(a, b, "") for a, b in p], [(a, b, "") for a, b in n])
     sets["han+latin (zh)"] = han_pairs("ORCID_han_eval.jsonl", lambda r: r["region"] in ("CN", "TW", "HK", "MO", "SG", "MY"))
     sets["han+latin (ja)"] = han_pairs("ORCID_ja_eval.jsonl", lambda r: r["group"] == "ja")
+    ko_pos, ko_neg = [], []
+    for line in open(f"{GOLD}/ORCID_ko_eval.jsonl", encoding="utf-8"):
+        r = json.loads(line)
+        (ko_pos if r["kind"] == "same" else ko_neg).append((r["kname"], r["latin_cmp"], ""))
+    sets["korean+latin"] = (ko_pos, ko_neg)
     rows = []
     print(f"{'group':16} {'level':13} {'fit +':>6} {'fit -':>6} {'LR':>8}   {'test +':>6} {'test -':>6} {'LR':>8}  ok")
     for g, (pos, neg) in sets.items():

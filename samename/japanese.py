@@ -135,7 +135,8 @@ def readings_by_source(segment):
 
 
 def readings(segment):
-    """romaji keys a kanji / kana segment can be read as (all sources)"""
+    """romaji keys a kanji / kana segment can be read as (name and kakasi sources, plus per-character combinations
+    when there are few); matching uses fit_detail(), which searches every per-character reading without a cap"""
     return set().union(*readings_by_source(segment).values())
 
 
@@ -159,45 +160,107 @@ def is_japanese(name):
 STRENGTH = {"kakasi": 0, "name": 1, "chars": 2}     # pykakasi's main reading > a JMnedict name reading > char combos
 
 
-def _src(k, by):
-    return min((STRENGTH[s] for s, keys in by.items() if k in keys), default=None)
+@functools.lru_cache(maxsize=4096)
+def _char_keys(ch, first):
+    return frozenset(key(r) for r in _char_readings(ch, first)) - {""}
+
+
+def _chars_spell(segment, target):
+    """can the romaji key `target` be spelled as one reading per kanji of the segment, in order (any reading of any
+    character, no cap: 真 = makoto, shin, ma, sane ...)"""
+    var = _variants()
+    for form in [segment] + ["".join(x) for x in itertools.product(*[[c] + var.get(c, []) for c in segment])][1:16]:
+        chars = [c for c in form if KANJI.match(c)]
+        if not chars or len(chars) != len(form):
+            continue
+
+        @functools.lru_cache(maxsize=None)
+        def go(i, j):
+            if i == len(chars):
+                return j == len(target)
+            return any(target.startswith(r, j) and go(i + 1, j + len(r)) for r in _char_keys(chars[i], i == 0))
+        if go(0, 0):
+            return True
+    return False
+
+
+def _source(segment, k, by):
+    """the strongest source that reads `segment` as romaji key k, or None"""
+    for src in ("kakasi", "name"):
+        if k in by[src]:
+            return STRENGTH[src]
+    return STRENGTH["chars"] if _chars_spell(segment, k) else None
+
+
+def _given_initial_ok(segment, letter, by):
+    if any(r[:1] == letter for src in ("kakasi", "name") for r in by[src]):
+        return STRENGTH["name"]
+    chars = [c for c in segment if KANJI.match(c)]
+    if chars and any(r[:1] == letter for r in _char_keys(chars[0], True)):
+        return STRENGTH["chars"]
+    return None
 
 
 def fit_detail(jname, latin):
-    """(mode, source) where mode is 'full' / 'initials' and source the weaker of the surname's and the given name's
-    reading sources ('kakasi', 'name', 'chars'); (None, None) if no reading fits"""
+    """(mode, source): mode 'full' / 'initials'; source the weaker of the surname's and given name's reading sources
+    ('kakasi', 'name', 'chars'); (None, None) if no reading fits"""
     from .han import latin_parts
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
     best = None
     for sur, given in split_name(jname):
-        bs, bg = readings_by_source(sur), readings_by_source(given)
-        rs, rg = set().union(*bs.values()), set().union(*bg.values())
-        if not rs or not rg:
-            continue
+        bs, bg = _by(sur), _by(given)
         found = []
         if len(wkeys) >= 2:
             for i in range(len(wkeys)):
-                if wkeys[i] not in rs:
+                a = _source(sur, wkeys[i], bs)
+                if a is None:
                     continue
                 rest = key("".join(w for k_, w in enumerate(words) if k_ != i))
-                if rest in rg:
-                    found.append(("full", max(_src(wkeys[i], bs), _src(rest, bg))))
-        if len(wkeys) == 1 and inits and wkeys[0] in rs:
-            hits = [_src(r, bg) for r in rg if r[:1] == inits[0]]
-            if hits:
-                found.append(("initials", max(_src(wkeys[0], bs), min(hits))))
+                b = _source(given, rest, bg)
+                if b is not None:
+                    found.append(("full", max(a, b)))
+        if len(wkeys) == 1 and inits:
+            a = _source(sur, wkeys[0], bs)
+            b = _given_initial_ok(given, inits[0], bg) if a is not None else None
+            if b is not None:
+                found.append(("initials", max(a, b)))
         if len(wkeys) == 1 and not inits:
-            for a in rs:
-                for b in rg:
-                    if a + b == wkeys[0] or b + a == wkeys[0]:
-                        found.append(("full", max(_src(a, bs), _src(b, bg))))
+            w = wkeys[0]
+            for p_ in range(2, len(w) - 1):
+                for x, y in ((w[:p_], w[p_:]), (w[p_:], w[:p_])):
+                    a = _source(sur, x, bs)
+                    b = _source(given, y, bg) if a is not None else None
+                    if b is not None:
+                        found.append(("full", max(a, b)))
         for m, sv in found:
             if best is None or (sv, m != "full") < (best[1], best[0] != "full"):
                 best = (m, sv)
     if best is None:
         return None, None
     return best[0], {v: k for k, v in STRENGTH.items()}[best[1]]
+
+
+@functools.lru_cache(maxsize=4096)
+def _by(segment):
+    """name / kakasi readings of a segment (the per-character readings are searched, not listed)"""
+    names, var = _names(), _variants()
+    forms = [segment]
+    if segment not in names:
+        alts = [[c] + var.get(c, []) for c in segment]
+        n = 1
+        for a in alts:
+            n *= len(a)
+        if 1 < n <= 16:
+            forms += ["".join(x) for x in itertools.product(*alts)][1:]
+    out = {"name": set(), "kakasi": set()}
+    k = _kakasi()
+    for f in forms:
+        out["name"] |= {key(r) for r in names.get(f, ())}
+        whole = "".join(x["hepburn"] for x in k.convert(f))
+        if whole:
+            out["kakasi"].add(key(whole))
+    return {k_: v - {""} for k_, v in out.items()}
 
 
 def fit(jname, latin):
@@ -211,8 +274,8 @@ def partial(jname, latin):
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
     for sur, given in split_name(jname):
-        rs = readings(sur)
-        for i, w in enumerate(wkeys):
-            if w in rs and len(sur) >= 1 and len(w) >= 2:
+        bs = _by(sur)
+        for w in wkeys:
+            if len(w) >= 2 and _source(sur, w, bs) is not None:
                 return "SURNAME_ONLY" if len(wkeys) == 1 and not inits else "CONFLICT"
     return None
