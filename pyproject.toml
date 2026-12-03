@@ -1,0 +1,9 @@
+[project]
+name = "samename"
+version = "0.0.1"
+description = "Are two printed personal names the same name? OpenAlex's name-variant rules in one place (oxjob #2844)."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.package-data]
+samename = ["data/*.csv"]
