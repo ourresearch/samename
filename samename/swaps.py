@@ -1,0 +1,199 @@
+"""#2597's name rules, as live in the nightly rebind since 1 Dec 2026 (oxjob #2597, ported here by #2844).
+
+- fold: the rebind's per-letter accent fold, plus the fold-gap rows FD01 / FD02 (ı ł ß æ ...).
+- same_name(a, b): two given-name tokens are the same name when their folds are equal or when one romanization family
+  (cyrillic, turkic, umlaut, japanese, korean, wade_giles, greek, arabic, spelling ...) gives them the same key;
+  families never chain. Guard first: two different valid pinyin tokens (1-2 syllables) are different names.
+- is_variant(a, b): the given-name variant table (nicknames list + Wikidata P460, seen for one ORCID, judged).
+- likely_typo(a, b): one Damerau edit apart, 4+ letters, not both pinyin, the rarer spelling used by <= 1% as many
+  printed names as the other and by <= 2,000 (counts: data/name_token_freq.tsv.gz).
+Tables: data/translit_swaps.csv (#2597 transliteration_swaps / swap_table, 119 rows with sources and evidence),
+data/given_name_variants.csv (1,063 v1 pairs). The pinyin guard uses #2597's full syllable list (common + rare files),
+not samename.text.is_pinyin's 393-syllable list, so it gives the live rule's answers.
+"""
+import csv
+import functools
+import gzip
+import os
+import re
+
+from .text import DATA
+
+ACC_FROM = "áàäâãåéèëêíìïîóòöôõøúùüûñçýćčšžłőűăşţșțđ"          # #1893 rebind_ladder.py, as live
+ACC_TO = "aaaaaaeeeeiiiioooooouuuuncyccszlouastst" + "d"
+_ACC = str.maketrans(ACC_FROM, ACC_TO)
+PINYIN_RAW = re.compile(r"^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$")
+JA_SHAPE = re.compile(r"^(?:(?:[kgsztdnhbpmrfjyw]|sh|ch|ts|[kgnhbpmrstzd]y)?[aeiou]|n|m(?=[bmp])|h(?![aeiou])"
+                      r"|([kstp])(?=\1)|t(?=ch))+$")
+
+
+def fold(t):
+    """the rebind's fold for one token: lowercase, its accent table, non-letters dropped"""
+    return re.sub(r"[^\w]|[\d_]", "", (t or "").lower().translate(_ACC))
+
+
+@functools.lru_cache(None)
+def _table():
+    return list(csv.DictReader(open(os.path.join(DATA, "translit_swaps.csv"), encoding="utf-8")))
+
+
+@functools.lru_cache(None)
+def _foldmaps():
+    one, multi = {}, []
+    for r in _table():
+        if r["kind"] == "foldmap":
+            one.update(str.maketrans(r["pattern"], r["replacement"]))
+        elif r["kind"] == "foldmulti":
+            multi += list(zip(r["pattern"].split(), r["replacement"].split()))
+    return one, multi
+
+
+def fold_ext(t):
+    one, multi = _foldmaps()
+    t = (t or "").lower()
+    for a, b in multi:
+        t = t.replace(a, b)
+    return fold(t.translate(one))
+
+
+@functools.lru_cache(None)
+def _pinyin_re():
+    syl = set()
+    for fn in ("pinyin_syllables.txt", "pinyin_syllables_rare.txt"):
+        syl |= set(open(os.path.join(DATA, fn), encoding="utf-8").read().split())
+    alt = "|".join(sorted(syl, key=lambda s: (-len(s), s)))
+    alt2 = "|".join(sorted((x for x in syl if x[0] not in "aeiouv"), key=lambda s: (-len(s), s)))
+    return re.compile(f"^(?:{alt})(?:{alt2})?$")
+
+
+def is_pinyin(f):
+    return bool(_pinyin_re().match(f))
+
+
+def both_pinyin(a, b):
+    fa, fb = fold_ext(a), fold_ext(b)
+    return (is_pinyin(fa) and is_pinyin(fb) and PINYIN_RAW.match((a or "").lower())
+            and PINYIN_RAW.match((b or "").lower()))
+
+
+@functools.lru_cache(None)
+def rules(statuses=("v1",)):
+    fam = {}
+    for r in _table():
+        if r["status"] not in statuses or r["kind"] not in ("premap", "rewrite"):
+            continue
+        pre, rw = fam.setdefault(r["family"], ([], []))
+        if r["kind"] == "premap":
+            pre.append((r["pattern"], r["replacement"]))
+        else:
+            rep = re.sub(r"\$(\d)", r"\\g<\1>", r["replacement"])
+            rw.append((re.compile(r["pattern"]), rep, r["rule_id"]))
+    return fam
+
+
+def family_key(token, family, statuses=("v1",), trace=None):
+    pre, rw = rules(statuses)[family]
+    t = (token or "").lower()
+    for a, b in pre:
+        t = t.replace(a, b)
+    t = fold_ext(t)
+    for pat, rep, rid in rw:
+        t2 = pat.sub(rep, t)
+        if trace is not None and t2 != t:
+            trace.append(rid)
+        t = t2
+    return t
+
+
+def same_name(a, b, statuses=("v1",), trace=None):
+    """(bool, how): how is 'fold', 'fold_gap', 'pinyin_guard', a family name, 'empty' or 'none'"""
+    if fold(a) == fold(b) and fold(a):
+        return True, "fold"
+    fa, fb = fold_ext(a), fold_ext(b)
+    if not fa or not fb:
+        return False, "empty"
+    if fa == fb:
+        return True, "fold_gap"
+    if both_pinyin(a, b):
+        return False, "pinyin_guard"
+    for family in rules(statuses):
+        if family == "fold":
+            continue
+        if family == "japanese" and not (JA_SHAPE.match(fa) and JA_SHAPE.match(fb)):
+            continue
+        tr = []
+        if family_key(a, family, statuses, tr) == family_key(b, family, statuses, tr):
+            if trace is not None:
+                trace.extend(sorted(set(tr)))
+            return True, family
+    return False, "none"
+
+
+@functools.lru_cache(None)
+def _freq_full():
+    """token -> (n_names, n_given, n_last) from data/name_token_freq.tsv.gz (tokens used by 10+ printed names)"""
+    out = {}
+    path = os.path.join(DATA, "name_token_freq.tsv.gz")
+    if os.path.exists(path):
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            next(f)
+            for line in f:
+                t, n, g, l = line.rstrip("\n").split("\t")
+                out[t] = (int(n), int(g or 0), int(l or 0))
+    return out
+
+
+@functools.lru_cache(None)
+def _freq():
+    return {t: v[0] for t, v in _freq_full().items()}
+
+
+def surname_share(token):
+    """share of the printed names using this folded token that use it as a surname (None: under 10 names, unknown)"""
+    v = _freq_full().get(fold_ext(token))
+    if not v or (v[1] + v[2]) == 0:
+        return None
+    return v[2] / (v[1] + v[2])
+
+
+ABSENT = 9    # tokens missing from the shipped table are used by fewer than 10 printed names
+
+
+def _damerau1(a, b):
+    """True if a and b are at most one Damerau edit apart (insert, delete, substitute, adjacent swap)"""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    if la == lb:
+        d = [i for i in range(la) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    if la > lb:
+        a, b = b, a
+    i = next((k for k in range(len(a)) if a[k] != b[k]), len(a))
+    return a[i:] == b[i + 1:]
+
+
+def likely_typo(a, b, ratio=0.01, max_lo=2000):
+    fa, fb = fold_ext(a), fold_ext(b)
+    if fa == fb or min(len(fa), len(fb)) < 4 or not _damerau1(fa, fb) or both_pinyin(a, b):
+        return False
+    fr = _freq()
+    if not fr:
+        return False
+    na, nb = fr.get(fa, ABSENT), fr.get(fb, ABSENT)
+    lo, hi = min(na, nb), max(na, nb)
+    return hi > ABSENT and lo <= ratio * hi and lo <= max_lo
+
+
+@functools.lru_cache(None)
+def _variants():
+    out = set()
+    for r in csv.DictReader(open(os.path.join(DATA, "given_name_variants.csv"), encoding="utf-8")):
+        out.add((r["name_a"], r["name_b"])); out.add((r["name_b"], r["name_a"]))
+    return out
+
+
+def is_variant(a, b):
+    return (fold_ext(a), fold_ext(b)) in _variants()

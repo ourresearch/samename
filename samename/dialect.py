@@ -6,8 +6,10 @@ Han characters <-> Latin byline (the Han name is known, e.g. a faculty list or a
   - Cantonese: VARIANT when a byline word is not valid Hanyu Pinyin (Opus: 85 / 85 judged the same name); TYPO-level
     when every word is pinyin (8 / 9, the rest unsure). No place needed: most rescues were Hong Kong-style names at
     mainland-listed units (Ho-fung Leung, Anthony Yiu-Ho Woo).
-  - Hokkien: only with a non-pinyin word AND a Southeast Asian place (SG, MY, PH, ID, BN). Barely testable on OpenAlex
-    (2 pairs in set X, both right; 1 no-shape fit was a pinyin slip): keep strict until more data.
+  - Hokkien: as Cantonese (VARIANT with a non-pinyin word). Measured on 23,430 ORCID records that state a Han and a
+    Latin name (EXPLORE § 8): no place needed. A dialect fit resting on one initial plus a spare Western word is TYPO-level (Stan Z. Li).
+  - Mixed (Singapore / Malaysia): dialect surname + pinyin given name spelled out (吴慧盈 = Huiying Goh): VARIANT with a
+    non-pinyin word, TYPO-level without. Other mixes (Cantonese surname + Wade-Giles given) joined different names.
 Latin <-> Latin (no Han characters): a dialect surname switch (Chan / Chen, Wong / Huang, Tan / Chen) only when the
   seat's place is HK, MO, SG, MY, PH, ID or BN AND one spelling is not valid pinyin (P one ORCID 3, N co-authors 0;
   ungated N joined 635 pairs). Wong is both 黃 and 王: the rule asks only for some shared surname character.
@@ -19,7 +21,7 @@ from . import han
 from .text import DATA, is_pinyin
 
 CANTONESE_PLACES = {"HK", "MO"}
-HOKKIEN_PLACES = {"SG", "MY", "PH", "ID", "BN"}
+HOKKIEN_PLACES = {"SG", "MY", "PH", "ID", "BN"}      # used by latin_surnames only
 
 
 def non_pinyin_word(latin):
@@ -36,11 +38,18 @@ def han_latin(han_name, latin, hints=None, byline=()):
     if any(han.fit(han_name, o, "pinyin") or han.fit(han_name, o, "taiwan") for o in byline if o != latin):
         return None, None
     shape = non_pinyin_word(latin)
-    place = ((hints or {}).get("country") or "").upper()
-    if "cantonese" in f:
-        return ("VARIANT" if shape else "TYPO"), "cantonese"
-    if "hokkien" in f and shape and place in HOKKIEN_PLACES:
-        return "VARIANT", "hokkien"
+    for system in ("cantonese", "hokkien"):
+        if system in f:
+            one_initial = f[system] == "initials+extra" and len(han.latin_parts(latin)[1]) < 2
+            strong = shape and not one_initial      # "Stan Z. Li" (李论): one initial + a spare word is weak
+            return ("VARIANT" if strong else "TYPO"), system
+    # Singapore / Malaysian pattern: dialect surname + pinyin given name, spelled out (吴慧盈 = Huiying Goh)
+    chars = tuple(c for c in han_name if han.HAN.match(c))
+    if 2 <= len(chars) <= 4:
+        words, inits = han.latin_parts(latin)
+        for s1 in ("cantonese", "hokkien"):
+            if not inits and han._fit(chars, words, inits, s1, "pinyin") == "full":
+                return ("VARIANT" if shape else "TYPO"), f"{s1}+pinyin"
     return None, None
 
 

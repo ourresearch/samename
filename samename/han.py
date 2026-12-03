@@ -11,6 +11,7 @@ import csv
 import functools
 import os
 import re
+import unicodedata
 
 from .text import DATA, fold
 
@@ -49,11 +50,28 @@ def _initials(chars, inits, system):
                                             for ch, c in zip(chars, inits))
 
 
+def repair(name):
+    """undo common byline damage: HTML entities (L&uuml; Hao), a spacing diaeresis next to its vowel (L¨u), camelCase
+    joins (JunjunWu), and the same name printed twice in one string (Haiqing Xu Haiqing Xu)"""
+    import html
+    s = html.unescape(name or "")
+    s = re.sub(r"¨([aeiouAEIOU])", lambda m: m.group(1) + "\u0308", s)
+    s = re.sub(r"([aeiouAEIOU])¨", lambda m: m.group(1) + "\u0308", s)
+    s = unicodedata.normalize("NFC", s)
+    s = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", s)
+    parts = s.split()
+    if len(parts) >= 2 and len(parts) % 2 == 0 and parts[:len(parts) // 2] == parts[len(parts) // 2:]:
+        s = " ".join(parts[:len(parts) // 2])
+    return s
+
+
 def latin_parts(name):
     """(words, initials) of a Latin name, in order. Initials: 'W.H.', 'W', or 2-3 capitals with no vowel ('WH');
     'HO' (a surname in capitals) stays a word."""
     words, inits = [], []
-    for raw in re.split(r"[\s,;]+", name or ""):
+    name = repair(name)
+    name = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", name or "")     # D’Anna, Dement’ev, O'Brien: one word
+    for raw in re.split(r"[\s,;]+", name):
         raw = raw.strip("-")
         letters = re.sub(r"[^A-Za-z]", "", fold(raw))
         if not letters:
@@ -66,6 +84,30 @@ def latin_parts(name):
     return words, inits
 
 
+def _fit(chars, words, inits, sur_sys, given_sys):
+    """mode if one word spells the surname in sur_sys and the rest spell the given name in given_sys"""
+    cands = [(w, words[:k] + words[k + 1:], inits) for k, w in enumerate(words)]
+    cands += [(c, words, inits[:k] + inits[k + 1:]) for k, c in enumerate(inits)]     # one-letter surname: Weinan E
+    for sl in ((1, 2) if len(chars) >= 3 else (1,)):
+        sur, given = chars[:sl], chars[sl:]
+        for w, rest, ins in cands:
+            if not _spell(sur, w, sur_sys):
+                continue
+            # at most one Western given name anywhere among the other words (Kit Yu Karen Chan, Ivan W.H. Fung)
+            options = [(rest, "")] + [(rest[:d] + rest[d + 1:], "+extra") for d in range(len(rest))]
+            for r, tag in options:
+                if r and _spell(given, "".join(r), given_sys):
+                    if not ins:
+                        return "full" + tag
+                    if len(ins) == 1:
+                        return "full+extra"                   # one spare initial: Zongbao K. Zhao
+                if not r and ins and _initials(given, ins, given_sys):
+                    return "initials" + tag
+                if len(r) == 1 and ins and _spell(given[:1], r[0], given_sys) and _initials(given[1:], ins, given_sys):
+                    return "initials" + tag
+    return None
+
+
 def fit(han, latin, system):
     """'full' / 'initials' (+ '+extra' when one Western given name is left over) if the Latin name spells the Han
     name in this system, else None"""
@@ -73,26 +115,45 @@ def fit(han, latin, system):
     if not 2 <= len(chars) <= 4:
         return None
     words, inits = latin_parts(latin)
-    for sl in ((1, 2) if len(chars) >= 3 else (1,)):
-        sur, given = chars[:sl], chars[sl:]
-        for k, w in enumerate(words):
-            if not _spell(sur, w, system):
-                continue
-            rest = words[:k] + words[k + 1:]
-            for extra in (False, True):
-                r = rest[1:] if extra else rest
-                if extra and not rest:
-                    continue
-                tag = "+extra" if extra else ""
-                if not inits and r and _spell(given, "".join(r), system):
-                    return "full" + tag
-                if not r and inits and _initials(given, inits, system):
-                    return "initials" + tag
-                if len(r) == 1 and inits and _spell(given[:1], r[0], system) and _initials(given[1:], inits, system):
-                    return "initials" + tag
+    return _fit(chars, words, inits, system, system)
+
+
+def fit_mixed(han, latin):
+    """(surname system, given-name system, mode) when the surname is spelled in one system and the given name in
+    another (Singapore / Malaysia: 吴慧盈 = Huiying Goh, Hokkien Goh + pinyin Huiying), else None"""
+    chars = tuple(c for c in han if HAN.match(c))
+    if not 2 <= len(chars) <= 4:
+        return None
+    words, inits = latin_parts(latin)
+    for s1 in SYSTEMS:
+        for s2 in SYSTEMS:
+            if s1 != s2 and (m := _fit(chars, words, inits, s1, s2)):
+                return s1, s2, m
     return None
 
 
 def fits(han, latin):
     """{system: mode} for every system the Latin name fits"""
     return {s: m for s in SYSTEMS if (m := fit(han, latin, s))}
+
+
+def partial(han, latin):
+    """When the full name does not fit: 'SURNAME_ONLY' (the Latin name is just the surname), 'COMPATIBLE' (surname
+    plus initials whose first letter starts a reading of the first given character: 石琴琴 / Q. Shi), 'CONFLICT' (the
+    surname fits, the given parts do not), or None (no surname fit)."""
+    chars = tuple(c for c in han if HAN.match(c))
+    if not 2 <= len(chars) <= 4:
+        return None
+    words, inits = latin_parts(latin)
+    for sl in ((1, 2) if len(chars) >= 3 else (1,)):
+        sur, given = chars[:sl], chars[sl:]
+        for k, w in enumerate(words):
+            if not any(_spell(sur, w, s) for s in SYSTEMS):
+                continue
+            rest = words[:k] + words[k + 1:]
+            if not rest and not inits:
+                return "SURNAME_ONLY"
+            if not rest and given and any(sp[:1] == inits[0] for s in SYSTEMS for sp in spellings(given[0], s)):
+                return "COMPATIBLE"
+            return "CONFLICT"
+    return None

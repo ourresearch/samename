@@ -14,6 +14,8 @@ Sources:
   romanisation in Singapore"; "List of common Chinese surnames", Min Nan column): tones and nasal marks dropped, chh
   -> ch, o͘ -> o / oh / oo, oa -> ua / wa, ui -> wee / ooi, final k after a short vowel -> ck (Hock, Teck), zero
   initial i -> y. Written as alternatives; build/attest.py keeps only those OpenAlex bylines attest.
+Penang / Teochew-influenced spellings seen on ORCID records of Malaysian researchers (#2844 EXPLORE § 8): o͘ -> or
+(許 Khor), e -> ay / ee (鄭 Tay / Tee).
 Taiwanese dictionaries are mostly colloquial readings; names often use literary ones. Both are kept (counts tell).
 
 Output columns: char, poj (toneless POJ, o͘ written oo), n (supporting entries), spellings (space-separated).
@@ -34,11 +36,11 @@ INITIAL = {"chh": ["ch", "chh", "c"], "ch": ["ch", "c"], "ph": ["ph", "p"], "th"
 FINAL = [  # (POJ final pattern, spellings); first match wins, so longer patterns first
     ("oai", ["uai", "wai"]), ("oan", ["uan", "wan", "oan"]), ("oat", ["uat", "wat", "oat"]), ("oang", ["uang"]),
     ("oeh", ["ueh", "weh", "oeh"]), ("oe", ["ue", "we", "oe", "oei"]), ("oa", ["ua", "wa", "oa"]),
-    ("oo", ["o", "oh", "oo", "ou"]), ("iong", ["iong", "eong", "ong"]), ("iok", ["iok", "ok"]),
+    ("oo", ["o", "oh", "oo", "ou", "or"]), ("iong", ["iong", "eong", "ong"]), ("iok", ["iok", "ok"]),
     ("ian", ["ian", "ien", "ean"]), ("iat", ["iat", "iet"]), ("iau", ["iau", "iao"]), ("iu", ["iu", "eo", "eoh", "ew"]),
     ("io", ["io", "eo", "eoh"]), ("ui", ["ui", "wee", "ooi", "wi"]), ("un", ["un", "oon"]),
     ("eng", ["eng", "ing"]), ("ek", ["ek", "eck", "ik"]), ("ok", ["ok", "ock"]), ("ak", ["ak", "ack"]),
-    ("i", ["i", "ee"]), ("u", ["u", "oo"]), ("e", ["e", "eh"]), ("o", ["o", "oh", "or"]),
+    ("i", ["i", "ee"]), ("u", ["u", "oo"]), ("e", ["e", "eh", "ay", "ee"]), ("o", ["o", "oh", "or"]),
 ]
 
 
@@ -95,6 +97,23 @@ def main():
                 t = toneless(s)
                 if t.isalpha():
                     counts[ch][t] += 1
+    # simplified characters (吴 许 荣) take the readings of their traditional forms (吳 許 榮): the dictionaries are
+    # Taiwanese and write traditional characters (Unihan_Variants.txt, kTraditionalVariant)
+    var = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/unihan/Unihan_Variants.txt")
+    added = 0
+    for line in open(var, encoding="utf-8"):
+        if "\tkTraditionalVariant\t" not in line:
+            continue
+        cp, _, vals = line.rstrip("\n").split("\t")
+        ch = chr(int(cp[2:], 16))
+        for v in vals.split():
+            tr = chr(int(v[2:].split("<")[0], 16))
+            if tr != ch and tr in counts:
+                for syl, n in counts[tr].items():
+                    if counts[ch][syl] == 0:
+                        added += 1
+                    counts[ch][syl] += n
+    print(added, "readings copied from traditional to simplified characters")
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["char", "poj", "n", "spellings"])

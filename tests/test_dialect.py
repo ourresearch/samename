@@ -13,9 +13,10 @@ def test_han_latin():
     assert dialect.han_latin("王宏远", "Wang Hongyuan")[0] == "MANDARIN"
     # Mandarin first: a pinyin seat on the byline blocks the dialect reading of another seat
     assert dialect.han_latin("鄭永齊", "W C Tseng", byline=["Yongqi Zheng"]) == (None, None)
-    # Hokkien needs a Southeast Asian place
-    assert dialect.han_latin("陳嘉庚", "Tan Kah Kee") == (None, None)
-    assert dialect.han_latin("陳嘉庚", "Tan Kah Kee", {"country": "SG"}) == ("VARIANT", "hokkien")
+    assert dialect.han_latin("陳嘉庚", "Tan Kah Kee") == ("VARIANT", "hokkien")
+    assert dialect.han_latin("许文荣", "Boon Eng Khor") == ("VARIANT", "hokkien")          # simplified chars, Penang Khor
+    assert dialect.han_latin("沈佳颖", "Jiaying Sim") == ("VARIANT", "hokkien+pinyin")      # mixed: Hokkien Sim + pinyin
+    assert dialect.han_latin("陳潔瑜", "Kit Yu Karen Chan") == ("VARIANT", "cantonese")    # Western name in the middle
 
 
 def test_latin_surnames():

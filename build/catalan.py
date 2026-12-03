@@ -34,7 +34,7 @@ import unicodedata
 SRC = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/idescat_noms.csv")
 P460 = os.path.expanduser("~/ox/oxdata/transliteration-letter-swaps-for-name-matching/sources/wikidata_p460_given_names.csv")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../samename/data/catalan_candidates.csv")
-GNV = os.path.expanduser("~/ox/oxjobs/working/transliteration-letter-swaps-for-name-matching/given_name_variants.csv")
+GNV = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/given_name_variants_2597_all.csv")   # copy of #2597's table, 3 Dec
 WD_CAES = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/wikidata_catalan_castilian_pairs.csv")
 MIN_PEOPLE = 100
 

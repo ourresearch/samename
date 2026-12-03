@@ -16,7 +16,8 @@ def fold(s):
 
 
 def tokens(name):
-    """folded Latin-letter tokens of a printed name, in order"""
+    """folded Latin-letter tokens of a printed name, in order (apostrophes inside a word dropped: D'Anna -> danna)"""
+    name = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", name or "")
     return [t for t in re.split(r"[^a-z]+", fold(name)) if t]
 
 
