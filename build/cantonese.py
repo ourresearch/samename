@@ -12,6 +12,10 @@ Sources:
   Hong Kong identity-card names, written as alternatives (z -> ch / ts / tz, oeng -> eung, eoi -> ui, ...). Each
   alternative is kept only if OpenAlex bylines attest it (build/attest.py, measured on the #2844 X pair set).
 
+Macau uses the same readings with Portuguese-influenced spellings (張 Cheong, 梁 Leong, 劉 Lao, 楊 Ieong, 許 Hoi,
+余 U, 鄭 Cheang, 馮 Fong); MACAU below adds them as alternatives (Macau's identity-card spellings, as in the Macau
+faculty lists of #2579).
+
 Output columns: char, jyutping (toneless), spellings (space-separated, rule order = most usual first).
 """
 import collections
@@ -47,6 +51,11 @@ SIBILANT_I = {"z": ["chi", "tsz", "tsze", "chee", "tze"], "c": ["chi", "tsz", "t
               "s": ["si", "sze", "sz", "see", "shi"]}
 
 
+MACAU = {"oeng": ["eong"], "au": ["ao"], "aau": ["ao"], "eoi": ["oi"], "eng": ["eang"], "ung": ["ong"],
+         "yu": ["iu"], "ik": ["ek"], "ing": ["eng"], "ei": ["ei"]}
+MACAU_J = "i"          # j- written i before a vowel: 楊 Ieong, 姚 Iu
+
+
 def split(syl):
     """toneless Jyutping syllable -> (initial, final), or None if it doesn't parse"""
     if syl in ("m", "ng"):
@@ -66,8 +75,8 @@ def spellings(syl):
     if fin == "i" and ini in SIBILANT_I:
         return SIBILANT_I[ini]
     out = []
-    for f in FINAL[fin]:
-        for i in INITIAL[ini]:
+    for f in FINAL[fin] + MACAU.get(fin, []):
+        for i in INITIAL[ini] + ([MACAU_J] if ini == "j" and not f.startswith(("y", "i")) else []):
             if ini == "j" and f[:1] in ("y", "i"):       # 余 jyu = Yu / Yue, 葉 jip = Yip / Ip
                 cands = ([f] if f.startswith("y") else ["y" + f, f])
             else:

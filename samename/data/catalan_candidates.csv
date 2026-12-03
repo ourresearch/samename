@@ -1,0 +1,1096 @@
+a,b,sex,n_a,n_b,source
+joan,juan,M,39666,54392,wikidata-ca-es:Q16652258~Q475210 wikidata:Q16652258~Q475210
+josep,josé,M,34589,77011,wikidata-ca-es:Q16429820~Q2190619 wikidata-ca-es:Q16429820~Q29043257 wikidata:Q16429820~Q19801116
+ana,anna,W,32081,35913,wikidata-ca-es:Q666578~Q482671 wikidata:Q136327580~Q22713652 wikidata:Q482671~Q666578 wikidata:Q666578~Q482671
+jordi,jorge,M,71139,31913,wikidata:Q14346236~Q17523812
+javier,xavier,M,37111,28773,rule:CA02 wikidata-ca-es:Q1066712~Q1142232 wikidata:Q1066712~Q1142232
+alejandro,àlex,M,27059,25585,wikidata-ca-es:Q21722953~Q1707169 wikidata:Q1707169~Q21722953
+alejandro,álex,M,27059,25585,wikidata:Q1707169~Q21722953
+iván,joan,M,21782,39666,wikidata-ca-es:Q16652258~Q19688630
+ivan,juan,M,21782,54392,wikidata:Q21104340~Q475210 wikidata:Q28044436~Q475210 wikidata:Q830350~Q475210
+iván,juan,M,21782,54392,wikidata:Q19688630~Q475210
+albert,alberto,M,29983,21094,rule:CA10 wikidata-ca-es:Q577011~Q16799105 wikidata:Q16799105~Q577011
+sergi,sergio,M,18872,27434,rule:CA07 wikidata:Q18061657~Q967816
+jaume,santiago,M,18289,15171,wikidata-ca-es:Q1684117~Q13422956
+enrique,èric,M,14520,18552,wikidata-ca-es:Q22673249~Q681468 wikidata:Q22673249~Q681468
+enrique,eric,M,14520,18552,wikidata:Q12788459~Q681468
+enrique,éric,M,14520,18552,wikidata:Q18066790~Q681468
+miguel,miquel,M,28098,14013,rule:CA05 wikidata-ca-es:Q15620341~Q15620295 wikidata:Q123172070~Q15620341
+francesc,francisco,M,13960,61295,rule:CA12 wikidata-ca-es:Q2605625~Q7201446 wikidata:Q2605625~Q7201446
+adrià,adrián,M,14700,13943,wikidata-ca-es:Q17497613~Q18201504 wikidata:Q17497613~Q18201504
+maria,míriam,W,83034,13731,wikidata:Q1938195~Q325872
+maria,miriam,W,83034,13731,wikidata:Q1938195~Q325872
+maría,míriam,W,83034,13731,wikidata:Q1938195~Q325872
+maría,miriam,W,83034,13731,wikidata:Q1938195~Q325872
+pablo,pau,M,13310,23495,wikidata-ca-es:Q429542~Q2045138 wikidata:Q2045138~Q429542
+iván,jan,M,21782,12631,wikidata-ca-es:Q12173670~Q19688630
+jan,juan,M,12631,54392,wikidata-ca-es:Q12173670~Q475210 wikidata:Q12173670~Q475210
+emma,gemma,W,12493,17091,wikidata:Q19689422~Q541194
+pedro,pere,M,27496,12270,wikidata-ca-es:Q18219701~Q15897419 wikidata:Q15897419~Q18219701
+carles,carlos,M,11711,42308,wikidata-ca-es:Q368314~Q364753 wikidata:Q364753~Q368314 wikidata:Q368314~Q364753
+lluís,luis,M,11673,22153,wikidata-ca-es:Q1866964~Q2598693 wikidata:Q1866964~Q19801238
+diego,jaume,M,11129,18289,wikidata-ca-es:Q1684117~Q3579048
+biel,gabriel,M,11141,10176,wikidata-ca-es:Q23708222~Q4925914
+judit,judith,W,12441,9879,wikidata:Q18638493~Q5954149
+enric,enrique,M,9781,14520,rule:CA11 wikidata-ca-es:Q1343668~Q681468 wikidata:Q1343668~Q681468
+ester,esther,W,9758,16247,wikidata:Q18638241~Q837839
+antoni,antonio,M,9558,83502,rule:CA07 wikidata-ca-es:Q17480899~Q7141520 wikidata:Q17480899~Q18681577
+eduard,eduardo,M,9218,11476,rule:CA10 wikidata-ca-es:Q18031774~Q18130894 wikidata:Q18031774~Q18130894
+marc,marcos,M,55858,9170,wikidata-ca-es:Q17520944~Q6757805
+mercedes,mercè,W,21288,8720,wikidata-ca-es:Q18914783~Q255209 wikidata:Q18914783~Q255209
+josefa,josefina,W,35805,8581,wikidata:Q18219770~Q617272
+mohamed,mohammed,M,26361,8548,wikidata:Q19692506~Q19729888
+jana,juana,W,8012,16323,wikidata:Q10862524~Q665407
+rosario,roser,W,13836,7898,wikidata:Q18914787~Q1069827
+joaquim,joaquín,M,6704,15649,rule:CA09 wikidata-ca-es:Q18115086~Q6204496 wikidata:Q18115086~Q20001326
+martí,martín,M,15529,6404,rule:CA08 wikidata-ca-es:Q18220124~Q18002404 wikidata:Q18002399~Q47193016
+joana,juana,W,6389,16323,wikidata-ca-es:Q14945080~Q10862524
+elena,helena,W,18135,6387,wikidata-ca-es:Q1035239~Q1209486 wikidata:Q1035239~Q1209486
+mohammed,muhammad,M,8548,6386,wikidata:Q19692506~Q19693229
+mohamed,muhammad,M,26361,6386,wikidata:Q19729888~Q5837762
+carme,carmen,W,6204,45402,wikidata:Q1043619~Q18418036
+guillem,guillermo,M,11818,6010,wikidata-ca-es:Q1553978~Q15630581
+ricard,ricardo,M,5834,10024,rule:CA10 wikidata-ca-es:Q18201510~Q15720871 wikidata:Q15720871~Q18201510
+manel,manuel,M,5543,59316,wikidata-ca-es:Q20000555~Q11113719 wikidata:Q11113719~Q20000555
+vanesa,vanessa,W,5418,6969,rule:CA04 wikidata:Q12805245~Q951694
+dídac,santiago,M,5248,15171,wikidata-ca-es:Q143054~Q13422956 wikidata:Q13422956~Q143054
+diego,dídac,M,11129,5248,wikidata-ca-es:Q143054~Q3579048 wikidata:Q3579048~Q143054
+andreu,andrés,M,4971,12114,wikidata-ca-es:Q13257568~Q51394 wikidata:Q13257568~Q51394
+dolores,dolors,W,25628,4750,wikidata-ca-es:Q18221352~Q7038725
+ian,juan,M,4666,54392,wikidata:Q18336315~Q475210
+eric,erik,M,18552,4660,wikidata:Q12788459~Q750186
+erik,èric,M,4660,18552,wikidata:Q12788459~Q750186 wikidata:Q22673249~Q750186
+erik,éric,M,4660,18552,wikidata:Q12788459~Q750186 wikidata:Q18066790~Q750186
+enrique,erik,M,14520,4660,wikidata:Q681468~Q750186 wikidata:Q750186~Q681468
+enric,erik,M,9781,4660,wikidata:Q1343668~Q750186
+abel,albert,M,4653,29983,wikidata-ca-es:Q577011~Q318375 wikidata:Q318375~Q577011
+elisabet,elisabeth,W,11145,4630,wikidata:Q16423275~Q17524931
+alejandro,alexandre,M,27059,4577,wikidata-ca-es:Q16002466~Q1707169
+alexandre,àlex,M,4577,25585,wikidata:Q13258171~Q16002466
+alexandre,álex,M,4577,25585,wikidata:Q13258171~Q16002466
+eulalia,laia,W,4276,27102,wikidata-ca-es:Q20000463~Q290587 wikidata:Q20000463~Q290587
+jonatan,jonathan,M,4297,4248,wikidata:Q1158394~Q19798519
+jonathan,jonatán,M,4248,4297,wikidata:Q1158394~Q19798519
+lara,laura,W,4240,48620,wikidata:Q3217808~Q429948
+alejandra,alexandra,W,4135,5826,wikidata:Q4714432~Q6081128
+elisa,isabel,W,4133,36309,wikidata-ca-es:Q1168432~Q4218918 wikidata-ca-es:Q4218918~Q1168432
+christian,cristián,M,3897,11035,wikidata:Q18001597~Q18001647
+ignacio,ignasi,M,7206,3794,rule:CA06 wikidata-ca-es:Q18341258~Q18220016 wikidata:Q18220016~Q18341258
+robert,roberto,M,3657,6298,rule:CA10 wikidata:Q15905580~Q18038748
+maria,mariana,W,83034,3586,wikidata-ca-es:Q325872~Q14437342 wikidata:Q14437342~Q325872
+mariana,maría,W,3586,83034,wikidata:Q14437342~Q325872
+irene,irina,W,15162,3439,wikidata:Q12397773~Q18180632 wikidata:Q12397773~Q389528 wikidata:Q35004028~Q389528
+luca,lucas,M,3427,7658,wikidata:Q12325000~Q12795232
+neus,nieves,W,5882,3332,wikidata-ca-es:Q18704419~Q18704418
+laia,lia,W,27102,3295,wikidata:Q20000463~Q692453
+alexander,àlex,M,3003,25585,wikidata:Q13258171~Q923 wikidata:Q21722953~Q923
+alexander,álex,M,3003,25585,wikidata:Q13258171~Q923
+alexander,alexandre,M,3003,4577,wikidata:Q16002466~Q923
+alejandro,alexander,M,27059,3003,wikidata:Q1707169~Q923
+maria,mariam,W,83034,2965,wikidata:Q18082274~Q325872
+francesca,francisca,W,2781,27813,wikidata-ca-es:Q2695945~Q15208593
+cecília,cèlia,W,2708,4658,wikidata:Q21285895~Q18338350
+cecília,celia,W,2708,4658,wikidata:Q21285895~Q18338350
+cecilia,cèlia,W,2708,4658,wikidata:Q21285895~Q18338350
+cecilia,celia,W,2708,4658,wikidata:Q21285895~Q18338350
+margarita,rita,W,13010,2601,wikidata-ca-es:Q1094218~Q6760124
+concepció,concepción,W,2595,16752,rule:CA13 wikidata-ca-es:Q42904338~Q3686044 wikidata:Q3686044~Q42904338
+dolores,lola,W,25628,2587,wikidata:Q1868650~Q7038725
+amalia,amelia,W,2933,2587,wikidata:Q453020~Q461718 wikidata:Q461718~Q453020
+amelia,amàlia,W,2587,2933,wikidata:Q131198905~Q461718
+marc,marco,M,55858,2572,wikidata-ca-es:Q17520944~Q17520955 wikidata:Q17520944~Q17520955
+marco,marcos,M,2572,9170,wikidata:Q17520955~Q6757805
+joaquín,quim,M,15649,2537,wikidata-ca-es:Q2123153~Q6204496
+juliana,júlia,W,2234,29154,wikidata:Q12900572~Q2737173
+julia,juliana,W,29154,2234,wikidata:Q12900572~Q2737173
+agustí,agustín,M,2155,7359,rule:CA08 wikidata:Q17486172~Q18219707
+esteban,esteve,M,4558,2119,wikidata-ca-es:Q18219763~Q17496543 wikidata:Q17496543~Q18219763
+ana,anaïs,W,32081,2112,wikidata-ca-es:Q16032133~Q482671 wikidata:Q16032133~Q482671
+ismael,ismaïl,M,6939,1993,wikidata:Q1362214~Q5922565
+ismael,ismaíl,M,6939,1993,wikidata:Q1362214~Q5922565
+gema,gemma,W,1897,17091,wikidata:Q19689422~Q858406
+immaculada,inmaculada,W,1880,6919,wikidata-ca-es:Q24068467~Q42126432 wikidata:Q24068467~Q42126432
+vicente,vicenç,M,8710,1877,wikidata-ca-es:Q18220129~Q16741111
+elisabeth,elizabeth,W,4630,1839,wikidata:Q141672782~Q17524931 wikidata:Q17524931~Q385468
+elisa,elizabeth,W,4133,1839,wikidata:Q1168432~Q385468
+elizabeth,elsa,W,1839,3943,wikidata:Q1077181~Q385468
+elizabeth,isabel,W,1839,36309,wikidata:Q4218918~Q385468
+elisabet,elizabeth,W,11145,1839,wikidata:Q16423275~Q385468
+irene,iria,W,15162,1832,wikidata:Q5920232~Q389528
+ernest,ernesto,M,1813,2289,rule:CA10 wikidata-ca-es:Q595105~Q16323364 wikidata:Q111549586~Q16323364 wikidata:Q16323364~Q595105
+bernardo,bernat,M,1687,5004,wikidata-ca-es:Q17486279~Q11687769
+paola,paula,W,1670,26055,wikidata:Q13137395~Q847179
+gerard,gerardo,M,19097,1668,rule:CA10
+artur,arturo,M,1621,2736,rule:CA10 wikidata-ca-es:Q4801582~Q18075656
+jennifer,jènifer,W,3814,1604,wikidata:Q20002192~Q4677161
+jenifer,jennifer,W,1604,3814,wikidata:Q20002192~Q4677161
+margarida,margarita,W,1588,13010,wikidata-ca-es:Q6760116~Q6760124 wikidata:Q6760116~Q6760124
+angelina,àngela,W,1547,9179,wikidata:Q1097621~Q1973797
+angelina,ángela,W,1547,9179,wikidata:Q1097621~Q1973797
+lydia,lídia,W,1541,13275,wikidata-ca-es:Q18117608~Q904455 wikidata:Q16278419~Q18117611
+lidia,lydia,W,13275,1541,wikidata:Q16278419~Q18117611
+xavi,xavier,M,1520,28773,wikidata:Q1066712~Q21282989
+àngels,ángeles,W,1504,7608,wikidata-ca-es:Q24069000~Q6173679
+chloe,cloè,W,3658,1474,wikidata:Q16275203~Q18615445
+chloe,cloe,W,3658,1474,wikidata:Q16275203~Q18615445
+chlóe,cloè,W,3658,1474,wikidata:Q16275203~Q18615445
+chlóe,cloe,W,3658,1474,wikidata:Q16275203~Q18615445
+rut,ruth,W,1446,3610,wikidata:Q18014868~Q663072
+llorenç,lorenzo,M,1388,3582,rule:CA01+CA03+CA10 wikidata-ca-es:Q15635858~Q4267021
+joan,jon,M,39666,1387,wikidata-ca-es:Q16652258~Q13501137
+jan,jon,M,12631,1387,wikidata-ca-es:Q12173670~Q13501137
+jon,juan,M,1387,54392,wikidata:Q13501137~Q475210
+jèsica,jèssica,W,1368,6974,rule:CA04
+jesica,jessica,W,1368,6974,rule:CA04
+maryam,màriam,W,1361,2965,wikidata:Q18082274~Q19810276
+mariam,maryam,W,2965,1361,wikidata:Q18082274~Q19810276
+maria,maryam,W,83034,1361,wikidata:Q19810276~Q325872
+agnès,inés,W,1342,6717,wikidata-ca-es:Q19689363~Q13403917
+sara,zahra,W,26853,1302,wikidata:Q603701~Q8064727
+antoni,toni,M,9558,1300,wikidata:Q17480899~Q1929038
+antonio,toni,M,83502,1300,wikidata:Q18681577~Q1929038
+susana,susanna,W,16284,1296,wikidata:Q14936073~Q14936808
+mohammad,mohammed,M,1292,8548,wikidata:Q19692506~Q19729917
+mohammad,muhammad,M,1292,6386,wikidata:Q19693229~Q19729917
+mohamed,mohammad,M,26361,1292,wikidata:Q19729888~Q19729917
+alexander,oleksandr,M,3003,1264,wikidata:Q114271195~Q923 wikidata:Q19818135~Q923
+oleksandr,àlex,M,1264,25585,wikidata:Q19818135~Q21722953
+oleksandr,álex,M,1264,25585,wikidata:Q19818135~Q21722953
+alexandre,oleksandr,M,4577,1264,wikidata:Q16002466~Q19818135
+irina,iryna,W,3439,1243,wikidata:Q113377682~Q35004028
+elena,olena,W,18135,1243,wikidata:Q1209486~Q56405735
+helena,olena,W,6387,1243,wikidata:Q1035239~Q7086343
+erica,erika,W,1213,2685,wikidata:Q1351783~Q4962499
+alessandro,àlex,M,1132,25585,wikidata:Q17501723~Q21722953
+alessandro,álex,M,1132,25585,wikidata:Q17501723~Q21722953
+alessandro,alexander,M,1132,3003,wikidata:Q17501723~Q923
+isabel,liliana,W,36309,1130,wikidata-ca-es:Q4218918~Q430546
+elisa,liliana,W,4133,1130,wikidata-ca-es:Q1168432~Q430546 wikidata:Q1168432~Q430546
+elsa,liliana,W,3943,1130,wikidata:Q1077181~Q430546
+elizabeth,liliana,W,1839,1130,wikidata:Q385468~Q430546 wikidata:Q430546~Q385468
+santiago,yago,M,15171,1094,wikidata:Q13422956~Q26903152
+antoni,antón,M,9558,1087,wikidata-ca-es:Q17480899~Q27873442
+anton,toni,M,1087,1300,wikidata:Q1929038~Q27873442
+antón,toni,M,1087,1300,wikidata:Q1929038~Q27873442
+anton,antonio,M,1087,83502,wikidata:Q18681577~Q35663473
+antonio,antón,M,83502,1087,wikidata:Q18681577~Q35663473
+marc,mark,M,55858,1075,wikidata-ca-es:Q17520944~Q13610143 wikidata:Q13610143~Q17520944
+marcel,marcelo,M,4272,1041,rule:CA10 wikidata-ca-es:Q4927589~Q2372965 wikidata:Q2372965~Q4927589
+maria,mariia,W,83034,1037,wikidata:Q325872~Q56433356 wikidata:Q56433356~Q325872
+mariia,maría,W,1037,83034,wikidata:Q325872~Q56433356
+adelaida,aida,W,1034,4777,wikidata:Q19693344~Q403821
+paola,paulina,W,1670,1011,wikidata-ca-es:Q6115300~Q13137395
+paula,paulina,W,26055,1011,wikidata-ca-es:Q6115300~Q847179
+anastasiia,anastàsia,W,1007,1014,wikidata:Q19501190~Q781387
+anastasia,anastasiia,W,1014,1007,wikidata:Q19501190~Q781387
+sebastià,sebastián,M,999,6252,wikidata-ca-es:Q18219699~Q18095344 wikidata:Q18095344~Q18219699
+sebastian,sebastià,M,6252,999,wikidata:Q18095344~Q18219699
+narciso,narcís,M,998,1716,wikidata-ca-es:Q16279942~Q376340 wikidata:Q16279942~Q376340
+guim,quim,M,978,2537,rule:CA05
+ander,andrés,M,978,12114,wikidata:Q490500~Q51394 wikidata:Q51394~Q490500
+ander,andreu,M,978,4971,wikidata:Q13257568~Q490500
+ion,juan,M,949,54392,wikidata:Q1671988~Q475210
+sara,sarah,W,26853,927,wikidata-ca-es:Q833345~Q18201513 wikidata:Q18201513~Q48774211
+adriana,ariana,W,5677,925,wikidata:Q374807~Q654850 wikidata:Q654850~Q374807
+emili,emilio,M,914,7568,rule:CA07
+mario,màrius,M,10109,911,wikidata-ca-es:Q43371150~Q3362622
+alfons,alfonso,M,904,8068,rule:CA10 wikidata:Q18180801~Q18180808
+mateu,matías,M,899,2559,wikidata-ca-es:Q17485208~Q19816626
+mateo,mateu,M,4668,899,wikidata-ca-es:Q17485208~Q13577249
+federico,frederic,M,2710,891,wikidata-ca-es:Q16275883~Q17539144
+nataliia,natàlia,W,880,14566,wikidata:Q24068977~Q6968300
+natalia,nataliia,W,14566,880,wikidata:Q24068977~Q6968300
+lluïsa,luisa,W,871,5848,rule:CA01+CA14
+vladimir,volodymyr,M,887,863,wikidata:Q2253934~Q55006123
+giulia,julia,W,861,29154,wikidata:Q2737173~Q127733
+giulia,júlia,W,861,29154,wikidata:Q19851095~Q127733
+mateo,matteo,M,4668,860,wikidata:Q10880598~Q13577249
+armand,armando,M,857,1389,rule:CA10 wikidata:Q12898824~Q18177180
+svetlana,svitlana,W,995,842,wikidata:Q1300897~Q7652736
+tatiana,tetiana,W,2801,839,wikidata:Q1317239~Q39263182
+andrea,andrés,M,833,12114,wikidata:Q18177306~Q51394
+ander,andrea,M,978,833,wikidata:Q18177306~Q490500
+laila,leila,W,1563,831,wikidata:Q15914763~Q1607500
+ioan,ion,M,821,949,wikidata:Q1671988~Q931093
+ioan,juan,M,821,54392,wikidata:Q931093~Q475210
+younes,youness,M,1355,794,rule:CA04
+montse,montserrat,W,787,72858,wikidata-ca-es:Q43306117~Q601533 wikidata:Q43306117~Q601533
+luca,luka,M,3427,785,wikidata:Q104415128~Q12795232
+anas,anass,M,2192,753,rule:CA04
+pau,paül,M,23495,746,wikidata:Q429542~Q4925623
+pau,paúl,M,23495,746,wikidata:Q429542~Q4925623
+rafael,rafel,M,25051,746,wikidata:Q16424000~Q42936837
+pablo,paül,M,13310,746,wikidata:Q2045138~Q4925623
+pablo,paúl,M,13310,746,wikidata:Q2045138~Q4925623
+adam,adán,M,7277,736,wikidata:Q18107469~Q347181
+carina,karina,W,726,779,wikidata:Q16430098~Q362403 wikidata:Q84912202~Q362403
+max,maximiliano,M,5169,718,wikidata:Q16279224~Q16422172
+aleksander,alexander,M,716,3003,wikidata:Q17520844~Q923
+aleksander,oleksandr,M,716,1264,wikidata:Q17520844~Q19818135
+aleksander,àlex,M,716,25585,wikidata:Q17520844~Q21722953
+aleksander,álex,M,716,25585,wikidata:Q17520844~Q21722953
+màxim,máximo,M,711,1181,wikidata-ca-es:Q22131835~Q20000642
+angélica,àngela,W,703,9179,wikidata-ca-es:Q21705829~Q18182719
+amina,aminata,W,2307,703,wikidata:Q837521~Q471514
+alfred,alfredo,M,692,4079,rule:CA10 wikidata:Q123181202~Q645734 wikidata:Q3480335~Q645734
+damià,damián,M,692,1413,wikidata-ca-es:Q24033451~Q5212616 wikidata:Q24033451~Q5212616
+dalia,delia,W,691,902,wikidata:Q901293~Q363820
+anna,hanna,W,35913,690,wikidata:Q15729076~Q56886804 wikidata:Q15729076~Q666578
+brian,bryan,M,1182,690,wikidata:Q15930574~Q3894860
+ana,hanna,W,32081,690,wikidata:Q15729076~Q482671
+lluna,luna,W,688,1355,rule:CA01 wikidata-ca-es:Q63922517~Q4963425
+elías,ilías,M,2259,683,wikidata:Q11878157~Q20000022
+melanie,melània,W,681,987,wikidata:Q1064920~Q16279311
+melania,melanie,W,987,681,wikidata:Q1064920~Q16279311
+lea,lia,W,680,3295,wikidata:Q18202125~Q692453
+valentí,valentín,M,677,2704,rule:CA08 wikidata-ca-es:Q23904161~Q18609976
+olga,olha,W,14542,675,wikidata:Q20187~Q58499779 wikidata:Q58499779~Q20187
+soufian,soufiane,M,671,1133,wikidata:Q139895038~Q2303971
+arantxa,arànzazu,W,1061,669,wikidata:Q54826160~Q3621286
+arantxa,aránzazu,W,1061,669,wikidata:Q54826160~Q3621286
+arantxa,aranzazu,W,1061,669,wikidata:Q54826160~Q3621286
+elena,lena,W,18135,656,wikidata:Q1209486~Q19957102 wikidata:Q1209486~Q654581
+helena,lena,W,6387,656,wikidata:Q1035239~Q654581
+lena,olena,W,656,1243,wikidata:Q7086343~Q654581
+jana,janna,W,8012,650,wikidata:Q20000584~Q665407
+yasmin,yasmine,W,1632,648,wikidata:Q18113680~Q4539302
+adam,adama,M,7277,648,wikidata:Q21096165~Q347181
+thomas,tomàs,M,636,8049,wikidata:Q1546318~Q16428906
+thomas,tomás,M,636,8049,wikidata:Q1546318~Q16428906
+giovanni,juan,M,636,54392,wikidata:Q1158906~Q475210
+dan,daniel,M,632,48623,wikidata:Q14516546~Q2487038
+moustapha,mustapha,M,615,3222,wikidata:Q19915099~Q21055027
+ricardo,richard,M,10024,609,wikidata:Q1249148~Q15720871
+alice,alicia,W,609,10669,wikidata:Q13232504~Q650689
+alice,alícia,W,609,10669,wikidata:Q56072070~Q650689
+nataliya,natàlia,W,602,14566,wikidata:Q24068977~Q6968341
+natalia,nataliya,W,14566,602,wikidata:Q24068977~Q6968341
+nataliia,nataliya,W,880,602,wikidata:Q56449400~Q6968300
+julio,julià,M,5148,601,wikidata-ca-es:Q18219746~Q2367525
+julià,julián,M,601,5775,wikidata:Q17856012~Q18219746
+josefa,pepita,W,35805,601,wikidata:Q43400238~Q617272
+dan,dani,M,632,596,wikidata:Q12787268~Q2487038
+àgueda,ágata,W,853,592,wikidata-ca-es:Q24069063~Q86108020
+noor,nour,W,586,1416,wikidata:Q20000274~Q21008867
+alexandru,àlex,M,585,25585,wikidata:Q17501703~Q21722953
+alexandru,álex,M,585,25585,wikidata:Q17501703~Q21722953
+alexandru,oleksandr,M,585,1264,wikidata:Q17501703~Q19818135
+alexander,alexandru,M,3003,585,wikidata:Q17501703~Q923
+eugeni,eugenio,M,582,2281,rule:CA07 wikidata-ca-es:Q21845087~Q18012537
+ariana,arianna,W,925,582,wikidata:Q3622530~Q654850
+marian,mariano,M,580,3714,rule:CA10
+magda,magdalena,W,575,6139,wikidata:Q12795429~Q28859429
+laila,layla,W,1563,569,wikidata:Q15914763~Q19689554
+mara,maria,W,565,83034,wikidata:Q1528582~Q325872
+mara,maría,W,565,83034,wikidata:Q1528582~Q325872
+leo,león,M,6221,556,wikidata:Q20000925~Q606764
+santi,santiago,M,555,15171,wikidata:Q13422956~Q19968620
+ahmad,ahmed,M,551,7649,wikidata:Q18607893~Q406294
+ahmad,amadou,M,551,955,wikidata:Q19914128~Q406294
+viktor,víctor,M,544,22404,wikidata:Q16430022~Q18224405
+juli,julio,M,541,5148,rule:CA07 wikidata-ca-es:Q11979504~Q2367525
+pau,paulino,M,23495,536,wikidata-ca-es:Q429542~Q2063876 wikidata:Q2063876~Q429542
+leia,lia,W,526,3295,wikidata:Q20001901~Q692453
+stefan,stefano,M,524,524,rule:CA10 wikidata:Q4927128~Q650375
+esteban,stefano,M,4558,524,wikidata:Q17496543~Q650375
+esteve,stefano,M,2119,524,wikidata:Q18219763~Q650375
+imma,inmaculada,W,522,6919,wikidata-ca-es:Q26791805~Q42126432
+emma,imma,W,12493,522,wikidata:Q26791805~Q541194
+alessandra,alexandra,W,521,5826,wikidata:Q4960889~Q6081128
+michael,mikhail,M,975,519,wikidata:Q15621289~Q18066465
+myriam,míriam,W,517,13731,wikidata:Q1938195~Q19689506
+miriam,myriam,W,13731,517,wikidata:Q1938195~Q19689506
+júlia,yulia,W,29154,516,wikidata:Q2737173~Q59157156
+julia,yulia,W,29154,516,wikidata:Q2737173~Q59157156
+emily,emília,W,516,6274,wikidata:Q1495413~Q18121477
+emilia,emily,W,6274,516,wikidata:Q1495413~Q18121477
+ivana,jana,W,508,8012,wikidata:Q831245~Q665407
+marta,martha,W,52693,506,wikidata:Q1414229~Q1576232
+agustín,augusto,M,7359,503,wikidata:Q17486172~Q769032
+agustí,augusto,M,2155,503,wikidata:Q18219707~Q769032
+jacob,jacobo,M,641,502,rule:CA10
+assumpció,asunción,W,501,3811,wikidata-ca-es:Q23006556~Q3627689
+mostafa,mustafa,M,876,495,wikidata:Q21055015~Q4308518
+mostafa,mustafà,M,876,495,wikidata:Q21055015~Q4308518
+mostafa,mustafá,M,876,495,wikidata:Q21055015~Q4308518
+mustafa,mustapha,M,495,3222,wikidata:Q19915099~Q4308518
+mustafà,mustapha,M,495,3222,wikidata:Q19915099~Q4308518
+mustafá,mustapha,M,495,3222,wikidata:Q19915099~Q4308518
+yulia,yuliia,W,516,491,wikidata:Q115728722~Q59157060
+júlia,yuliia,W,29154,491,wikidata:Q2737173~Q59157060
+julia,yuliia,W,29154,491,wikidata:Q2737173~Q59157060
+giulia,yuliia,W,861,491,wikidata:Q59157060~Q127733
+aleksandra,alexandra,W,487,5826,wikidata:Q16799796~Q6081128
+pavel,paül,M,487,746,wikidata:Q1242655~Q4925623
+pavel,paúl,M,487,746,wikidata:Q1242655~Q4925623
+aleksandra,sandra,W,487,20880,wikidata:Q1474819~Q56682479
+pau,pavel,M,23495,487,wikidata:Q1242655~Q429542
+anna,inna,W,35913,484,wikidata:Q3798879~Q666578
+francisca,paquita,W,27813,469,wikidata:Q15208593~Q23011647
+ekaterina,katherine,W,1080,468,wikidata:Q108631~Q17317988 wikidata:Q17317988~Q108631
+karen,katherine,W,1001,468,wikidata:Q108631~Q1221747 wikidata:Q1221747~Q108631
+kateryna,katherine,W,648,468,wikidata:Q84213033~Q108631
+caterina,katherine,W,1138,468,wikidata:Q1050684~Q108631
+catalina,katherine,W,5806,468,wikidata:Q5051251~Q108631
+maksym,màxim,M,462,711,wikidata:Q18216059~Q22131835
+john,jon,M,460,1387,wikidata:Q13501137~Q4925477
+ian,john,M,4666,460,wikidata:Q18336315~Q4925477
+jan,john,M,12631,460,wikidata:Q12173670~Q4925477
+john,juan,M,460,54392,wikidata:Q4925477~Q475210
+joana,joanna,W,6389,459,wikidata:Q14945080~Q4248351
+janna,joanna,W,650,459,wikidata:Q20000584~Q4248351
+jana,joanna,W,8012,459,wikidata:Q4248351~Q665407
+octavi,octavio,M,457,530,rule:CA07
+daniela,daniella,W,7782,455,wikidata:Q1096053~Q18040501
+andrei,andrey,M,929,454,wikidata:Q15732892~Q19850904
+andrey,andrés,M,454,12114,wikidata:Q15732892~Q51394 wikidata:Q19803435~Q51394
+ander,andrey,M,978,454,wikidata:Q15732892~Q490500 wikidata:Q19803435~Q490500
+maria,marian,W,83034,453,wikidata:Q25413386~Q545486
+marian,maría,W,453,83034,wikidata:Q25413386~Q545486
+marian,mariana,W,453,3586,wikidata:Q14437342~Q20155725
+sofía,sophie,W,10712,450,wikidata:Q12375180~Q14942517
+sofia,sophie,W,10712,450,wikidata:Q12375180~Q14942517
+constantin,constantino,M,662,445,rule:CA10
+jacint,jacinto,M,443,1510,rule:CA10 wikidata-ca-es:Q18107343~Q6903537
+marina,maryna,W,18996,443,wikidata:Q102271543~Q1120708
+erick,erik,M,442,4660,wikidata:Q19828986~Q750186
+eric,erick,M,18552,442,wikidata:Q12788459~Q19828986
+erick,èric,M,442,18552,wikidata:Q12788459~Q19828986
+erick,éric,M,442,18552,wikidata:Q12788459~Q19828986
+paolo,pau,M,437,23495,wikidata:Q15731774~Q429542
+veronika,verònica,W,436,9093,wikidata:Q16429917~Q20000994
+veronika,verónica,W,436,9093,wikidata:Q16429917~Q20000994
+melisa,melissa,W,432,739,rule:CA04 wikidata:Q12796338~Q830357
+beth,elisabeth,W,432,4630,wikidata:Q14639649~Q17524931
+david,davide,M,68539,432,wikidata:Q18039918~Q18057751
+amaia,amaya,W,642,431,wikidata:Q12253279~Q3613727
+aleix,alejo,M,12670,426,wikidata-ca-es:Q15269099~Q18221199
+nael,noel,M,426,1215,wikidata:Q20000395~Q261113
+roc,roque,M,4075,421,rule:CA11
+alina,galina,W,1298,421,wikidata:Q123699~Q650324 wikidata:Q47538105~Q650324 wikidata:Q61788182~Q123699 wikidata:Q63793238~Q123699 wikidata:Q650324~Q123699
+gala,galina,W,3306,421,wikidata:Q22674897~Q123699
+maria,mariya,W,83034,419,wikidata:Q18088640~Q39897333 wikidata:Q39897333~Q325872
+mariya,maría,W,419,83034,wikidata:Q18088640~Q39897333
+mariia,mariya,W,1037,419,wikidata:Q39897333~Q56433356
+alain,alan,M,418,2941,wikidata:Q22077235~Q2829505 wikidata:Q2829505~Q294833
+tetiana,tetyana,W,839,417,wikidata:Q39263182~Q7706998
+tatiana,tetyana,W,2801,417,wikidata:Q1317239~Q7706998
+sofía,sophia,W,10712,415,wikidata:Q12375180~Q2302787
+sofia,sophia,W,10712,415,wikidata:Q12375180~Q2302787
+sophia,sophie,W,415,450,wikidata:Q14942517~Q2302787
+leila,lila,W,831,414,wikidata:Q1607500~Q182861
+ignacio,nacho,M,7206,413,wikidata:Q18220016~Q43306122
+thiago,tiago,M,2434,409,wikidata:Q10382314~Q18978445
+aria,ariana,W,403,925,wikidata:Q654168~Q654850 wikidata:Q654850~Q654168
+aria,iria,W,403,1832,wikidata:Q5920232~Q654168
+aria,arya,W,403,444,wikidata:Q16528862~Q654168
+yasir,yassir,M,400,662,rule:CA04
+francisco,frank,M,61295,397,wikidata:Q1471166~Q7201446 wikidata:Q7201446~Q220546
+concepción,conchita,W,16752,397,wikidata:Q18229323~Q96323938
+francesco,frank,M,790,397,wikidata:Q1471166~Q2268455 wikidata:Q2268455~Q220546
+francesc,frank,M,13960,397,wikidata:Q2605625~Q220546
+alice,alisa,W,609,396,wikidata:Q19999985~Q650689 wikidata:Q58047272~Q650689 wikidata:Q59600837~Q650689
+ilyas,ilyass,M,1176,395,rule:CA04
+sergey,serhii,M,455,395,wikidata:Q12902079~Q15829797
+sergio,serhii,M,27434,395,wikidata:Q41527049~Q18061657
+aaron,aron,M,5022,391,wikidata:Q18410868~Q56473894
+aaron,arón,M,5022,391,wikidata:Q18410868~Q56473894
+aarón,aron,M,5022,391,wikidata:Q18410868~Q56473894
+aarón,arón,M,5022,391,wikidata:Q18410868~Q56473894
+dennís,denís,M,389,1507,wikidata:Q1187221~Q639292
+dennis,denís,M,389,1507,wikidata:Q1187221~Q639292
+denis,dennís,M,1507,389,wikidata:Q1187221~Q639292
+denis,dennis,M,1507,389,wikidata:Q1187221~Q639292 wikidata:Q35146979~Q639292
+ania,anna,W,389,35913,wikidata:Q20678656~Q22713652 wikidata:Q20678656~Q666578
+george,gheorghe,M,389,853,wikidata:Q15921732~Q19826490
+george,jordi,M,389,71139,wikidata:Q15921732~Q17523812
+ana,ania,W,32081,389,wikidata:Q20678656~Q482671
+dennis,dionisio,M,389,854,wikidata:Q5807533~Q639292
+sofiia,sofía,W,385,10712,wikidata:Q105871547~Q12375180
+sofia,sofiia,W,10712,385,wikidata:Q105871547~Q12375180
+sofiia,sophia,W,385,415,wikidata:Q105871547~Q2302787
+adriano,adrián,M,382,13943,wikidata:Q12344670~Q18201504
+andre,andrés,M,379,12114,wikidata:Q16274896~Q18091406 wikidata:Q16274896~Q51394
+andré,andrés,M,379,12114,wikidata:Q16274896~Q18091406 wikidata:Q6298851~Q51394
+emanuel,emmanuel,M,379,736,wikidata:Q14898685~Q18001873
+andre,andrea,M,379,833,wikidata:Q16274896~Q18177306
+andrea,andré,M,833,379,wikidata:Q16274896~Q18177306
+alexandra,oleksandra,W,5826,379,wikidata:Q58464269~Q6081128
+andre,andrei,M,379,929,wikidata:Q19850904~Q6298851
+andrei,andré,M,929,379,wikidata:Q19850904~Q6298851
+andre,andrey,M,379,454,wikidata:Q15732892~Q16274896
+andrey,andré,M,454,379,wikidata:Q15732892~Q16274896
+ander,andré,M,978,379,wikidata:Q6298851~Q490500
+ander,andre,M,978,379,wikidata:Q16274896~Q490500
+ekaterina,kàtia,W,1080,378,wikidata:Q17317988~Q253010
+ekaterina,katia,W,1080,378,wikidata:Q17317988~Q253010
+katherine,katia,W,468,378,wikidata:Q108631~Q253010 wikidata:Q253010~Q108631
+caterina,katia,W,1138,378,wikidata:Q1050684~Q253010
+karen,katia,W,1001,378,wikidata:Q1221747~Q253010
+catalina,katia,W,5806,378,wikidata:Q5051251~Q253010
+andrey,andriy,M,454,376,wikidata:Q15732892~Q16154196
+andrei,andriy,M,929,376,wikidata:Q16154196~Q19850904
+andriy,andrés,M,376,12114,wikidata:Q16154196~Q51394
+ander,andriy,M,978,376,wikidata:Q16154196~Q490500
+samanta,samantha,W,375,568,wikidata:Q18023363~Q6774
+alessia,alexia,W,371,2831,wikidata:Q2489475~Q771299
+galina,halyna,W,421,369,wikidata:Q123699~Q67203619 wikidata:Q67203619~Q123699
+alessandro,sandro,M,1132,368,wikidata:Q17501723~Q2221177
+alexander,sandro,M,3003,368,wikidata:Q2221177~Q923
+giovanna,jana,W,366,8012,wikidata:Q3806969~Q665407
+igor,ihor,M,1169,363,wikidata:Q1657919~Q26214577 wikidata:Q1657919~Q432161
+francesc,franco,M,13960,360,wikidata-ca-es:Q2605625~Q15303969
+francesco,franco,M,790,360,wikidata:Q15303969~Q2268455
+franco,frank,M,360,397,wikidata:Q15303969~Q220546
+magdalena,malena,W,6139,359,wikidata:Q5990536~Q842544
+aaron,haroun,M,5022,358,wikidata:Q66615325~Q266225
+evan,juan,M,353,54392,wikidata:Q5254911~Q475210
+michael,michele,M,975,351,wikidata:Q18066465~Q18620536
+alena,elena,W,350,18135,wikidata:Q1209486~Q1428115
+alena,lena,W,350,656,wikidata:Q1428115~Q19957102 wikidata:Q1428115~Q654581
+alena,olena,W,350,1243,wikidata:Q1428115~Q7086343
+alena,alina,W,350,1298,wikidata:Q1428115~Q650324
+elizabeth,elizaveta,W,1839,349,wikidata:Q141672782~Q22344395 wikidata:Q22344395~Q385468
+elizaveta,liliana,W,349,1130,wikidata:Q22344395~Q430546
+alba,elba,W,23364,348,wikidata:Q16551503~Q576194
+dora,teodora,W,347,870,wikidata:Q987115~Q221215
+sergei,sergey,M,340,455,wikidata:Q12902079~Q18946921
+sergei,serhii,M,340,395,wikidata:Q41527049~Q18946921
+carmen,carmina,W,45402,340,wikidata:Q1043619~Q21147582
+dmitry,dmytro,M,339,588,wikidata:Q119409407~Q19002866
+monika,mònica,W,338,22567,wikidata:Q14013933~Q18177153
+monika,mónica,W,338,22567,wikidata:Q14013933~Q18177153
+giuseppe,joseph,M,541,337,wikidata:Q15720844~Q471788
+joseph,josé,M,337,77011,wikidata:Q2190619~Q471788 wikidata:Q29043257~Q471788
+josep,joseph,M,34589,337,wikidata:Q16429820~Q471788
+erik,henry,M,4660,337,wikidata:Q1158477~Q750186
+enrique,henry,M,14520,337,wikidata:Q1158477~Q681468
+valentina,valentyna,W,6459,335,wikidata:Q109829286~Q13589249
+nel,noel,M,335,1215,wikidata:Q27062017~Q261113
+fina,fiona,W,335,549,wikidata:Q21144165~Q662373
+daniel,daniele,M,48623,334,wikidata:Q14516546~Q18040364
+yousra,youssra,W,1005,333,rule:CA04
+jana,yana,W,8012,332,wikidata:Q20001646~Q665407 wikidata:Q20873891~Q665407
+isabel,isabela,W,36309,331,wikidata-ca-es:Q4218918~Q20002178
+elisa,isabela,W,4133,331,wikidata-ca-es:Q1168432~Q20002178
+àlvar,álvaro,M,331,7968,wikidata-ca-es:Q57556401~Q3576980
+isabela,isabella,W,331,1464,wikidata:Q16290308~Q20002178
+elizabeth,isabela,W,1839,331,wikidata:Q20002178~Q385468
+isabela,liliana,W,331,1130,wikidata:Q20002178~Q430546
+lila,lília,W,414,328,wikidata:Q182861~Q3240792
+lila,lilia,W,414,328,wikidata:Q182861~Q3240792 wikidata:Q3240792~Q182861
+claudi,claudio,M,326,1211,rule:CA07 wikidata-ca-es:Q18220782~Q1150993
+maksim,màxim,M,322,711,wikidata:Q18216058~Q22131835
+maksim,maksym,M,322,462,wikidata:Q103698255~Q103698874
+catherine,ekaterina,W,322,1080,wikidata:Q17317988~Q2218095
+catherine,katherine,W,322,468,wikidata:Q108631~Q2218095 wikidata:Q2218095~Q108631
+catherine,katia,W,322,378,wikidata:Q2218095~Q253010
+oleg,oleh,M,610,321,wikidata:Q116414365~Q18523982
+nicolau,nicolás,M,320,6740,wikidata-ca-es:Q18219737~Q18066632
+yulia,yuliya,W,516,318,wikidata:Q115728722~Q1712302
+yuliia,yuliya,W,491,318,wikidata:Q1712302~Q59157060
+júlia,yuliya,W,29154,318,wikidata:Q1712302~Q19851095
+julia,yuliya,W,29154,318,wikidata:Q1712302~Q19851095
+iuliia,yuliya,W,424,318,wikidata:Q81901836~Q1712302
+giulia,yuliya,W,861,318,wikidata:Q1712302~Q127733
+àngel,àngelo,M,22218,314,rule:CA10
+ángel,ángelo,M,22218,314,rule:CA10
+nora,norah,W,5367,314,wikidata:Q20000625~Q250267
+deborah,dèbora,W,313,1044,wikidata:Q18558974~Q20001813
+deborah,débora,W,313,1044,wikidata:Q18558974~Q20001813
+luka,lukas,M,785,312,wikidata:Q104415128~Q20790 wikidata:Q18760839~Q20790
+lucas,lukas,M,7658,312,wikidata:Q12325000~Q1757309 wikidata:Q12325000~Q20790
+luca,lukas,M,3427,312,wikidata:Q12795232~Q20790
+simon,simone,M,1476,310,wikidata:Q18175382~Q602977 wikidata:Q25711755~Q602977 wikidata:Q4117588~Q602977
+simone,simón,M,310,1476,wikidata:Q18175382~Q602977
+melani,melanie,W,309,681,wikidata:Q1064920~Q12796329
+tarek,tarik,M,309,888,wikidata:Q20000283~Q20000543
+daniel,daniil,M,48623,307,wikidata:Q14516546~Q40203849
+michael,michel,M,975,305,wikidata:Q14626626~Q18066465
+michel,michele,M,305,351,wikidata:Q14626626~Q18620536
+michel,miguel,M,305,28098,wikidata:Q123172070~Q14626626
+thomas,tom,M,636,302,wikidata:Q16428906~Q3354498
+tom,tomàs,M,302,8049,wikidata:Q1546318~Q3354498
+tom,tomás,M,302,8049,wikidata:Q1546318~Q3354498
+bella,isabella,W,302,1464,wikidata:Q16290308~Q792453
+aleksei,alexey,M,299,321,wikidata:Q19830610~Q21029876
+hug,hugo,M,297,11306,rule:CA10
+carlota,charlotte,W,5995,295,wikidata:Q12752605~Q264002
+hanna,hannah,W,690,294,wikidata:Q1554377~Q15729076
+anna,hannah,W,35913,294,wikidata:Q1554377~Q666578
+muhammad,muhammed,M,6386,293,wikidata:Q25937683~Q19693229
+mohammed,muhammed,M,8548,293,wikidata:Q19692506~Q25937683
+mohamed,muhammed,M,26361,293,wikidata:Q25937683~Q19729888
+oksana,oxana,W,975,292,wikidata:Q19962852~Q2017539
+estrella,stella,W,1673,288,wikidata:Q21401483~Q773765
+estela,stella,W,2051,288,wikidata:Q22137191~Q773765
+lina,stella,W,2168,288,wikidata:Q97960908~Q773765
+elisabeth,lisa,W,4630,286,wikidata:Q1588186~Q17524931
+elizabeth,lisa,W,1839,286,wikidata:Q20024809~Q1588186
+elizaveta,lisa,W,349,286,wikidata:Q22344395~Q1588186
+ivana,ivanna,W,508,286,wikidata:Q23820960~Q831245
+ivanna,jana,W,286,8012,wikidata:Q23820960~Q665407
+evelin,evelyn,W,285,903,wikidata:Q1381706~Q3061369
+alia,lia,W,284,3295,wikidata:Q3611630~Q692453
+alia,alina,W,284,1298,wikidata:Q3611630~Q650324
+valeriia,valèria,W,282,5177,wikidata:Q18201668~Q29886126
+valeria,valeriia,W,5177,282,wikidata:Q18201668~Q29886126
+sam,samuel,M,281,5002,wikidata:Q12800694~Q629347
+denys,denís,M,281,1507,wikidata:Q108550341~Q1187221
+denis,denys,M,1507,281,wikidata:Q108550341~Q1187221
+eulalia,olaya,W,4276,281,wikidata:Q46995366~Q290587
+dennis,denys,M,389,281,wikidata:Q18755454~Q639292
+romà,román,M,280,2409,wikidata-ca-es:Q21780141~Q18182624 wikidata:Q18182624~Q21780141
+roma,roman,M,280,2409,wikidata:Q18182624~Q21780141
+roma,román,M,280,2409,wikidata:Q18182624~Q21780141
+roman,romà,M,2409,280,wikidata:Q18182624~Q21780141
+maurici,mauricio,M,278,1016,rule:CA07 wikidata-ca-es:Q61968142~Q2880923
+ioan,ionut,M,821,278,wikidata:Q1672098~Q931093
+carola,karla,W,278,435,wikidata:Q16430050~Q229227
+carla,carola,W,22436,278,wikidata:Q5041018~Q229227
+guido,guiu,M,277,743,wikidata:Q47785946~Q639762
+tarik,tariq,M,888,276,wikidata:Q19967568~Q20000543
+mikhail,mykhailo,M,519,275,wikidata:Q15620843~Q15621289
+michael,mykhailo,M,975,275,wikidata:Q15620843~Q18066465
+lilian,liliana,W,275,1130,wikidata:Q18107460~Q430546
+bartolomé,bartomeu,M,1372,274,wikidata-ca-es:Q18219697~Q19688272 wikidata:Q18219697~Q19688272
+ricardo,riccardo,M,10024,271,wikidata:Q15720871~Q15720880
+joanna,johanna,W,459,271,wikidata:Q21141902~Q4248351
+joana,johanna,W,6389,271,wikidata:Q14945080~Q21141902
+salvador,salvatore,M,12549,271,wikidata:Q1255283~Q610111
+joel,yoel,M,12712,270,wikidata:Q20002039~Q588700
+lourdes,lurdes,W,8111,269,wikidata-ca-es:Q43388795~Q3816924
+adel,adil,M,268,1342,wikidata:Q13410754~Q9140864
+fatma,fàtima,W,268,10818,wikidata:Q18697386~Q21285936
+fatma,fátima,W,268,10818,wikidata:Q18697386~Q21285936
+sylvia,sílvia,W,267,28517,wikidata:Q10686817~Q21282998
+silvia,sylvia,W,28517,267,wikidata:Q10686817~Q21282998
+conrad,conrado,M,266,459,rule:CA10 wikidata-ca-es:Q17436400~Q18156205
+mykola,nikolay,M,437,266,wikidata:Q18546657~Q1956588
+vladislav,vladyslav,M,266,342,wikidata:Q16282539~Q19826494
+yasin,yassin,M,265,1492,rule:CA04
+ivo,juan,M,265,54392,wikidata:Q475210~Q686532 wikidata:Q686532~Q475210
+ioan,ivo,M,821,265,wikidata:Q931093~Q686532
+ivan,ivo,M,21782,265,wikidata:Q21104340~Q686532 wikidata:Q28044436~Q686532 wikidata:Q830350~Q686532
+giovanni,ivo,M,636,265,wikidata:Q1158906~Q686532
+ion,ivo,M,949,265,wikidata:Q1671988~Q686532
+ivo,john,M,265,460,wikidata:Q4925477~Q686532
+evan,ivo,M,353,265,wikidata:Q5254911~Q686532
+ivo,jan,M,265,12631,wikidata:Q12173670~Q686532
+ivo,jon,M,265,1387,wikidata:Q13501137~Q686532
+ivo,joan,M,265,39666,wikidata:Q16652258~Q686532
+ian,ivo,M,4666,265,wikidata:Q18336315~Q686532
+ivo,iván,M,265,21782,wikidata:Q19688630~Q686532
+esperanza,esperança,W,4093,264,rule:CA03 wikidata-ca-es:Q27038787~Q16275723 wikidata:Q16275723~Q27038787
+dana,danna,W,833,263,wikidata:Q100429323~Q1559603
+eulalia,olalla,W,4276,263,wikidata:Q135189369~Q290587
+yousef,youssef,M,262,6291,rule:CA04
+alexey,oleksii,M,321,262,wikidata:Q19830610~Q7086303
+aleksei,oleksii,M,299,262,wikidata:Q21029876~Q7086303
+andrea,andy,M,833,262,wikidata:Q13627273~Q493293
+larisa,larysa,W,377,260,wikidata:Q18571911~Q18683015
+daniel,danilo,M,48623,260,wikidata:Q14516546~Q18978307
+daniil,danilo,M,307,260,wikidata:Q18978307~Q40203849
+anabel,annabel,W,2005,260,wikidata:Q15816560~Q564025
+vicent,vicente,M,259,8710,wikidata-ca-es:Q18402209~Q16741111 wikidata:Q16741111~Q18402209
+carlo,carlos,M,255,42308,wikidata:Q364753~Q4205426 wikidata:Q4205426~Q364753
+carles,carlo,M,11711,255,wikidata:Q4205426~Q368314
+ilia,ilyas,M,255,1176,wikidata:Q20000432~Q343835
+arthur,artur,M,254,1621,wikidata:Q1778168~Q40204814
+carolina,caroline,W,10303,253,wikidata:Q16275172~Q5044762
+mariana,marianna,W,3586,250,wikidata:Q112242166~Q14437342
+renato,rené,M,249,459,wikidata:Q2624417~Q348946
+desire,desirée,W,248,1849,wikidata:Q109418666~Q21646812
+constantin,konstantin,M,662,248,wikidata:Q31362405~Q5163687
+saadia,sadia,W,434,248,wikidata:Q15843679~Q20000812
+sidra,stella,W,246,288,wikidata:Q16281476~Q773765
+florian,florin,M,245,486,wikidata:Q17779993~Q937379
+stefano,steven,M,524,245,wikidata:Q17501985~Q650375
+jimena,ximena,W,571,239,rule:CA02
+giorgi,giorgio,M,582,238,rule:CA07
+jacob,james,M,641,237,wikidata:Q25999604~Q677191
+james,jaume,M,237,18289,wikidata:Q1684117~Q677191
+diego,james,M,11129,237,wikidata:Q3579048~Q677191
+james,santiago,M,237,15171,wikidata:Q13422956~Q677191
+james,thiago,M,237,2434,wikidata:Q18978445~Q677191
+jacobo,james,M,502,237,wikidata:Q19688634~Q677191
+nathalia,natàlia,W,236,14566,wikidata:Q10335728~Q21285837
+natalia,nathalia,W,14566,236,wikidata:Q10335728~Q21285837
+andrea,andreas,M,833,235,wikidata:Q18177306~Q19967735
+andreas,andrés,M,235,12114,wikidata:Q18091406~Q19967735 wikidata:Q4926263~Q51394
+elena,helen,W,18135,235,wikidata:Q1209486~Q13376892
+helen,olena,W,235,1243,wikidata:Q13376892~Q7086343
+andre,andreas,M,379,235,wikidata:Q16274896~Q19967735
+andreas,andré,M,235,379,wikidata:Q16274896~Q19967735
+ander,andreas,M,978,235,wikidata:Q4926263~Q490500
+livia,olivia,W,235,3831,wikidata:Q3257134~Q632264
+helen,lena,W,235,656,wikidata:Q13376892~Q654581
+gabriel,gabriele,M,10176,234,wikidata:Q17765515~Q18107472
+othman,othmane,M,286,233,wikidata:Q20010250~Q30091484
+antonina,antònia,W,230,28084,wikidata:Q1961700~Q2363857
+antonia,antonina,W,28084,230,wikidata:Q1961700~Q2363857
+carol,carola,W,228,278,wikidata:Q18201469~Q229227
+khaled,khalid,M,227,2463,wikidata:Q116364726~Q16277895
+julita,júlia,W,225,29154,wikidata:Q2737173~Q43521192
+julia,julita,W,29154,225,wikidata:Q2737173~Q43521192
+miryam,míriam,W,221,13731,wikidata:Q1938195~Q20000976
+miriam,miryam,W,13731,221,wikidata:Q1938195~Q20000976
+maria,miryam,W,83034,221,wikidata:Q20000976~Q325872
+yuri,yurii,M,293,219,wikidata:Q30465485~Q43261855
+victòria,viktoriya,W,8208,219,wikidata:Q104677548~Q590893
+victoria,viktoriya,W,8208,219,wikidata:Q104677548~Q590893 wikidata:Q47093683~Q590893 wikidata:Q7929930~Q590893
+alba,albina,W,23364,217,wikidata:Q1072980~Q576194
+albina,alina,W,217,1298,wikidata:Q1072980~Q650324
+georgia,georgina,W,216,4027,wikidata:Q1586600~Q378694
+arcadi,arcadio,M,302,215,rule:CA07
+juan,jun,M,54392,214,wikidata:Q13403067~Q97011570 wikidata:Q97011572~Q475210
+amado,amador,M,213,961,wikidata-ca-es:Q5671524~Q5671487
+xabier,xavier,M,213,28773,wikidata:Q1066712~Q21034663
+arina,irene,W,213,15162,wikidata:Q389528~Q661572 wikidata:Q661572~Q389528
+arina,karina,W,213,779,wikidata:Q16430098~Q661572
+arina,iryna,W,213,1243,wikidata:Q30961222~Q661572
+rebeca,rebecca,W,2759,212,wikidata:Q18571610~Q20083830 wikidata:Q18571610~Q503607
+nadiya,nàdia,W,211,4584,wikidata:Q11464766~Q57260500
+nadia,nadiya,W,4584,211,wikidata:Q11464766~Q57260500
+david,davit,M,68539,211,wikidata:Q18057751~Q83143826
+amelie,amèlia,W,211,2587,wikidata:Q18171830~Q461718
+amèlia,amélie,W,2587,211,wikidata:Q18171830~Q461718
+amelia,amelie,W,2587,211,wikidata:Q18171830~Q461718
+amelia,amélie,W,2587,211,wikidata:Q18171830~Q461718 wikidata:Q2652203~Q461718
+amalia,amelie,W,2933,211,wikidata:Q18171830~Q453020
+amalia,amélie,W,2933,211,wikidata:Q2652203~Q453020
+gregori,gregorio,M,209,2687,rule:CA07
+maira,maria,W,208,83034,wikidata:Q20000434~Q325872
+maira,maría,W,208,83034,wikidata:Q20000434~Q325872
+maria,mary,W,83034,207,wikidata:Q18088640~Q734578 wikidata:Q325872~Q734578 wikidata:Q734578~Q325872
+mary,maría,W,207,83034,wikidata:Q18088640~Q734578
+pavel,pavlo,M,487,207,wikidata:Q1242655~Q2065177
+pavlo,paül,M,207,746,wikidata:Q2065177~Q4925623
+pavlo,paúl,M,207,746,wikidata:Q2065177~Q4925623
+pau,pavlo,M,23495,207,wikidata:Q2065177~Q429542
+ana,hana,W,32081,207,wikidata:Q3126650~Q482671
+anna,hana,W,35913,207,wikidata:Q3126650~Q666578
+mariya,mary,W,419,207,wikidata:Q39897333~Q734578
+mariia,mary,W,1037,207,wikidata:Q56433356~Q734578
+mary,miriam,W,207,13731,wikidata:Q1938195~Q734578
+anastasiya,anastàsia,W,205,1014,wikidata:Q18638371~Q19858412
+anastasia,anastasiya,W,1014,205,wikidata:Q18638371~Q19858412 wikidata:Q19858412~Q781387 wikidata:Q39316079~Q781387
+anastasiia,anastasiya,W,1007,205,wikidata:Q19501190~Q19858412
+anna,anne,W,35913,204,wikidata:Q564684~Q22713652 wikidata:Q564684~Q666578 wikidata:Q56886804~Q564684 wikidata:Q666578~Q564684
+ana,anne,W,32081,204,wikidata:Q482671~Q564684 wikidata:Q564684~Q482671
+alina,aline,W,1298,203,wikidata:Q18180444~Q61788182 wikidata:Q18180444~Q650324
+mihail,mikhail,M,202,519,wikidata:Q15621289~Q30524141
+mihai,mihail,M,421,202,wikidata:Q1371520~Q30524141
+michael,mihail,M,975,202,wikidata:Q18066465~Q30524141
+mihail,mykhailo,M,202,275,wikidata:Q15620843~Q30524141
+natasha,natàlia,W,202,14566,wikidata:Q1418855~Q21285837
+natalia,natasha,W,14566,202,wikidata:Q1418855~Q21285837
+enrico,erik,M,202,4660,wikidata:Q16908530~Q750186
+enrico,enrique,M,202,14520,wikidata:Q16908530~Q681468
+leo,lev,M,6221,201,wikidata:Q16420406~Q1745228 wikidata:Q1745228~Q606764 wikidata:Q42373577~Q606764
+benjamí,benjamín,M,200,1901,rule:CA08 wikidata-ca-es:Q21086597~Q19830690
+ane,anne,W,200,204,wikidata:Q11958077~Q564684
+ana,ane,W,32081,200,wikidata:Q11958077~Q482671
+abdallah,abdullah,M,196,464,wikidata:Q30090786~Q307578
+francis,frank,M,196,397,wikidata:Q1441346~Q1471166 wikidata:Q1441346~Q220546
+carolina,karolina,W,10303,196,wikidata:Q115471302~Q5044762
+francis,francisco,M,196,61295,wikidata:Q1441346~Q7201446
+lila,lili,W,414,196,wikidata:Q10561637~Q182861
+beatrice,beatriz,W,196,7916,wikidata:Q13762856~Q734292
+beatrice,beatriu,W,196,232,wikidata:Q18177236~Q734292
+bibiana,vivian,W,778,195,wikidata:Q1553223~Q650494
+vivian,viviana,W,195,475,wikidata:Q12805851~Q650494
+stefano,stepan,M,524,195,wikidata:Q17496699~Q650375
+peter,petro,M,409,194,wikidata:Q15898089~Q19018108
+salma,selma,W,2822,194,wikidata:Q2066617~Q713759
+bogdan,bohdan,M,259,193,wikidata:Q102271378~Q47537720
+norbert,norberto,M,192,337,rule:CA10
+elies,elías,M,192,2259,wikidata-ca-es:Q24068416~Q19688405
+paolo,paulo,M,437,191,wikidata:Q15731774~Q18385147
+paulo,paül,M,191,746,wikidata:Q18385147~Q4925623
+paulo,paúl,M,191,746,wikidata:Q18385147~Q4925623
+pablo,paulo,M,13310,191,wikidata:Q18385147~Q2045138
+pau,paulo,M,23495,191,wikidata:Q18385147~Q429542
+iuliana,juliana,W,189,2234,wikidata:Q12900572~Q64431969
+nikolai,nikolay,M,188,266,wikidata:Q18546657~Q30442370
+maria,marie,W,83034,186,wikidata:Q18088640~Q632104 wikidata:Q325872~Q632104 wikidata:Q632104~Q325872
+marie,maría,W,186,83034,wikidata:Q18088640~Q632104
+marie,mary,W,186,207,wikidata:Q632104~Q734578 wikidata:Q734578~Q632104
+marie,mariya,W,186,419,wikidata:Q39897333~Q632104
+marie,mariia,W,186,1037,wikidata:Q56433356~Q632104
+liubov,lyubov,W,412,185,wikidata:Q108428947~Q20220349
+nadezhda,nàdia,W,185,4584,wikidata:Q39952399~Q11464766
+nadezhda,nadia,W,185,4584,wikidata:Q39952399~Q11464766
+lea,leah,W,680,185,wikidata:Q18202125~Q4924652
+nadezhda,nadiya,W,185,211,wikidata:Q241356~Q57260500
+simo,simone,M,185,310,wikidata:Q11893515~Q602977
+vadim,vadym,M,216,184,wikidata:Q102239709~Q50378382
+ganna,hanna,W,184,690,wikidata:Q135682152~Q19664967
+anna,ganna,W,35913,184,wikidata:Q20010328~Q22713652 wikidata:Q20010328~Q666578
+ana,ganna,W,32081,184,wikidata:Q20010328~Q482671
+giacomo,james,M,183,237,wikidata:Q18020485~Q677191
+llúcia,lucía,W,182,19806,wikidata-ca-es:Q24283479~Q18145507
+liana,liliana,W,182,1130,wikidata:Q140408537~Q1822679 wikidata:Q1822679~Q430546
+ella,liliana,W,182,1130,wikidata:Q988912~Q430546
+elizabeth,ella,W,1839,182,wikidata:Q988912~Q385468
+rosendo,rossend,M,730,181,rule:CA04+CA10
+leila,leyla,W,831,181,wikidata:Q1607500~Q6982329
+max,maximilián,M,5169,180,wikidata:Q16422172~Q18133228
+janna,zhanna,W,650,180,wikidata:Q20000584~Q20035772
+eusebi,eusebio,M,179,1174,rule:CA07
+llum,luz,W,179,343,wikidata-ca-es:Q24068989~Q9025646
+ariana,oriana,W,925,178,wikidata:Q854202~Q654850
+manolo,manuel,M,177,59316,wikidata-ca-es:Q11113719~Q20000560 wikidata:Q11113719~Q141644544
+manel,manolo,M,5543,177,wikidata-ca-es:Q20000555~Q20000560
+vitalii,vitaliy,M,273,177,wikidata:Q20011726~Q28840033
+anthony,tony,M,419,177,wikidata:Q15238167~Q62054042
+anton,tony,M,1087,177,wikidata:Q15238167~Q35663473
+antón,tony,M,1087,177,wikidata:Q15238167~Q35663473
+toni,tony,M,1300,177,wikidata:Q15238167~Q1929038
+julie,júlia,W,176,29154,wikidata:Q15725563~Q2737173
+julia,julie,W,29154,176,wikidata:Q15725563~Q2737173
+gabriela,gabriella,W,2903,176,wikidata:Q1007221~Q11971424
+ali,aly,M,4598,176,wikidata:Q11905003~Q20965930
+aly,alí,M,176,4598,wikidata:Q11905003~Q20965930
+agatha,águeda,W,175,853,wikidata:Q18638506~Q221396
+agatha,àgueda,W,175,853,wikidata:Q24069063~Q221396
+agatha,ágata,W,175,592,wikidata:Q86108020~Q221396
+eliana,elina,W,408,173,wikidata:Q1329525~Q18175760
+alina,elina,W,1298,173,wikidata:Q1329525~Q650324
+osama,ossama,M,206,172,rule:CA04
+estela,estella,W,2051,172,wikidata:Q20001788~Q22137191
+estella,stella,W,172,288,wikidata:Q20001788~Q773765
+jacqueline,jaqueline,W,600,171,wikidata:Q18025448~Q391321
+gilbert,gilberto,M,170,228,rule:CA10
+leo,leonid,M,6221,170,wikidata:Q16420406~Q4258753 wikidata:Q4258753~Q606764
+franc,frank,M,169,397,wikidata:Q15303979~Q220546
+wasim,wassim,M,168,418,rule:CA04
+jack,john,M,168,460,wikidata:Q1159009~Q4925477
+celina,celine,W,176,168,wikidata:Q1172655~Q18147692
+jack,jon,M,168,1387,wikidata:Q1159009~Q13501137
+jack,juan,M,168,54392,wikidata:Q1159009~Q475210
+nico,niko,M,1244,168,wikidata:Q11884464~Q353259
+mohamad,mohammad,M,167,1292,wikidata:Q19729917~Q20000198
+mohamad,mohamed,M,167,26361,wikidata:Q19729888~Q20000198
+mohamad,mohammed,M,167,8548,wikidata:Q19692506~Q20000198
+mohamad,muhammad,M,167,6386,wikidata:Q19693229~Q20000198
+mariano,marià,M,3714,166,wikidata-ca-es:Q18220868~Q568979 wikidata:Q18220868~Q568979
+marian,marià,M,580,166,wikidata:Q25413386~Q545486
+talia,thalia,W,165,376,wikidata:Q16281923~Q373803
+florenci,florencio,M,164,957,rule:CA07 wikidata-ca-es:Q21707963~Q21384099
+nataliya,natalya,W,602,164,wikidata:Q113613229~Q56449400
+nataliia,natalya,W,880,164,wikidata:Q113613229~Q6968300
+nadezda,nadezhda,W,164,185,wikidata:Q241356~Q34020420
+natalie,natàlia,W,164,14566,wikidata:Q14899148~Q24068977
+natalia,natalie,W,14566,164,wikidata:Q14899148~Q24068977
+natalie,nataliya,W,164,602,wikidata:Q14899148~Q6968341
+natalie,nataliia,W,164,880,wikidata:Q14899148~Q6968300
+natalie,nathalie,W,164,292,wikidata:Q14899148~Q16279976
+teodor,teodoro,M,163,867,rule:CA10
+eduard,edward,M,9218,163,wikidata:Q17190238~Q278835 wikidata:Q18031774~Q278835
+antonino,antonio,M,163,83502,wikidata:Q18681577~Q2631249
+eduardo,edward,M,11476,163,wikidata:Q18130894~Q278835
+edward,eudald,M,163,1246,wikidata:Q22662666~Q278835
+elizabeth,yelyzaveta,W,1839,162,wikidata:Q141672782~Q70225752 wikidata:Q70225752~Q385468
+elizaveta,yelyzaveta,W,349,162,wikidata:Q22344395~Q70225752
+liliana,yelyzaveta,W,1130,162,wikidata:Q70225752~Q430546
+andrew,andy,M,161,262,wikidata:Q13627273~Q18042461
+andrew,andrey,M,161,454,wikidata:Q15732892~Q18042461
+andrew,andrés,M,161,12114,wikidata:Q18042461~Q18091406 wikidata:Q18042461~Q51394
+andrew,andriy,M,161,376,wikidata:Q16154196~Q18042461
+ander,andrew,M,978,161,wikidata:Q18042461~Q490500
+andrea,andrew,M,833,161,wikidata:Q18042461~Q18177306
+andreas,andrew,M,235,161,wikidata:Q18042461~Q19967735
+leonard,leonardo,M,160,2051,rule:CA10 wikidata:Q18220847~Q18228390
+oliver,olivier,M,2929,160,wikidata:Q134980095~Q2110096
+ksenia,xènia,W,160,3520,wikidata:Q1097066~Q20743915
+ksenia,xenia,W,160,3520,wikidata:Q1097066~Q20743915
+alexa,àlex,W,160,279,wikidata:Q13258171~Q1752733
+alexa,álex,W,160,279,wikidata:Q13258171~Q1752733
+milana,milena,W,160,524,wikidata:Q12755338~Q1759001
+vicente,vincent,M,8710,160,wikidata:Q16741111~Q4928254
+vincent,vincenzo,M,160,262,wikidata:Q16741113~Q4928254
+alexa,alexia,W,160,2831,wikidata:Q1752733~Q771299
+liliia,lília,W,159,328,wikidata:Q110635905~Q3240792
+lilia,liliia,W,328,159,wikidata:Q110635905~Q3240792
+rachel,raquel,W,159,19757,wikidata:Q18219548~Q935489
+lia,lya,W,3295,159,wikidata:Q19967622~Q692453
+joao,juan,M,158,54392,wikidata:Q20001865~Q475210
+ivo,joao,M,265,158,wikidata:Q20001865~Q686532
+faisal,faissal,M,403,157,rule:CA04
+giulia,giuliana,W,861,157,wikidata:Q3549015~Q127733
+carles,charles,M,11711,157,wikidata:Q2958359~Q368314
+carlos,charles,M,42308,157,wikidata:Q2958359~Q364753
+liliya,lília,W,156,328,wikidata:Q134379971~Q3240792
+lilia,liliya,W,328,156,wikidata:Q134379971~Q3240792
+liliia,liliya,W,159,156,wikidata:Q110635905~Q134379971
+fe,fiona,W,156,549,wikidata:Q26252219~Q662373
+katerina,kateryna,W,155,648,wikidata:Q10816555~Q84213033
+christopher,cristopher,M,423,155,wikidata:Q1084472~Q19901954
+daoud,david,M,155,68539,wikidata:Q18057751~Q21069176
+ekaterina,katerina,W,1080,155,wikidata:Q10816555~Q17317988
+katerina,katherine,W,155,468,wikidata:Q20000499~Q108631
+katerina,katia,W,155,378,wikidata:Q20000499~Q253010
+lluc,luc,M,4000,154,rule:CA01
+elizabet,elizabeth,W,154,1839,wikidata:Q141672782~Q21142458 wikidata:Q21142458~Q385468
+ilia,illia,M,255,154,wikidata:Q20000432~Q52153998
+luc,lucas,M,154,7658,wikidata:Q12325000~Q15262570
+monir,mounir,M,154,825,wikidata:Q10588252~Q23308603
+elisabeth,elizabet,W,4630,154,wikidata:Q17524931~Q21142458
+elizabet,elizaveta,W,154,349,wikidata:Q21142458~Q22344395
+luc,lukas,M,154,312,wikidata:Q15262570~Q20790
+elizabet,liliana,W,154,1130,wikidata:Q21142458~Q430546
+serhii,serhiy,M,395,153,wikidata:Q15829797~Q19819760
+sergey,serhiy,M,455,153,wikidata:Q12902079~Q19819760
+geòrgia,giorgia,W,216,153,wikidata:Q3765201~Q378694
+georgia,giorgia,W,216,153,wikidata:Q3765201~Q378694
+mark,marko,M,1075,152,rule:CA10
+vera,vira,W,2503,152,wikidata:Q25999849~Q56423268 wikidata:Q56423268~Q659189
+piero,pietro,M,152,245,wikidata:Q15897583~Q3903143
+camila,camilla,W,1591,151,wikidata:Q16422363~Q19869011
+simona,simone,W,535,151,wikidata:Q12000546~Q602977
+jimena,simone,W,571,151,wikidata:Q1689259~Q602977
+valerie,valèria,W,150,5177,wikidata:Q1068242~Q18201668
+valeria,valerie,W,5177,150,wikidata:Q1068242~Q18201668
+valerie,valeriia,W,150,282,wikidata:Q18066725~Q29886126
+asil,assil,W,149,193,rule:CA04
+carlotta,charlotte,W,149,295,wikidata:Q17497413~Q264002
+fermí,fermín,M,148,1471,rule:CA08 wikidata-ca-es:Q19796775~Q1406435 wikidata:Q1406435~Q19796775
+jair,jairo,M,148,1001,rule:CA10
+maikel,miquel,M,148,14013,wikidata-ca-es:Q15620341~Q21056436
+ilia,ilya,M,255,148,wikidata:Q1096462~Q20000432
+stephen,steven,M,148,245,wikidata:Q17501985~Q4927100
+illia,ilya,M,154,148,wikidata:Q1096462~Q52153998
+roi,roy,M,345,148,wikidata:Q2170752~Q60580325
+stefano,stephen,M,524,148,wikidata:Q25917918~Q4927100 wikidata:Q4927100~Q650375
+ilya,ilyas,M,148,1176,wikidata:Q31440338~Q343835
+petr,petro,M,147,194,rule:CA10 wikidata:Q15897830~Q15898089
+peter,petr,M,409,147,wikidata:Q15897830~Q19018108
+larisa,larissa,W,377,146,rule:CA04 wikidata:Q1415400~Q18571911
+george,georgi,M,389,146,wikidata:Q14864585~Q15921732
+massimiliano,max,M,146,5169,wikidata:Q16422172~Q1907629
+lara,larissa,W,4240,146,wikidata:Q1415400~Q3217808
+liberto,llibert,M,145,216,rule:CA01+CA10 wikidata-ca-es:Q23311253~Q16278416
+yuri,yury,M,293,145,wikidata:Q18585594~Q30465251
+yurii,yury,M,219,145,wikidata:Q30465251~Q30465485
+berta,bertha,W,10464,144,wikidata:Q16420820~Q4092653
+christina,christine,W,143,190,wikidata:Q1083457~Q2087646
+christina,kristina,W,143,487,wikidata:Q1083457~Q19025545
+christina,cristina,W,143,42232,wikidata:Q1083457~Q12899499
+johan,john,M,143,460,wikidata:Q10989273~Q4925477
+joan,johan,M,39666,143,wikidata:Q10989273~Q16652258
+johan,juan,M,143,54392,wikidata:Q10989273~Q475210
+ivo,johan,M,265,143,wikidata:Q10989273~Q686532
+aurel,aurelio,M,143,1091,wikidata:Q2484382~Q778658
+lucian,luciano,M,142,874,rule:CA10
+liudmila,ludmila,W,417,142,wikidata:Q20819066~Q22895965
+roland,rolando,M,140,303,rule:CA10 wikidata:Q1068487~Q2163131
+peter,pierre,M,409,140,wikidata:Q19018108~Q2093070
+iuliana,yuliana,W,189,139,wikidata:Q102192651~Q64431969
+juliana,yuliana,W,2234,139,wikidata:Q102192651~Q12900572
+maria,maura,W,83034,138,wikidata-ca-es:Q325872~Q3852399 wikidata:Q3852399~Q325872
+rafael,raphael,M,25051,138,wikidata:Q11702145~Q16424000 wikidata:Q16424000~Q354507 wikidata:Q62523284~Q354507
+gisele,giselle,W,138,211,wikidata:Q16880343~Q2624318
+nicol,nicole,W,138,1609,wikidata:Q109669864~Q14753732
+alexei,alexey,M,137,321,wikidata:Q19820298~Q19830610
+aleksei,alexei,M,299,137,wikidata:Q19820298~Q21029876
+lucas,luke,M,7658,137,wikidata:Q12325000~Q4927045
+alexei,oleksii,M,137,262,wikidata:Q19820298~Q7086303
+lukas,luke,M,312,137,wikidata:Q20790~Q4927045 wikidata:Q4927045~Q20790
+georgiana,georgina,W,137,4027,wikidata:Q13403812~Q1586600
+georgia,georgiana,W,216,137,wikidata:Q13403812~Q378694
+august,augusto,M,136,503,rule:CA10 wikidata:Q370731~Q769032 wikidata:Q769032~Q370731
+agustín,august,M,7359,136,wikidata:Q17486172~Q370731
+agustí,august,M,2155,136,wikidata:Q18219707~Q370731
+daniel,danny,M,48623,135,wikidata:Q14516546~Q17863942
+nataly,natàlia,W,135,14566,wikidata:Q6296301~Q6968338
+natalia,nataly,W,14566,135,wikidata:Q6296301~Q6968338
+nataliya,nataly,W,602,135,wikidata:Q56449400~Q6968338
+katarzyna,katerina,W,135,155,wikidata:Q17318005~Q18524243
+nataliia,nataly,W,880,135,wikidata:Q6968300~Q6968338
+zoe,zoila,W,2285,135,wikidata:Q21401566~Q168233
+katarzyna,katherine,W,135,468,wikidata:Q17318005~Q108631
+katarzyna,katia,W,135,378,wikidata:Q17318005~Q253010
+victòria,viktoria,W,8208,132,wikidata:Q18328177~Q24068578
+victoria,viktoria,W,8208,132,wikidata:Q18328177~Q24068578 wikidata:Q18328177~Q590893 wikidata:Q98558017~Q590893 wikidata:Q98558018~Q590893
+viktoria,viktoriya,W,132,219,wikidata:Q18328177~Q47093683
+mahdi,mehdi,M,132,425,wikidata:Q11766310~Q19825032
+jean,john,M,132,460,wikidata:Q4925477~Q7521081
+danilo,danylo,M,260,132,wikidata:Q16275293~Q18978307
+jean,juan,M,132,54392,wikidata:Q7521081~Q475210
+ivo,jean,M,265,132,wikidata:Q7521081~Q686532
+danil,danilo,M,131,260,rule:CA10
+daniil,danil,M,307,131,wikidata:Q40203849~Q68091854
+liliya,lily,W,156,131,wikidata:Q11264166~Q134379971
+lily,lília,W,131,328,wikidata:Q11264166~Q3240792
+lilia,lily,W,328,131,wikidata:Q11264166~Q3240792
+liliia,lily,W,159,131,wikidata:Q110635905~Q11264166
+lila,lily,W,414,131,wikidata:Q11264166~Q182861
+andoni,anthony,M,131,419,wikidata:Q12241622~Q492282
+andoni,antonio,M,131,83502,wikidata:Q7141520~Q492282
+inas,inass,W,484,130,rule:CA04
+isabel,isabelle,W,36309,130,wikidata:Q4218918~Q6078151
+isabelle,liliana,W,130,1130,wikidata:Q6078151~Q430546
+elizabeth,isabelle,W,1839,130,wikidata:Q6078151~Q385468
+ariana,ariane,W,925,130,wikidata:Q18410370~Q654850
+josefina,josephine,W,8581,130,wikidata:Q18219770~Q666954
+luisa,luiza,W,5848,129,wikidata:Q140876726~Q18092018
+edita,edith,W,129,516,wikidata:Q987673~Q786989
+adolf,adolfo,M,128,1754,rule:CA10 wikidata:Q18145837~Q364977
+oleg,olegario,M,610,128,wikidata:Q39966878~Q370292
+iulia,yulia,W,127,516,wikidata:Q56649801~Q59157156
+iulia,júlia,W,127,29154,wikidata:Q19851095~Q56649801
+iulia,julia,W,127,29154,wikidata:Q19851095~Q56649801
+iulia,yuliya,W,127,318,wikidata:Q1712302~Q56649801
+iulia,iuliana,W,127,189,wikidata:Q56649801~Q64431969
+jasmin,jazmín,W,127,179,wikidata:Q18113540~Q18113588
+giulia,iulia,W,861,127,wikidata:Q56649801~Q127733
+iraida,raisa,W,127,170,wikidata:Q111383553~Q615620 wikidata:Q4203043~Q615620
+ovidi,ovidio,M,126,161,rule:CA07
+valeri,valerio,M,126,173,rule:CA07 wikidata-ca-es:Q19828517~Q17524272
+aleksandar,aleksander,M,125,716,wikidata:Q17501693~Q17520844
+aleksandar,alexander,M,125,3003,wikidata:Q17501693~Q923 wikidata:Q98544871~Q923 wikidata:Q98834352~Q923
+jasmin,jasmine,W,127,125,wikidata:Q18113540~Q4963071
+susan,susanna,W,125,1296,wikidata:Q14936243~Q14936808
+iurii,yury,M,124,145,wikidata:Q81902312~Q30465251
+briana,brianna,W,138,124,wikidata:Q16275083~Q913291
+ina,inna,W,122,484,wikidata:Q108524833~Q116267924 wikidata:Q108524833~Q655722 wikidata:Q3798879~Q655722
+imma,ina,W,522,122,wikidata:Q26791805~Q655722
+modest,modesto,M,121,745,rule:CA10
+freddy,fredy,M,194,121,wikidata:Q18229292~Q458843
+agnieszka,agnès,W,121,1342,wikidata:Q16010167~Q16161911
+ariane,arianne,W,130,121,wikidata:Q18410370~Q21400428
+aureli,aurelio,M,120,1091,rule:CA07
+yasmin,yassmin,W,1632,120,rule:CA04
+konstantin,kostiantyn,M,248,120,wikidata:Q23308390~Q31362405
+gisela,gisella,W,4348,120,wikidata:Q23445946~Q2979460
+aurel,aureliano,M,143,120,wikidata:Q15635200~Q778658
+mark,markus,M,1075,119,wikidata:Q13610143~Q15728956
+alan,alen,M,2941,119,wikidata:Q294833~Q621180 wikidata:Q621180~Q294833
+elio,eliot,M,174,119,wikidata:Q19967864~Q533053
+mary,mery,W,207,119,wikidata:Q108403067~Q734578
+matt,matthew,M,118,194,wikidata:Q1158973~Q4927231
+frank,franklin,M,397,118,wikidata:Q14647745~Q1471166 wikidata:Q14647745~Q220546
+cinthia,cíntia,W,118,430,wikidata:Q28869286~Q55265104
+cinthia,cintia,W,118,430,wikidata:Q28869286~Q55265104
+cinthia,cynthia,W,118,290,wikidata:Q28869286~Q944767
+abdeslam,abdesslam,M,1731,117,rule:CA04
+angèlica,anzhelika,W,703,117,wikidata:Q124357804~Q838790
+angélica,anzhelika,W,703,117,wikidata:Q124357804~Q838790
+alma,almas,W,2518,117,wikidata:Q116366023~Q656870
+javi,xavi,M,116,1520,rule:CA02
+nicholas,nicolàs,M,116,6740,wikidata:Q18066632~Q42771
+nicholas,nicolás,M,116,6740,wikidata:Q18066632~Q42771
+julien,julián,M,116,5775,wikidata:Q17856012~Q2780036
+nicholas,nico,M,116,1244,wikidata:Q353259~Q42771 wikidata:Q42771~Q353259
+mykola,nicholas,M,437,116,wikidata:Q1956588~Q42771
+nicholas,nikolay,M,116,266,wikidata:Q18546657~Q42771 wikidata:Q5486169~Q42771
+nicholas,nicolae,M,116,633,wikidata:Q19826110~Q42771
+nicholas,nicolau,M,116,320,wikidata:Q18219737~Q42771
+raffaele,raphael,M,116,138,wikidata:Q18184582~Q354507
+cindy,cynthia,W,115,290,wikidata:Q16275207~Q944767
+nadezhda,nadya,W,185,115,wikidata:Q39952399~Q60589577
+zoe,zoya,W,2285,115,wikidata:Q18131697~Q168233 wikidata:Q41215884~Q168233
+juan,yann,M,54392,115,wikidata:Q13564380~Q475210
+simeón,simone,M,115,310,wikidata:Q27179185~Q602977
+ivo,yann,M,265,115,wikidata:Q13564380~Q686532
+nicholas,nils,M,116,114,wikidata:Q16423038~Q42771
+irena,irene,W,114,15162,wikidata:Q11977502~Q389528
+lasana,lassana,M,113,219,rule:CA04
+margaret,margarita,W,113,13010,wikidata:Q4963612~Q6760124
+karin,katherine,W,113,468,wikidata:Q1814118~Q108631
+karin,katia,W,113,378,wikidata:Q1814118~Q253010
+inma,inmaculada,W,112,6919,wikidata:Q42126432~Q44011784
+lidiia,lídia,W,112,13275,wikidata:Q104089647~Q16278419
+lidia,lidiia,W,13275,112,wikidata:Q104089647~Q16278419
+lidiia,lydia,W,112,1541,wikidata:Q104089647~Q904455
+ina,inma,W,122,112,wikidata:Q44011784~Q655722
+aisha,aysha,W,690,111,wikidata:Q20001671~Q30093904
+eugen,yevhen,M,111,140,wikidata:Q16291205~Q25917880
+eudald,eudaldo,M,1246,110,rule:CA10 wikidata-ca-es:Q22662666~Q138642181
+humbert,humberto,M,110,301,rule:CA10 wikidata:Q19561459~Q9294936
+james,jimmy,M,237,110,wikidata:Q4166211~Q677191
+marcela,marcella,W,803,110,wikidata:Q1068231~Q19798827
+edward,eudaldo,M,163,110,wikidata:Q138642181~Q278835
+elizabeth,lisbeth,W,1839,110,wikidata:Q1827880~Q385468
+ela,liliana,W,110,1130,wikidata:Q11877494~Q430546
+ela,elizabeth,W,110,1839,wikidata:Q11877494~Q385468
+erik,harold,M,4660,110,wikidata:Q14647205~Q750186
+erik,henrique,M,4660,110,wikidata:Q1606369~Q750186
+enrique,henrique,M,14520,110,wikidata:Q1606369~Q681468
+enrique,harold,M,14520,110,wikidata:Q14647205~Q681468
+heribert,heriberto,M,109,126,rule:CA10 wikidata:Q16276631~Q550506
+arnaldo,arnau,M,109,19199,wikidata-ca-es:Q16766247~Q4794422
+elena,jelena,W,18135,109,wikidata:Q1209486~Q18250113
+jelena,olena,W,109,1243,wikidata:Q18250113~Q7086343
+jelena,lena,W,109,656,wikidata:Q4963089~Q654581
+marianna,marianne,W,250,108,wikidata:Q18141405~Q18760860
+bernard,bernardo,M,107,1687,rule:CA10 wikidata:Q11687769~Q14649171
+hafsa,hafssa,W,786,107,rule:CA04
+violeta,violetta,W,1390,107,wikidata:Q16282508~Q2527460
+eulalia,lali,W,4276,107,wikidata:Q99311730~Q290587
+jerome,jerónimo,M,107,1381,wikidata:Q16277367~Q647875
+denise,denisse,W,368,106,rule:CA04
+marcos,marcus,M,9170,106,wikidata:Q4642~Q6757805 wikidata:Q6757805~Q4642
+marcus,markus,M,106,119,wikidata:Q15728956~Q4642 wikidata:Q17520949~Q4642
+marc,marcus,M,55858,106,wikidata:Q17520944~Q4642
+katarina,katerina,W,106,155,wikidata:Q16277703~Q18524243
+marcus,mark,M,106,1075,wikidata:Q13610143~Q4642
+marco,marcus,M,2572,106,wikidata:Q17520955~Q4642
+marcus,marko,M,106,152,wikidata:Q17520952~Q4642
+katarina,katherine,W,106,468,wikidata:Q16277703~Q108631
+katarina,katia,W,106,378,wikidata:Q16277703~Q253010
+nil,nilo,M,11293,105,rule:CA10
+camil,camilo,M,105,573,rule:CA10
+olesia,olesya,W,166,105,wikidata:Q16280372~Q78371897
+eugènia,evgeniya,W,2014,105,wikidata:Q115533809~Q962602
+eugenia,evgeniya,W,2014,105,wikidata:Q115533809~Q962602
+andrea,andreia,W,16018,105,wikidata:Q18177321~Q21285967
+iosif,joseph,M,105,337,wikidata:Q17501872~Q471788 wikidata:Q30467509~Q471788
+arsen,arsenio,M,105,210,wikidata:Q19868988~Q778468
+cirilo,kirill,M,105,247,wikidata:Q19802290~Q674360
+ciprian,cipriano,M,104,295,rule:CA10
+encarna,encarnación,W,104,13512,wikidata:Q45516369~Q5832317
+alana,lana,W,298,104,wikidata:Q1127765~Q9144149
+eddy,eduard,M,104,9218,wikidata:Q15731557~Q18031774
+magaly,magalí,W,104,495,wikidata:Q1883699~Q20417962
+eddy,edward,M,104,163,wikidata:Q15731557~Q278835
+ana,lana,W,32081,104,wikidata:Q1127765~Q482671
+lana,lena,W,104,656,wikidata:Q1127765~Q654581
+jian,kim,M,137,104,wikidata:Q106967909~Q637123
+franco,françois,M,360,103,wikidata:Q1166840~Q15303969
+frank,françois,M,397,103,wikidata:Q1166840~Q1471166 wikidata:Q1166840~Q220546
+joy,joyce,W,148,103,wikidata:Q1089094~Q4539731
+dario,darius,M,1621,103,wikidata:Q1414770~Q265867
+darius,darío,M,103,1621,wikidata:Q18147694~Q265867
+leo,lleó,M,6221,103,wikidata:Q116895950~Q606764
+hasan,hassan,M,102,2944,rule:CA04 wikidata:Q107178443~Q13564155
+yaser,yasser,M,102,578,rule:CA04
+alan,allan,M,2941,102,wikidata:Q22077235~Q2616573 wikidata:Q2616573~Q294833
+eugènia,yevheniia,W,2014,102,wikidata:Q18515537~Q962602
+eugenia,yevheniia,W,2014,102,wikidata:Q18515537~Q962602
+evgeniya,yevheniia,W,105,102,wikidata:Q115533809~Q18515537
+elisabeta,elizabeth,W,102,1839,wikidata:Q30041182~Q385468
+elisabeta,liliana,W,102,1130,wikidata:Q30041182~Q430546
+wisal,wissal,W,101,370,rule:CA04
+hans,johan,M,100,143,wikidata:Q10989273~Q632842
+aleksandra,sasha,W,487,100,wikidata:Q1624133~Q56682479
+christophe,christopher,M,100,423,wikidata:Q1084472~Q16274785
+hans,juan,M,100,54392,wikidata:Q475210~Q632842 wikidata:Q632842~Q475210
+hans,ivan,M,100,21782,wikidata:Q21104340~Q632842 wikidata:Q28044436~Q632842 wikidata:Q830350~Q632842
+hans,john,M,100,460,wikidata:Q4925477~Q632842
+evan,hans,M,353,100,wikidata:Q5254911~Q632842
+hans,jean,M,100,132,wikidata:Q7521081~Q632842
+hans,jan,M,100,12631,wikidata:Q12173670~Q632842
+hans,jon,M,100,1387,wikidata:Q13501137~Q632842
+hans,yann,M,100,115,wikidata:Q13564380~Q632842
+hans,joan,M,100,39666,wikidata:Q16652258~Q632842
+hans,ian,M,100,4666,wikidata:Q18336315~Q632842
+hans,iván,M,100,21782,wikidata:Q19688630~Q632842
+hans,joao,M,100,158,wikidata:Q20001865~Q632842
+hans,ivo,M,100,265,wikidata:Q632842~Q686532 wikidata:Q686532~Q632842
+hans,jack,M,100,168,wikidata:Q1159009~Q632842
+hans,ioan,M,100,821,wikidata:Q931093~Q632842
+giovanni,hans,M,636,100,wikidata:Q1158906~Q632842
+hans,ion,M,100,949,wikidata:Q1671988~Q632842
+alma,elma,W,2518,100,wikidata:Q11857524~Q656870

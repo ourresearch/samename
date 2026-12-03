@@ -13,10 +13,17 @@ Sources:
   registered names in Catalonia for the same sex, each held by >= MIN_PEOPLE people.
 - Wikidata (CC0) "said to be the same as" (P460) between given-name items, as pulled by #2597
   (~/ox/oxdata/transliteration-letter-swaps-for-name-matching/sources/wikidata_p460_given_names.csv, 27 Nov 2026).
+- #2597's given_name_variants.csv (Wikidata P460 refs per pair; it holds pairs whose labels #2597's raw extract
+  lacked, e.g. Jordi / Jorge Q17523812 ~ Q14346236).
 - Catalan -> Castilian spelling correspondences (RULES below; Institut d'Estudis Catalans orthography vs Real Academia
   Española): a rule pair needs both outputs registered, as above.
 
-Output columns: a, b (lowercase, accents kept), sex, n_a, n_b (people in Catalonia), source.
+Also: Wikidata pairs stated directly as Catalan (P407 Q7026) "said to be the same as" (P460) Spanish (P407 Q1321)
+(build/wikidata_catalan_pairs.py), minus pairs Wikidata marks "different from" (P1889).
+
+Output: samename/data/catalan_candidates.csv: a, b (lowercase, accents kept), sex, n_a, n_b (people in Catalonia),
+source (rule id and every Wikidata statement, space-separated). Candidates only: build/catalan_final.py keeps the ones
+judged one name and writes catalan_given_names.csv.
 """
 import csv
 import itertools
@@ -26,7 +33,9 @@ import unicodedata
 
 SRC = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/idescat_noms.csv")
 P460 = os.path.expanduser("~/ox/oxdata/transliteration-letter-swaps-for-name-matching/sources/wikidata_p460_given_names.csv")
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../samename/data/catalan_given_names.csv")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../samename/data/catalan_candidates.csv")
+GNV = os.path.expanduser("~/ox/oxjobs/working/transliteration-letter-swaps-for-name-matching/given_name_variants.csv")
+WD_CAES = os.path.expanduser("~/ox/oxdata/same-name-master-function/sources/wikidata_catalan_castilian_pairs.csv")
 MIN_PEOPLE = 100
 
 RULES = [  # (id, Catalan pattern, Castilian replacement, example)
@@ -100,6 +109,21 @@ def main():
         for new, used in rewrites(nm).items():
             if (new, sex) in single:
                 add(nm, new, sex, "rule:" + "+".join(used))
+    for r in csv.DictReader(open(WD_CAES, encoding="utf-8")):        # Wikidata: Catalan item P460 Spanish item
+        a, b = (r["ca_label"] or "").upper(), (r["es_label"] or "").upper()
+        if r["p1889"] == "true":
+            continue
+        for sex in "MW":
+            if (a, sex) in single and (b, sex) in single:
+                add(a, b, sex, f"wikidata-ca-es:{r['ca_item']}~{r['es_item']}")
+    for r in csv.DictReader(open(GNV, encoding="utf-8")):            # #2597's variant table: Wikidata refs Qa~Qb
+        refs = [x for x in r["refs"].split(";") if re.match(r"^Q\d+~Q\d+$", x)]
+        a, b = r["name_a"].upper(), r["name_b"].upper()
+        for sex in "MW":
+            for ka in [k for k in single if k[1] == sex and fold(k[0]) == fold(a)]:
+                for kb in [k for k in single if k[1] == sex and fold(k[0]) == fold(b)]:
+                    for ref in refs[:1]:
+                        add(ka[0], kb[0], sex, "wikidata:" + ref)
     for r in csv.DictReader(open(P460, encoding="utf-8")):
         a, b = (r["la"] or "").upper(), (r["lb"] or "").upper()
         for sex in "MW":
@@ -113,8 +137,7 @@ def main():
             srcs = sorted(src)
             wd = [s for s in srcs if s.startswith("wikidata")]
             ru = [s for s in srcs if s.startswith("rule")]
-            w.writerow([a.lower(), b.lower(), sex, single[(a, sex)], single[(b, sex)],
-                        "; ".join(ru[:1] + wd[:1]) + (f" (+{len(srcs) - 2} more)" if len(srcs) > 2 else "")])
+            w.writerow([a.lower(), b.lower(), sex, single[(a, sex)], single[(b, sex)], " ".join(ru[:1] + wd)])
     print(len(pairs), "pairs ->", OUT)
 
 

@@ -294,7 +294,26 @@ def run_dialect():
         print("\t".join(k) + f"\t{c['P']}\t{c['N']}\t" + ex.get((k, "P"), ex.get((k, "N"), ""))[:80])
 
 
+# ---------------------------------------------------------------- the packaged x / kh / h rule
+def run_xh():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from samename import xh
+    for kind in ("P", "N"):
+        path, rows = load(kind)
+        c, ex = collections.Counter(), collections.defaultdict(list)
+        for r in rows:
+            lv = xh.compare(r["a"], r["b"], {"country": r["cc_a"], "affiliation": r.get("aff_a", "")},
+                            {"country": r["cc_b"], "affiliation": r.get("aff_b", "")})
+            if lv:
+                c[lv] += 1
+                if len(ex[lv]) < 8:
+                    ex[lv].append(f"{r['a']} | {r['b']} [{r['cc_a']}]")
+        print(f"== {kind} {len(rows):,} pairs ({os.path.basename(path)}):", dict(c))
+        for lv, e in ex.items():
+            print("  ", lv, "::", "; ".join(e))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "han":
         run_han(sys.argv[2] if len(sys.argv) > 2 else "X"); sys.exit()
-    {"catalan": run_catalan, "uzbek": run_uzbek, "dialect": run_dialect}[sys.argv[1]]()
+    {"catalan": run_catalan, "uzbek": run_uzbek, "dialect": run_dialect, "xh": run_xh}[sys.argv[1]]()
