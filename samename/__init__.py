@@ -59,8 +59,9 @@ LU = {"lv", "lyu", "lu", "lue", "lui"}           # 吕 Lü: Lv / Lyu / Lu / Lue
 def _parts(name):
     """(words, initials) in Latin letters; words of 2+ letters, initials single letters ('W.H.' -> w, h)"""
     words, inits = han.latin_parts(name)
-    if len(words) > 2:                                # "Md", "bin" are not given names (particles stay: Al-Assaf joins)
-        words = [w for w in words if w not in OPTIONAL] or words
+    if len(words) > 2:                                # "Md", "binti" are not given names (particles stay: Al-Assaf joins)
+        drop = OPTIONAL - ({"bin"} if len(words) < 4 else set())   # "bin" in Yan-Bin Liu / Su Bin Lee is a syllable
+        words = [w for w in words if w not in drop] or words
     return [w for w in words if len(w) >= 2] + [], inits + [w for w in words if len(w) == 1]
 
 
@@ -115,6 +116,7 @@ def _first_given_clash(a, b, sa, sb):
 import contextvars
 _FIRST_GIVEN = contextvars.ContextVar("first_given", default=())     # first given parts of the pair being compared
 _PRINTED = contextvars.ContextVar("printed", default=frozenset())     # words as printed (not glued by _joins)
+_ORIGIN = contextvars.ContextVar("origin", default=False)             # the pair looks Cyrillic / Central Asian origin
 
 OCR = [("rn", "m"), ("cl", "d"), ("vv", "w"), ("li", "h"), ("ri", "n"), ("in", "m"), ("ni", "m"), ("ii", "u")]
 # multi-letter OCR confusions (letter shapes that scanners read as one another); one-letter ones are one edit anyway
@@ -142,6 +144,12 @@ def _middle_typo(x, y):
     return False
 
 
+def _hg(x, y):
+    """Ukrainian г is h in Ukrainian romanization, g in Russian-style (Horbachova / Gorbachova, Hennadiy / Gennadiy):
+    equal once h and g are one letter, 4+ letters; used only with the Cyrillic-origin gate of samename.xh"""
+    return x != y and len(x) == len(y) >= 4 and x.replace("h", "g") == y.replace("h", "g") and not swaps.both_pinyin(x, y)
+
+
 def _surname_rel(x, y):
     """relation of two surname words: 0 exact, 2 variant, 3 typo, None"""
     if x == y:
@@ -153,6 +161,8 @@ def _surname_rel(x, y):
         return 2, f"swaps:{how}"
     if xh.token_pair(x, y):
         return 2, "xh?"           # confirmed by the name-level x / h gate below
+    if _hg(x, y):
+        return 2, "hg?"           # Ukrainian г as h / g: confirmed by the Cyrillic-origin gate
     if len(x) >= 4 and len(y) >= 4 and x[0] == y[0] and swaps._damerau1(x, y) and not swaps.both_pinyin(x, y):
         return 3, "surname one edit (#1893)"           # not two pinyin surnames: Qian / Quan
     return None, ""
@@ -173,6 +183,8 @@ def _given_rel(x, y):
         return 2, "Catalan / Castilian form"
     if xh.token_pair(x, y):
         return 2, "xh?"
+    if _hg(x, y):
+        return 2, "hg?"
     if swaps.likely_typo(x, y):
         return 3, "typo by frequency (#2597)"
     return None, ""
@@ -228,10 +240,14 @@ def _latin_try(a, b, hints_a, hints_b, all_words):
     if not wa or not wb:
         return Result("DIFFERENT", ["no surname word"])
     xh_level = xh.compare(a, b, hints_a, hints_b)
+    origin = xh_level == "VARIANT" or xh.origin_shape(a) or xh.origin_shape(b) or xh.origin_place(hints_a) \
+        or xh.origin_place(hints_b)
+    _ORIGIN.set(origin)
     _PRINTED.set(frozenset(wa) | frozenset(wb))
     best = None
     # an exact surname pairing, when there is one, rules out reading two other words as a surname with a typo
-    exact_sur = any(x == y for i in (range(len(wa)) if all_words else _surname_candidates(a, wa))
+    exact_sur = any(x == y and (swaps.surname_share(x) or 0) >= 0.5          # a strongly surname-like exact pair
+                    for i in (range(len(wa)) if all_words else _surname_candidates(a, wa))
                     for j in (range(len(wb)) if all_words else _surname_candidates(b, wb))
                     for x, y in [(wa[i], wb[j])])
     for ka, A in enumerate(_joins(wa)):                   # joined words may be the surname (Al-Assaf) or given (Minbiao)
@@ -243,7 +259,7 @@ def _latin_try(a, b, hints_a, hints_b, all_words):
                     if joined_a and joined_b:                 # Zhang Wei / Zhang Wen glued on both sides: no
                         continue
                     r, why = _surname_rel(A[i], B[j])
-                    if r is None or (why == "xh?" and xh_level != "VARIANT") or ((joined_a or joined_b) and r >= 3) \
+                    if r is None or (why in ("xh?", "hg?") and not origin) or ((joined_a or joined_b) and r >= 3) \
                             or (exact_sur and r >= 3):
                         continue
                     fa, fb = _first_given(a, A[i]), _first_given(b, B[j])
@@ -273,7 +289,7 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
     for x in ga:
         for y in gb:
             r, why = _given_rel(x, y)
-            if r is not None and not (why == "xh?" and xh_level != "VARIANT"):
+            if r is not None and not (why == "xh?" and xh_level != "VARIANT") and not (why == "hg?" and not _ORIGIN.get()):
                 pairs.append((r, x, y, why))
     pairs.sort()
     used_a, used_b = set(), set()
@@ -285,7 +301,7 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
         used_a.add(ix); used_b.add(iy)
         worst = max(worst, r)
         if r >= 2:
-            reasons.append(f"{x} / {y}: {'x / kh / h (origin signal)' if why == 'xh?' else why}")
+            reasons.append(f"{x} / {y}: " + {"xh?": "x / kh / h (origin signal)", "hg?": "Ukrainian h / g (origin signal)"}.get(why, why))
     la = [w for k, w in enumerate(ga) if k not in used_a and w not in PARTICLES]   # a left-over "da" / "van" is no name
     lb = [w for k, w in enumerate(gb) if k not in used_b and w not in PARTICLES]
     # middle-name typos: only among parts left after the first given names paired (never the first given name)
