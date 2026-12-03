@@ -117,6 +117,7 @@ import contextvars
 _FIRST_GIVEN = contextvars.ContextVar("first_given", default=())     # first given parts of the pair being compared
 _PRINTED = contextvars.ContextVar("printed", default=frozenset())     # words as printed (not glued by _joins)
 _ORIGIN = contextvars.ContextVar("origin", default=False)             # the pair looks Cyrillic / Central Asian origin
+_SURPOS = contextvars.ContextVar("surpos", default=None)              # (last word, paired surname, words) per side
 
 OCR = [("rn", "m"), ("cl", "d"), ("vv", "w"), ("li", "h"), ("ri", "n"), ("in", "m"), ("ni", "m"), ("ii", "u")]
 # multi-letter OCR confusions (letter shapes that scanners read as one another); one-letter ones are one edit anyway
@@ -142,6 +143,20 @@ def _middle_typo(x, y):
                     return True
                 k = u.find(a, k + 1)
     return False
+
+
+_UKRU = None
+
+
+def _ukru_latin(x, y):
+    global _UKRU
+    if _UKRU is None:
+        import csv, os
+        from .text import DATA
+        _UKRU = {(r[0], r[1]) for r in csv.reader(open(os.path.join(DATA, "ukru_latin_given.tsv"), encoding="utf-8"),
+                                                  delimiter="\t")}
+    a, b = swaps.family_key(x, "cyrillic"), swaps.family_key(y, "cyrillic")
+    return (min(a, b), max(a, b)) in _UKRU
 
 
 def _hg(x, y):
@@ -181,6 +196,8 @@ def _given_rel(x, y):
         return 2, "given-name variant (#2597 table)"
     if catalan.variant(x, y):
         return 2, "Catalan / Castilian form"
+    if _ukru_latin(x, y):
+        return 2, "Ukrainian / Russian form (#2186 table, romanized)"
     if xh.token_pair(x, y):
         return 2, "xh?"
     if _hg(x, y):
@@ -262,6 +279,7 @@ def _latin_try(a, b, hints_a, hints_b, all_words):
                     if r is None or (why in ("xh?", "hg?") and not origin) or ((joined_a or joined_b) and r >= 3) \
                             or (exact_sur and r >= 3):
                         continue
+                    _SURPOS.set(((wa[-1] if "," not in a else None, A[i], wa), (wb[-1] if "," not in b else None, B[j], wb)))
                     fa, fb = _first_given(a, A[i]), _first_given(b, B[j])
                     _FIRST_GIVEN.set(tuple(t for t, ini in (fa, fb) if t and not ini) if fa and fb else ())
                     cand = _align(A[:i] + A[i + 1:], ia, B[:j] + B[j + 1:], ib, r, why, xh_level)
@@ -317,17 +335,35 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
                 reasons.append(f"{x} / {y}: middle-name typo (one letter or OCR)")
     ia, ib = list(ia), list(ib)
     partial = False
+    printed = _PRINTED.get()
+    by_initial = set()
     for words, inits in ((la, ib), (lb, ia)):        # an initial explains a leftover word with that first letter
         for w in list(words):
-            if w[0] in inits:
-                inits.remove(w[0]); words.remove(w); partial = True
+            if w[0] in inits and (not printed or w in printed):    # not a glued word: Jeong Wook / J. S.
+                inits.remove(w[0]); words.remove(w); partial = True; by_initial.add(w)
     common = collections.Counter(ia) & collections.Counter(ib)
     ia = list((collections.Counter(ia) - common).elements())
     ib = list((collections.Counter(ib) - common).elements())
     # a full given name paired, and what is left is a word on one side and initials on the other: a middle initial
     # beside a second surname or middle name the other side leaves out (Diego H Useche / Diego Useche Reyes)
-    if (used_a or common) and ((la and not lb and ib and not ia) or (lb and not la and ia and not ib)):
-        return Result("COMPATIBLE", reasons + ["a middle initial and a part the other side leaves out"])
+    # a word left over in the other name's surname position (its last word, no comma), away from the word paired as
+    # its surname, is that name's real surname: Muhammet Şahal / Sahal M. Wali
+    sp = _SURPOS.get()
+    if sp:
+        for left_words, (last, sur, words) in ((la, sp[0]), (lb, sp[1])):
+            if last and last in left_words and sur in words and last in words \
+                    and abs(words.index(last) - words.index(sur)) > 1:
+                return Result("CONFLICT", reasons + [f"'{last}' stands in the surname place, unexplained"])
+    left = la or lb
+    if (used_a or common) and ((la and not lb and ib and not ia) or (lb and not la and ia and not ib)) \
+            and all((swaps.surname_share(w) or 0) >= 0.3 for w in left) \
+            and not set(left) & set(_FIRST_GIVEN.get() or ()):         # never the first given name: In-Kyung / Kyung
+        return Result("COMPATIBLE", reasons + ["a middle initial and a second surname the other side leaves out"])
+    # a full given name explained only by an initial, while the other side spells a different full given name:
+    # Dorothy Bishop / D. Tim Bishop, John Smith / J. Robert Smith
+    if by_initial and ((set(by_initial) & set(ga) and lb and not la) or (set(by_initial) & set(gb) and la and not lb)) \
+            and not used_a:
+        return Result("CONFLICT", reasons + [f"the full given names differ ({sorted(by_initial)} / {la or lb})"])
     if (la or ia) and (lb or ib):
         return Result("CONFLICT", reasons + [f"given parts that do not pair: {la + ia} / {lb + ib}"])
     if la or lb or ia or ib or partial:
@@ -399,6 +435,8 @@ def compare(a, b, hints_a=None, hints_b=None):
         return Result(r.level if RANK[r.level] >= RANK["VARIANT"] else "VARIANT", r.reasons + ["transliterated"])
     if sorted(tokens(a)) == sorted(tokens(b)):
         return Result("FOLD_EQUAL", ["case, accents, punctuation or order"])
+    if len(set(tokens(a))) == 1 and set(tokens(a)) == set(tokens(b)):
+        return Result("FOLD_EQUAL", ["a single name printed once and twice (Humaizi / Humaizi Humaizi)"])
     best = _latin(a, b, hints_a, hints_b)
     if "(" in a or "(" in b:                          # Havlíková (Linhartová): the other surname, maiden or married
         for a2 in _paren_forms(a):

@@ -74,6 +74,19 @@ CASES = [
     ("Maria Lucia Silva", "Maria Luiza Silva", "CONFLICT"),
     ("Márcio Chaves da Silva", "Márcia Chaves da Silva", "CONFLICT"),       # gendered first names, not a typo
     ("Le Thi Huong", "Le Thi Hong Van", "CONFLICT"),                        # Vietnamese: the name after Thi is the first
+    # failure review fixes (#2844 EXPLORE § 16)
+    ("yanbin liu", "Yan-Bin Liu", "FOLD_EQUAL"),                            # "bin" is a syllable here, not Malay bin
+    ("Rashmi Chaudhary", "Rashmi Choudhary", "TYPO"),
+    ("Horbachova Oleksandra", "Alexandra Gorbachova", "VARIANT"),          # Ukrainian h / g, Ukrainian / Russian form
+    ("Mykola Shevchenko", "Nikolai Shevchenko", "VARIANT"),
+    ("Dorothy Bishop", "D. Tim Bishop", "CONFLICT"),                        # an initial explains Dorothy, Tim is left
+    ("Jeong Wook Kang", "J. S. Kang", "CONFLICT"),
+    ("Jeong Wook Kang", "J. W. Kang", "COMPATIBLE"),
+    ("In-Kyung Sung", "Kyung E Sung", "CONFLICT"),
+    ("Muhammet Şahal", "Sahal M. Wali", "CONFLICT"),                       # Wali is the other name's surname
+    ("Humaizi Humaizi", "Humaizi", "FOLD_EQUAL"),                          # a single name printed twice
+    ("Diego Useche Reyes", "Diego H Useche", "COMPATIBLE"),
+    ("John Smith", "John Robert Smith", "COMPATIBLE"),
     ("王宏远", "Wang Hongyuan", "VARIANT"),
     ("吴慧盈", "Huiying Goh", {"VARIANT", "TYPO"}),                   # Singapore: Hokkien surname + pinyin
     ("Mohammed Ali", "Muhammad Ali", "VARIANT"),
