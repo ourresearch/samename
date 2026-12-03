@@ -5,6 +5,8 @@
                                    spellings (char, reading, spelling) are attested -> data/han_attested.csv
   python3 build/attest.py catalan  Catalan candidate pairs: how often each joins two names of one ORCID iD (set P)
                                    vs two co-authors of one work (set N), Spain vs elsewhere
+  python3 build/attest.py dialect  same-surname-character pairs across pinyin / Taiwanese / Cantonese / Hokkien spellings (Chan / Chen),
+                                   P vs N
   python3 build/attest.py uzbek    pairs that differ only by x / h / kh (set P vs set N), under candidate gates
 
 Zero LLM calls. Outputs go to stdout and samename/data/.
@@ -23,7 +25,7 @@ csv.field_size_limit(10 ** 7)
 
 
 def fold(s):
-    s = s.replace("ı", "i").replace("ł", "l").replace("ø", "o").replace("ß", "ss")
+    s = (s or "").replace("ı", "i").replace("ł", "l").replace("ø", "o").replace("ß", "ss")
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
 
 
@@ -35,7 +37,8 @@ def load(kind):
     """largest pulled file of the set (P / N / X)"""
     files = sorted((f for f in os.listdir(GOLD) if f.startswith(kind + "_m")), key=lambda f: int(f[3:-4]))
     path = os.path.join(GOLD, files[0])
-    return path, list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE))
+    rows = csv.DictReader(open(path, encoding="utf-8", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    return path, [{k: (v or "") for k, v in r.items() if k} for r in rows if r.get("b") is not None]
 
 
 # ---------------------------------------------------------------- Han <-> Latin
@@ -66,10 +69,29 @@ def pinyin_readings(ch):
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def taiwan_table():
+    """#2579 work/romanization.py: pinyin syllable -> Wade-Giles / Gwoyeu Romatzyh / Tongyong / passport spellings"""
+    sys.path.insert(0, os.path.expanduser("~/ox/oxjobs/working/merge-faculty-page-data/work"))
+    import romanization
+    return romanization.table()
+
+
+def taiwan_readings(ch):
+    t = taiwan_table()
+    out = []
+    for rd, _ in pinyin_readings(ch):
+        for sysname, sps in t.get(rd, {}).items():
+            out += [(rd, sp) for sp in sps]
+    return out
+
+
 def readings(ch, system):
     canto, hok, _, _ = tables()
     if system == "pinyin":
         return pinyin_readings(ch)
+    if system == "taiwan":
+        return taiwan_readings(ch)
     return (canto if system == "cantonese" else hok).get(ch, [])
 
 
@@ -105,8 +127,8 @@ def han_latin_fit(han, latin_name, system):
     return None
 
 
-def run_han():
-    path, rows = load("X")
+def run_han(kind="X"):
+    path, rows = load(kind)
     print("X pairs:", f"{len(rows):,}", "from", path)
     stats = collections.defaultdict(collections.Counter)
     attested = collections.Counter()
@@ -122,26 +144,26 @@ def run_han():
         grp = cc if cc in ("CN", "TW", "HK", "MO", "SG", "MY", "PH", "ID", "JP", "KR", "US") else "other"
         stats[grp]["han_latin_pairs"] += 1
         fits = {}
-        for system in ("pinyin", "cantonese", "hokkien"):
+        for system in ("pinyin", "taiwan", "cantonese", "hokkien"):
             fits[system] = han_latin_fit(han, lat, system)
         for system, hit in fits.items():
             if hit:
                 stats[grp][system] += 1
-                if system != "pinyin" and not fits["pinyin"]:
-                    stats[grp][system + "_not_pinyin"] += 1
+                if system in ("cantonese", "hokkien") and not fits["pinyin"] and not fits["taiwan"]:
+                    stats[grp][system + "_not_pinyin"] += 1   # not pinyin and not a Taiwanese romanization
                     for ch, rd, sp in hit:
                         attested[(system, ch, rd, sp)] += 1
                     if len(examples[(grp, system)]) < 6:
                         examples[(grp, system)].append(f"{han} = {lat}")
         if not any(fits.values()):
             stats[grp]["none"] += 1
-    cols = ["han_latin_pairs", "pinyin", "cantonese", "cantonese_not_pinyin", "hokkien", "hokkien_not_pinyin", "none"]
+    cols = ["han_latin_pairs", "pinyin", "taiwan", "cantonese", "cantonese_not_pinyin", "hokkien", "hokkien_not_pinyin", "none"]
     print("country\t" + "\t".join(cols))
     for g in sorted(stats, key=lambda g: -stats[g]["han_latin_pairs"]):
         print(g + "\t" + "\t".join(str(stats[g][c]) for c in cols))
     for k, v in sorted(examples.items()):
         print(k, "; ".join(v))
-    with open(f"{DATA}/han_attested.csv", "w", encoding="utf-8", newline="") as f:
+    with open(f"{DATA}/han_attested_{kind}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["system", "char", "reading", "spelling", "n_pairs"])
         for (s, ch, rd, sp), n in sorted(attested.items(), key=lambda kv: -kv[1]):
@@ -210,7 +232,7 @@ def run_uzbek():
             ca = bool({r["cc_a"], r["cc_b"]} & CENTRAL_ASIA)
             aff = bool(re.search(r"uzbek|o'zbek|tashkent|toshkent|samarkand|samarqand|fergana|farg|andijan|"
                                  r"namangan|bukhara|buxoro|nukus|karakalpak|termez|urgench|jizzakh|navoi|qarshi|"
-                                 r"tajik|dushanbe|baku|azerbaijan|kazakh|almaty|bishkek", (r["aff_a"] + r["aff_b"]).lower()))
+                                 r"tajik|dushanbe|baku|azerbaijan|kazakh|almaty|bishkek", (r.get("aff_a", "") + r.get("aff_b", "")).lower()))
             for gate, ok in (("all", True), ("name_shape", shape), ("country", ca), ("affiliation", aff),
                              ("shape_or_place", shape or ca or aff), ("no_signal", not (shape or ca or aff))):
                 if ok:
@@ -222,5 +244,57 @@ def run_uzbek():
             print(f"  {g}\t{c[g]}\t" + "; ".join(ex[g][:4]))
 
 
+# ---------------------------------------------------------------- dialect surnames (Latin <-> Latin)
+def surname_chars(min_n=30):
+    """Han surname characters, from the first character of Han-only bylines in set X"""
+    _, rows = load("X")
+    c = collections.Counter()
+    for r in rows:
+        for nm in (r["a"], r["b"]):
+            if HAN_ONLY.match(nm):
+                ch = [x for x in nm if HAN.match(x)]
+                if 2 <= len(ch) <= 4:
+                    c[ch[0]] += 1
+    return [ch for ch, n in c.items() if n >= min_n]
+
+
+def surname_map():
+    """token -> {(char, system)}: every Latin spelling of a surname character in pinyin, Taiwanese, Cantonese, Hokkien"""
+    m = collections.defaultdict(set)
+    for ch in surname_chars():
+        for system in ("pinyin", "taiwan", "cantonese", "hokkien"):
+            for _, sp in readings(ch, system):
+                m[sp].add((ch, system))
+    return m
+
+
+def run_dialect():
+    m = surname_map()
+    print(len(m), "surname spellings")
+    out = collections.defaultdict(collections.Counter)
+    ex = {}
+    for kind in ("P", "N"):
+        path, rows = load(kind)
+        for r in rows:
+            oa, ob = diff_tokens(r["a"], r["b"])
+            if len(oa) != 1 or len(ob) != 1 or len(oa[0]) < 2 or len(ob[0]) < 2:
+                continue
+            a, b = oa[0], ob[0]
+            shared = {ch for ch, _ in m.get(a, ())} & {ch for ch, _ in m.get(b, ())}
+            if not shared:
+                continue
+            sa = {s for ch, s in m[a] if ch in shared}
+            sb = {s for ch, s in m[b] if ch in shared}
+            kinds = "dialect" if (sa | sb) & {"cantonese", "hokkien"} and not ({"pinyin", "taiwan"} & sa and {"pinyin", "taiwan"} & sb) else "mandarin"
+            key = (min(a, b), max(a, b), "".join(sorted(shared))[:3], kinds)
+            out[key][kind] += 1
+            ex.setdefault((key, kind), f"{r['a']} | {r['b']} [{r.get('cc_a', '')}]")
+    print("a\tb\tchars\tkind\tP\tN\texample")
+    for k, c in sorted(out.items(), key=lambda kv: -(kv[1]["P"] * 10 + kv[1]["N"]))[:70]:
+        print("\t".join(k) + f"\t{c['P']}\t{c['N']}\t" + ex.get((k, "P"), ex.get((k, "N"), ""))[:80])
+
+
 if __name__ == "__main__":
-    {"han": run_han, "catalan": run_catalan, "uzbek": run_uzbek}[sys.argv[1]]()
+    if sys.argv[1] == "han":
+        run_han(sys.argv[2] if len(sys.argv) > 2 else "X"); sys.exit()
+    {"catalan": run_catalan, "uzbek": run_uzbek, "dialect": run_dialect}[sys.argv[1]]()
