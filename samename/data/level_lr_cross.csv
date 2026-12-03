@@ -1,0 +1,25 @@
+group,level,fit_pos,fit_neg,fit_lr,test_pos,test_neg,test_lr
+cyrillic+latin,EXACT,0,0,1.35,0,0,1.26
+cyrillic+latin,FOLD_EQUAL,200,3,77.5,48,0,122
+cyrillic+latin,VARIANT,3720,110,45.6,1000,34,36.5
+cyrillic+latin,TYPO,34,2,18.7,5,0,13.9
+cyrillic+latin,COMPATIBLE,372,91,5.51,95,17,6.87
+cyrillic+latin,SURNAME_ONLY,1,0,4.06,2,0,6.3
+cyrillic+latin,CONFLICT,116,2060,0.0765,42,515,0.104
+cyrillic+latin,DIFFERENT,284,4130,0.0932,81,1038,0.0989
+han+latin (zh),EXACT,0,0,0.995,0,0,1.02
+han+latin (zh),FOLD_EQUAL,0,0,0.995,0,0,1.02
+han+latin (zh),VARIANT,5790,6,886,1404,2,575
+han+latin (zh),TYPO,14,3,4.12,3,0,7.16
+han+latin (zh),COMPATIBLE,25,1,16.9,2,0,5.11
+han+latin (zh),SURNAME_ONLY,0,0,0.995,0,0,1.02
+han+latin (zh),CONFLICT,373,6308,0.0589,73,1551,0.0485
+han+latin (zh),DIFFERENT,259,108,2.38,57,21,2.74
+han+latin (ja),EXACT,0,0,2.43,0,0,2.26
+han+latin (ja),FOLD_EQUAL,0,0,2.43,0,0,2.26
+han+latin (ja),VARIANT,2251,23,233,607,10,131
+han+latin (ja),TYPO,126,27,11.2,23,8,6.24
+han+latin (ja),COMPATIBLE,3,1,5.67,0,0,2.26
+han+latin (ja),SURNAME_ONLY,1,0,7.28,1,0,6.77
+han+latin (ja),CONFLICT,165,6256,0.0642,34,1536,0.0507
+han+latin (ja),DIFFERENT,97,112,2.1,35,27,2.91

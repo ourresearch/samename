@@ -55,14 +55,45 @@ def repair(name):
     joins (JunjunWu), and the same name printed twice in one string (Haiqing Xu Haiqing Xu)"""
     import html
     s = html.unescape(name or "")
+    s = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", s)                 # (Popova), (Y2-rated Researcher)
+    s = re.sub(r"\bM[ªº]\s*", "María ", s)                         # Mª José = María José
+    s = re.sub(r"(?i)(?<![\w])(?:prof|professor|dr|mr|mrs|ms|miss|sir|dame|rev|hon|assoc|asst|emeritus|phd|md\.?d|"
+               r"jr|sr|ii|iii|iv)\.?(?![\w])", " ", s)             # titles, suffixes (Md = Muhammad kept)
     s = re.sub(r"¨([aeiouAEIOU])", lambda m: m.group(1) + "\u0308", s)
     s = re.sub(r"([aeiouAEIOU])¨", lambda m: m.group(1) + "\u0308", s)
     s = unicodedata.normalize("NFC", s)
     s = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", s)
     parts = s.split()
-    if len(parts) >= 2 and len(parts) % 2 == 0 and parts[:len(parts) // 2] == parts[len(parts) // 2:]:
+    if len(parts) >= 4 and len(parts) % 2 == 0 and parts[:len(parts) // 2] == parts[len(parts) // 2:]:   # not Chen Chen
         s = " ".join(parts[:len(parts) // 2])
     return s
+
+
+import contextvars
+_ALLCAPS = contextvars.ContextVar("allcaps", default=False)
+
+SHORT_NAMES = {"ng", "ho", "lee", "lim", "tan", "ong", "koh", "goh", "teo", "yeo", "lau", "lam", "kim", "kai", "ian",
+               "eva", "ana", "max", "tom", "joe", "bob", "amy", "ali", "ben", "dan", "sam", "kay", "roy", "guy", "jim",
+               "abe", "ito", "oh", "ko", "yi", "an", "al", "ho", "som", "raj", "ram"}
+
+
+def _caps_initials(raw, letters):
+    """'AG', 'EJ', 'ZL' in capitals are run-together initials; 'LEE', 'MA', 'WU', 'NG', 'JUN' are names. A capital token
+    of 2-3 letters is a name word when it is valid pinyin, a common short name, or used as a surname in >= 60% of its
+    uses; else initials (token frequency does not tell: 'AG' itself is printed in 11K names, as initials)"""
+    if not (raw.isupper() and 2 <= len(letters) <= 3):
+        return False
+    t = letters.lower()
+    if len(t) == 3 and re.search("[aeiouy]", t) and _ALLCAPS.get():
+        return False                                   # HAE RIM KIM: syllables of an all-capitals name
+    if t in SHORT_NAMES:
+        return False
+    from . import swaps
+    from .text import is_pinyin
+    if is_pinyin(t):
+        return False
+    share = swaps.surname_share(t)
+    return not (share is not None and share >= 0.6)
 
 
 def latin_parts(name):
@@ -70,14 +101,14 @@ def latin_parts(name):
     'HO' (a surname in capitals) stays a word."""
     words, inits = [], []
     name = repair(name)
+    _ALLCAPS.set(bool(re.search("[A-Z]", name)) and name == name.upper())
     name = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", name or "")     # D’Anna, Dement’ev, O'Brien: one word
     for raw in re.split(r"[\s,;]+", name):
         raw = raw.strip("-")
         letters = re.sub(r"[^A-Za-z]", "", fold(raw))
         if not letters:
             continue
-        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or \
-                (raw.isupper() and 2 <= len(letters) <= 3 and not re.search("[aeiouy]", letters.lower())):
+        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or _caps_initials(raw, letters):
             inits += list(letters.lower())
         else:
             words += [w for w in re.split(r"[^a-z]+", fold(raw)) if w]

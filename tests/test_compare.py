@@ -37,6 +37,25 @@ CASES = [
     ("石琴琴", "Q. Shi", "COMPATIBLE"),
     ("张璋", "Mengjin Zhang", "CONFLICT"),
     ("史新田", "新田 史", "FOLD_EQUAL"),
+    ("高橋 聡明", "Toshiaki Takahashi", "VARIANT"),                    # Japanese name reading (JMnedict)
+    ("神野藤 義徳", "カンノト ヨシノリ", "VARIANT"),                      # kanji vs katakana (#2709)
+    ("家﨑萌", "Moe Iezaki", "VARIANT"),                              # variant kanji 﨑 = 崎
+    ("田中健一", "K. Tanaka", "COMPATIBLE"),
+    ("田中健一", "Kenji Tanaka", "CONFLICT"),
+    ("佐藤 花子", "Hanako Suzuki", "DIFFERENT"),
+    # crawler / award parity, judged (#2844 EXPLORE § 12)
+    ("Alexey Spirin", "Semyon A. Spirin", "CONFLICT"),              # a middle initial matched the given name
+    ("Ekaterina Lukbanova", "E. A. Lukbanova", "COMPATIBLE"),
+    ("DR NIKHIL KUMAR SONI", "Nikhil Kumar Soni", "FOLD_EQUAL"),     # titles
+    ("Abdullah Alassaf", "Abdullah Al-Assaf", "FOLD_EQUAL"),         # joined surname
+    ("Maite Liz-Otero", "Maite Liz", "COMPATIBLE"),                 # second surname left out
+    ("Diego Useche Reyes", "Diego H Useche", "COMPATIBLE"),
+    ("Chengzhi Lyu", "Chengzhi Lv", "VARIANT"),                      # 吕
+    ("Zuzana Havlíková (Linhartová)", "Linhartová, Zuzana", "FOLD_EQUAL"),
+    ("HAE RIM KIM", "Haerim Kim", "FOLD_EQUAL"),
+    ("Elisabeth-Jane Milne", "EJ Milne", "COMPATIBLE"),             # capital initials
+    ("Chen Chen", "C. Chen", "COMPATIBLE"),
+    ("Qian Lu", "Lu, Quan", "CONFLICT"),                            # two pinyin surnames are not a typo
     ("王宏远", "Wang Hongyuan", "VARIANT"),
     ("吴慧盈", "Huiying Goh", {"VARIANT", "TYPO"}),                   # Singapore: Hokkien surname + pinyin
     ("Mohammed Ali", "Muhammad Ali", "VARIANT"),

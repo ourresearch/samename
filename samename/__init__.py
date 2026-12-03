@@ -35,7 +35,12 @@ CYR = re.compile(r"[Ѐ-ӿ]")
 OTHER_SCRIPT = re.compile(r"[Ͱ-Ͽ֐-ۿ฀-๿ᄀ-ᇿ぀-ヿ가-힯]")
 
 
+KANA = re.compile(r"[\u3040-\u30ff]")
+
+
 def _script(name):
+    if KANA.search(name) and not re.search(r"[A-Za-z]", name):
+        return "kana"                                   # Japanese (kana, or kana mixed with kanji)
     if han.HAN.search(name) and not re.search(r"[A-Za-z]", name):
         return "han"
     if CYR.search(name):
@@ -45,23 +50,79 @@ def _script(name):
     return "latin"
 
 
+OPTIONAL = {"md", "mohd", "muhd", "bin", "binti", "bt", "bte"}   # "Md" (Muhammad); Malay bin / binti, printed or not
+LU = {"lv", "lyu", "lu", "lue", "lui"}           # 吕 Lü: Lv / Lyu / Lu / Lue
+
+
 def _parts(name):
     """(words, initials) in Latin letters; words of 2+ letters, initials single letters ('W.H.' -> w, h)"""
     words, inits = han.latin_parts(name)
+    if len(words) > 2:                                # "Md", "bin" are not given names (particles stay: Al-Assaf joins)
+        words = [w for w in words if w not in OPTIONAL] or words
     return [w for w in words if len(w) >= 2] + [], inits + [w for w in words if len(w) == 1]
+
+
+def _ordered(name):
+    """the name's parts in printed order: [(token, is_initial)]"""
+    out = []
+    for raw in re.split(r"[\s,;]+", re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", han.repair(name))):
+        raw = raw.strip("-")
+        letters = re.sub(r"[^A-Za-z]", "", fold(raw))
+        if not letters:
+            continue
+        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or han._caps_initials(raw, letters):
+            out += [(c, True) for c in letters.lower()]
+        else:
+            out += [(w, len(w) == 1) for w in re.split(r"[^a-z]+", fold(raw)) if w]
+    return out
+
+
+PARTICLES = {"de", "da", "do", "dos", "das", "del", "della", "di", "du", "van", "von", "der", "den", "ter", "la", "le",
+             "el", "al", "y", "e", "i"}
+
+
+def _first_given(name, surname):
+    """the first given part in printed order: after the comma in "Family, Given", else the first part that is not the
+    paired surname (or a piece of it when it was joined), a particle or an optional word"""
+    order = _ordered(name.split(",", 1)[1]) if "," in name and _ordered(name.split(",", 1)[1]) else _ordered(name)
+    for t, ini in order:
+        if t == surname or (not ini and len(t) >= 2 and t in surname and len(surname) > len(t)) \
+                or (not ini and (t in PARTICLES or t in OPTIONAL)):
+            continue
+        return t, ini
+    return None
+
+
+def _first_given_clash(a, b, sa, sb):
+    """True when both names show a first given part and those two cannot be the same, and neither appears anywhere
+    on the other side: Alexey Spirin / Semyon A. Spirin (the A. is a middle initial), Mirtes Lima / N. M. Lima"""
+    fa, fb = _first_given(a, sa), _first_given(b, sb)
+    if not fa or not fb:
+        return False
+    (x, xi), (y, yi) = fa, fb
+    if xi or yi:
+        if x[0] == y[0]:
+            return False
+    elif x == y or _given_rel(x, y)[0] is not None or x.startswith(y) or y.startswith(x):
+        return False
+    words_a = {t for t, i in _ordered(a) if not i}
+    words_b = {t for t, i in _ordered(b) if not i}
+    return not ((not xi and x in words_b) or (not yi and y in words_a))
 
 
 def _surname_rel(x, y):
     """relation of two surname words: 0 exact, 2 variant, 3 typo, None"""
     if x == y:
         return 0, "exact"
+    if {x, y} <= {"lv", "lyu", "lu"} and {x, y} & {"lv", "lyu"}:
+        return 2, "Lü (Lv / Lyu / Lu)"
     ok, how = swaps.same_name(x, y)
     if ok:
         return 2, f"swaps:{how}"
     if xh.token_pair(x, y):
         return 2, "xh?"           # confirmed by the name-level x / h gate below
-    if len(x) >= 4 and len(y) >= 4 and x[0] == y[0] and swaps._damerau1(x, y):
-        return 3, "surname one edit (#1893)"
+    if len(x) >= 4 and len(y) >= 4 and x[0] == y[0] and swaps._damerau1(x, y) and not swaps.both_pinyin(x, y):
+        return 3, "surname one edit (#1893)"           # not two pinyin surnames: Qian / Quan
     return None, ""
 
 
@@ -92,6 +153,10 @@ def _joins(words):
         return out
     for i in range(len(words) - 1):
         out.append(words[:i] + [words[i] + words[i + 1]] + words[i + 2:])
+    if len(words) <= 5:                                    # Amir Hasan Ahmadzadeh Nanva: two joins
+        for i in range(len(words) - 1):
+            for j in range(i + 2, len(words) - 1):
+                out.append(words[:i] + [words[i] + words[i + 1]] + words[i + 2:j] + [words[j] + words[j + 1]] + words[j + 2:])
     return out
 
 
@@ -117,20 +182,35 @@ def _surname_candidates(name, words):
 
 
 def _latin(a, b, hints_a, hints_b):
+    r = _latin_try(a, b, hints_a, hints_b, all_words=False)
+    if r.level == "DIFFERENT" and r.reasons == ["surnames do not agree"]:
+        r2 = _latin_try(a, b, hints_a, hints_b, all_words=True)   # Maite Liz-Otero / Maite Liz: Liz is mostly a given name
+        if RANK[r2.level] <= RANK["COMPATIBLE"]:     # only a reading that fits; Peter Jones / Peter Smith stays DIFFERENT
+            return Result(r2.level, r2.reasons + ["surname is a word mostly used as a given name"])
+    return r
+
+
+def _latin_try(a, b, hints_a, hints_b, all_words):
     wa, ia = _parts(a)
     wb, ib = _parts(b)
     if not wa or not wb:
         return Result("DIFFERENT", ["no surname word"])
     xh_level = xh.compare(a, b, hints_a, hints_b)
     best = None
-    for i in _surname_candidates(a, wa):
-        for j in _surname_candidates(b, wb):
-            r, why = _surname_rel(wa[i], wb[j])
-            if r is None or (why == "xh?" and xh_level != "VARIANT"):
-                continue
-            for A in _joins(wa[:i] + wa[i + 1:]):           # joined given parts (Min Biao / Minbiao), never the surname
-                for B in _joins(wb[:j] + wb[j + 1:]):
-                    cand = _align(A, ia, B, ib, r, why, xh_level)
+    for ka, A in enumerate(_joins(wa)):                   # joined words may be the surname (Al-Assaf) or given (Minbiao)
+        for kb, B in enumerate(_joins(wb)):
+            for i in (range(len(A)) if all_words else _surname_candidates(a, A)):
+                for j in (range(len(B)) if all_words else _surname_candidates(b, B)):
+                    joined_a = ka > 0 and A[i] not in wa
+                    joined_b = kb > 0 and B[j] not in wb
+                    if joined_a and joined_b:                 # Zhang Wei / Zhang Wen glued on both sides: no
+                        continue
+                    r, why = _surname_rel(A[i], B[j])
+                    if r is None or (why == "xh?" and xh_level != "VARIANT") or ((joined_a or joined_b) and r >= 3):
+                        continue
+                    cand = _align(A[:i] + A[i + 1:], ia, B[:j] + B[j + 1:], ib, r, why, xh_level)
+                    if cand.level == "COMPATIBLE" and _first_given_clash(a, b, A[i], B[j]):
+                        cand = Result("CONFLICT", cand.reasons + ["first given names clash (a middle initial matched)"])
                     if best is None or RANK[cand.level] < RANK[best.level]:
                         best = cand
     if best is None:
@@ -157,14 +237,17 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
                 pairs.append((r, x, y, why))
     pairs.sort()
     used_a, used_b = set(), set()
-    for r, x, y, why in pairs:                       # strongest relations first, each word used once
-        if x in used_a or y in used_b:
+    for r, x, y, why in pairs:                       # strongest relations first, each word (by position) used once
+        ix = next((k for k, w in enumerate(ga) if w == x and k not in used_a), None)
+        iy = next((k for k, w in enumerate(gb) if w == y and k not in used_b), None)
+        if ix is None or iy is None:
             continue
-        used_a.add(x); used_b.add(y)
+        used_a.add(ix); used_b.add(iy)
         worst = max(worst, r)
         if r >= 2:
             reasons.append(f"{x} / {y}: {'x / kh / h (origin signal)' if why == 'xh?' else why}")
-    la, lb = [x for x in ga if x not in used_a], [y for y in gb if y not in used_b]
+    la = [w for k, w in enumerate(ga) if k not in used_a and w not in PARTICLES]   # a left-over "da" / "van" is no name
+    lb = [w for k, w in enumerate(gb) if k not in used_b and w not in PARTICLES]
     ia, ib = list(ia), list(ib)
     partial = False
     for words, inits in ((la, ib), (lb, ia)):        # an initial explains a leftover word with that first letter
@@ -174,6 +257,10 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
     common = collections.Counter(ia) & collections.Counter(ib)
     ia = list((collections.Counter(ia) - common).elements())
     ib = list((collections.Counter(ib) - common).elements())
+    # a full given name paired, and what is left is a word on one side and initials on the other: a middle initial
+    # beside a second surname or middle name the other side leaves out (Diego H Useche / Diego Useche Reyes)
+    if (used_a or common) and ((la and not lb and ib and not ia) or (lb and not la and ia and not ib)):
+        return Result("COMPATIBLE", reasons + ["a middle initial and a part the other side leaves out"])
     if (la or ia) and (lb or ib):
         return Result("CONFLICT", reasons + [f"given parts that do not pair: {la + ia} / {lb + ib}"])
     if la or lb or ia or ib or partial:
@@ -195,6 +282,18 @@ def compare(a, b, hints_a=None, hints_b=None):
                         or sorted(ca) == sorted(cb) and len(re.split(r"[\s,]+", a.strip())) > 1):
             return Result("FOLD_EQUAL", ["same characters" + ("" if ca == cb else ", parts in the other order")])
         return Result("CONFLICT" if ca[:1] == cb[:1] else "DIFFERENT", ["Han names differ"])
+    if {sa, sb} == {"han", "kana"} or (sa == sb == "kana"):
+        from . import japanese
+        k_, other = (a, b) if sa == "kana" else (b, a)
+        rom = " ".join(x["hepburn"] for x in japanese._kakasi().convert(k_))
+        if sa == sb == "kana":
+            same = sorted(japanese.key(w) for w in rom.split()) == sorted(
+                japanese.key(w) for w in " ".join(x["hepburn"] for x in japanese._kakasi().convert(other)).split())
+            return Result("FOLD_EQUAL" if same else "DIFFERENT", ["kana compared as romaji"])
+        return _japanese(other, rom, ["kana read as romaji"])
+    if "kana" in (sa, sb) and "latin" in (sa, sb):
+        j, l = (a, b) if sa == "kana" else (b, a)
+        return _japanese(j, l, [])
     if "han" in (sa, sb):
         h, l, hl = (a, b, hints_b) if sa == "han" else (b, a, hints_a)
         lv, system = dialect.han_latin(h, l, hl)
@@ -205,7 +304,10 @@ def compare(a, b, hints_a=None, hints_b=None):
             return Result("VARIANT", [f"Han characters read in {system}"])
         if lv:
             return Result(lv, [f"Han characters read in {system}"])
-        part = han.partial(h, l)
+        jr = _japanese(h, l, [])
+        if RANK[jr.level] <= RANK["COMPATIBLE"]:
+            return jr
+        part = han.partial(h, l) or (jr.level if jr.level != "DIFFERENT" else None)
         if part:
             return Result(part, ["Han surname fits; given name " + {"SURNAME_ONLY": "absent", "COMPATIBLE": "as initials",
                                                                       "CONFLICT": "does not fit"}[part]])
@@ -224,7 +326,40 @@ def compare(a, b, hints_a=None, hints_b=None):
         return Result(r.level if RANK[r.level] >= RANK["VARIANT"] else "VARIANT", r.reasons + ["transliterated"])
     if sorted(tokens(a)) == sorted(tokens(b)):
         return Result("FOLD_EQUAL", ["case, accents, punctuation or order"])
-    return _latin(a, b, hints_a, hints_b)
+    best = _latin(a, b, hints_a, hints_b)
+    if "(" in a or "(" in b:                          # Havlíková (Linhartová): the other surname, maiden or married
+        for a2 in _paren_forms(a):
+            for b2 in _paren_forms(b):
+                r = _latin(a2, b2, hints_a, hints_b)
+                if RANK[r.level] < RANK[best.level]:
+                    best = Result(r.level, r.reasons + ["name in parentheses used"])
+    return best
+
+
+def _paren_forms(name):
+    """the name with its parenthetical swapped in for the word before it, and kept beside it"""
+    m = re.search(r"(\S+)\s*\(([^)]*)\)", name)
+    if not m:
+        return [name]
+    return [name, name[:m.start()] + m.group(2) + name[m.end():], name.replace("(", " ").replace(")", " ")]
+
+
+def _japanese(jname, latin, reasons):
+    """Japanese reading of a kanji / kana name vs a Latin name (#2844 EXPLORE § 11): pykakasi's reading or a JMnedict
+    name reading -> VARIANT (ORCID records: 43% / 26% of same-name pairs, 0.05% / 0.37% of different ones); only a
+    per-character combination -> TYPO (4.5% vs 0.44%); initials -> COMPATIBLE"""
+    from . import japanese
+    mode, src = japanese.fit_detail(jname, latin)
+    if not mode:
+        part = japanese.partial(jname, latin) if japanese.split_name(jname) else None
+        if part:
+            return Result(part, reasons + ["Japanese reading of the surname fits, the given name does not"
+                                           if part == "CONFLICT" else "Japanese surname only"])
+        return Result("DIFFERENT", reasons + ["no Japanese reading fits"])
+    why = reasons + [f"Japanese reading ({src})"]
+    if mode == "initials":
+        return Result("COMPATIBLE", why + ["given name as initials"])
+    return Result("TYPO" if src == "chars" else "VARIANT", why)
 
 
 SERBIAN = str.maketrans({"ђ": "đ", "Ђ": "Đ", "ћ": "ć", "Ћ": "Ć", "љ": "lj", "Љ": "Lj", "њ": "nj", "Њ": "Nj",
