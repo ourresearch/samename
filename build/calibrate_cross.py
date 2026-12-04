@@ -86,6 +86,11 @@ def main():
         r = json.loads(line)
         (ko_pos if r["kind"] == "same" else ko_neg).append((r["kname"], r["latin_cmp"], ""))
     sets["korean+latin"] = (ko_pos, ko_neg)
+    ar_pos, ar_neg = [], []
+    for line in open(f"{GOLD}/ORCID_ar_eval.jsonl", encoding="utf-8"):
+        r = json.loads(line)
+        (ar_pos if r["kind"] == "same" else ar_neg).append((r["aname"], r["latin_cmp"], ""))
+    sets["arabic+latin"] = (ar_pos, ar_neg)
     rows = []
     print(f"{'group':16} {'level':13} {'fit +':>6} {'fit -':>6} {'LR':>8}   {'test +':>6} {'test -':>6} {'LR':>8}  ok")
     for g, (pos, neg) in sets.items():

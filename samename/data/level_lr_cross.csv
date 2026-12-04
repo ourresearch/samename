@@ -1,12 +1,12 @@
 group,level,fit_pos,fit_neg,fit_lr,test_pos,test_neg,test_lr
 cyrillic+latin,EXACT,0,0,1.35,0,0,1.26
 cyrillic+latin,FOLD_EQUAL,200,3,77.5,48,0,122
-cyrillic+latin,VARIANT,3720,110,45.6,1000,34,36.5
-cyrillic+latin,TYPO,34,2,18.7,5,0,13.9
-cyrillic+latin,COMPATIBLE,372,91,5.51,95,17,6.87
+cyrillic+latin,VARIANT,3721,110,45.6,1000,34,36.5
+cyrillic+latin,TYPO,31,2,17,5,0,13.9
+cyrillic+latin,COMPATIBLE,358,36,13.3,90,7,15.2
 cyrillic+latin,SURNAME_ONLY,1,0,4.06,2,0,6.3
-cyrillic+latin,CONFLICT,116,2060,0.0765,42,515,0.104
-cyrillic+latin,DIFFERENT,284,4130,0.0932,81,1038,0.0989
+cyrillic+latin,CONFLICT,130,2073,0.0852,47,515,0.116
+cyrillic+latin,DIFFERENT,286,4172,0.0929,81,1048,0.0979
 han+latin (zh),EXACT,0,0,0.995,0,0,1.02
 han+latin (zh),FOLD_EQUAL,0,0,0.995,0,0,1.02
 han+latin (zh),VARIANT,5803,6,888,1405,2,575
@@ -31,3 +31,11 @@ korean+latin,COMPATIBLE,2,0,20,0,0,3.77
 korean+latin,SURNAME_ONLY,0,0,4.01,0,0,3.77
 korean+latin,CONFLICT,135,4249,0.128,30,1046,0.11
 korean+latin,DIFFERENT,99,203,1.96,24,43,2.12
+arabic+latin,EXACT,0,0,0.631,0,0,0.628
+arabic+latin,FOLD_EQUAL,0,0,0.631,0,0,0.628
+arabic+latin,VARIANT,2140,1,901,565,2,142
+arabic+latin,TYPO,0,0,0.631,0,0,0.628
+arabic+latin,COMPATIBLE,893,9,59.4,240,2,60.4
+arabic+latin,SURNAME_ONLY,1,0,1.89,0,0,0.628
+arabic+latin,CONFLICT,620,2088,0.188,164,560,0.184
+arabic+latin,DIFFERENT,190,328,0.366,56,79,0.446

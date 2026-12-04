@@ -43,6 +43,8 @@ def _script(name):
         return "kana"                                   # Japanese (kana, or kana mixed with kanji)
     if han.HANGUL.search(name) and not re.search(r"[A-Za-z]", name):
         return "hangul"
+    if re.search(r"[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]", name) and not re.search(r"[A-Za-z]", name):
+        return "arabic"
     if han.HAN.search(name) and not re.search(r"[A-Za-z]", name):
         return "han"
     if CYR.search(name):
@@ -394,6 +396,8 @@ def compare(a, b, hints_a=None, hints_b=None):
                 japanese.key(w) for w in " ".join(x["hepburn"] for x in japanese._kakasi().convert(other)).split())
             return Result("FOLD_EQUAL" if same else "DIFFERENT", ["kana compared as romaji"])
         return _japanese(other, rom, ["kana read as romaji"])
+    if {sa, sb} == {"arabic", "latin"}:
+        return _arabic(a if sa == "arabic" else b, b if sa == "arabic" else a)
     if "hangul" in (sa, sb) and ({sa, sb} & {"latin", "han"}):
         return _korean(a if sa == "hangul" else b, b if sa == "hangul" else a, "han" in (sa, sb))
     if "kana" in (sa, sb) and "latin" in (sa, sb):
@@ -453,6 +457,22 @@ def _paren_forms(name):
     if not m:
         return [name]
     return [name, name[:m.start()] + m.group(2) + name[m.end():], name.replace("(", " ").replace(")", " ")]
+
+
+def _arabic(aname, latin):
+    """Arabic-script name vs a Latin name (samename.arabic): every word pairs -> VARIANT; the Latin side gives fewer
+    names (a father's name left out) or initials -> COMPATIBLE; some words pair, others do not -> CONFLICT"""
+    from . import arabic
+    mode = arabic.fit(aname, latin)
+    if mode == "full":
+        return Result("VARIANT", ["Arabic script read as Latin"])
+    if mode in ("partial", "initials"):
+        return Result("COMPATIBLE", ["Arabic script read as Latin; the Latin name gives fewer parts"])
+    lw, _ = arabic.latin_words(latin)
+    aw = [w for w in re.split(r"[\s,،]+", aname) if w]
+    if any(arabic.word_fits(x, y) for x in aw for y in lw):
+        return Result("CONFLICT", ["some Arabic and Latin words pair, others do not"])
+    return Result("DIFFERENT", ["no Arabic word fits the Latin name"])
 
 
 def _korean(kname, other, other_is_han):

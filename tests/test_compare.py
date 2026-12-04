@@ -87,6 +87,17 @@ CASES = [
     ("Humaizi Humaizi", "Humaizi", "FOLD_EQUAL"),                          # a single name printed twice
     ("Diego Useche Reyes", "Diego H Useche", "COMPATIBLE"),
     ("John Smith", "John Robert Smith", "COMPATIBLE"),
+    # Arabic script (#2844 EXPLORE § 18)
+    ("محمد علي", "Mohamed Ali", "VARIANT"),
+    ("محمد علي", "Muhammad Ali", "VARIANT"),
+    ("أحمد خالد عواد", "Ahmed Awad", "COMPATIBLE"),                  # the father's name left out
+    ("حامد عواد", "Ahmed Awad", "CONFLICT"),                          # Hamid is not Ahmed
+    ("محمود", "Mohamed", "DIFFERENT"),                                # Mahmoud is not Mohamed
+    ("محمود محمد محمود سليمان", "Mohamed Soliman", "CONFLICT"),      # Mohamed is the father; the first name is missing
+    ("عبد الرحمن الرامي", "Abderrahmane Errami", "VARIANT"),          # article assimilated (sun letters)
+    ("سليمة بن عبد السلام", "salima benabdesselam", "VARIANT"),
+    ("ابوالفضل عبدالهی پور", "Abolfazl Abdollahipour", "VARIANT"),    # Persian
+    ("د.رشا ابراهيم خليل", "rasha khaleel", "COMPATIBLE"),            # title stripped
     ("王宏远", "Wang Hongyuan", "VARIANT"),
     ("吴慧盈", "Huiying Goh", {"VARIANT", "TYPO"}),                   # Singapore: Hokkien surname + pinyin
     ("Mohammed Ali", "Muhammad Ali", "VARIANT"),
