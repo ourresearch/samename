@@ -1,0 +1,23 @@
+# Data sources and licences
+
+samename's rule tables in `samename/data/` are built from the sources below by the scripts in `build/`. Each table keeps the licence of the source it is derived from; where a table mixes sources, every licence listed for it applies.
+
+| Table(s) | Source | Licence |
+|---|---|---|
+| `jmnedict_names.tsv.gz`, part of `unihan_japanese.tsv` | JMnedict and KANJIDIC2, Electronic Dictionary Research and Development Group (EDRDG), https://www.edrdg.org/ | CC BY-SA 4.0 (EDRDG licence, https://www.edrdg.org/edrdg/licence.html) |
+| `palladius.tsv` | Russian Wikipedia, "Транскрипционная система Палладия" (Palladius system syllable table), retrieved 4 Dec 2026 | CC BY-SA 4.0 |
+| `han_hokkien.csv` | ChhoeTaigi database (https://github.com/ChhoeTaigi/ChhoeTaigiDatabase): iTaigi Chinese-Taiwanese dictionary (CC0) and the Taiwan-Chinese online dictionary (CC BY-SA 4.0) | CC BY-SA 4.0 |
+| `han_cantonese.csv`, `han_pinyin.csv`, `korean_hanja.tsv`, `korean_spellings.tsv`, `kanji_variants.tsv`, part of `unihan_japanese.tsv` | Unicode Han Database (Unihan), https://www.unicode.org/charts/unihan.html | Unicode License v3 (https://www.unicode.org/license.txt) |
+| `han_pinyin.csv`, `pinyin_syllables*.txt` | pypinyin (https://github.com/mozillazg/python-pinyin) readings | MIT |
+| `catalan_given_names.csv`, `catalan_candidates.csv`, `ukru_wikidata_patr_bases.json`, part of `given_name_variants.csv` and `given_variants_public.tsv` | Wikidata (https://www.wikidata.org/) | CC0 1.0 |
+| `catalan_given_names.csv`, `catalan_candidates.csv` | Idescat, "Names of the population, Catalonia" (https://www.idescat.cat/) | Idescat open data terms (reuse with attribution) |
+| part of `given_name_variants.csv` and `given_variants_public.tsv` | carltonnorthern/nicknames (https://github.com/carltonnorthern/nicknames) | Apache-2.0 |
+| part of `given_variants_public.tsv` | JRC-Names, European Commission Joint Research Centre (https://data.jrc.ec.europa.eu/) | CC BY 4.0 |
+| part of `given_variants_public.tsv`, `han_attested*.csv`, `level_lr*.csv` | ORCID public data (names people state on their own records) | CC0 1.0 |
+| `name_token_freq.tsv.gz`, `level_lr*.csv`, `translit_swaps.csv`, `ukru_*`, `ukru_latin_given.tsv`, counts in other tables | OpenAlex (https://openalex.org) | CC0 1.0 |
+
+Korean surname spellings also follow Wikipedia's "List of Korean surnames" (CC BY-SA 4.0); the Đ = dj / gj rule follows Wikipedia's "Gaj's Latin alphabet" (CC BY-SA 4.0); Hong Kong spellings follow Wikipedia's "Hong Kong Government Cantonese Romanisation".
+
+## Optional libraries
+
+`pykakasi` (Japanese readings) and `Unidecode` (other scripts) are GPL-licensed. samename does not include them; they are optional extras (`pip install samename[all]`) imported only when a name needs them.

@@ -5,5 +5,12 @@ description = "Are two printed personal names the same name? OpenAlex's name-var
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+# Both are GPL-licensed and imported only when needed: Japanese kana / kanji readings, and non-Latin scripts other than
+# Cyrillic, Han, Hangul and Arabic (which samename reads itself). See NOTICE.md.
+japanese = ["pykakasi>=2.3"]
+translit = ["Unidecode>=1.3"]
+all = ["pykakasi>=2.3", "Unidecode>=1.3"]
+
 [tool.setuptools.package-data]
-samename = ["data/*.csv"]
+samename = ["data/*"]
