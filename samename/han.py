@@ -100,6 +100,16 @@ def _caps_initials(raw, letters):
     return not (share is not None and share >= 0.6)
 
 
+DIGRAPHS = {"yu", "ju", "iu", "ye", "je", "ya", "ja", "yo", "jo", "zh", "ch", "sh", "kh", "ts"}
+
+
+def _digraph_initial(raw):
+    """'Yu.', 'Ju.', 'Ye.', 'Xi.', 'Chr.': an abbreviated part (a capital and one or two small letters, then a dot) read
+    as one prefix initial, not as two or three initials; only with samename's variant_initials switch"""
+    import samename
+    return samename.FEATURES.get("variant_initials") and bool(re.fullmatch(r"[A-Z][a-z]{1,2}\.", raw))
+
+
 def latin_parts(name):
     """(words, initials) of a Latin name, in order. Initials: 'W.H.', 'W', or 2-3 capitals with no vowel ('WH');
     'HO' (a surname in capitals) stays a word."""
@@ -111,6 +121,9 @@ def latin_parts(name):
         raw = raw.strip("-")
         letters = re.sub(r"[^A-Za-z]", "", fold(raw))
         if not letters:
+            continue
+        if _digraph_initial(raw):
+            inits.append(letters.lower())                          # Yu. / Ju. / Ye.: one Cyrillic initial
             continue
         if ("." in raw and len(letters) <= 3) or len(letters) == 1 or _caps_initials(raw, letters):
             inits += list(letters.lower())

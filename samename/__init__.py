@@ -27,6 +27,17 @@ import unicodedata
 from . import catalan, dialect, han, swaps, xh
 from .text import fold, tokens
 
+FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCID gold set before it is turned on
+    "particle_rule": True,      # a particle (de, da, van, di) only between other words of a 3+ word name
+    "hyphen_unit": False,        # a hyphenated given name is one name: OFF (5 new misses: Flavia-Mirela / Flavia)
+    "comma_strong": False,       # strong surname before a comma: OFF (5 new misses: Machado, Carolina Bezerra)
+    "vowel_surname": True,      # surnames that differ by up to two vowels, consonants identical (Roustaei / Roostaee)
+    "shortened_double": True,   # J. M. Leal Silva / Joana Silva: a left-over surname-like word is no given name
+    "last_word_surname": True,  # without a comma, the last word is always tried as the surname
+    "variant_initials": True,   # Y. for Julia (Yulia), Ye. / Yu. / Ju. two-letter initials
+    "syllable_initials": True,  # Hanyang Liu / H. W. Liu: two initials against a two-syllable East Asian given name
+}
+
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
 RANK = {lv: i for i, lv in enumerate(LEVELS)}
 Result = collections.namedtuple("Result", "level reasons")
@@ -75,6 +86,9 @@ def _ordered(name):
         letters = re.sub(r"[^A-Za-z]", "", fold(raw))
         if not letters:
             continue
+        if han._digraph_initial(raw):
+            out.append((letters.lower(), True))
+            continue
         if ("." in raw and len(letters) <= 3) or len(letters) == 1 or han._caps_initials(raw, letters):
             out += [(c, True) for c in letters.lower()]
         else:
@@ -86,13 +100,141 @@ PARTICLES = {"de", "da", "do", "dos", "das", "del", "della", "di", "du", "van", 
              "el", "al", "y", "e", "i"}
 
 
+EQUIV_INITIALS = [{"yu", "ju", "iu"}, {"ye", "je", "ie", "e"}, {"ya", "ja", "ia"}, {"yo", "jo", "io"}]
+
+
+def _beside_surname(words, sp, side):
+    """every word stands right next to that side's paired surname in the printed name, initials counted (Leal Silva,
+    Marinho-Reis; not Mohammed A. Zabara)"""
+    if not sp:
+        return False
+    last, sur, wl = sp[side]
+    name = _NAMES.get()[side]
+    toks = [t for t, i in _ordered(name)]
+    if sur not in toks:
+        return False
+    k = toks.index(sur)
+    return all(w in toks and abs(toks.index(w) - k) == 1 for w in words)
+
+
+def _init_ok(init, word):
+    """does an initial ('j', or two-letter 'yu') stand for this word? With variant_initials also through the word's
+    known variants (Y. for Julia via Yulia) and the Cyrillic initial classes (Yu. / Ju. / Iu.; Ye. for Ekaterina)"""
+    if word.startswith(init):
+        return True
+    if not FEATURES["variant_initials"]:
+        return False
+    for cls in EQUIV_INITIALS:
+        if init in cls and any(word.startswith(c) for c in cls):
+            return True
+    return any(v.startswith(init) for v in _variant_forms(word))
+
+
+_VF = None
+
+
+def _variant_forms(word):
+    """the word's variants from the given-name tables (#2597, Catalan, Ukrainian / Russian)"""
+    global _VF
+    if _VF is None:
+        _VF = collections.defaultdict(set)
+        for x, y in swaps._variants():
+            _VF[x].add(y)
+        for r in catalan._pairs().values():
+            _VF[fold(r["catalan"])].add(fold(r["castilian"])); _VF[fold(r["castilian"])].add(fold(r["catalan"]))
+    return _VF.get(swaps.fold_ext(word), ())
+
+
+_SYL = None
+
+
+def _syllable_sets():
+    global _SYL
+    if _SYL is None:
+        import csv, os
+        from .text import DATA
+        py = set(open(os.path.join(DATA, "pinyin_syllables.txt")).read().split())
+        ko = set()
+        for r in csv.reader(open(os.path.join(DATA, "korean_spellings.tsv"), encoding="utf-8"), delimiter="\t"):
+            if "\uac00" <= r[0] <= "\ud7a3":
+                ko |= set(r[1].split())
+        _SYL = (py, ko)
+    return _SYL
+
+
+KOREAN_SURNAMES = {"kim", "lee", "park", "choi", "jung", "jeong", "kang", "cho", "yoon", "jang", "lim", "han", "oh",
+                   "seo", "shin", "kwon", "hwang", "ahn", "song", "jeon", "hong", "ko", "moon", "yang", "son", "bae",
+                   "baek", "heo", "yoo", "nam", "shim", "noh", "ha", "kwak", "sung", "cha", "joo", "woo", "koo", "min",
+                   "ryu", "na", "jin", "ji", "eom", "chae", "yi", "rhee", "pak", "choe", "chung", "yun", "chang", "im"}
+
+
+def _syllables(w, surname=""):
+    """two-syllable readings of a given name: pinyin when the surname is a Chinese surname spelling, Korean when it is a
+    common Korean surname (Hanyang -> han + yang; Hyungdo -> hyung + do); every syllable has a vowel"""
+    py, ko = _syllable_sets()
+    sets = []
+    if surname in dialect._surname_spellings():
+        sets.append(py)
+    if surname in KOREAN_SURNAMES:
+        sets.append(ko)
+    vow = lambda t: any(c in "aeiouy" for c in t)
+    return [(w[:k], w[k:]) for k in range(2, len(w) - 1)
+            if vow(w[:k]) and vow(w[k:]) and any(w[:k] in st and w[k:] in st for st in sets)]
+
+
+def _take_two(inits, x, y):
+    """remove two initials that start syllables x and y, in either order; True if found"""
+    for a_, b_ in ((x, y), (y, x)):
+        if a_[0] in inits:
+            rest = list(inits); rest.remove(a_[0])
+            if b_[0] in rest:
+                inits.remove(a_[0]); inits.remove(b_[0])
+                return True
+    return False
+
+
+_EA = None
+
+
+def _east_asian(surname):
+    """a Chinese surname spelling (any reading of a common surname character) or a common Korean surname"""
+    global _EA
+    if _EA is None:
+        _EA = set(dialect._surname_spellings()) | {"kim", "lee", "park", "choi", "jung", "jeong", "kang", "cho", "yoon",
+                                                    "jang", "lim", "han", "oh", "seo", "shin", "kwon", "hwang", "ahn",
+                                                    "song", "jeon", "hong", "ko", "moon", "yang", "son", "bae", "baek",
+                                                    "heo", "yoo", "nam", "shim", "noh", "ha", "kwak", "sung", "cha",
+                                                    "joo", "woo", "koo", "min", "ryu", "na", "jin", "ji", "eom", "chae"}
+    return surname in _EA
+
+
+def _hyphen_groups(name):
+    """the parts of each hyphenated word of a name, as sets (In-Kyung -> {in, kyung})"""
+    out = []
+    for m in re.findall(r"[^\s,;]+(?:-[^\s,;]+)+", han.repair(name)):
+        parts = frozenset(t for t in (re.sub(r"[^a-z]", "", fold(x)) for x in m.split("-")) if t)
+        if len(parts) >= 2:
+            out.append(parts)
+    return tuple(out)
+
+
+def _particles(name):
+    """the words of a name that act as particles: all of PARTICLES, or with particle_rule only those between other
+    parts (initials count) of a 3+ part name (Diego da Silva, I. T. da Silva; not Di Wu, not Van Luc Nguyen)"""
+    toks = [t for t, i in _ordered(name)]
+    if not FEATURES["particle_rule"]:
+        return {w for w in toks if w in PARTICLES}
+    return {w for k, w in enumerate(toks) if w in PARTICLES and len(toks) >= 3 and 0 < k < len(toks) - 1}
+
+
 def _first_given(name, surname):
     """the first given part in printed order: after the comma in "Family, Given", else the first part that is not the
     paired surname (or a piece of it when it was joined), a particle or an optional word"""
     order = _ordered(name.split(",", 1)[1]) if "," in name and _ordered(name.split(",", 1)[1]) else _ordered(name)
+    parts = _particles(name)
     for t, ini in order:
         if t == surname or (not ini and len(t) >= 2 and t in surname and len(surname) > len(t)) \
-                or (not ini and (t in PARTICLES or t in OPTIONAL or t == "thi")):   # Vietnamese Thị marks the given name
+                or (not ini and (t in parts or t in OPTIONAL or t == "thi")):   # Vietnamese Thị marks the given name
             continue
         return t, ini
     return None
@@ -106,7 +248,7 @@ def _first_given_clash(a, b, sa, sb):
         return False
     (x, xi), (y, yi) = fa, fb
     if xi or yi:
-        if x[0] == y[0]:
+        if (xi and _init_ok(x, y)) or (yi and _init_ok(y, x)) or (xi and yi and x == y):
             return False
     elif x == y or _given_rel(x, y)[0] is not None or x.startswith(y) or y.startswith(x):
         return False
@@ -120,6 +262,9 @@ _FIRST_GIVEN = contextvars.ContextVar("first_given", default=())     # first giv
 _PRINTED = contextvars.ContextVar("printed", default=frozenset())     # words as printed (not glued by _joins)
 _ORIGIN = contextvars.ContextVar("origin", default=False)             # the pair looks Cyrillic / Central Asian origin
 _SURPOS = contextvars.ContextVar("surpos", default=None)              # (last word, paired surname, words) per side
+_PART = contextvars.ContextVar("part", default=(frozenset(), frozenset()))   # particle words per side
+_HYPH = contextvars.ContextVar("hyph", default=((), ()))              # hyphenated given-name groups per side
+_NAMES = contextvars.ContextVar("names", default=("", ""))            # the two printed names being aligned
 
 OCR = [("rn", "m"), ("cl", "d"), ("vv", "w"), ("li", "h"), ("ri", "n"), ("in", "m"), ("ni", "m"), ("ii", "u")]
 # multi-letter OCR confusions (letter shapes that scanners read as one another); one-letter ones are one edit anyway
@@ -167,6 +312,22 @@ def _hg(x, y):
     return x != y and len(x) == len(y) >= 4 and x.replace("h", "g") == y.replace("h", "g") and not swaps.both_pinyin(x, y)
 
 
+VOWELS_Y = set("aeiouy")
+
+
+def _vowels_only(x, y):
+    """the same consonants in the same order, and at most two vowel edits (Roustaei / Roostaee, Neupane / Nyaupane)"""
+    if [c for c in x if c not in VOWELS_Y] != [c for c in y if c not in VOWELS_Y]:
+        return False
+    prev = list(range(len(y) + 1))
+    for i, cx in enumerate(x, 1):
+        cur = [i]
+        for j, cy in enumerate(y, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (cx != cy)))
+        prev = cur
+    return prev[-1] <= 2
+
+
 def _surname_rel(x, y):
     """relation of two surname words: 0 exact, 2 variant, 3 typo, None"""
     if x == y:
@@ -182,6 +343,8 @@ def _surname_rel(x, y):
         return 2, "hg?"           # Ukrainian г as h / g: confirmed by the Cyrillic-origin gate
     if len(x) >= 4 and len(y) >= 4 and x[0] == y[0] and swaps._damerau1(x, y) and not swaps.both_pinyin(x, y):
         return 3, "surname one edit (#1893)"           # not two pinyin surnames: Qian / Quan
+    if FEATURES["vowel_surname"] and min(len(x), len(y)) >= 4 and _vowels_only(x, y) and not swaps.both_pinyin(x, y):
+        return 3, "surname vowels differ (up to two, consonants equal)"
     return None, ""
 
 
@@ -233,6 +396,10 @@ def _surname_candidates(name, words):
     if "," in name:                                   # a preference, not a rule: "Shuyuan, Zhang" exists too
         head = tokens(name.split(",")[0])
         out = [k for k, w in enumerate(words) if w in head]
+        if FEATURES["comma_strong"] and any((swaps.surname_share(words[k]) or 0) >= 0.5 for k in out):
+            return out                                # "Du, Li": a strong surname before the comma is the surname
+    elif FEATURES["last_word_surname"] and words:
+        out = [len(words) - 1]                        # the last word is always a candidate
     for k, w in enumerate(words):
         share = swaps.surname_share(w)
         if k not in out and w != "thi" and (share is None or share >= SURNAME_MIN_SHARE):   # Vietnamese Thị: never a surname
@@ -263,6 +430,9 @@ def _latin_try(a, b, hints_a, hints_b, all_words):
         or xh.origin_place(hints_b)
     _ORIGIN.set(origin)
     _PRINTED.set(frozenset(wa) | frozenset(wb))
+    _PART.set((frozenset(_particles(a)), frozenset(_particles(b))))
+    _HYPH.set((_hyphen_groups(a), _hyphen_groups(b)))
+    _NAMES.set((a, b))
     best = None
     # an exact surname pairing, when there is one, rules out reading two other words as a surname with a typo
     exact_sur = any(x == y and (swaps.surname_share(x) or 0) >= 0.5          # a strongly surname-like exact pair
@@ -322,8 +492,11 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
         worst = max(worst, r)
         if r >= 2:
             reasons.append(f"{x} / {y}: " + {"xh?": "x / kh / h (origin signal)", "hg?": "Ukrainian h / g (origin signal)"}.get(why, why))
-    la = [w for k, w in enumerate(ga) if k not in used_a and w not in PARTICLES]   # a left-over "da" / "van" is no name
-    lb = [w for k, w in enumerate(gb) if k not in used_b and w not in PARTICLES]
+    pa_, pb_ = _PART.get()
+    la = [w for k, w in enumerate(ga) if k not in used_a and w not in pa_]   # a left-over "da" / "van" is no name
+    lb = [w for k, w in enumerate(gb) if k not in used_b and w not in pb_]
+    paired_a = {ga[k] for k in used_a}
+    paired_b = {gb[k] for k in used_b}
     # middle-name typos: only among parts left after the first given names paired (never the first given name)
     if (used_a or used_b) and la and lb:
         firsts, printed = set(_FIRST_GIVEN.get() or ()), _PRINTED.get()
@@ -339,10 +512,23 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
     partial = False
     printed = _PRINTED.get()
     by_initial = set()
-    for words, inits in ((la, ib), (lb, ia)):        # an initial explains a leftover word with that first letter
+    sp0 = _SURPOS.get()
+    for side, (words, inits) in enumerate(((la, ib), (lb, ia))):   # an initial explains a leftover word
         for w in list(words):
-            if w[0] in inits and (not printed or w in printed):    # not a glued word: Jeong Wook / J. S.
-                inits.remove(w[0]); words.remove(w); partial = True; by_initial.add(w)
+            if printed and w not in printed:                           # not a glued word: Jeong Wook / J. S.
+                continue
+            own = (ia, ib)[side]                                    # this side's own initials (B.C. / Byeong C.)
+            extra = list((collections.Counter(inits) - collections.Counter(own)).elements())
+            if FEATURES["syllable_initials"] and len(extra) > len(words) and sp0 and _east_asian(sp0[side][1]):
+                splits = _syllables(w, sp0[side][1])
+                if splits:
+                    hit = next(((x, y) for x, y in splits if _take_two(inits, x, y)), None)
+                    if hit:
+                        words.remove(w); partial = True; by_initial.add(w)
+                    continue                                           # Hanyang / H. W.: no single-initial reading
+            i = next((i for i in inits if _init_ok(i, w)), None)
+            if i is not None:
+                inits.remove(i); words.remove(w); partial = True; by_initial.add(w)
     common = collections.Counter(ia) & collections.Counter(ib)
     ia = list((collections.Counter(ia) - common).elements())
     ib = list((collections.Counter(ib) - common).elements())
@@ -361,10 +547,19 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
             and all((swaps.surname_share(w) or 0) >= 0.3 for w in left) \
             and not set(left) & set(_FIRST_GIVEN.get() or ()):         # never the first given name: In-Kyung / Kyung
         return Result("COMPATIBLE", reasons + ["a middle initial and a second surname the other side leaves out"])
+    if FEATURES["hyphen_unit"] and sp and _east_asian(sp[0][1]):   # In-Kyung is one name (East Asian names only:
+        ha, hb = _HYPH.get()                                            # Flavia-Mirela is often printed Flavia)
+        for left, groups, paired in ((la, ha, paired_a), (lb, hb, paired_b)):
+            for g in groups:
+                if g & paired and g & set(left):
+                    return Result("CONFLICT", reasons + [f"part of a hyphenated given name left over: {sorted(g & set(left))}"])
     # a full given name explained only by an initial, while the other side spells a different full given name:
     # Dorothy Bishop / D. Tim Bishop, John Smith / J. Robert Smith
+    other_left = lb if set(by_initial) & set(ga) else la
     if by_initial and ((set(by_initial) & set(ga) and lb and not la) or (set(by_initial) & set(gb) and la and not lb)) \
-            and not used_a:
+            and not used_a and not (FEATURES["shortened_double"] and other_left
+                                    and all((swaps.surname_share(w) or 0) >= 0.3 for w in other_left)
+                                    and _beside_surname(other_left, sp, 1 if set(by_initial) & set(ga) else 0)):
         return Result("CONFLICT", reasons + [f"the full given names differ ({sorted(by_initial)} / {la or lb})"])
     if (la or ia) and (lb or ib):
         return Result("CONFLICT", reasons + [f"given parts that do not pair: {la + ia} / {lb + ib}"])
