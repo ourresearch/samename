@@ -36,6 +36,8 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "last_word_surname": True,  # without a comma, the last word is always tried as the surname
     "variant_initials": True,   # Y. for Julia (Yulia), Ye. / Yu. / Ju. two-letter initials
     "syllable_initials": True,  # Hanyang Liu / H. W. Liu: two initials against a two-syllable East Asian given name
+    "given_tables": True,        # first-name variants from public tables (ORCID self-stated, JRC-Names, Wikidata, nicknames)
+    "palladius": True,           # Chinese names in Cyrillic by the Palladius system (Ма Цзиньюй = Ma Jinyu)
 }
 
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
@@ -306,6 +308,36 @@ def _ukru_latin(x, y):
     return (min(a, b), max(a, b)) in _UKRU
 
 
+GIVEN_TABLE_MIN_ORCID = int(__import__("os").environ.get("SAMENAME_GIVEN_MIN", "2"))
+_GT = None
+
+
+def _given_table(x, y):
+    """(orcid_n, jrc_n, p2597) if the two first names are listed together by a public source, else None
+    (data/given_variants_public.tsv; work/given_tables/build_public_table.py in #2844)"""
+    global _GT
+    if _GT is None:
+        import csv, os
+        from .text import DATA
+        _GT = {}
+        for r in csv.DictReader(open(os.path.join(DATA, "given_variants_public.tsv"), encoding="utf-8"), delimiter="\t"):
+            _GT[(r["a"], r["b"])] = (int(r["orcid_n"]), int(r["jrc_n"]), r["p2597"], int(r["coauthor_n"]), float(r["lift"]))
+    a, b = sorted((swaps.fold_ext(x), swaps.fold_ext(y)))
+    v = _GT.get((a, b))
+    if not v:
+        return None
+    orcid_n, jrc_n, p2597, coauthor_n, lift = v
+    if p2597 == "v1":
+        return v
+    if orcid_n >= GIVEN_TABLE_MIN_ORCID and lift >= 1.0:      # stated on 2+ ORCID records, more often than chance
+        return v
+    # JRC-Names alone lets in news-text junk (Mahmmoud / Mohammed, Deng / Ding, Koenig / Rey): it needs a second
+    # source, one ORCID record or #2597's Wikidata / nickname candidates, and never two co-authors (Mario / María)
+    if jrc_n >= 1 and coauthor_n == 0 and ((orcid_n >= 1 and lift >= 1.0) or p2597):
+        return v
+    return None
+
+
 def _hg(x, y):
     """Ukrainian г is h in Ukrainian romanization, g in Russian-style (Horbachova / Gorbachova, Hennadiy / Gennadiy):
     equal once h and g are one letter, 4+ letters; used only with the Cyrillic-origin gate of samename.xh"""
@@ -363,6 +395,8 @@ def _given_rel(x, y):
         return 2, "Catalan / Castilian form"
     if _ukru_latin(x, y):
         return 2, "Ukrainian / Russian form (#2186 table, romanized)"
+    if FEATURES["given_tables"] and (v := _given_table(x, y)):
+        return 2, f"first-name variant (public tables: ORCID {v[0]} (lift {v[4]:.3g}), JRC {v[1]}{', #2597 ' + v[2] if v[2] else ''})"
     if xh.token_pair(x, y):
         return 2, "xh?"
     if _hg(x, y):
@@ -625,6 +659,18 @@ def compare(a, b, hints_a=None, hints_b=None):
         ok, how = ukru.same_person(_ukru_nt(), a, b, True)
         if ok:
             return Result("VARIANT", [f"Ukrainian / Russian / romanized forms (#2186: {how})"])
+        if FEATURES["palladius"] and {sa, sb} == {"cyrillic", "latin"}:
+            from . import palladius
+            cyr, lat = (a, b) if sa == "cyrillic" else (b, a)
+            if all(swaps.is_pinyin(t) for t in tokens(lat) if len(t) > 1):     # a pinyin-shaped Latin name only
+                best = None
+                for py in palladius.readings(cyr):
+                    r = _latin(py, lat, None, None)
+                    if best is None or RANK[r.level] < RANK[best.level]:
+                        best = r
+                if best and RANK[best.level] <= RANK["COMPATIBLE"]:
+                    lv = "VARIANT" if RANK[best.level] <= RANK["VARIANT"] else best.level
+                    return Result(lv, best.reasons + ["Cyrillic read as pinyin (Palladius system)"])
     if sa != "latin" or sb != "latin":
         a2 = _to_latin(a) if sa != "latin" else a
         b2 = _to_latin(b) if sb != "latin" else b
