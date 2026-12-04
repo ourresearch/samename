@@ -13,7 +13,7 @@ CREATE OR REPLACE FUNCTION __FN__(a STRING, b STRING)
 RETURNS STRUCT<level: STRING, accepted: BOOLEAN, reasons: ARRAY<STRING>>
 LANGUAGE PYTHON
 DETERMINISTIC
-COMMENT 'samename (github.com/rupumped/samename, oxjob #2844): are two printed personal names the same name? level, accepted (COMPATIBLE or stronger), reasons. Wheel: __WHEEL__'
+COMMENT 'samename (github.com/ourresearch/samename, oxjob #2844): are two printed personal names the same name? level, accepted (COMPATIBLE or stronger), reasons. Wheel: __WHEEL__'
 ENVIRONMENT (dependencies = '["__WHEEL__", "pykakasi==2.3.0", "Unidecode==1.3.8"]', environment_version = 'None')
 AS $$
 if a is None or b is None:

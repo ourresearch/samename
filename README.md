@@ -17,7 +17,7 @@ Levels, strongest first: EXACT, FOLD_EQUAL, VARIANT, TYPO, COMPATIBLE, SURNAME_O
 Install (Python 3.11+):
 
 ```bash
-pip install "samename[all] @ git+https://github.com/rupumped/samename"
+pip install "samename[all] @ git+https://github.com/ourresearch/samename"
 ```
 
 `[all]` adds the two optional libraries (pykakasi for Japanese readings, Unidecode for other scripts); without them, Latin, Cyrillic, Han, Hangul and Arabic names still work.
