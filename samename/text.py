@@ -11,8 +11,8 @@ _EXTRA = str.maketrans({"ı": "i", "ł": "l", "Ł": "l", "ø": "o", "Ø": "o", "
 
 def fold(s):
     """lowercase ASCII-ish form: accents and marks dropped, a few letters spelled out (ß -> ss, æ -> ae)"""
-    s = unicodedata.normalize("NFKC", s or "").translate(_EXTRA)
-    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+    s = unicodedata.normalize("NFKC", s or "").lower().translate(_EXTRA)   # lower first: capitals Ð Æ Œ Þ were dropped
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
 
 
 def tokens(name):

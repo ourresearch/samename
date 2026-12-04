@@ -38,6 +38,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "syllable_initials": True,  # Hanyang Liu / H. W. Liu: two initials against a two-syllable East Asian given name
     "given_tables": True,        # first-name variants from public tables (ORCID self-stated, JRC-Names, Wikidata, nicknames)
     "palladius": True,           # Chinese names in Cyrillic by the Palladius system (Ма Цзиньюй = Ma Jinyu)
+    "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
 }
 
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
@@ -674,21 +675,46 @@ def compare(a, b, hints_a=None, hints_b=None):
     if sa != "latin" or sb != "latin":
         a2 = _to_latin(a) if sa != "latin" else a
         b2 = _to_latin(b) if sb != "latin" else b
-        if sorted(tokens(a2)) == sorted(tokens(b2)):
+        if any(sorted(tokens(x)) == sorted(tokens(y)) for x in _dj_forms(a2) for y in _dj_forms(b2)):
             return Result("FOLD_EQUAL", ["transliterated; same parts"])
-        r = _latin(a2, b2, hints_a, hints_b)
+        r = _latin_dj(a2, b2, hints_a, hints_b)
         return Result(r.level if RANK[r.level] >= RANK["VARIANT"] else "VARIANT", r.reasons + ["transliterated"])
     if sorted(tokens(a)) == sorted(tokens(b)):
         return Result("FOLD_EQUAL", ["case, accents, punctuation or order"])
+    if any(sorted(tokens(x)) == sorted(tokens(y)) for x in _dj_forms(a) for y in _dj_forms(b)):
+        return Result("FOLD_EQUAL", ["case, accents, punctuation or order (đ written dj / gj)"])
     if len(set(tokens(a))) == 1 and set(tokens(a)) == set(tokens(b)):
         return Result("FOLD_EQUAL", ["a single name printed once and twice (Humaizi / Humaizi Humaizi)"])
-    best = _latin(a, b, hints_a, hints_b)
+    best = _latin_dj(a, b, hints_a, hints_b)
     if "(" in a or "(" in b:                          # Havlíková (Linhartová): the other surname, maiden or married
         for a2 in _paren_forms(a):
             for b2 in _paren_forms(b):
                 r = _latin(a2, b2, hints_a, hints_b)
                 if RANK[r.level] < RANK[best.level]:
                     best = Result(r.level, r.reasons + ["name in parentheses used"])
+    return best
+
+
+def _dj_forms(name):
+    """the name, plus (when it prints đ / Đ) the same name with đ as dj and as gj. Serbian / Croatian đ is folded to d,
+    but without diacritics it is usually written dj ("ASCII Serbian": Đoković = Djokovic), and some personal names keep
+    the digraph gj used before đ was adopted (Gjuro, Gjalski). Source: English Wikipedia, "Gaj's Latin alphabet",
+    revision 1385959640 (16 Nov 2026), sections on Serbian names and ASCII Serbian; oxjob #2844 EXPLORE § 24."""
+    if not FEATURES["dj"] or not re.search("[đĐðÐ]", name):          # Ð (U+00D0, eth) is often printed for Đ (U+0110)
+        return [name]
+    t = name.replace("Ð", "Đ").replace("ð", "đ")
+    return [name, t.replace("đ", "dj").replace("Đ", "Dj"), t.replace("đ", "gj").replace("Đ", "Gj")]
+
+
+def _latin_dj(a, b, hints_a, hints_b):
+    """_latin, also trying the dj / gj readings of đ on either side (_dj_forms)"""
+    best = _latin(a, b, hints_a, hints_b)
+    for a2 in _dj_forms(a):
+        for b2 in _dj_forms(b):
+            if (a2, b2) != (a, b) and RANK[best.level] > RANK["FOLD_EQUAL"]:
+                r = _latin(a2, b2, hints_a, hints_b)
+                if RANK[r.level] < RANK[best.level]:
+                    best = Result(r.level, r.reasons + ["đ read as dj / gj"])
     return best
 
 
