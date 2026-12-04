@@ -101,6 +101,35 @@ CASES = [
     ("王宏远", "Wang Hongyuan", "VARIANT"),
     ("吴慧盈", "Huiying Goh", {"VARIANT", "TYPO"}),                   # Singapore: Hokkien surname + pinyin
     ("Mohammed Ali", "Muhammad Ali", "VARIANT"),
+    # Palladius: Chinese names in Cyrillic (EXPLORE § 22)
+    ("Ма Цзиньюй", "Ma Jinyu", "VARIANT"),
+    ("Ма Цзиньюй", "Ma Jianguo", "CONFLICT"),
+    # public first-name tables: ORCID other names, JRC-Names, Wikidata, nicknames, with lift / co-author filters (EXPLORE § 22)
+    ("Margaret Hill", "Peggy Hill", "VARIANT"),
+    ("Vassilis Kalantzis", "Vasileios Kalantzis", "VARIANT"),
+    ("Koos De Villiers", "Jacobus M. de Villiers", "COMPATIBLE"),
+    ("Paul Jones", "Richard Jones", "CONFLICT"),                      # two given names of one person, not variants (lift < 1)
+    ("Maria Silva", "Mario Silva", "CONFLICT"),                       # co-authors print both: two people
+    ("Mahmoud Hassan", "Mohammed Hassan", "CONFLICT"),                # JRC-Names alone is not enough
+    # đ as dj / gj, Ð for Đ, capitals folded (EXPLORE § 24)
+    ("Đurđević-Milošević, Dragica", "Dragica Djurdjevic-Milosevic", "FOLD_EQUAL"),
+    ("Đuro Szabo", "Gjuro Szabo", "FOLD_EQUAL"),
+    ("Ђорђе Петровић", "Djordje Petrovic", "FOLD_EQUAL"),
+    ("Novak Đoković", "Novak Jokovic", "CONFLICT"),
+    ("Marija Đukić", "Marija Ðukić", "FOLD_EQUAL"),
+    ("ÆSA LARSEN", "Aesa Larsen", "FOLD_EQUAL"),
+    # switches validated on the gold set (EXPLORE § 23)
+    ("Di Wu", "H Wu", "CONFLICT"),                                    # particle_rule: Di is a given name here
+    ("El-Sayed Negim", "E.-S. Negim", "COMPATIBLE"),
+    ("Margaritopoulos Ioannis", "Ioannis Margaritopolous", "TYPO"),   # vowel_surname
+    ("Wei Zhang", "Wei Zheng", "CONFLICT"),                           # vowel_surname: not for two pinyin surnames
+    ("Diego Lopez", "D. A. López-Santander", "COMPATIBLE"),          # shortened_double
+    ("Sherri Lynn Christian", "S. L. Christian", "COMPATIBLE"),       # last_word_surname
+    ("Yulia Petrova", "Ju. Petrova", "COMPATIBLE"),                   # variant_initials
+    ("Julia Petrova", "Y. Petrova", "COMPATIBLE"),
+    ("Hanyang Liu", "H W Liu", "CONFLICT"),                           # syllable_initials: han + yang
+    ("Hanyang Liu", "H Y Liu", "COMPATIBLE"),
+    ("Ömer Çimen", "O Çimen", "COMPATIBLE"),                          # initials compared without accents (Nick)
 ]
 
 
