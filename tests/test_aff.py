@@ -1,4 +1,4 @@
-"""samename.compare_aff on hand cases and pairs Opus judged in oxjob #3107 (draws D1-D4, rubric v1;
+"""samename.compare_aff on hand cases and pairs Opus judged in oxjob #3107 (draws D1-D9, rubric v1;
 ~/ox/oxdata/same-affiliation-master-function/judge/). Expected level, or a set of acceptable levels."""
 import os
 import sys
@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from samename import compare_aff  # noqa: E402
 from samename.aff import _key1911  # noqa: E402
 
-NOT_SAME = {"NOT_EXACT"}
 CASES = [
     # rendering: judged SAME
     ("Dept. of Physics, Univ. of Vienna, Austria", "Department of Physics, University of Vienna", "EXACT"),
@@ -44,22 +43,38 @@ CASES = [
      "Department of Radiation and Cellular Oncology, https://ror.org/024mw5h28University of Chicago, Chicago, IL, USA",
      "EXACT"),                                                                                             # D4
     # judged not the same: must not be EXACT
-    ("University of California, Los Angeles", "University of California", NOT_SAME),                      # campus
-    ("University of Bath", "University of Bristol", NOT_SAME),
-    ("Department of Physics, University of Bath", "Department of Physics, University of Bristol, Bath", NOT_SAME),
-    ("University for Development Studies", "Department of Sociology, University for Development Studies", NOT_SAME),
+    ("University of California, Los Angeles", "University of California", "NESTED"),                      # campus
+    ("University of Bath", "University of Bristol", "DIFFERENT"),
+    ("Department of Physics, University of Bath", "Department of Physics, University of Bristol, Bath", "DIFFERENT"),
+    ("University for Development Studies", "Department of Sociology, University for Development Studies", "NESTED"),
     ("Department of Chemistry, College of Sciences, Shiraz University, Shiraz, Iran", "Department of Chemistry, "
-     "Isfahan, Iran", NOT_SAME),                                                                           # D1
+     "Isfahan, Iran", "DIFFERENT"),                                                                           # D1
     ("Research Institute of Organic Agriculture", "Research Institute for Organic Agriculture (FiBL), Department of "
-     "Socioeconomic Sciences, Ackerstrasse 113 CH-5070 Frick, Switzerland", NOT_SAME),                     # D1 NESTED
+     "Socioeconomic Sciences, Ackerstrasse 113 CH-5070 Frick, Switzerland", "NESTED"),                     # D1 NESTED
     ("Department of Surgery, Division of Trauma, Burns, and Surgical Critical Care, University of California Irvine, "
      "Orange, California", "Department of Surgery, University of California, Irvine, 101 The City Drive South, Orange, "
-     "CA 92868, United States", NOT_SAME),                                                                 # D4 NESTED
+     "CA 92868, United States", "NESTED"),                                                                 # D4 NESTED
     ("Institute of Crop Science and Resource Conservation, Dpt. of Agro-Ecology and Organic Farming, University of "
      "Bonn, Auf dem Hügel 6, 53121, Bonn, Germany", "Institute of Crop Science and Resource Conservation, University "
-     "of Bonn, 53115 Bonn, Germany", NOT_SAME),                                                            # D4 NESTED
+     "of Bonn, 53115 Bonn, Germany", "NESTED"),                                                            # D4 NESTED
     ("Graduate School of Engineering, Nagoya University, Nagoya 464-8603, Japan", "Graduate School of Engineering",
-     NOT_SAME),                                                                                            # D1
+     "NESTED"),                                                                                            # D1
+    # family 2 (institutions)
+    ("Department of Physics, University of Vienna, Austria", "Department of Sociology, University of Vienna",
+     "SAME_INSTITUTION"),
+    ("Michael Smith Laboratories, University of British Columbia, Vancouver, BC V6T 1Z4, Canada",
+     "School of Biomedical Engineering, University of British Columbia, Vancouver, Canada", "SAME_INSTITUTION"),  # D9
+    ("Department of Biomedical Engineering, Duke University, 101 Science Drive, Durham, North Carolina, 27708-0187, "
+     "UNITED STATES", "Duke University, Durham, NC, United States of America", "NESTED"),                 # D1
+    ("Department of Sociology, The Ohio State University, Columbus, Ohio, USA", "The Ohio State University, 241 "
+     "Townshend Hall, 1885 Neil Ave., Columbus, OH, 43210, USA", "NESTED"),                                # D5
+    ("Institute of Botany, Chinese Academy of Sciences, Beijing", "Institute of Zoology, Chinese Academy of Sciences, "
+     "Beijing", "RELATED"),
+    ("University of California, Berkeley", "University of California, Los Angeles", "RELATED"),
+    ("Institute of Botany, Chinese Academy of Sciences", "Chinese Academy of Sciences", "NESTED"),
+    ("China Medical University, Shenyang, China", "China Medical University, Taichung, Taiwan", "DIFFERENT"),
+    ("Hunan Normal University", "Hunan University of Arts and Science", "DIFFERENT"),                    # D2
+    ("Nara Institute of Science and Technology, Japan", "Nara Sangyo University, Japan", "DIFFERENT"),    # D2
     ("Warszawa 2017, s", "t. 120, 2008, s. 141 i n", "NO_ORG"),
 ]
 

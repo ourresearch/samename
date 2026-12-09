@@ -8,9 +8,9 @@ Scope (Nick, 9 Dec 2026): EXACT means the same affiliation, i.e. the same place 
 case, abbreviations, word order, an added or dropped address / city / postcode / country, an acronym, a translation).
 Strings only (Nick, 9 Dec 2026: no hints; compare_aff should one day replace the affiliation matcher, so the
 matcher's institution ids are a baseline to beat, never an input). What it knows about institutions comes from the
-bundled ROR / OpenAlex tables. Levels agreed 9 Dec: EXACT, NESTED, SAME_INSTITUTION (other unit or other campus of
-one institution), DIFFERENT (look-alike names in another place included), NO_ORG. Until the institution families are
-built, every pair that is not EXACT returns NOT_EXACT (or NO_ORG).
+bundled ROR / OpenAlex tables. Levels agreed 9 Dec: EXACT, NESTED (one string is inside the other), SAME_INSTITUTION
+(other unit or other campus of one institution), RELATED (different institutions under one parent: two CAS institutes,
+two UC campuses; its own level, Nick 9 Dec), DIFFERENT (look-alike names in another place included), NO_ORG.
 
 Rule families (each measured on #3107's Opus-labelled gold pairs before it is used):
   1. rendering: identical, #1911's letters-and-digits key, abbreviations (Univ. / Dept. / Inst. and any word cut short
@@ -18,6 +18,12 @@ Rule families (each measured on #3107's Opus-labelled gold pairs before it is us
      postcodes, streets, state codes), an acronym of the other words added or dropped, a one-letter spelling slip in a
      long word, Cyrillic look-alike letters inside Latin words. A city that is part of an organisation's ROR name
      ("University of California, Los Angeles") is name, not address.
+  2. institutions: the institutions a string prints, found as runs of words that are a ROR label or alias (a common
+     name such as 'Institute of Botany' only when its OpenAlex parent is printed too), or as words of
+     institution-rank parts (university / hospital / academy ...) both strings print. One institution in common:
+     NESTED when only one string adds unit parts, SAME_INSTITUTION when both do, RELATED when each string names a
+     different child institution of the shared one. No institution in common: NESTED if one is the other's OpenAlex
+     ancestor, RELATED if they share one, else DIFFERENT. The same name with a different city or country: DIFFERENT.
 Zero LLM calls.
 """
 import collections
@@ -31,7 +37,7 @@ import unicodedata
 
 from .text import DATA, fold
 
-LEVELS = ["EXACT", "NOT_EXACT", "NO_ORG"]   # family 1; proposed full list in #3107 PLAN.md
+LEVELS = ["EXACT", "NESTED", "SAME_INSTITUTION", "RELATED", "DIFFERENT", "NO_ORG"]   # agreed 9 Dec (#3107)
 AffResult = collections.namedtuple("AffResult", "level lr reasons")
 
 FEATURES = {
@@ -414,6 +420,10 @@ def _rank(sg):
     return next((RANK[t.w] for t in sg.toks if t.w in RANK), 0)
 
 
+def _rank_max(sg):
+    return max((RANK[t.w] for t in sg.toks if t.w in RANK), default=0)
+
+
 def _unit_only(longer, shorter):
     """the shorter string is exactly the longer one's first organisation part (its smallest unit), and that unit has a
     distinctive word: 'Multiphase Chemistry Department' / '..., Max Planck Institute for Chemistry, Mainz'"""
@@ -466,6 +476,166 @@ def _country_code(k):
     return SAME_COUNTRY.get(cc, cc)
 
 
+# --- family 2: institutions (NESTED / SAME_INSTITUTION / RELATED / DIFFERENT) --------------------------------------
+@functools.lru_cache(maxsize=1)
+def _ror_words():
+    """ROR names (labels and aliases, every language; not acronyms) as canonical words in order -> ROR ids, so 'Univ. of
+    Vienna' and 'University of Vienna' find one key. Names of 2+ words with an organisation word (~5 s on first
+    use)"""
+    out = collections.defaultdict(set)
+    with gzip.open(os.path.join(DATA, "aff_ror_names.tsv.gz"), "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if "acronym" in r["types"]:
+                continue
+            k = tuple(t.w for t in _tokens(r["name"]))
+            if len(k) >= 2 and set(k) & ORG:
+                out[k].add(r["ror"])
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _ror_inst():
+    """ROR id -> (OpenAlex institution id, {ancestor ids})"""
+    out = {}
+    with gzip.open(os.path.join(DATA, "aff_institutions.tsv.gz"), "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if r["ror"]:
+                out[r["ror"]] = (r["id"], set(r["ancestors"].split()))
+    return out
+
+
+def _orgs(segs):
+    return [sg for sg in segs if sg.kind in ("org", "other", "acronym")]
+
+
+def _seg_rors(segs, i):
+    """ROR ids named by organisation part i: its words alone, or with the next part ('Indian Institute of Technology',
+    'Dharwad'); an acronym part by ROR's acronyms"""
+    sg = segs[i]
+    if sg.kind == "acronym" or (len(sg.toks) == 1 and sg.toks[0].raw.isupper()):
+        return set(_ror_names().get(sg.toks[0].w, ())) if len(sg.toks) == 1 and len(sg.toks[0].w) >= 3 else set()
+    ws = [t.w for t in sg.toks]
+    if i + 1 < len(segs) and segs[i + 1].kind in ("address", "other"):
+        hit = _ror_words().get(tuple(sorted(ws + [t.w for t in segs[i + 1].toks])))
+        if hit:
+            return set(hit)
+    return set(_ror_words().get(tuple(sorted(ws)), ()))
+
+
+def _seg_same(x, y, rx, ry):
+    """two organisation parts name the same unit: same words (after abbreviations and one-letter slips), an acronym of
+    the other's words, or one ROR id"""
+    cx, cy = collections.Counter(t.w for t in x.toks), collections.Counter(t.w for t in y.toks)
+    if cx == cy:
+        return True
+    ex, ey = _pair_off(cx - cy, cy - cx, {t.w for t in x.toks if t.abbr}, {t.w for t in y.toks if t.abbr}, set())
+    if not ex and not ey:
+        return True
+    for p, q in ((x, y), (y, x)):
+        if len(p.toks) == 1 and p.toks[0].raw.isupper() and 2 <= len(p.toks[0].w) <= 8 \
+                and "".join(fold(t.raw)[0] for t in q.toks) == p.toks[0].w:
+            return True
+    return bool(rx & ry)
+
+
+def _top(orgs, matched):
+    """index of the highest-ranked organisation part (the last one on a tie: names end with the institution)"""
+    return max(range(len(orgs)), key=lambda i: (_rank(orgs[i]), i)) if orgs else None
+
+
+def _insts(segs):
+    """OpenAlex institutions (id -> ancestor ids) whose ROR name is printed in the string: the longest runs of words in an
+    organisation part (with the next part, for 'Indian Institute of Technology', 'Dharwad') that are a ROR label or
+    alias; acronym parts by ROR acronyms. ROR ids OpenAlex lacks count as their own id."""
+    found, ambiguous = {}, []
+    for k, sg in enumerate(segs):
+        if sg.kind not in ("org", "other", "acronym"):
+            continue
+        if sg.kind == "acronym" or (len(sg.toks) == 1 and sg.toks[0].raw.isupper()):
+            if len(sg.toks) == 1 and len(sg.toks[0].w) >= 3:
+                for r in _ror_names().get(sg.toks[0].w, ()):
+                    found.setdefault(r, "acronym")
+            continue
+        ws = [t.w for t in sg.toks]
+        nxt = [t.w for t in segs[k + 1].toks] if k + 1 < len(segs) and segs[k + 1].kind in ("address", "org") else []
+        hit = _ror_words().get(tuple(ws + nxt)) if nxt else None
+        for i in range(len(ws)):       # else the longest ending of the part that is a ROR name ('Department of
+            hit = hit or _ror_words().get(tuple(ws[i:]))     # Radiology Beijing Friendship Hospital')
+            if hit:
+                break
+        if hit and len(hit) <= 3:
+            for r in hit:
+                found[r] = "name"
+        elif hit:                      # 'Institute of Botany' names 40 bodies: keep those whose parent is printed too
+            ambiguous.append(hit)
+    out = {}
+    for r, how in found.items():
+        oid, anc = _ror_inst().get(r, (r, set()))
+        out[oid] = (anc, how)
+    for hit in ambiguous:
+        for r in hit:
+            oid, anc = _ror_inst().get(r, (r, set()))
+            if anc & set(out):
+                out[oid] = (anc, "name")
+    return out
+
+
+def _units(segs, inst_words):
+    """organisation parts below the institution: not an acronym, not of institution rank (university / hospital ...),
+    not words of a ROR name found in the string"""
+    return [collections.Counter(t.w for t in sg.toks) for sg in segs
+            if sg.kind in ("org", "other") and _rank_max(sg) < 4
+            and not set(t.w for t in sg.toks) <= inst_words
+            and not (len(sg.toks) == 1 and sg.toks[0].raw.isupper())]
+
+
+def _unit_in(u, others):
+    """a unit printed in the other string: same words, or words that differ only by generic words ('Department'), a
+    word cut short or a one-letter slip"""
+    for o in others:
+        du, do = _pair_off(u - o, o - u, set(u), set(o), set())
+        if all(w in GENERIC for w in du) and all(w in GENERIC for w in do):
+            return True
+    return False
+
+
+def _family2(sa, sb, reasons):
+    """level for two strings that are not EXACT: NESTED, SAME_INSTITUTION, RELATED or DIFFERENT"""
+    ca, cb = _content(sa), _content(sb)
+    common = ca & cb
+    inst_w = lambda segs: {t.w for sg in segs if sg.kind in ("org", "other") and _rank_max(sg) >= 3  # noqa: E731
+                           for t in sg.toks}
+    distinct = [w for w in common if w not in GENERIC and not _places().get(w)
+                and w in inst_w(sa) and w in inst_w(sb)]
+    ia, ib = _insts(sa), _insts(sb)
+    shared = set(ia) & set(ib)
+    named = lambda d: {i for i, (_, how) in d.items() if how == "name"}   # noqa: E731
+    if not shared and named(ia) and named(ib):
+        anc_a = set(ia) | set().union(*(a for a, _ in ia.values()))
+        anc_b = set(ib) | set().union(*(a for a, _ in ib.values()))
+        if set(ia) & anc_b or set(ib) & anc_a:
+            return "NESTED", ["one institution is part of the other in OpenAlex"]
+        if anc_a & anc_b:
+            return "RELATED", ["different institutions with a common parent in OpenAlex"]
+        return "DIFFERENT", ["different institutions in ROR"]
+    if not (shared or distinct):
+        return "DIFFERENT", ["no organisation in common"]
+    leaves = lambda d: {i for i in named(d) if not any(i in a for a, _ in d.values())}   # noqa: E731
+    if shared:
+        la, lb = leaves(ia) - shared, leaves(ib) - shared
+        if la and lb:      # 'Institute of Botany, CAS' / 'Institute of Zoology, CAS'
+            return "RELATED", ["different institutions under one parent in OpenAlex"]
+    why = "one institution in ROR" if shared else "institution words in common"
+    iw = set(distinct) | {w for sg in sa + sb if _rank_max(sg) >= 4 for t in sg.toks for w in [t.w]}
+    xa = [u for u in _units(sa, iw) if not _unit_in(u, _units(sb, iw))]
+    xb = [u for u in _units(sb, iw) if not _unit_in(u, _units(sa, iw))]
+    if xa and xb:
+        return "SAME_INSTITUTION", [f"{why}; units differ"]
+    if xa or xb:
+        return "NESTED", [f"{why}; one string adds units"]
+    return "NESTED", [f"{why}; no unit differs (name printed differently)"]
+
+
 def compare_aff(a, b):
     """AffResult(level, lr, reasons) for two printed affiliation strings; the strings are the only input."""
     lv, reasons = _level(a, b)
@@ -477,9 +647,9 @@ def _level(a, b):
         return "EXACT", ["identical"]
     if _key1911(a) and _key1911(a) == _key1911(b):
         return "EXACT", ["case, accents, punctuation or spacing (#1911 key)"]
-    if FEATURES["several"] and _n_affs(a) != _n_affs(b):
-        return "NOT_EXACT", ["one string lists more affiliations (;)"]
     sa, sb = parse(a), parse(b)
+    if FEATURES["several"] and _n_affs(a) != _n_affs(b):
+        return _family2(sa, sb, {"one string lists more affiliations (;)"})
     ca, cb = _content(sa), _content(sb)
     if not ca or not cb:
         return "NO_ORG", ["no organisation named in " + ("either string" if not ca and not cb
@@ -525,9 +695,9 @@ def _level(a, b):
         pa, pb = _place_set(sa), _place_set(sb)
         for kind in ("country", "city"):
             if pa[kind] and pb[kind] and not pa[kind] & pb[kind]:
-                return "NOT_EXACT", [f"different {kind} ({', '.join(sorted(pa[kind]))} / {', '.join(sorted(pb[kind]))})"]
+                return "DIFFERENT", [f"look-alike name, different {kind} ({', '.join(sorted(pa[kind]))} / {', '.join(sorted(pb[kind]))})"]
     if ea or eb or not any(w not in GENERIC for w in common):
-        return "NOT_EXACT", ["lower levels not built yet (#3107 family 1 only)"]
+        return _family2(sa, sb, reasons)
     if addr_a != addr_b:
         reasons.add("address added, dropped or changed")
     if sorted(t.w for sg in sa if sg.kind == "acronym" for t in sg.toks) != \
