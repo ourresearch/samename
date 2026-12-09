@@ -14,6 +14,9 @@ samename's rule tables in `samename/data/` are built from the sources below by t
 | part of `given_name_variants.csv` and `given_variants_public.tsv` | carltonnorthern/nicknames (https://github.com/carltonnorthern/nicknames) | Apache-2.0 |
 | part of `given_variants_public.tsv` | JRC-Names, European Commission Joint Research Centre (https://data.jrc.ec.europa.eu/) | CC BY 4.0 |
 | part of `given_variants_public.tsv`, `han_attested*.csv`, `level_lr*.csv` | ORCID public data (names people state on their own records) | CC0 1.0 |
+| `aff_ror_names.tsv.gz`, `aff_places.tsv` (via ROR locations) | Research Organization Registry (ROR), https://ror.org/ | CC0 1.0 |
+| `aff_places.tsv` (city, region and country names in ROR's locations) | GeoNames (https://www.geonames.org/), as carried in ROR records | CC BY 4.0 |
+| `aff_institutions.tsv.gz`, `aff_level_lr.csv` | OpenAlex institutions and Opus-judged OpenAlex affiliation pairs (oxjob #3107) | CC0 1.0 |
 | `name_token_freq.tsv.gz`, `level_lr*.csv`, `translit_swaps.csv`, `ukru_*`, `ukru_latin_given.tsv`, counts in other tables | OpenAlex (https://openalex.org) | CC0 1.0 |
 
 Korean surname spellings also follow Wikipedia's "List of Korean surnames" (CC BY-SA 4.0); the Đ = dj / gj rule follows Wikipedia's "Gaj's Latin alphabet" (CC BY-SA 4.0); Hong Kong spellings follow Wikipedia's "Hong Kong Government Cantonese Romanisation".

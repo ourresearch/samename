@@ -828,3 +828,6 @@ def rarity(name):
     """{folded token: number of distinct printed names in OpenAlex using it} (tokens used by < 10 names: 9)"""
     fr = swaps._freq()
     return {t: fr.get(t, swaps.ABSENT) for t in tokens(name)}
+
+
+from .aff import compare_aff  # noqa: E402,F401  (oxjob #3107: printed affiliations)

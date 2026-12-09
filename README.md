@@ -31,6 +31,22 @@ SELECT openalex.oxjobs.samename_compare('Đurđević-Milošević, Dragica', 'Dra
 
 Same answers as the Python package (all 17,197 pairs of the #2844 ORCID gold set). Python functions are much slower than SQL, and a query may call them at most 5 times: put the distinct name pairs in a table, call the function once in a `CREATE TABLE ... AS SELECT` over it, and join the result back.
 
+## compare_aff: printed affiliations (oxjob #3107)
+
+The second master function: are two printed (raw) affiliation strings the same affiliation?
+
+```python
+from samename import compare_aff
+r = compare_aff("Dept. of Physics, Univ. of Vienna, Austria", "Department of Physics, University of Vienna")
+r.level    # 'EXACT'
+r.lr       # 136: P(level | same affiliation) / P(level | not), on Opus-judged pairs one ORCID iD printed
+r.reasons  # ['address added, dropped or changed']
+```
+
+Scope (Nick, 9 Dec 2026): **EXACT = the same affiliation**, the same place however it is printed: punctuation, case, abbreviations (Univ., Dept.), word order, an added or dropped street / city / postcode / country / e-mail, an acronym, an intermediate level (`Division of Rheumatology, [Department of Internal Medicine,] Faculty of Medicine, Uludag University`), a one-letter slip. A city that is part of an organisation's ROR name (`University of California, Los Angeles`) is name, not address; two strings naming different cities or countries, or a different number of affiliations (`;`), are never EXACT.
+
+Status: rule family 1 (rendering). Every other pair is `NOT_EXACT` (or `NO_ORG` when a string names no organisation) until the institution levels are built: NESTED, SAME_INSTITUTION (same institution, other unit), RELATED, CONFLICT, DIFFERENT, using the affiliation matcher's institution ids (`hints={"institution_ids": [...]}`) and the bundled ROR / OpenAlex lineage tables. Measured on 9 Opus draws (#3107 EXPLORE): EXACT is judged the same affiliation on 199 of 200 fresh held-out EXACT calls, and catches 128 of 217 same-affiliation pairs one ORCID iD printed (uniform draws). Likelihood ratios: `samename/data/aff_level_lr.csv` (`build/calibrate_aff.py`). Tables: `aff_places.tsv` (`build/aff_places.py`), `aff_ror_names.tsv.gz` and `aff_institutions.tsv.gz` (`build/aff_ror.py`). ~0.5 ms a pair.
+
 Layout:
 - `samename/data/`: rule tables (CSV), each row with its source. Built by `build/`, never edited by hand unless the file says so.
 - `build/`: scripts that build the tables from public sources (`~/ox/oxdata/same-name-master-function/sources/`).

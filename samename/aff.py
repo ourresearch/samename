@@ -1,0 +1,556 @@
+"""compare_aff: are two printed (raw) affiliation strings the same affiliation? (oxjob #3107)
+
+    from samename import compare_aff
+    r = compare_aff("Dept. of Physics, Univ. of Vienna, Austria", "Department of Physics, University of Vienna")
+    r.level, r.lr, r.reasons   # 'EXACT', <likelihood ratio>, ['abbreviations', 'address added or dropped']
+
+Scope (Nick, 9 Dec 2026): EXACT means the same affiliation, i.e. the same place however it is printed (punctuation,
+case, abbreviations, word order, an added or dropped address / city / postcode / country, an acronym, a translation).
+A separate, lower level means the same institution but a different affiliation (two departments of one university),
+judged with the affiliation matcher's institution ids and ROR. Levels below that are proposed in #3107's PLAN.md and
+are built only after Nick's OK; until then every pair that is not EXACT returns NOT_EXACT (or NO_ORG).
+
+Rule families (each measured on #3107's Opus-labelled gold pairs before it is used):
+  1. rendering: identical, #1911's letters-and-digits key, abbreviations (Univ. / Dept. / Inst. and any word cut short
+     with a full stop), word order, stop words, an address part added or dropped (cities, regions, countries from ROR,
+     postcodes, streets, state codes), an acronym of the other words added or dropped, a one-letter spelling slip in a
+     long word, Cyrillic look-alike letters inside Latin words. A city that is part of an organisation's ROR name
+     ("University of California, Los Angeles") is name, not address.
+Zero LLM calls.
+"""
+import collections
+import csv
+import functools
+import gzip
+import html
+import os
+import re
+import unicodedata
+
+from .text import DATA, fold
+
+LEVELS = ["EXACT", "NOT_EXACT", "NO_ORG"]   # family 1; proposed full list in #3107 PLAN.md
+AffResult = collections.namedtuple("AffResult", "level lr reasons")
+
+FEATURES = {
+    "abbreviations": True,      # Univ. / Dept. / any word cut short with a full stop
+    "address": True,            # an address part added or dropped
+    "acronym": True,            # an acronym of the other words added or dropped
+    "typo": True,               # one-letter slip in a word of 6+ letters, same first letter
+    "ror_names": True,          # a city in an organisation's ROR name is name, not address
+    "levels": True,             # an intermediate level (Department of Internal Medicine) added or dropped
+    "several": True,            # one string lists more affiliations (parts between ;) than the other: never EXACT
+    "place_conflict": True,     # both name a city (or a country) and none is shared: never EXACT (GSK Mumbai / Wavre)
+    "unit_word": True,          # 'Department' printed on one side only
+    "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
+                                # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
+}
+
+# --- words -------------------------------------------------------------------------------------------------------
+ABBR = {   # printed short forms -> one canonical word (both sides are mapped, so the canonical spelling is arbitrary)
+    "univ": "university", "uni": "university", "universidad": "university", "dept": "department", "dep": "department",
+    "depts": "department", "departments": "department", "depto": "department", "inst": "institute",
+    "institutes": "institute", "lab": "laboratory", "labs": "laboratory", "laboratories": "laboratory",
+    "lab.": "laboratory", "sch": "school", "coll": "college", "hosp": "hospital", "natl": "national",
+    "nat": "national", "ctr": "center", "cntr": "center", "centre": "center", "centro": "center", "fac": "faculty",
+    "sci": "science", "sciences": "science", "scis": "science", "technol": "technology", "tech": "technology",
+    "med": "medicine", "medical": "medicine", "res": "research", "eng": "engineering", "engn": "engineering",
+    "engg": "engineering", "acad": "academy", "assoc": "association", "chem": "chemistry", "chemical": "chemistry",
+    "phys": "physics", "biol": "biology", "biological": "biology", "math": "mathematics", "maths": "mathematics",
+    "mathematical": "mathematics", "comput": "computer", "environ": "environment", "environmental": "environment",
+    "agric": "agriculture", "agricultural": "agriculture", "intl": "international", "int": "international",
+    "mgmt": "management", "educ": "education", "hlth": "health", "pharm": "pharmacy", "psychol": "psychology",
+    "econ": "economics", "economic": "economics", "polytech": "polytechnic", "div": "division", "grp": "group",
+    "programme": "program", "organisation": "organization", "organisations": "organization", "st": "saint",
+    "ste": "sainte", "mt": "mount", "ft": "fort", "gen": "general", "hosps": "hospital", "hospitals": "hospital",
+    "clin": "clinical", "surg": "surgery", "surgical": "surgery", "eye": "eye", "ctr.": "center",
+    "behaviour": "behavior", "behavioural": "behavior", "behavioral": "behavior", "labour": "labor",
+    "colour": "color", "fibre": "fiber", "theatre": "theater", "tumour": "tumor", "paediatrics": "pediatrics",
+    "paediatric": "pediatrics", "pediatric": "pediatrics", "anaesthesia": "anesthesia", "anaesthesiology":
+    "anesthesiology", "haematology": "hematology", "gynaecology": "gynecology", "orthopaedics": "orthopedics",
+    "orthopaedic": "orthopedics", "orthopedic": "orthopedics", "oesophageal": "esophageal", "aluminium": "aluminum",
+    "and": "", "&": "",
+    # organisation-type words in other languages (the name words themselves are left to a translation family)
+    "universitas": "university", "universidade": "university", "universite": "university",
+    "universitat": "university", "universita": "university", "universiteit": "university",
+    "universitet": "university", "uniwersytet": "university", "univerzita": "university", "universiti": "university",
+    "univerzitet": "university", "universitatea": "university", "instituto": "institute", "institut": "institute",
+    "istituto": "institute", "instytut": "institute", "departamento": "department", "departement": "department",
+    "dipartimento": "department", "departament": "department", "facultad": "faculty", "faculdade": "faculty",
+    "faculte": "faculty", "fakultat": "faculty", "facolta": "faculty", "laboratorio": "laboratory",
+    "laboratoire": "laboratory", "laboratorium": "laboratory", "escuela": "school", "ecole": "school",
+    "escola": "school", "zentrum": "center", "centrum": "center", "hopital": "hospital", "ospedale": "hospital",
+    "klinikum": "hospital", "academia": "academy", "akademie": "academy", "akademia": "academy",
+    "nacional": "national", "nazionale": "national", "nationale": "national",
+    "grupo": "group", "gruppe": "group", "divisao": "division",
+}
+STOP = {"of", "the", "and", "for", "in", "at", "on", "de", "del", "della", "delle", "degli", "dei", "di", "des", "du",
+        "la", "le", "les", "l", "d", "y", "e", "et", "und", "fur", "der", "die", "das", "do", "da", "dos", "an", "a",
+        "to", "with", "van", "voor", "en", "i"}
+CONNECT = {"of", "de", "di", "du", "at", "in", "des", "del", "della", "do", "da", "dos", "das", "fur", "der", "-", "y",
+           "and", "the", "&", "e", "la", "le", "van"}
+ORG = {"university", "universidade", "universite", "universitat", "universita", "universiteit", "universitet",
+       "uniwersytet", "univerzita", "univerzitet", "universiti", "universitas", "universitatea", "egyetem", "yliopisto",
+       "college", "hospital", "hopital", "ospedale", "hospitalario", "klinikum", "klinik", "clinic", "clinics",
+       "clinica", "academy", "akademie", "academia", "akademia", "institute", "institut", "instituto", "istituto",
+       "instytut", "center", "laboratory", "laboratorio", "laboratoire", "company", "corporation", "corp", "inc",
+       "ltd", "llc", "gmbh", "foundation", "fundacion", "fondazione", "ministry", "ministerio", "agency",
+       "council", "observatory", "museum", "polytechnic", "politecnico", "hochschule", "school", "ecole", "escuela",
+       "escola", "faculty", "facultad", "faculdade", "faculte", "fakultat", "department", "departamento",
+       "departement", "dipartimento", "division", "section", "unit", "group", "program", "chair", "team", "service",
+       "branch", "office", "society", "association", "consortium", "network", "organization", "agency", "authority",
+       "trust", "board", "commission", "survey", "station", "centre", "zentrum", "centrum", "csic", "cnrs", "inserm",
+       "nih", "cas", "ras", "nasa", "kfa", "kek", "cern", "embl", "lab", "labs", "gymnasium", "seminary",
+       "conservatory", "polyclinic", "infirmary", "sanatorium", "dispensary", "pharma", "pharmaceuticals", "bank",
+       "museo", "musee", "biobank", "registry", "consultancy", "consulting", "ngo", "plc", "srl", "spa", "bv",
+       "nv", "oy", "kk",
+       # organisation words in other languages, folded (Turkish, Polish, Czech, Russian / Ukrainian transliterated,
+       # Hungarian, Indonesian / Malay, Japanese, Korean and Chinese romanized)
+       "universitesi", "fakultesi", "bolumu", "enstitusu", "hastanesi", "yuksekokulu", "anabilim", "meslek",
+       "wydzial", "zaklad", "katedra", "fakulta", "ustav", "fakultet", "kafedra", "otdel", "laboratoriya", "institut",
+       "universitet", "tanszek", "intezet", "klinika", "fakultas", "jurusan", "sekolah", "politeknik", "rumah",
+       "daigaku", "gakubu", "kenkyusho", "byoin", "daehak", "daehakgyo", "xueyuan", "daxue", "yiyuan", "yanjiusuo",
+       "campus", "hospitalar", "hospitalier", "chu", "chru", "irccs", "umr", "inra", "inrae", "cnr"}
+TITLE = {"professor", "prof", "doctor", "dr", "phd", "ph", "student", "candidate", "researcher", "lecturer", "md",
+         "msc", "bsc", "ma", "mba", "associate", "assistant", "senior", "junior", "postdoctoral", "postdoc",
+         "fellow", "head", "director", "dean", "emeritus", "visiting", "chief", "resident", "intern", "nurse",
+         "physician", "consultant", "engineer", "scientist", "corresponding", "author", "member", "graduate",
+         "undergraduate", "master", "masters", "doctoral", "docent", "reader", "chairman", "president",
+         "pracownikiem", "sedzia", "kandidat", "aspirant", "dsc", "habil", "mph", "rn", "facs", "frcs"}
+STREET = {"street", "st", "road", "rd", "avenue", "ave", "av", "avda", "avenida", "blvd", "boulevard", "lane", "ln",
+          "drive", "dr", "way", "place", "pl", "square", "sq", "ul", "ulica", "via", "viale", "piazza", "rue", "strasse",
+          "str", "strabe", "weg", "platz", "calle", "carrera", "rua", "ave", "box", "po", "p", "o", "bp", "cp", "cep",
+          "no", "nr", "building", "bldg", "floor", "room", "suite", "campus", "cedex", "highway", "hwy", "km", "zip",
+          "postal", "code", "postcode", "district", "dist", "town", "city", "province", "state", "prefecture", "oblast",
+          "county", "region", "republic", "laan", "gade", "vej", "gatan", "vagen", "tie", "katu", "utca", "ut",
+          "prospekt", "pr", "shosse", "pereulok", "nab", "pl", "sector", "block", "plot", "phase", "nagar", "marg",
+          "chome", "ku", "shi", "cho", "gu", "dong", "si", "lu", "jie", "hao", "qu", "xian", "zhen", "cun"}
+STREET_WORD = {"street", "road", "rd", "avenue", "ave", "av", "avda", "avenida", "blvd", "boulevard", "lane", "ul",
+               "ulica", "via", "viale", "piazza", "rue", "strasse", "str", "weg", "platz", "calle", "carrera", "rua",
+               "box", "bp", "cp", "cep", "no", "nr", "building", "bldg", "floor", "room", "suite", "highway", "km",
+               "prospekt", "pr", "drive", "way", "place", "square", "laan", "gade", "vej", "gatan", "katu", "utca",
+               "marg", "nagar", "chome", "sector", "block", "plot", "saint"}
+CYR_LOOK = str.maketrans("іІоОаАеЕсСрРхХуКкМТНВ", "iIoOaAeEcCpPxXyKkMTHB")
+
+
+@functools.lru_cache(maxsize=1)
+def _places():
+    """folded place n-grams -> kinds {'city', 'region', 'country', 'state_code'}"""
+    out = collections.defaultdict(set)
+    for r in csv.DictReader(open(os.path.join(DATA, "aff_places.tsv"), encoding="utf-8"), delimiter="\t"):
+        if r["name"] not in ORG and r["name"] not in ABBR:
+            out[r["name"]].add(r["kind"])
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _ror_names():
+    """folded ROR names (every language, aliases, acronyms of 3+ letters) -> ROR ids"""
+    out = collections.defaultdict(set)
+    with gzip.open(os.path.join(DATA, "aff_ror_names.tsv.gz"), "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if "acronym" in r["types"] and len(r["key"]) < 3:
+                continue
+            out[r["key"]].add(r["ror"])
+    return out
+
+
+# --- parsing -----------------------------------------------------------------------------------------------------
+Tok = collections.namedtuple("Tok", "w raw abbr conn")     # canonical word, printed word, printed with a full stop,
+                                                           # follows a connector (of / de / at ...)
+Seg = collections.namedtuple("Seg", "toks kind")           # kind: org / address / title / other
+
+
+def _clean(s):
+    s = unicodedata.normalize("NFKC", html.unescape(s or ""))
+    s = re.sub(r"\b[\w.+-]+@[\w-]+(\.[\w-]+)+\b", " ", s)                       # emails
+    s = re.sub(r"https?://ror\.org/0[a-z0-9]{6}[0-9]{2}", " ", s)              # a ROR link glued to the name
+    s = re.sub(r"(https?://|www\.)\S+", " ", s)
+    s = re.sub(r"\belectronic address\b.*$", " ", s, flags=re.I)
+    s = s.replace("#R##N#", ", ")
+    s = re.sub(r"(?<=\w)\s*\(([A-Z][A-Z0-9&-]{1,11})\)", lambda m: ", \x00" + m.group(1), s)   # "(IWM)" right after a name: an acronym
+    s = re.sub(r"\b(e-?mail|tel|phone|fax|telephone|orcid)\b\.?\s*:?[\s\d()+./-]*", " ", s, flags=re.I)
+    s = re.sub(r"^\s*(\(?\d{1,2}\)|\d{1,2}[.)]?\s+|[a-z][).]\s+|\([a-z]\)\s*|[*†‡§#]+\s*)", "", s)   # leading marker
+    s = re.sub(r"^\d{1,2}(?=[A-Z][a-z])", "", s)                                 # "1University of ..."
+    s = " ".join(w.translate(CYR_LOOK) if re.search(r"[A-Za-z]", w) and re.search(r"[Ѐ-ӿ]", w) else w
+                 for w in s.split())                                             # Podіlskyi (Cyrillic і)
+    return s.strip(" .,;:")
+
+
+def _tokens(seg):
+    out = []
+    seg = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", seg)
+    prev = ""
+    for m in re.finditer(r"[^\W_]+(\.)?", seg):
+        raw = m.group(0).rstrip(".")
+        for part in re.split(r"[^a-z0-9]+", fold(raw)):
+            if not part:
+                continue
+            w = ABBR.get(part, part) if FEATURES["abbreviations"] else part
+            conn, prev = prev in CONNECT, part
+            if w == "" or w in STOP or (len(w) == 1 and not w.isdigit()):
+                continue
+            out.append(Tok(w, raw, bool(m.group(1)) and len(part) >= 2 and not part.isdigit(), conn))
+    return out
+
+
+def _is_addr_tok(t):
+    if any(c.isdigit() for c in t.w):
+        return True
+    if t.w in STREET:
+        return True
+    pk = _places().get(t.w, ())
+    if "state_code" in pk:
+        return t.raw.isupper() and len(t.raw) <= 3
+    return bool(pk)
+
+
+def _place_spans(toks):
+    """indices of tokens covered by a place n-gram (up to 4 words: 'sao paulo', 'new york')"""
+    covered = set()
+    words = [t.w for t in toks]
+    i = 0
+    while i < len(words):
+        for n in (4, 3, 2):
+            if i + n <= len(words) and " ".join(words[i:i + n]) in _places():
+                covered.update(range(i, i + n))
+                i += n - 1
+                break
+        i += 1
+    return covered
+
+
+def _addr_flags(toks):
+    multi = _place_spans(toks)
+    return [i in multi or _is_addr_tok(t) for i, t in enumerate(toks)]
+
+
+def _ror_key(raw_seg):
+    return re.sub(r"[^a-z0-9]+", " ", fold(raw_seg)).strip()
+
+
+def parse(s):
+    """[Seg]: the string cut at , ; ( ) | and spaced dashes; each part kind org / address / title / other. Trailing
+    address words of an org part ('Chinese Academy of Sciences Sanya China') become an address part."""
+    s = _clean(s)
+    raws = [p.strip() for p in re.split(r"[,;()\[\]|]|\s[-–—]\s|·", s) if p.strip()]
+    if FEATURES["ror_names"]:   # 'University of California', 'Los Angeles' -> one part when ROR knows the joined name
+        merged, i = [], 0
+        while i < len(raws):
+            if i + 1 < len(raws) and _ror_key(raws[i] + " " + raws[i + 1]) in _ror_names() \
+                    and _ror_key(raws[i]) in _ror_names():
+                merged.append(raws[i] + ", " + raws[i + 1])
+                i += 2
+            else:
+                merged.append(raws[i])
+                i += 1
+        raws = merged
+    segs = []
+    for raw in raws:
+        if raw.startswith("\x00"):
+            segs.append(Seg(_tokens(raw[1:]), "acronym"))
+            continue
+        toks = _tokens(raw)
+        if not toks:
+            continue
+        words = {t.w for t in toks}
+        flags = _addr_flags(toks)
+        digit = any(c.isdigit() for t in toks for c in t.w)
+        street = any(t.w in STREET_WORD for t in toks) and digit
+        if digit and len(toks) <= 3 and words & ORG <= {"section", "unit", "division", "branch", "office", "station",
+                                                         "block", "building"}:
+            words = words - ORG                  # 'Section 4' in an address
+        if words & ORG or (_ror_key(raw) in _ror_names() and not all(flags)):
+            if FEATURES["address"]:   # 'Hospital in Lodz Ul. Pomorska 251': cut at a street word followed by a number
+                j = next((j for j in range(1, len(toks)) if toks[j].w in STREET_WORD and toks[j].w != "saint"
+                          and any(t.w in ORG for t in toks[:j]) and any(c.isdigit() for t in toks[j:] for c in t.w)),
+                         None)
+                if j:
+                    toks, rest = toks[:j], toks[j:]
+                    flags = flags[:j]
+                    segs.append(Seg(toks, "org"))
+                    segs.append(Seg(rest, "address"))
+                    continue
+            if FEATURES["address"] and _ror_key(raw) not in _ror_names():
+                k = len(toks)        # strip trailing address words, not one that follows 'of' / 'at' (University of Bath)
+                while k > 1 and flags[k - 1] and not toks[k - 1].conn and any(t.w in ORG for t in toks[:k - 1]):
+                    k -= 1
+                if k < len(toks):
+                    segs.append(Seg(toks[:k], "org"))
+                    segs.append(Seg(toks[k:], "address"))
+                    continue
+            segs.append(Seg(toks, "org"))
+        elif words <= TITLE | {"of", "and"} or (words & TITLE and not any(flags)):
+            segs.append(Seg(toks, "title"))
+        elif FEATURES["address"] and (all(flags) or street):
+            segs.append(Seg(toks, "address"))
+        elif FEATURES["address"] and sum(flags) >= 1 and sum(1 for f in flags if not f) <= 1 and len(toks) <= 3 \
+                and any(sg.kind == "org" for sg in segs):
+            segs.append(Seg(toks, "address"))    # 'Sariyer/Istanbul' after a name; not 'Computational Media' before one
+        else:
+            segs.append(Seg(toks, "other"))
+    orgw = {t.w for sg in segs if sg.kind == "org" for t in sg.toks}
+    last_org = max((i for i, sg in enumerate(segs) if sg.kind == "org"), default=len(segs))
+    if FEATURES["address"]:
+        # a part repeating the org's own words ('Kamianets-Podilsky ... University, Kamianets-Podilsky'), a part with a
+        # number, and any part after the last organisation part is address
+        segs = [Seg(sg.toks, "address") if sg.kind == "other" and (
+                    all(t.w in orgw for t in sg.toks) or any(c.isdigit() for t in sg.toks for c in t.w)
+                    or (i > last_org and 2 * sum(_addr_flags(sg.toks)) >= len(sg.toks)))
+                else sg for i, sg in enumerate(segs)]
+    return segs
+
+
+def _content(segs):
+    return collections.Counter(t.w for sg in segs if sg.kind in ("org", "other") for t in sg.toks)
+
+
+def _key1911(s):
+    """#1911's walden dedupe key: lower case, letters and digits of any script only"""
+    return re.sub(r"[\W_]+", "", (s or "").lower())
+
+
+def _acronyms(segs, other_segs):
+    """{acronym: (canonical words it stands for, spelled out in the same string)} for printed capitalised tokens that
+    are the initials of a run of words in either string (UPS = Universidad Politecnica Salesiana; NAS = National
+    Academy of Sciences; FATS = Faculty of Advanced Techno-Surgery)"""
+    runs = {}
+    for own, group in ((True, segs), (False, other_segs)):
+        for sg in group:
+            if sg.kind not in ("org", "other"):
+                continue
+            ws = [fold(t.raw) for t in sg.toks]
+            for i in range(len(ws)):
+                for j in range(i + 2, min(len(ws), i + 8) + 1):
+                    k = "".join(w[0] for w in ws[i:j] if w)
+                    if k not in runs or (own and not runs[k][1]):
+                        runs[k] = ([t.w for t in sg.toks[i:j]], own)
+    out = {}
+    for sg in segs:
+        for t in sg.toks:
+            if sg.kind in ("org", "other") and 2 <= len(t.w) <= 8 and t.raw.isupper() and t.w in runs:
+                out[t.w] = runs[t.w]
+    return out
+
+
+def _damerau1(x, y):
+    if abs(len(x) - len(y)) > 1 or x == y:
+        return x == y
+    if len(x) == len(y):
+        d = [i for i in range(len(x)) if x[i] != y[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and x[d[0]] == y[d[1]] and x[d[1]] == y[d[0]])
+    if len(x) > len(y):
+        x, y = y, x
+    return any(y[:i] + y[i + 1:] == x for i in range(len(y)))
+
+
+GENERIC = ORG | {"national", "state", "federal", "central", "general", "medicine", "science", "research",
+                 "technology", "engineering", "health", "public", "private", "royal", "new", "higher", "studies",
+                 "advanced", "applied", "international", "regional", "city", "republic"}
+
+
+def _pair_off(ea, eb, abbr_a, abbr_b, reasons):
+    """pair leftover words: a word cut short with a full stop vs a word it starts; a one-letter slip"""
+    for x in list(ea.elements()):
+        if FEATURES["abbreviations"] and x in abbr_a and len(x) >= 3:
+            y = next((y for y in eb if eb[y] and y.startswith(x) and y != x), None)
+            if y:
+                ea[x] -= 1; eb[y] -= 1
+                reasons.add("abbreviations")
+    for y in list(eb.elements()):
+        if FEATURES["abbreviations"] and y in abbr_b and len(y) >= 3 and eb[y]:
+            x = next((x for x in ea if ea[x] and x.startswith(y) and x != y), None)
+            if x:
+                ea[x] -= 1; eb[y] -= 1
+                reasons.add("abbreviations")
+    if FEATURES["typo"]:
+        for x in list((+ea).elements()):
+            if not ea[x] or len(x) < 5 or x.isdigit():
+                continue
+            y = next((y for y in eb if eb[y] and len(y) >= 5 and y[0] == x[0] and _damerau1(x, y)), None)
+            if y:
+                ea[x] -= 1; eb[y] -= 1
+                reasons.add("one-letter spelling difference")
+    return +ea, +eb
+
+
+def _intermediate(longer, extra, shorter):
+    """the extra words fill whole organisation parts of the longer string that are neither its first (smallest unit)
+    nor its last (institution) organisation part, and both strings start with the same unit: 'Division of
+    Rheumatology, [Department of Internal Medicine,] Faculty of Medicine, Uludag University'"""
+    orgs = [sg for sg in longer if sg.kind in ("org", "other")]
+    sorgs = [sg for sg in shorter if sg.kind in ("org", "other")]
+    if len(orgs) < 3 or len(sorgs) < 2:
+        return False
+    if collections.Counter(t.w for t in orgs[0].toks) != collections.Counter(t.w for t in sorgs[0].toks):
+        return False
+    left = collections.Counter(extra)
+    r0, prev, removed = _rank(orgs[0]), 0, 0
+    for sg in orgs[1:]:
+        c = collections.Counter(t.w for t in sg.toks)
+        rk = _rank(sg) or prev                  # an unranked part continues the one before ('Faculty of Commerce,
+        prev = rk                               # Banking and Business Administration')
+        if not c - left and r0 < rk:            # only a level above the first unit: never 'Division of Trauma' after
+            left -= c                           # 'Department of Surgery' (printed order is not always smallest first)
+            removed += 1
+    return not left and len(orgs) - removed >= 2 and len(sorgs) >= 2
+
+
+RANK = {**{w: 1 for w in ("group", "team", "laboratory", "laboratorio", "laboratoire", "unit", "section", "division",
+                          "chair", "program", "service", "lab")},
+        **{w: 2 for w in ("department", "departamento", "departement", "dipartimento", "clinic", "clinica")},
+        **{w: 3 for w in ("school", "faculty", "facultad", "faculdade", "faculte", "fakultat", "college", "institute",
+                          "institut", "instituto", "istituto", "center", "centre", "zentrum", "ecole", "escuela")},
+        **{w: 4 for w in ("university", "universidade", "universite", "universitat", "universita", "universiteit",
+                          "hospital", "academy", "akademie", "academia", "ministry", "agency", "council", "company",
+                          "corporation", "foundation", "polytechnic", "hochschule")}}
+
+
+def _rank(sg):
+    """level of an organisation part from its first organisation word: 1 group / lab / division, 2 department,
+    3 school / faculty / institute / centre, 4 university / hospital / academy; 0 unknown"""
+    return next((RANK[t.w] for t in sg.toks if t.w in RANK), 0)
+
+
+def _unit_only(longer, shorter):
+    """the shorter string is exactly the longer one's first organisation part (its smallest unit), and that unit has a
+    distinctive word: 'Multiphase Chemistry Department' / '..., Max Planck Institute for Chemistry, Mainz'"""
+    orgs = [sg for sg in longer if sg.kind in ("org", "other")]
+    sorgs = [sg for sg in shorter if sg.kind in ("org", "other")]
+    if len(sorgs) != 1 or len(orgs) < 2:
+        return False
+    first = collections.Counter(t.w for t in orgs[0].toks)
+    return first == collections.Counter(t.w for t in sorgs[0].toks) and any(w not in GENERIC for w in first)
+
+
+def _n_affs(s):
+    """affiliations in one string: parts between semicolons that name an organisation"""
+    return sum(1 for part in re.split(r";", _clean(s)) if {t.w for t in _tokens(part)} & ORG) or 1
+
+
+def _place_set(segs):
+    """{'city': {...}, 'country': {...}} named in the string's address parts (countries as ISO codes)"""
+    out = {"city": set(), "country": set()}
+    for sg in segs:
+        if sg.kind != "address":
+            continue
+        ws = [t.w for t in sg.toks]
+        for n in (4, 3, 2, 1):
+            for i in range(len(ws) - n + 1):
+                k = " ".join(ws[i:i + n])
+                kinds = _places().get(k, ())
+                if "country" in kinds:
+                    out["country"].add(_country_code(k))
+                elif "city" in kinds and "region" not in kinds and len(k) >= 4 and k not in GENERIC | TITLE:
+                    out["city"].add(k)
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _country_codes():
+    out = {}
+    for r in csv.DictReader(open(os.path.join(DATA, "aff_places.tsv"), encoding="utf-8"), delimiter="\t"):
+        if r["kind"] == "country":
+            out.setdefault(r["name"], r["cc"])
+    return out
+
+
+SAME_COUNTRY = {"HK": "CN", "MO": "CN", "TW": "CN"}   # 'City University of Hong Kong, China' / '..., Hong Kong':
+                                                      # printed both ways, so never a conflict (not a statement of status)
+
+
+def _country_code(k):
+    cc = _country_codes().get(k, k)
+    return SAME_COUNTRY.get(cc, cc)
+
+
+def compare_aff(a, b, hints_a=None, hints_b=None):
+    """AffResult(level, lr, reasons). hints: {'institution_ids': [OpenAlex I-ids from the affiliation matcher],
+    'country': 'XX'} (used by the institution levels, not yet by family 1)."""
+    lv, reasons = _level(a, b)
+    return AffResult(lv, level_lr(lv), reasons)
+
+
+def _level(a, b):
+    if (a or "").strip() == (b or "").strip() and (a or "").strip():
+        return "EXACT", ["identical"]
+    if _key1911(a) and _key1911(a) == _key1911(b):
+        return "EXACT", ["case, accents, punctuation or spacing (#1911 key)"]
+    if FEATURES["several"] and _n_affs(a) != _n_affs(b):
+        return "NOT_EXACT", ["one string lists more affiliations (;)"]
+    sa, sb = parse(a), parse(b)
+    ca, cb = _content(sa), _content(sb)
+    if not ca or not cb:
+        return "NO_ORG", ["no organisation named in " + ("either string" if not ca and not cb
+                                                          else "the first string" if not ca else "the second string")]
+    reasons = set()
+    if FEATURES["acronym"]:
+        for c, segs, other in ((ca, sa, sb), (cb, sb, sa)):
+            oc = ca if c is cb else cb
+            for w, (run, own) in _acronyms(segs, other).items():
+                if oc[w] >= c[w] or not +(c - collections.Counter({w: c[w]})):
+                    continue                     # the other string prints it too, or it is all this string has
+                c[w] = 0
+                if not own:                      # NAS here, National Academy of Sciences there
+                    c.update(run)
+                reasons.add("acronym added or dropped")
+        ca, cb = +ca, +cb
+    ea, eb = ca - cb, cb - ca
+    abbr_a = {t.w for sg in sa for t in sg.toks if t.abbr}
+    abbr_b = {t.w for sg in sb for t in sg.toks if t.abbr}
+    ea, eb = _pair_off(ea, eb, abbr_a, abbr_b, reasons)
+    addr_a = collections.Counter(t.w for sg in sa if sg.kind == "address" for t in sg.toks)
+    addr_b = collections.Counter(t.w for sg in sb if sg.kind == "address" for t in sg.toks)
+    if FEATURES["address"]:   # 'Silesian University in Opava' / 'Silesian University, Opava': a place in the name once
+        for e, other_addr in ((ea, addr_b), (eb, addr_a)):
+            for w in list(e):
+                if other_addr[w] and _places().get(w):
+                    e[w] = 0
+                    reasons.add("address added, dropped or changed")
+        ea, eb = +ea, +eb
+    if FEATURES["levels"] and bool(ea) != bool(eb):
+        if _intermediate(sb if eb else sa, eb or ea, sa if eb else sb):
+            reasons.add("intermediate level added or dropped")
+            ea, eb = collections.Counter(), collections.Counter()
+    if FEATURES["unit_word"] and bool(ea) != bool(eb) and sum((ea or eb).values()) == 1 \
+            and next(iter(ea or eb)) in ("department", "division", "section", "unit"):
+        reasons.add("unit word added or dropped ('Department')")    # 'Electrical and Computer Engineering (Department)'
+        ea, eb = collections.Counter(), collections.Counter()
+    if FEATURES["unit_only"] and bool(ea) != bool(eb) and _unit_only(sb if eb else sa, sa if eb else sb):
+        reasons.add("parent institution added or dropped")
+        ea, eb = collections.Counter(), collections.Counter()
+    common = ca & cb
+    if not (ea or eb) and FEATURES["place_conflict"]:
+        pa, pb = _place_set(sa), _place_set(sb)
+        for kind in ("country", "city"):
+            if pa[kind] and pb[kind] and not pa[kind] & pb[kind]:
+                return "NOT_EXACT", [f"different {kind} ({', '.join(sorted(pa[kind]))} / {', '.join(sorted(pb[kind]))})"]
+    if ea or eb or not any(w not in GENERIC for w in common):
+        return "NOT_EXACT", ["lower levels not built yet (#3107 family 1 only)"]
+    if addr_a != addr_b:
+        reasons.add("address added, dropped or changed")
+    if sorted(t.w for sg in sa if sg.kind == "acronym" for t in sg.toks) != \
+            sorted(t.w for sg in sb if sg.kind == "acronym" for t in sg.toks):
+        reasons.add("acronym added or dropped")
+    if any(sg.kind == "title" for sg in sa + sb):
+        reasons.add("person title or role")
+    if [t.w for sg in sa if sg.kind == "org" for t in sg.toks] != [t.w for sg in sb if sg.kind == "org" for t in sg.toks] \
+            and not reasons - {"address added, dropped or changed"}:
+        reasons.add("word order, stop words or abbreviations")
+    return "EXACT", sorted(reasons) or ["word order, stop words or abbreviations"]
+
+
+@functools.lru_cache(maxsize=1)
+def _lr_table():
+    p = os.path.join(DATA, "aff_level_lr.csv")
+    if not os.path.exists(p):
+        return {}
+    return {(r["group"], r["level"]): float(r["fit_lr"]) for r in csv.DictReader(open(p, encoding="utf-8"))}
+
+
+def level_lr(level, pool="O"):
+    """likelihood ratio of a level: P(level | same affiliation) / P(level | not the same affiliation), measured on
+    #3107's Opus-labelled pairs (data/aff_level_lr.csv, build/calibrate_aff.py). pool 'O': two strings printed with one
+    ORCID iD (one person's seats: the AER / MatchAuthors use; the default); 'C': co-authors on one work. None before
+    calibration."""
+    return _lr_table().get((pool, level))
