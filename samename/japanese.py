@@ -169,7 +169,10 @@ def _chars_spell(segment, target):
     """can the romaji key `target` be spelled as one reading per kanji of the segment, in order (any reading of any
     character, no cap: 真 = makoto, shin, ma, sane ...)"""
     var = _variants()
-    for form in [segment] + ["".join(x) for x in itertools.product(*[[c] + var.get(c, []) for c in segment])][1:16]:
+    # islice, not list(...)[1:16]: the product doubles per variant character, and a long kanji string (an affiliation
+    # in a name field) built millions of forms to keep 15 (730 s for one pair, 9 Dec 2026)
+    forms = itertools.islice(itertools.product(*[[c] + var.get(c, []) for c in segment]), 1, 16)
+    for form in [segment] + ["".join(x) for x in forms]:
         chars = [c for c in form if KANJI.match(c)]
         if not chars or len(chars) != len(form):
             continue

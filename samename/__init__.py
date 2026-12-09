@@ -21,6 +21,7 @@ see the oxjob's calibration. Rarity (how many people share a name) is separate: 
 Zero LLM calls.
 """
 import collections
+import functools
 import re
 import unicodedata
 
@@ -38,6 +39,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "syllable_initials": True,  # Hanyang Liu / H. W. Liu: two initials against a two-syllable East Asian given name
     "given_tables": True,        # first-name variants from public tables (ORCID self-stated, JRC-Names, Wikidata, nicknames)
     "palladius": True,           # Chinese names in Cyrillic by the Palladius system (Ма Цзиньюй = Ma Jinyu)
+    "fast_different": True,      # compare(): answer DIFFERENT at once when two Latin names share no gate key (_gate_keys)
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
 }
 
@@ -362,7 +364,8 @@ def _vowels_only(x, y):
 
 
 def _surname_rel(x, y):
-    """relation of two surname words: 0 exact, 2 variant, 3 typo, None"""
+    """relation of two surname words: 0 exact, 2 variant, 3 typo, None.
+    EVERY RULE HERE NEEDS A KEY IN _word_keys (the fast DIFFERENT gate); tests/test_fast_different.py checks it."""
     if x == y:
         return 0, "exact"
     if {x, y} <= {"lv", "lyu", "lu"} and {x, y} & {"lv", "lyu"}:
@@ -603,6 +606,40 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
     return Result(["FOLD_EQUAL", "FOLD_EQUAL", "VARIANT", "TYPO"][worst], reasons)
 
 
+@functools.lru_cache(maxsize=1 << 20)
+def _word_keys(w):
+    """keys that two words share whenever _surname_rel(x, y) can relate them (a necessary condition, never
+    sufficient): the word, its folds, one key per romanization family (swaps.same_name), the x / kh / h key, h = g,
+    the one-deletion neighbourhood (Damerau one edit, 4+ letters), the consonant skeleton (vowels only), Lü."""
+    ks = {("w", w), ("fx", swaps.fold_ext(w)), ("xh", xh.key(w))}
+    ks.update(("fam", fam, swaps.family_key(w, fam)) for fam in swaps.rules())
+    if w in LU:
+        ks.add(("lu",))
+    if len(w) >= 4:
+        ks.add(("hg", w.replace("h", "g")))
+        ks.add(("d1", w))
+        ks.update(("d1", w[:i] + w[i + 1:]) for i in range(len(w)))
+        ks.add(("cons", "".join(c for c in w if c not in VOWELS_Y)))
+    return frozenset(ks)
+
+
+@functools.lru_cache(maxsize=1 << 18)
+def _gate_keys(name):
+    """every key a word of this Latin name (and every join of two adjacent words, as _latin_try reads them) can share
+    with another name's words; None when the fast gate must not answer (đ / gj readings, a parenthesis, no words)"""
+    if re.search("[đĐðÐ(]", name):
+        return None
+    words = _parts(name)[0]
+    toks = tokens(name)
+    if not words or not toks:
+        return None
+    every = set(words) | set(toks) | {words[i] + words[i + 1] for i in range(len(words) - 1)}
+    out = set()
+    for w in every:
+        out |= _word_keys(w)
+    return frozenset(out)
+
+
 def compare(a, b, hints_a=None, hints_b=None):
     """Result(level, reasons) for two printed names. hints: {'country': ISO code, 'affiliation': text} per side."""
     a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
@@ -611,6 +648,10 @@ def compare(a, b, hints_a=None, hints_b=None):
     if a == b:
         return Result("EXACT", [])
     sa, sb = _script(a), _script(b)
+    if sa == sb == "latin" and FEATURES["fast_different"] and not hints_a and not hints_b:
+        ka, kb = _gate_keys(a), _gate_keys(b)
+        if ka is not None and kb is not None and ka.isdisjoint(kb):
+            return Result("DIFFERENT", ["surnames do not agree"])      # what the full Latin path answers here
     if sa == "han" and sb == "han":
         ca, cb = han.HAN.findall(a), han.HAN.findall(b)
         if ca == cb or (sorted(ca) == sorted(cb) and len(re.split(r"[\s,]+", b.strip())) > 1

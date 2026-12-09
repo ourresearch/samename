@@ -27,6 +27,7 @@ JA_SHAPE = re.compile(r"^(?:(?:[kgsztdnhbpmrfjyw]|sh|ch|ts|[kgnhbpmrstzd]y)?[aei
                       r"|([kstp])(?=\1)|t(?=ch))+$")
 
 
+@functools.lru_cache(maxsize=1 << 20)       # per-token functions are pure: cached (speed only, same answers)
 def fold(t):
     """the rebind's fold for one token: lowercase, its accent table, non-letters dropped"""
     return re.sub(r"[^\w]|[\d_]", "", (t or "").lower().translate(_ACC))
@@ -48,6 +49,7 @@ def _foldmaps():
     return one, multi
 
 
+@functools.lru_cache(maxsize=1 << 20)
 def fold_ext(t):
     one, multi = _foldmaps()
     t = (t or "").lower()
@@ -92,20 +94,41 @@ def rules(statuses=("v1",)):
 
 
 def family_key(token, family, statuses=("v1",), trace=None):
+    t, rids = _family_key(token or "", family, tuple(statuses))
+    if trace is not None:
+        trace.extend(rids)
+    return t
+
+
+@functools.lru_cache(maxsize=1 << 20)
+def _family_key(token, family, statuses):
+    """(key, rule ids that changed it, in order): family_key's work, cached per token"""
     pre, rw = rules(statuses)[family]
-    t = (token or "").lower()
+    t, rids = token.lower(), []
     for a, b in pre:
         t = t.replace(a, b)
     t = fold_ext(t)
     for pat, rep, rid in rw:
         t2 = pat.sub(rep, t)
-        if trace is not None and t2 != t:
-            trace.append(rid)
+        if t2 != t:
+            rids.append(rid)
         t = t2
-    return t
+    return t, tuple(rids)
 
 
 def same_name(a, b, statuses=("v1",), trace=None):
+    """(bool, how): how is 'fold', 'fold_gap', 'pinyin_guard', a family name, 'empty' or 'none'"""
+    if trace is None:
+        return _same_name_cached(a, b, tuple(statuses))
+    return _same_name(a, b, statuses, trace)
+
+
+@functools.lru_cache(maxsize=1 << 20)
+def _same_name_cached(a, b, statuses):
+    return _same_name(a, b, statuses, None)
+
+
+def _same_name(a, b, statuses=("v1",), trace=None):
     """(bool, how): how is 'fold', 'fold_gap', 'pinyin_guard', a family name, 'empty' or 'none'"""
     if fold(a) == fold(b) and fold(a):
         return True, "fold"

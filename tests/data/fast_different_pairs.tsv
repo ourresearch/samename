@@ -1,0 +1,2996 @@
+# name_a	name_b	level (original code, 9 Dec 2026)	source: gold = #2844 ORCID gold set; *_m* / hyper / same_initial = OpenAlex bylines (#2818 seatpair)
+Gang Wang	Ruilin Wang	CONFLICT	N_m50.tsv
+G. N. Kim	T. J. Kim	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Wei-guo Wang	Guang-fa Wang	CONFLICT	N_m50.tsv
+Xu, Jilei	Xu, Jing	CONFLICT	N_m50.tsv
+Zhang, Shulei	Zhang, X. D.	CONFLICT	N_m50.tsv
+Hu Zou	Xu Zou	CONFLICT	XH_m20.tsv
+Hui Ouyang	Xiwu Ouyang	CONFLICT	N_m50.tsv
+Vasiliki Maria Iliadou	Vasiliki Iliadou	COMPATIBLE	gold
+J. L.‐Y. Chan	F. K.‐L. Chan	CONFLICT	N_m50.tsv
+Miao Wang	Xiaofang Wang	CONFLICT	N_m50.tsv
+Mu-xing Li	Lei Li	CONFLICT	N_m50.tsv
+H.-X. Zhang	X.-H. Zhang	FOLD_EQUAL	XH_m20.tsv
+Mishra, Tribeni	Mishra, Saswat	CONFLICT	N_m50.tsv
+Areli Jannes Javier	Areli Jannes S. Javier	COMPATIBLE	gold
+S. S. Sun	Y. J. Sun	CONFLICT	N_m50.tsv
+Velickovic, Dusan	Velickovic, Marija	CONFLICT	N_m50.tsv
+Lihu Gu	Lixu Gu	CONFLICT	XH_m100.tsv
+Sen Liu	Qiuyang Liu	CONFLICT	N_m50.tsv
+Dr K. Prasanna	Barenkala Laxmi Prasanna	CONFLICT	N_m50.tsv
+DR RAJEEV NAGPAL	Nagpal, Dr Rajeev	FOLD_EQUAL	gold
+Jun Park	Joonsuk Park	CONFLICT	N_m50.tsv
+Miaolan Huang	Dongchang Huang	CONFLICT	N_m50.tsv
+A Clark	P Clark	CONFLICT	N_m50.tsv
+K. Hara	T. Hara	CONFLICT	N_m50.tsv
+Hu Zhang	Xu ZHANG	CONFLICT	XH_m100.tsv
+Daniela Rizzi	Anna Rizzi	CONFLICT	N_m50.tsv
+Z.H. Yan	Z.X. Yan	CONFLICT	XH_m100.tsv
+Ji-Hyang Lee	Sang-Do Lee	CONFLICT	N_m50.tsv
+Kim Sw	Kim Sd	CONFLICT	N_m50.tsv
+Li, Haifeng	Li, Liang	CONFLICT	N_m50.tsv
+J. Z. Zhao	S. J. Zhao	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Mohammed Ramdani	Ramdani, Dewi	CONFLICT	gold
+Shi Song Rong	Aijun Rong	CONFLICT	gold
+Dr. Susheel Kumar Singh	Dr. Neelottma Singh	CONFLICT	N_m50.tsv
+Carlos King Ho Wong	Ian Chi Kei Wong	CONFLICT	N_m50.tsv
+Lei Hu	Lei XU	CONFLICT	XH_m20.tsv
+Yao-Yao Xu	Yao-yao Hu	CONFLICT	XH_m20.tsv
+Chengchao 成超 Yuan 袁	Ye-Fei 飞 Yuan 袁业	CONFLICT	same_initial
+B. Li	X. Li	CONFLICT	N_m50.tsv
+Arnulfo Encina Rojas	Rojas, Camila Andrea Díaz	CONFLICT	gold
+J. J. Evans	P. J. Evans	CONFLICT	N_m50.tsv
+Zhixing Wang	Quan Wang	CONFLICT	N_m50.tsv
+Hua Chen	Deke Chen	CONFLICT	N_m50.tsv
+Liu, K.	Liu, Y. B.	CONFLICT	N_m50.tsv
+S H Yang	S X Yang	CONFLICT	XH_m20.tsv
+Pablo J. Hidalgo Fernández	P.J. Hidalgo	COMPATIBLE	gold
+Pei-Huan Li	Pei-Xuan Li	CONFLICT	XH_m20.tsv
+K Khan	R Khan	CONFLICT	N_m50.tsv
+N. Y. Wang	S. Wang	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Toan Duc Nguyen	Dung Thi Phuong Nguyen	CONFLICT	N_m50.tsv
+Valeš, Petr	Valeš Petr	FOLD_EQUAL	N_m50.tsv
+Hu Zhuo	Xu Zhuo	CONFLICT	XH_m20.tsv
+Anastasiya Lukina	Anastasia Lukina	VARIANT	gold
+Robert H. Grekin	Roy C. Grekin	CONFLICT	N_m50.tsv
+Zhengming Chen	Chen Chen	CONFLICT	N_m50.tsv
+H M Shen	X M Shen	CONFLICT	XH_m20.tsv
+Mi H. Kim	Young S. Kim	CONFLICT	N_m50.tsv
+Min Woo Lee	Won Jae Lee	CONFLICT	N_m50.tsv
+Jingying Li	Juan Li	CONFLICT	N_m50.tsv
+Eric D Laing	E Laing	COMPATIBLE	N_m50.tsv
+Ana Maria Forti Barela	José Angelo Barela	CONFLICT	N_m50.tsv
+Rüveyda Yilmaz	YILMAZ, BURHAN	CONFLICT	gold
+Xueli Yang	Liye Yang	CONFLICT	N_m50.tsv
+T.Q. Huang	Z.C. Huang	CONFLICT	N_m50.tsv
+Huan Hou	Xuan HOU	CONFLICT	XH_m20.tsv
+Ricardo Tokio Higuti	Higuti, Ricardo Tokio	FOLD_EQUAL	gold
+M.H. He	M.X. He	CONFLICT	XH_m20.tsv
+Zhili Li	Xiaona Li	CONFLICT	N_m50.tsv
+Jose Antonio Del Rio	José Antonio del Río	FOLD_EQUAL	gold
+Akhmedov Qahramon	Axmedov Qaxramon	VARIANT	XH_m20.tsv
+X. F. Wang	Y. L. Wang	CONFLICT	N_m50.tsv
+Shihuan Cheng	Shixuan Cheng	CONFLICT	XH_m20.tsv
+Paul E Dennison	Gail E Dennison	CONFLICT	N_m50.tsv
+J. S. Zhang	Z. L. Zhang	CONFLICT	N_m50.tsv
+Matthew Ho	Ja-An Annie Ho	CONFLICT	gold
+C. X. Liu	Ke Liu	CONFLICT	N_m50.tsv
+Geun-Jeon Kim	Sang-Yeon Kim	CONFLICT	N_m50.tsv
+Wang, Xufei	Wang, Yizhong	CONFLICT	N_m50.tsv
+Wen-Ting Hu	Wen-Ting XU	CONFLICT	XH_m20.tsv
+Guizhou Hu	Guizhou Xu	CONFLICT	XH_m20.tsv
+Hashibul Hassan	Md. Hashibul Hassan	COMPATIBLE	gold
+Thị Thu Hà Nguyễn	Cẩm Thu Nguyễn	CONFLICT	N_m5000.tsv
+Xiaodong Qin	You Qin	CONFLICT	N_m50.tsv
+Sue min Kim	Kim Ming Ng	CONFLICT	gold
+Jaume Noguera	Noguera, Juan José, Marti	CONFLICT	gold
+Qiyu Yan	Yupeng Yan	CONFLICT	N_m50.tsv
+Jiayan Li	Hua Li,	CONFLICT	N_m50.tsv
+Li, Xingyu	Li, Shaoxiong	CONFLICT	N_m50.tsv
+J.H. ZHANG	J.X. Zhang	CONFLICT	XH_m20.tsv
+Shi-jie Hu	Shi-jie Xu	CONFLICT	XH_m20.tsv
+Xiangting Wang	Ping Wang	CONFLICT	N_m50.tsv
+Maksymowych, W. P.	Maksymowych, M.	CONFLICT	N_m50.tsv
+sevinç ilhan omurca	Sevinç İlhan Omurca	FOLD_EQUAL	gold
+Huan-Yu WANG	Xuan-Yu Wang	CONFLICT	XH_m20.tsv
+Sarah Bruch	Sarah K. Bruch	COMPATIBLE	gold
+Jian Liu	Yeqian Liu	CONFLICT	N_m50.tsv
+Nguyen, Khang	Nguyen, Binh Xuan	CONFLICT	N_m50.tsv
+Huan Min	Xuan Min	CONFLICT	XH_m20.tsv
+EDOARDO DE SIMONI	Edoardo De Simoni	FOLD_EQUAL	gold
+Li, Yi	Li, Liang	CONFLICT	N_m50.tsv
+Weiren Kong	Wei‐ren Kong	FOLD_EQUAL	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Lei Wang	Yueying Wang	CONFLICT	N_m50.tsv
+Nurul Hanim Razak	Nurul Afwanisa' Ab Razak	CONFLICT	N_m50.tsv
+Jinhu Cui	Jinxu Cui	CONFLICT	XH_m20.tsv
+Lee, H.	Lee, S.	CONFLICT	N_m50.tsv
+B. A. Shi	J. L. Shi	CONFLICT	N_m50.tsv
+Ewan Ross	A J Ross	CONFLICT	gold
+H. Zhou	X. Y. Zhou	CONFLICT	N_m50.tsv
+Hui Li	Z. H. Li	CONFLICT	N_m50.tsv
+Zhiyi Chen	Qi Chen	CONFLICT	N_m50.tsv
+Yaowen Yang	Weiyu Yang	CONFLICT	N_m50.tsv
+Burçak Gündal	Burçak GÜNDAL	FOLD_EQUAL	gold
+Garima Sharma	Ashish Ranjan Sharma	CONFLICT	N_m50.tsv
+C. Li	L. J. Li	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+J. Henry	L. Henry	CONFLICT	N_m50.tsv
+Chan Hu	Chan Xu	CONFLICT	XH_m100.tsv
+Hua Zhang	Ningmei Zhang	CONFLICT	N_m50.tsv
+S. J. Chen	X. R. Chen	CONFLICT	N_m50.tsv
+Yuanyuan Wang	Huaning Wang	CONFLICT	N_m5000.tsv
+Elif Sertel	Elif SERTEL	FOLD_EQUAL	gold
+Diego da Silva	Diego J. Raposo da Silva	COMPATIBLE	gold
+Siyang Wang	Tian Wang	CONFLICT	N_m50.tsv
+M Oh	S B Oh	CONFLICT	N_m50.tsv
+Rongkai Lu	Jianguo Lu	CONFLICT	N_m50.tsv
+Yi Wang	Yu Wang	CONFLICT	N_m50.tsv
+Huan Mao	Xuan Mao	CONFLICT	XH_m20.tsv
+Guihong Huang	Yongbo Huang	CONFLICT	N_m50.tsv
+Xiangxue Liu	Junchuan Liu	CONFLICT	N_m50.tsv
+Sajjad Khan	Shaheer Ullah Khan	CONFLICT	N_m50.tsv
+T.Y. Kim	H. Kim	CONFLICT	N_m50.tsv
+Mi Kyung Kim	Seung‐Baik Kang	CONFLICT	same_initial
+G. M. Chen	Y. Chen	CONFLICT	N_m50.tsv
+Hanna Maria Siebentritt	H. M. Siebentritt	COMPATIBLE	gold
+Asli Sahin-Yilmaz	Ayse Asli Sahin Yilmaz	COMPATIBLE	gold
+MEI-HUA XU	Mei-Hua Hu	CONFLICT	XH_m20.tsv
+Gullmann, Johannes	Gullmann, Sybilla Rosina	CONFLICT	N_m50.tsv
+F. H. Liu	Fang Liu	COMPATIBLE	N_m50.tsv
+Hui Hu	Hui XU	CONFLICT	XH_m100.tsv
+J. H. Fang	J. X. Fang	CONFLICT	XH_m20.tsv
+Big Soos Creek	Swamp Creek	CONFLICT	N_m50.tsv
+P.-N. Wang	P.-L. Wang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+mohammed hadi munshed alosami	Mohammed Hadi Munshed Al-Osami	FOLD_EQUAL	gold
+Zhu Yimin	Qiuming Zhu	CONFLICT	N_m50.tsv
+Minwoo Lee	Ju-Hun Lee	CONFLICT	N_m50.tsv
+C.H. Cai	C.X. Cai	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+José Carlos Teixeira	José António Teixeira	CONFLICT	N_m50.tsv
+Xianyi Mo	Kailan Mo	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Li, Chihao	Li, Zhiyuan	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Karina Lewis	Suzanne K. Lewis	CONFLICT	gold
+J.H. Yi	J.X. Yi	CONFLICT	XH_m20.tsv
+B. X. Zhang	J. S. Zhang	CONFLICT	N_m50.tsv
+shuyan xu	Shuyan Xu	FOLD_EQUAL	gold
+H.J. Feng	X.J. Feng	CONFLICT	XH_m20.tsv
+HU Wen-guang	XU Wen-guang	CONFLICT	XH_m20.tsv
+Yingying Zhao	Kang Zhao	CONFLICT	N_m50.tsv
+Wei Li	Qingpo Li	CONFLICT	N_m50.tsv
+Fucheng Li	Haixue Li	CONFLICT	N_m50.tsv
+Hui‐Chun Chen	Shu‐Fang Chen	CONFLICT	N_m50.tsv
+Yang Li	Yan Li	CONFLICT	N_m50.tsv
+Ying Bai	Yunqing Bai	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m5000.tsv
+Zhihu Yang	Zhixu Yang	CONFLICT	XH_m100.tsv
+M. H. Li	Z. Y. Li	CONFLICT	N_m50.tsv
+De Post	Swiss Post	CONFLICT	N_m50.tsv
+Victor Santos Batista	Ana Teresa Fialho Batista	CONFLICT	gold
+Lance Bailey	Swneke Bailey	CONFLICT	N_m50.tsv
+Bei Zhao	Wang Zhao	CONFLICT	N_m50.tsv
+Jen‐Hau Chen	Shih‐Yuan Chen	CONFLICT	N_m50.tsv
+Yuchen Yang	Shuhuan Yang	CONFLICT	N_m50.tsv
+Tao Tao Magdeline Ng	Ng, HT	CONFLICT	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Matthew Walker	Walker, Julia Vlachaki	CONFLICT	gold
+In-Sun Park	Tae-Sik Park	CONFLICT	N_m50.tsv
+Mi Burgess	S. Burgess	CONFLICT	N_m50.tsv
+Wang, Fuqiang	Wang, Yanchu	CONFLICT	N_m50.tsv
+X. T. Hou	Z. L. Hou	CONFLICT	N_m50.tsv
+K. Itoh	S.‐I. Itoh	CONFLICT	N_m50.tsv
+Daniel J. Ritter	J. Ritter	CONFLICT	N_m50.tsv
+Josip Musić	Music, J.	COMPATIBLE	gold
+Tzu‐Kong Lin	Wei‐Che Lin	CONFLICT	N_m50.tsv
+Yun-Bing Liu	Shao-Zhe Liu	CONFLICT	N_m50.tsv
+Manuel Tomás Barberán	José Barberán	CONFLICT	N_m50.tsv
+Kel O'Neill	James C. O'Neill	CONFLICT	gold
+Jingjing Li	Dingli Li	CONFLICT	N_m50.tsv
+Basirah Fauzi	Roslinda Fauzi	CONFLICT	N_m50.tsv
+Sarmad Soomro	Hassan Abbas Soomro	CONFLICT	gold
+Tarek El-Ghazawi	Tarek El Ghazawi	FOLD_EQUAL	gold
+Kapyla, M.J.	Kapyla, P.J.	CONFLICT	N_m50.tsv
+Ju-Yin Lin	Sue-Jane Lin	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Dorothy N.S. Chan	Helen Y.L. Chan	CONFLICT	N_m50.tsv
+J. J. Wang	N. Y. Wang	CONFLICT	N_m50.tsv
+Wenjie Li	Xinyan Li	CONFLICT	N_m50.tsv
+Mi Ja Kim	Cho‐Ja Kim	CONFLICT	N_m50.tsv
+Wenjin Li	Chunze Li	CONFLICT	N_m50.tsv
+Kexin Zhao	Simin Zhao	CONFLICT	N_m50.tsv
+Park, Inkyu	Park, Sangnam	CONFLICT	N_m50.tsv
+Li, Xingguo	Li, Zhan	CONFLICT	N_m50.tsv
+H. W. Liu	Kai Liu	CONFLICT	N_m50.tsv
+Jose-Luis Santiago	Santiago Veiga-Fernández	CONFLICT	gold
+Ceren Ece Semiz	Olcay Semiz	CONFLICT	N_m50.tsv
+Shuang Yang	Guo Yang	CONFLICT	N_m50.tsv
+Valentina Vasile	Razvan Vasile	CONFLICT	N_m50.tsv
+Evgeniya Bezverkhaya	Evgenia Bezverkhaya	VARIANT	gold
+Wang Fang sup	Li Xiaohui sup	CONFLICT	N_m5000.tsv
+W R Yang	Y Yang	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Kopřiva, Ondřej	Kopřiva Ondřej	FOLD_EQUAL	N_m50.tsv
+M. Chen	Y. Chen	CONFLICT	N_m50.tsv
+Jui‐Ling Hsu	Lih‐Ching Hsu	CONFLICT	N_m5000.tsv
+H. Vera	X. Vera	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Adamo Faiden -	Marcelo Faiden	CONFLICT	N_m50.tsv
+L. Liu	M. Liu	CONFLICT	N_m50.tsv
+CarolL Shields	JerryA Shields	CONFLICT	N_m50.tsv
+J. Bechyné	B. Springlová de Bechyné	CONFLICT	N_m50.tsv
+Li, Gaosong	Li, Zhaohan	CONFLICT	N_m50.tsv
+Xiang Xiao	Ting Xiao	CONFLICT	N_m50.tsv
+Hong-wei Hu	Hong-wei Xu	CONFLICT	XH_m20.tsv
+H. J. Liao	X. J. Liao	CONFLICT	XH_m20.tsv
+F. H. Liu	Ke Liu	CONFLICT	N_m50.tsv
+Zhichen Liu	Jinming Liu	CONFLICT	gold
+José Gouveia	José D. Gouveia	COMPATIBLE	gold
+Hu Hua	Xu Hua	CONFLICT	XH_m100.tsv
+Yao Li	Dongfang Li	CONFLICT	N_m5000.tsv
+Xinlei Huang	Xinran Huang	CONFLICT	N_m50.tsv
+Han Xu	Yingdong Xu	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Hucheng Yang	Xucheng Yang	CONFLICT	XH_m100.tsv
+Wang, Lisha	Wang, Jiaxing	CONFLICT	N_m50.tsv
+Qingfeng Chen	Yi-Ping Phoebe Chen	CONFLICT	N_m5000.tsv
+Jihwan Lee	Dawit Lee	CONFLICT	gold
+HyunKyu Kim	Chul Sung Kim	CONFLICT	N_m50.tsv
+Lindsay Rand	Theodore Rand	CONFLICT	N_m50.tsv
+Emma Andersson	Oskar Andersson	CONFLICT	gold
+Elina Caramao	Elina Bastos Caramao	COMPATIBLE	gold
+Sylvie Vervoort	S. Vervoort	COMPATIBLE	gold
+Li, Honglin	Ye, Li	CONFLICT	N_m50.tsv
+E.Y. Tan	V.K.M. Tan	CONFLICT	N_m50.tsv
+Dongwon Choi	Joshua Choi	CONFLICT	N_m50.tsv
+T. Yang	Z. W. Yang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+L.N. Patnaik	S.N. Patnaik	CONFLICT	N_m50.tsv
+Francisco Javier López-Bellido Garrido	Aline D’Espaux Garrido	CONFLICT	gold
+GÜLER, IŞIKHAN	GÜLER, HASAN GÖKHAN	CONFLICT	N_m5000.tsv
+C. SURESH REDDY	S. JAYARAMA REDDY	CONFLICT	N_m50.tsv
+Jaejun Lee	Byungsuk Lee	CONFLICT	N_m50.tsv
+Zhu, JingBo	Zhu, Qiren	CONFLICT	N_m50.tsv
+Y. Wang	Y. H. Wang	COMPATIBLE	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+X. Liu	Z. A. Liu	CONFLICT	N_m50.tsv
+Feng Liu	S. Liu	CONFLICT	N_m50.tsv
+Mengdi Wang	Yaoguang Wang	CONFLICT	N_m50.tsv
+Xiaozhou Li	Yijian Li	CONFLICT	N_m5000.tsv
+Bülent Bostan	Bulent Bostan	FOLD_EQUAL	gold
+Dennis Chua	Hui Min Chua	CONFLICT	N_m50.tsv
+Hassan Khalid	Mahnoor Khalid	CONFLICT	N_m50.tsv
+C.H. Kim	H.S. Kim	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Manuela Sollazzo	Sollazzo, Manuela	FOLD_EQUAL	gold
+Celine Lamarche	Lamarche, Celine	FOLD_EQUAL	gold
+Trần Thành Vinh	Trần Thiện Trung	CONFLICT	N_m50.tsv
+Shao-Feng Xu	Zhu-Long Xu	CONFLICT	N_m50.tsv
+Lijie Li	Shuo Li	CONFLICT	N_m50.tsv
+Linqing Wang	Wei Wang	CONFLICT	N_m50.tsv
+X. M. Zhang	Y. Zhang	CONFLICT	N_m50.tsv
+Xin Chen	Tingting Chen	CONFLICT	N_m50.tsv
+Bo-Soo Kim	Sang-Yeon Kim	CONFLICT	N_m50.tsv
+Yong-Seok Choi	Key-Sun Choi	CONFLICT	N_m50.tsv
+Qiong He	Shenjing He	CONFLICT	N_m50.tsv
+Hu, Shuang	Xu, Shuang	CONFLICT	XH_m20.tsv
+Michael F Brown	Harry H Brown	CONFLICT	N_m50.tsv
+Ji-Yeon Kim	Hye-Ran Kim	CONFLICT	N_m50.tsv
+Barrett, Alan H.	Barrett, John W.	CONFLICT	N_m50.tsv
+Teresinha Letícia da Silva	Patrícia Fernanda da Silva	CONFLICT	N_m50.tsv
+T. Zhao	Y. Zhao	CONFLICT	N_m50.tsv
+Jingchong Yang	Yulin Yang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Guo-heng Hu	Guo-heng Xu	CONFLICT	XH_m20.tsv
+CHAN Jason Y.F.	CHAN Edward K.L.	CONFLICT	N_m50.tsv
+Jong‐Myung Ha	Bae Jin Ha	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Shota Shimizu	Akihiro Shimizu	CONFLICT	gold
+Ling Hu	Ling Xu	CONFLICT	XH_m20.tsv
+Daniel Kelly	D. Kelly	COMPATIBLE	gold
+Qixin Chen	Hong Chen	CONFLICT	N_m50.tsv
+Rui Wang	Guixue Wang	CONFLICT	N_m50.tsv
+Sanmya Silva DOS SANTOS	Jokebede Melynda DOS SANTOS PAULINO-ROSA	CONFLICT	N_m50.tsv
+Luiz Alfredo Silveira	Maria da Graça Tavares Silveira	CONFLICT	N_m50.tsv
+Le, Long T	Le, Khoa	CONFLICT	N_m50.tsv
+Chenchen Zhang	Tianmiao Zhang	CONFLICT	N_m50.tsv
+Ke Zhang	Qirong Zhang	CONFLICT	N_m50.tsv
+Ajit Tumbahangphe	Ajit Tumbahanphe	TYPO	gold
+J. L. Ma	Y. M. Ma	CONFLICT	N_m50.tsv
+Hediberto Nei Matiello	Cirlei Perereira Matiello	CONFLICT	N_m50.tsv
+Myung Ja Kim	Jinok Susanna Kim	CONFLICT	N_m50.tsv
+Wang, Rui	Wang, Xiaoning	CONFLICT	N_m50.tsv
+H. M. Zhou	X. M. Zhou	CONFLICT	XH_m20.tsv
+Isabela Bosi	Isabela Magalhães BOSI	COMPATIBLE	gold
+Sharma, Ramkrishna	Sharma, Varun	CONFLICT	N_m50.tsv
+Kim J. Y	Kim J	COMPATIBLE	N_m50.tsv
+Makio Ishihara	Yukio Ishihara	CONFLICT	N_m50.tsv
+Ying-Xue Li	Mu Li	CONFLICT	N_m50.tsv
+P. Zhang	Shulei Zhang	CONFLICT	N_m50.tsv
+C. Wu	M. Wu	CONFLICT	N_m50.tsv
+Kuo Zhang	Cun Zhang	CONFLICT	N_m50.tsv
+H. Chen	J. Chen	CONFLICT	N_m50.tsv
+Ana Cristina Caramelo	Ana Caramelo	COMPATIBLE	gold
+Chen, Mingshui	Chen, Xuan	CONFLICT	N_m50.tsv
+Guo‐qiao Li	Zhong Li	CONFLICT	N_m50.tsv
+Xiaolu Huang	Kate Huang	CONFLICT	N_m50.tsv
+Tongtong Li	Yvonne Y. Li	CONFLICT	N_m50.tsv
+Hu Shu	XU Shu	CONFLICT	XH_m100.tsv
+Ju Yeon Kim	Yoon Ho Kim	CONFLICT	N_m50.tsv
+Chong Zhang	Yuhong Zhang	CONFLICT	N_m50.tsv
+Philip Edwards	Harrison A. Edwards	CONFLICT	gold
+Q. H. Guo	Q. X. Guo	CONFLICT	XH_m100.tsv
+I.V. Mitchell	K.A.R. Mitchell	CONFLICT	N_m50.tsv
+Ghadah Aldabbagh	Ghadah A. Aldabbagh	COMPATIBLE	gold
+Deok-Soo Kim	Jae-Kwan Kim	CONFLICT	N_m50.tsv
+Eugen Nicolae Țieranu	Loredana Maria Țieranu	CONFLICT	same_initial
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Huan-Huan Du	Xuan-Xuan Du	CONFLICT	XH_m20.tsv
+Qing Wang	Shaogang Wang	CONFLICT	N_m50.tsv
+Wenbo Wang	Lan Wang	CONFLICT	N_m50.tsv
+Chen, Andy	Chen, S. J.	CONFLICT	N_m50.tsv
+H. J. Li	T. Li	CONFLICT	N_m50.tsv
+Feizollah Mansouri	Kamran Mansouri	CONFLICT	N_m50.tsv
+Kool J	A Kool	CONFLICT	N_m50.tsv
+Xiaoming Zhang	Xi-xiang Zhang	CONFLICT	N_m50.tsv
+H. LIANG	X. LIANG	CONFLICT	XH_m20.tsv
+J. Q. Zhang	Zh. Zh. Zhang	CONFLICT	N_m50.tsv
+Graeme John Taylor	Paul Taylor	CONFLICT	gold
+Swati H	Swati x	CONFLICT	XH_m20.tsv
+H. Zhang	X. Y. Zhang	CONFLICT	N_m50.tsv
+H. Kim	S.-O. Kim	CONFLICT	N_m50.tsv
+Jun-Yeong Kim	Cheol-Min Kim	CONFLICT	N_m50.tsv
+Qiang Zhang	Ying Zhang	CONFLICT	N_m5000.tsv
+Q. Gao	Z. Gao	CONFLICT	N_m50.tsv
+MAHDI MOHAMMED TALI	Mahdi Mohammed Tali	FOLD_EQUAL	gold
+Costantino O Costantini	Costantino R Costantini	CONFLICT	N_m50.tsv
+Hui Li	M. R. Li	CONFLICT	N_m50.tsv
+Maria Ludovica Carerj	Scipione Carerj	CONFLICT	N_m50.tsv
+Amit Kumar	Rupesh Kumar	CONFLICT	N_m50.tsv
+Heok Hee Ng	Jason S. Ng	CONFLICT	gold
+Sophia Hines	Hines, Sophie	VARIANT	gold
+Yiping Chen	Jinyan Chen	CONFLICT	N_m50.tsv
+H Fujita	K Fujita	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Matthew Thomas	Matthew Adam Thomas	COMPATIBLE	gold
+Linyu Yang	Zhuang Yang	CONFLICT	N_m50.tsv
+J.H. Zheng	J.X. Zheng	CONFLICT	XH_m20.tsv
+Wang Shi-Lin	Wang Yue-Long	CONFLICT	N_m50.tsv
+Q. M. Ma	X. N. Ma	CONFLICT	N_m50.tsv
+Jessica Miller	Miller, Andrew D.	CONFLICT	gold
+C. Li	G. Li	CONFLICT	N_m50.tsv
+W. Y. Sun	X. Sun	CONFLICT	N_m50.tsv
+Zhijian Sun	YoungTaek Sun	CONFLICT	gold
+Pavel Homolka	Martin Homolka	CONFLICT	N_m50.tsv
+T. Yang	Y. C. Yang	CONFLICT	N_m50.tsv
+Yuan HU	yuan xu	CONFLICT	XH_m20.tsv
+Ana Knezić	Knezić Agata	CONFLICT	N_m50.tsv
+Dan Zhao	Xuewen Zhao	CONFLICT	N_m50.tsv
+Chao ZHANG	Yufeng ZHANG	CONFLICT	N_m50.tsv
+Shahad Abduljabbar Mohammed	Hayder Mohammed	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m5000.tsv
+Y. H. Chang	P. Chang	CONFLICT	N_m50.tsv
+Hamed Momeni-Moghaddam	Mohammad Amin Momeni-Moghaddam	CONFLICT	N_m50.tsv
+Ya-qin Zhao	Wei-rui Zhao	CONFLICT	N_m50.tsv
+Qinglin Sun	Zhiwei Sun	CONFLICT	N_m50.tsv
+H. Helin	X. Helin	CONFLICT	XH_m20.tsv
+Seung-Jung Park	Duk-Woo Park	CONFLICT	N_m50.tsv
+BÜLENT GÜNEŞ	Güneş, Gülcan Avşin	CONFLICT	gold
+M. Ellen Jay	Hilda L. Jay	CONFLICT	N_m50.tsv
+Zhang, Rui	Zhang, Yuwen Ebony	CONFLICT	N_m50.tsv
+Lev Chernyak	L. P. Cherniak	COMPATIBLE	gold
+Sharyn Bray	Jonathan P. Bray	CONFLICT	N_m50.tsv
+M. Christien van der Linden	M.Christien van der Linden	FOLD_EQUAL	gold
+Mee‐Ja PARK	Mira PARK	CONFLICT	N_m50.tsv
+Prof Keith Swanwick	Keith Swanwick	FOLD_EQUAL	N_m50.tsv
+Wang, Shen	Wang, Shuangqiang	CONFLICT	N_m50.tsv
+Junchong Xiao	Gaobiao Xiao	CONFLICT	N_m50.tsv
+Richard Sampson	Richard J Sampson	COMPATIBLE	gold
+Bai-Cheng He	Huangleshuai He	CONFLICT	gold
+Li, Bingying	Li, Jing	CONFLICT	N_m50.tsv
+Ioanna Gorbunova	N. S. Gorbunova	CONFLICT	gold
+Nur Şişman Kitapçı	Okan Cem Kitapçı	CONFLICT	N_m50.tsv
+Chun Liang	Guiwen Liang	CONFLICT	N_m50.tsv
+J. K. Wang	Y. N. Wang	CONFLICT	N_m50.tsv
+Asher Chanan-Khan	Asher A. Chanan‐Khan	COMPATIBLE	gold
+Ana Arboleya	Ana Arboleya-Arboleya	COMPATIBLE	gold
+Francieli Aparecida Betiate	Francieli Betiate	COMPATIBLE	gold
+Kim, B.	Kim, M.	CONFLICT	N_m50.tsv
+Hilfling-Rasmussen, Jens Carl Frederik	Hilfling-Rasmussen	COMPATIBLE	N_m50.tsv
+LI Hui	LI Bo	CONFLICT	N_m50.tsv
+Bilal Wazir Khan	Aneeq Mahmood Khan	CONFLICT	N_m50.tsv
+Metodología De	Superficie De	CONFLICT	N_m50.tsv
+Li, Q.	Li, Q. Y.	COMPATIBLE	N_m50.tsv
+mehmet altuntaş	Mehmet Altuntas	FOLD_EQUAL	gold
+B. X. Liu	X. Liu	CONFLICT	N_m50.tsv
+Xu, Shenghao	Xu, Qibo	CONFLICT	N_m50.tsv
+Edel Sanders, PhD	Sanders, Edel Marie	COMPATIBLE	gold
+Cheng Liu	Jianguo Liu	CONFLICT	N_m50.tsv
+John Paul Jameson	Jameson Wetmore	CONFLICT	gold
+J. Zhang	S. H. Zhang	CONFLICT	N_m50.tsv
+B. X. Liu	H. H. Liu	CONFLICT	N_m50.tsv
+MARIA DANIELA CORTE TORRES	Maria Teresa Dominguez Torres	CONFLICT	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Huanming Zhang	Xuanming Zhang	CONFLICT	XH_m100.tsv
+Y.T. Kim	H.W. Kim	CONFLICT	N_m50.tsv
+Hyeonjong Lee	Jung-Woo Lee	CONFLICT	N_m50.tsv
+Shuai Zhang	Tiantian Zhang	CONFLICT	N_m50.tsv
+Wang, Sheng	Wang, Hui	CONFLICT	N_m5000.tsv
+Eduardo Motolese	P. A. Motolese	CONFLICT	N_m50.tsv
+李晓慧 sup	Hu Zhijun sup	SURNAME_ONLY	N_m5000.tsv
+CE Jones	L Jones	CONFLICT	N_m50.tsv
+An Yh	An Yx	CONFLICT	XH_m20.tsv
+Lange, T.	Lange, C.	CONFLICT	N_m50.tsv
+Tse-Hua Tan	Tan Phan Van	CONFLICT	gold
+Hu, Di	Xu, Di	CONFLICT	XH_m20.tsv
+I. Yu	D. Yu	CONFLICT	N_m50.tsv
+O Khan	S Khan	CONFLICT	N_m50.tsv
+Zhang, Yichen	Zhang, Zile	CONFLICT	N_m50.tsv
+Yi-fa Chen	Xiao-ping Chen	CONFLICT	N_m50.tsv
+Jun Zhang	Wei Zhang	CONFLICT	N_m50.tsv
+Xiaomin Yang	Jing Yang	CONFLICT	N_m50.tsv
+Ke-ke Zhang	Peng Zhang	CONFLICT	N_m5000.tsv
+A. Kumar	Suresh Kumar	CONFLICT	N_m50.tsv
+Gulzhan Utibayeva	G. B. Utibayeva	COMPATIBLE	gold
+In-Kyung Sung	Kyung E Sung	CONFLICT	gold
+Bingjie Dai	Bingjie, Dai	FOLD_EQUAL	gold
+Pablo J. Hidalgo Fernández	Santiago Veiga Fernández	CONFLICT	gold
+Mayara Cruz	Cruz, Silvana Portella Lopes	CONFLICT	gold
+Hu Yang	Xu YANG	CONFLICT	XH_m100.tsv
+Liu, Chuyuan	Liu, Yihan	CONFLICT	N_m50.tsv
+Ee-Hwa Kim	Yeunhee Kim	CONFLICT	N_m5000.tsv
+Ran Tian	Tian Ye	CONFLICT	gold
+Chih-Hao Chen	Chao-Hung Chen	CONFLICT	N_m50.tsv
+Andrew Frassetto	Frassetto, Andrew	FOLD_EQUAL	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Kui Liu	Lei‐Lei Liu	CONFLICT	gold
+Yang Liu	Jun Liu	CONFLICT	N_m50.tsv
+Junaid Khan	Muhammad Ajmal Khan	CONFLICT	N_m50.tsv
+H. Chen	Y. Chen	CONFLICT	N_m50.tsv
+Wang, Fei	Wang, Cuiping	CONFLICT	N_m50.tsv
+Zhiyi Chen	Saijuan Chen	CONFLICT	N_m50.tsv
+H Guan	X Guan	CONFLICT	XH_m20.tsv
+Jing Wang	Shuo Wang	CONFLICT	N_m50.tsv
+Lucy Cook	Lucy B. M. Cook	COMPATIBLE	gold
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Ally Brown	Ally K. Brown	COMPATIBLE	gold
+Bolai Chen	Tianfeng Chen	CONFLICT	N_m50.tsv
+Ann W. Burgess	Allen G. Burgess	CONFLICT	N_m50.tsv
+Yasuhiro Kotani	Kazutoshi Kotani	CONFLICT	N_m50.tsv
+San He	Fan He	CONFLICT	N_m50.tsv
+Shih-Yi Chen	Shao‐Liang Chen	CONFLICT	N_m50.tsv
+Shakuntala Chopade	Shakuntala Santosh Chopade	COMPATIBLE	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Tuan Phuong Le	Duc Anh Le	CONFLICT	N_m50.tsv
+Qinghu Wang	Qingxu Wang	CONFLICT	XH_m100.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Rajalakshmi M	M. Rajalakshmi	FOLD_EQUAL	gold
+Ji-Zong ZHAO	Yuan-Li ZHAO	CONFLICT	N_m5000.tsv
+Ya-Hui Chang	Hou‐min Chang	CONFLICT	gold
+Mingxin Sun	Weifeng Sun	CONFLICT	N_m50.tsv
+Lipton, Mary	Lipton, Andrew	CONFLICT	N_m50.tsv
+Sunggeun Lee	Byung Doo Lee	CONFLICT	N_m50.tsv
+Gamidulla Tileuov	G. Tileuov	COMPATIBLE	gold
+H. Rong	X. Rong	CONFLICT	XH_m20.tsv
+B. J. Liu	J. B. Liu	FOLD_EQUAL	N_m50.tsv
+Vinh Duc Nguyen	Lieu Van Nguyen	CONFLICT	N_m50.tsv
+Huanzhang Liu	Xuanzhang Liu	CONFLICT	XH_m20.tsv
+Sheng Li	Zhongqi Li	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+HU Jia	XU Jia	CONFLICT	XH_m20.tsv
+ANNA BEATRIZ RAMBALDI BARCELAR DE OLIVEIRA	CARLA DANIELA BARROS DE OLIVEIRA	CONFLICT	N_m50.tsv
+Yoo Jin Kim	Hyeong Su Kim	CONFLICT	N_m50.tsv
+Eugene Matseliuk	Eugene Michaylovich Matseliuk	COMPATIBLE	gold
+H. H. Liu	Huihui Liu	COMPATIBLE	N_m50.tsv
+Sudhahar Sivaraj	C Sivaraj	CONFLICT	N_m50.tsv
+Lee, D.	Lee, S. W.	CONFLICT	N_m50.tsv
+M. L. Chen	Y. B. Chen	CONFLICT	N_m50.tsv
+Yihao Wang	Wang, Amy	CONFLICT	gold
+DANILO BARBOSA MORAIS	GILBERTO SANTOS MORAIS JÚNIOR	CONFLICT	N_m50.tsv
+A. Li	H. Li	CONFLICT	N_m50.tsv
+Ma Saung Oo	Aung Myo Oo	CONFLICT	N_m5000.tsv
+K. Zhang	X. Zhang	CONFLICT	N_m50.tsv
+Sabrina D. Mellinghoff	Ingo K. Mellinghoff	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m5000.tsv
+H C FANG	X C Fang	CONFLICT	XH_m20.tsv
+Sang Kil Lee	Yoon Jae Lee	CONFLICT	N_m50.tsv
+L.H. Lian	L.X. Lian	CONFLICT	XH_m20.tsv
+Itza Nallely Cordero Soto	Itza Nallely Cordero-Soto	FOLD_EQUAL	gold
+Hu Mingming	Xu Mingming	CONFLICT	XH_m20.tsv
+Rui Li	Zhiqiang Li	CONFLICT	N_m5000.tsv
+LI Huzhong	Li Xuzhong	CONFLICT	XH_m20.tsv
+Daoliang Wang	Xiaoyan Wang	CONFLICT	N_m50.tsv
+Qi Wang	Jiang-Hui Wang	CONFLICT	N_m5000.tsv
+H Y Chu	X Y Chu	CONFLICT	XH_m20.tsv
+Nicholas Tostanoski	Nicholas J. Tostanoski	COMPATIBLE	gold
+Fan-Cai Lai	Jin-Shei Lai	CONFLICT	gold
+Jeong-Ki Kim	Dong-Hwee Kim	CONFLICT	N_m50.tsv
+Kim, Donguk	Kim, Dongmin	CONFLICT	N_m50.tsv
+Ehsan Ahmadpour	Farzin Ahmadpour	CONFLICT	N_m50.tsv
+B. -Q. Wang	Meng Wang	CONFLICT	N_m50.tsv
+Luying Liu	Changqi Liu	CONFLICT	N_m50.tsv
+Kelin Wang	Zhaobing Wang	CONFLICT	N_m50.tsv
+Q.H. Xu	Z. Xu	CONFLICT	N_m50.tsv
+Z. Q. Sun	Z. T. Sun	CONFLICT	N_m50.tsv
+Lee, Kyong Sei	Lee, Seh Wook	CONFLICT	N_m50.tsv
+Yuhuan Song	Yuxuan Song	CONFLICT	XH_m20.tsv
+Hu, He	Xu, He	CONFLICT	XH_m20.tsv
+S.H. Wu	S.X. Wu	CONFLICT	XH_m20.tsv
+Claudia Gaffney	Marcus Gaffney	CONFLICT	N_m50.tsv
+Can Chen	Kun Chen	CONFLICT	N_m50.tsv
+Han Wang	Xianpeng Wang	CONFLICT	N_m50.tsv
+MARCEL NICOLA	Nicola Marcel	FOLD_EQUAL	gold
+Sergej Stjepic Oms	Bradley Boget Oms	CONFLICT	N_m50.tsv
+Tatsuhiko Yamanaka	Chiyoe Yamanaka	CONFLICT	N_m50.tsv
+D. H. Zhang	Z. Y. Zhang	CONFLICT	N_m50.tsv
+Xu, M.	Xu, Z.	CONFLICT	N_m50.tsv
+Gitana da Silva	Paulo Rosemberg Rodrigues da Silva	CONFLICT	N_m50.tsv
+Vargas, H.	Vargas, X.	CONFLICT	XH_m20.tsv
+Yuki Okubomasanori Yamamoto	Ko Yamamoto	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Zhang, Zelin	Zhang, Tao	CONFLICT	N_m50.tsv
+C. Li	Q. X. Li	CONFLICT	N_m50.tsv
+Sujithra Appavu	Vinoth Appavu	CONFLICT	N_m50.tsv
+Zhang, Guangcheng	Zhang, Huan	CONFLICT	N_m50.tsv
+Kaiqiang Liu	Junnian Liu	CONFLICT	N_m50.tsv
+Jades Daniel Nogalha De Lima	Ana Lima	CONFLICT	gold
+W. G. Li	X. Q. Li	CONFLICT	N_m50.tsv
+HERNANDO URIBE CASTRO	Hernando Uribe Castro	FOLD_EQUAL	gold
+C. P. Shen	X. Y. Shen	CONFLICT	N_m50.tsv
+Jain, Sa.	Jain, Shilpi	CONFLICT	N_m50.tsv
+Nguyen Ngoc Tri Huynh	Nguyen Khanh Son	CONFLICT	N_m50.tsv
+jiansong cheng	Cheng, Jiansong	FOLD_EQUAL	gold
+Y. Q. Chen	Z. J. Chen	CONFLICT	N_m50.tsv
+Yong Zeng	LB Zeng	CONFLICT	N_m50.tsv
+Bin Wang	Chuangye Wang	CONFLICT	N_m50.tsv
+Zetao Li	Qiao Li	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Xianghu Zeng	Xiangxu Zeng	CONFLICT	XH_m20.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+H Alvarez	X Alvarez	CONFLICT	XH_m100.tsv
+Mamta Sharma	Geeta Sharma	CONFLICT	N_m50.tsv
+Diego Javier Cuba Páez	Diego Cuba Páez	COMPATIBLE	gold
+Özen, Cihan	Ozen, Bade	CONFLICT	N_m50.tsv
+G. R. Snow	J. Snow	CONFLICT	N_m5000.tsv
+Lee, Y.	Lee, Y.-J.	COMPATIBLE	N_m50.tsv
+Carlos de la Fuente Marcos	Raúl de la Fuente Marcos	CONFLICT	N_m5000.tsv
+Ria Wierma Putri	Yunita Maya Putri	CONFLICT	N_m50.tsv
+Xiumei Li	Caihong Li	CONFLICT	N_m50.tsv
+H.J. Jin	X.J. Jin	CONFLICT	XH_m100.tsv
+H. H. Guo	H. X. Guo	CONFLICT	XH_m20.tsv
+Rui Ying Lau	Yun Yun Lau	CONFLICT	N_m50.tsv
+M. Erdmann	W. Erdmann	CONFLICT	N_m50.tsv
+Liu, Z. A.	Liu, Z. Q.	CONFLICT	N_m50.tsv
+R. Wang	S. M. Wang	CONFLICT	N_m50.tsv
+Jun Liu	Jing Liu	CONFLICT	N_m50.tsv
+T.J. Kim	V. Kim	CONFLICT	N_m50.tsv
+Wangkhem Robinson Singh	Huirem Neeranjan Singh	CONFLICT	N_m50.tsv
+Yaning Chen	Yapeng Chen	CONFLICT	N_m50.tsv
+Adil CHERKAOUI	Cherkaoui, Adil	FOLD_EQUAL	gold
+Stacy T Sims	Stacy Sims	COMPATIBLE	gold
+Larissi Ellen Sousa da Silva	Pallysson Paulo da Silva	CONFLICT	N_m50.tsv
+Xu, A.	Xu, L.	CONFLICT	N_m50.tsv
+K. Y. Liu	Q. Liu	CONFLICT	N_m50.tsv
+X. T. Chen	Y. Q. Chen	CONFLICT	N_m50.tsv
+J. Z. Zhang	Lei Zhang	CONFLICT	N_m50.tsv
+Shuhu Du	Shuxu Du	CONFLICT	XH_m20.tsv
+Chan-Kee Park	Hae-Young Lopilly Park	CONFLICT	N_m50.tsv
+Xin Sun	Shi-Gang Sun	CONFLICT	N_m50.tsv
+André Teixeira da Silva	Leonardo Oliveira Silva	CONFLICT	N_m50.tsv
+Shen, H.	Shen, X.	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+B. Li	Q. Li	CONFLICT	N_m50.tsv
+HyeLan An	Geon-Hyoung An	CONFLICT	N_m50.tsv
+JOSÉ WILFREDO CÉSPEDES ROJAS	Miguel Angel Barrera Rojas	CONFLICT	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+C.F. Anders	G. Anders	CONFLICT	N_m50.tsv
+Iván Gallo-Méndez	Gallo-Méndez, Iván	FOLD_EQUAL	gold
+Q. Wang	R. Wang	CONFLICT	N_m50.tsv
+Khislat Khaydarov	Xislat Haydarov	VARIANT	XH_m20.tsv
+Junkui Zhao	Huijie Zhao	CONFLICT	N_m50.tsv
+Jian-Hui Zhang	Jian‐Yong Zhang	CONFLICT	N_m50.tsv
+Ross Cardarelli	Ross A. Cardarelli	COMPATIBLE	gold
+Chenjing Li	Ye Li	CONFLICT	N_m50.tsv
+Silvana Soléo Ferreira dos Santos	Silvana Soleo Ferreira dos SANTOS	FOLD_EQUAL	gold
+Jiang, Tiebin	Jiang, Huan	CONFLICT	N_m5000.tsv
+Yue, H.	Yue, X.	CONFLICT	XH_m20.tsv
+Ke Chen	Changlun Chen	CONFLICT	N_m50.tsv
+Diego Useche Reyes	D.A. Quan Reyes	CONFLICT	gold
+Wagner Costa Rossi Junior	Wagner Rossi Costa Júnior	FOLD_EQUAL	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Bo Wang	Y. N. Wang	CONFLICT	N_m50.tsv
+Kai Wang	Junpeng Wang	CONFLICT	N_m50.tsv
+Aili Wang	Minhui Wang	CONFLICT	N_m50.tsv
+Larissa do Livramento Pereira	Rickson Pereira	CONFLICT	gold
+Nikolaos Doulamis	Anastasios Doulamis	CONFLICT	N_m50.tsv
+Geracina Pereira da Silva	Francisca Maria da Silva	CONFLICT	N_m50.tsv
+Michiya Igase	Keiji Igase	CONFLICT	N_m50.tsv
+Ｋａｖａｓｉ, Ｎｏｒｂｅｒｔ	Ｋａｖａｓｉ Ｎｏｒｂｅｒｔ	FOLD_EQUAL	same_initial
+Jiang, Michael	Jiang, Song	CONFLICT	N_m50.tsv
+Chunhu Wang	Chunxu Wang	CONFLICT	XH_m20.tsv
+Cheng-Syun Li	Sheng-Shian Li	CONFLICT	N_m50.tsv
+Sun Ho Song	In Kyu Song	CONFLICT	N_m50.tsv
+Tong, KH	Tong, X	CONFLICT	XH_m20.tsv
+Guo, Xuyuan	Guo, Zichao	CONFLICT	N_m50.tsv
+Jason Ave	Longview Ave	CONFLICT	N_m50.tsv
+H J Yan	X J Yan	CONFLICT	XH_m20.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Li Li	Yan Li	CONFLICT	N_m50.tsv
+Michal Migda	Marian S. Migda	CONFLICT	N_m50.tsv
+B. L. Zhang	H. Y. Zhang	CONFLICT	N_m50.tsv
+Quoc Viet TRAN	Ha Hieu TRAN	CONFLICT	N_m50.tsv
+Z. H. Qian	Z. X. Qian	CONFLICT	XH_m100.tsv
+Jing Huang	Tao Huang	CONFLICT	N_m50.tsv
+Zunquan Chen	Zhong Chen	CONFLICT	N_m50.tsv
+Zhang Wenbo	Yong Zhang	CONFLICT	N_m50.tsv
+Wei-Ling Hu	Wei-Ling Xu	CONFLICT	XH_m20.tsv
+Xinyi Zhang	Minming Zhang	CONFLICT	N_m50.tsv
+P. Liu	X. Liu	CONFLICT	N_m50.tsv
+Shao‐Zhen Chen	Zhi‐Zhe Chen	CONFLICT	N_m50.tsv
+Kim, B.	Kim, J.	CONFLICT	N_m50.tsv
+Letizia Dondi	Leonardo Dondi	CONFLICT	N_m50.tsv
+H. Wang	P. Wang	CONFLICT	N_m50.tsv
+Jia-Ning Hu	Jia-ning Xu	CONFLICT	XH_m20.tsv
+Anudeep Arora	Neha Arora	CONFLICT	N_m50.tsv
+Meyer, Andreas Bernhard	Meyer, Mareike	CONFLICT	N_m50.tsv
+Chen-Qian Zhang	Rui Zhang	CONFLICT	N_m50.tsv
+Anna Fedorova	Fedorova, Anna	FOLD_EQUAL	gold
+L. Krainer	Larissa Krainer	COMPATIBLE	N_m50.tsv
+B. Chen	X. Chen	CONFLICT	N_m50.tsv
+Hoa H. Nguyen	Hoa X. Nguyen	CONFLICT	XH_m20.tsv
+Jiayuan Huang	Huang, Jiayuan	FOLD_EQUAL	gold
+S, Rao S	S, Rao P	CONFLICT	N_m50.tsv
+James T.F. Wise	Sandra S. Wise	CONFLICT	N_m50.tsv
+Chiyue Zhang	Miaocheng Zhang	CONFLICT	N_m50.tsv
+H.H. Dai	X.H. Dai	CONFLICT	XH_m20.tsv
+Milos Chvapil	Thomas Chvapil	CONFLICT	N_m50.tsv
+Seok Lee	Jong‐Wook Lee	CONFLICT	N_m50.tsv
+Jin-Seok Kim	Jae-Chul Kim	CONFLICT	N_m50.tsv
+Hu YU	Xu Yu	CONFLICT	XH_m20.tsv
+Fadi M. Toum Ahmed	Alaa Mohammed Osman Basher Ahmed	CONFLICT	N_m5000.tsv
+Tian Wang	Jian Wang	CONFLICT	N_m50.tsv
+Gerardo Daniel De León Mata	Daniel De León-Mata	COMPATIBLE	gold
+Zhang, L. M.	Zhang, Y.	CONFLICT	N_m50.tsv
+Perez, E.	Pérez, J. M.	CONFLICT	N_m50.tsv
+Corbin, Robert L.	Sharenow & Corbin	CONFLICT	N_m50.tsv
+T. Ishikawa	K-I. Ishikawa	CONFLICT	N_m50.tsv
+Rose S Y Lin	Feng V Lin	CONFLICT	N_m50.tsv
+Y. Liu	Z. Liu	CONFLICT	N_m50.tsv
+Fatih Ünal	Caner ÜNAL	CONFLICT	same_initial
+Dae Sik Kim	Young-Jun Kim	CONFLICT	N_m50.tsv
+Yong-Eun Kim	Sunwhi Kim	CONFLICT	N_m50.tsv
+Shuichi Takeda	Hiroshi Takeda	CONFLICT	N_m50.tsv
+H.Y. Jia	K. Jia	CONFLICT	N_m50.tsv
+Heda Dapul	Heda R. Dapul	COMPATIBLE	N_m50.tsv
+Jae-Soong Lee	Joonhee Lee	CONFLICT	N_m50.tsv
+Vesna Nikolić Jokanović	Dušan Jokanović	CONFLICT	N_m50.tsv
+Guijuan Zheng	Xiaofeng Zheng	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Ammar Chaudhry	Chaudhry, Monica	CONFLICT	gold
+F. Li	H. B. Li	CONFLICT	N_m50.tsv
+张鹏浩 Zhang Penghao	张宇涵 Zhang Yuhan	CONFLICT	N_m50.tsv
+Dong-Hui HU	Dong-Hui Xu	CONFLICT	XH_m20.tsv
+B. Li	Z. Li	CONFLICT	N_m50.tsv
+A.Raihan Fatih	A.Raihan, Fatih	FOLD_EQUAL	gold
+Sunwoo Lee	Byeol Jun Lee	CONFLICT	N_m50.tsv
+D. Bertrand	J. Bertrand	CONFLICT	N_m50.tsv
+Lara Sforza	Marcos Sforza	CONFLICT	N_m50.tsv
+Gyuhwa Chung	Yong Suk Chung	CONFLICT	N_m50.tsv
+Hu Wei	Xu Wei	CONFLICT	XH_m100.tsv
+Junjie Li	Haizhou Li	CONFLICT	N_m50.tsv
+Kim, D. H.	Kim, J.	CONFLICT	N_m50.tsv
+Kathryn Steel	Steel, Kathryn M.	COMPATIBLE	gold
+J. McE. Davis	Lynn Davis	CONFLICT	N_m50.tsv
+Santos, Nainá Vitória Sousa	Santos, Regineide Xavier	CONFLICT	N_m50.tsv
+T. Liu	W. M. Liu	CONFLICT	N_m50.tsv
+G. Y. Zhang	L. M. Zhang	CONFLICT	N_m50.tsv
+Chuanling Li	Xiaobin Li	CONFLICT	N_m50.tsv
+Xiao-chao Xu	Zong-yu Xu	CONFLICT	N_m50.tsv
+Iyanaga, Teizō	Iyanaga, Shôkichi	CONFLICT	N_m50.tsv
+Hufei Yang	Xufei Yang	CONFLICT	XH_m20.tsv
+Siqi Wang	Jia Wang	CONFLICT	N_m50.tsv
+Dongyu Zhang	Heting Zhang	CONFLICT	N_m50.tsv
+Lianguo Chen	Chen Dingwen	CONFLICT	N_m50.tsv
+Min-Young Kim	Lila Kim	CONFLICT	N_m50.tsv
+Hou, Huan	Hou, Xuan	CONFLICT	XH_m20.tsv
+Lynch, G	Lynch, HL	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Yingbo Liu	Yulu Liu	CONFLICT	N_m50.tsv
+Kwok Kin Fung	Fung, Kwok Kin	FOLD_EQUAL	gold
+H X Luo	X H Luo	FOLD_EQUAL	XH_m20.tsv
+YAMADA, Ichihiro	YAMADA, Hiroshi	CONFLICT	N_m50.tsv
+Andrey Rakhubovsky	Rakhubovsky, Andrey	FOLD_EQUAL	gold
+Yuhuan Wu	Yuxuan Wu	CONFLICT	XH_m100.tsv
+F. Nguyen	H. Nguyen	CONFLICT	N_m50.tsv
+F B Oliveira	J B Oliveira	CONFLICT	N_m50.tsv
+Li, D. M.	Li, Z. Y.	CONFLICT	N_m50.tsv
+A. Q. Zhang	Z. Y. Zhang	CONFLICT	N_m50.tsv
+B. L. Zhang	J. W. Zhang	CONFLICT	N_m50.tsv
+Katelynn Anderson	Lindsey Anderson	CONFLICT	gold
+Rahul Kumar	Vikas Kumar	CONFLICT	N_m50.tsv
+Wang, Yifan	Wang, Meng	CONFLICT	N_m50.tsv
+G. Li	Z. X. Li	CONFLICT	N_m50.tsv
+J. Hart	P. A. Hart	CONFLICT	N_m50.tsv
+YingXu Chen	Yinghu Chen	CONFLICT	XH_m20.tsv
+X. N. Wang	Y. F. Wang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Eun Pyo Hong	Jongwhi H. Hong	CONFLICT	N_m50.tsv
+Yan Wang	Chi Wang	CONFLICT	N_m50.tsv
+Job L	Job B	CONFLICT	N_m5000.tsv
+S. H. Zhang	Z. D. Zhang	CONFLICT	N_m50.tsv
+H. Liu	Yuanyuan Liu	CONFLICT	N_m50.tsv
+Rita Sau Wai Yam	Rita Sau-Wai Yam	FOLD_EQUAL	gold
+Xiao-Jun Hu	Xiao-Jun Xu	CONFLICT	XH_m20.tsv
+Zilong Liu	Jing Liu	CONFLICT	N_m50.tsv
+Jin-Jin Kim	Pum-Joon Kim	CONFLICT	N_m5000.tsv
+Eom-Ji Oh	Chang-Sik Oh	CONFLICT	N_m50.tsv
+Abderrahmane GHENIM	Abderrahmane Nekkach GHENIM	COMPATIBLE	gold
+H Y Ma	X Y Ma	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Ke Wang	Yanni Wang	CONFLICT	N_m50.tsv
+Jin, H.	Jin, X.	CONFLICT	XH_m20.tsv
+H. M. Liu	S. B. Liu	CONFLICT	N_m50.tsv
+Jingwei Wang	Yiding Wang	CONFLICT	N_m50.tsv
+Zhi-gang Zhang	Gui-xiang Zhang	CONFLICT	N_m50.tsv
+Nan Li	Jiqun Li	CONFLICT	N_m5000.tsv
+K. Wang	Xin Wang	CONFLICT	N_m50.tsv
+Bin Yang	Gelixue Yang	CONFLICT	N_m50.tsv
+Zi-Xiang Chen	Zheng-Liang Chen	CONFLICT	N_m50.tsv
+Jackson Stuhler	Stuhler, Jackson	FOLD_EQUAL	gold
+H J Zhang	X J Zhang	CONFLICT	XH_m100.tsv
+Qi, F. Z.	Qi, T. Y.	CONFLICT	N_m50.tsv
+M. Zhang	X. Zhang	CONFLICT	N_m50.tsv
+Hyo Jin Kim	Jayoun Kim	CONFLICT	N_m50.tsv
+A Hliniak	I Hliniak	CONFLICT	N_m50.tsv
+Zhang, X. Y.	Zhang, Yao	CONFLICT	N_m50.tsv
+N. N. Krasovskii	A. N. Krasovskii	CONFLICT	N_m5000.tsv
+Duanxu Hou	Daqing Hou	CONFLICT	N_m50.tsv
+Wei Chen	Chen, Chen	CONFLICT	gold
+Goulielmina Anyfanti	Anyfanti, Goulielmina	FOLD_EQUAL	gold
+Williams, HH	Williams, S	CONFLICT	N_m50.tsv
+Bing HU	Bing XU	CONFLICT	XH_m20.tsv
+Chian-Her Lee	Herng-Sheng Lee	CONFLICT	N_m50.tsv
+Kritika Singh	Aparna Singh	CONFLICT	N_m50.tsv
+Jinguo Wang	Na Wang	CONFLICT	N_m5000.tsv
+Jeong-Hwa Lee	Kee-Sei Lee	CONFLICT	N_m50.tsv
+V.A. Kontorovich	A.E. Kontorovich	CONFLICT	N_m50.tsv
+Bahodir Berdiyev	Baxodir Berdiyev	VARIANT	XH_m20.tsv
+Eva‐Maria Peters	Karl Peters	CONFLICT	N_m50.tsv
+Shuaiqiang Li	Yunhong Li	CONFLICT	N_m50.tsv
+Sang Hee Park	Kyung Ja Park	CONFLICT	N_m50.tsv
+Karel Novotný	Jan Novotný	CONFLICT	N_m50.tsv
+H. Zhang	W. Zhang	CONFLICT	N_m50.tsv
+Carvalho, Jorge de O.S.B	Carvalho, Thome	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+XUANPENG WANG	Wang, Xinshi	CONFLICT	gold
+Anastasia Ryzhova	A.V. Ryzhova	COMPATIBLE	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+G. M. Liu	K. Y. Liu	CONFLICT	N_m50.tsv
+Mojca Žagar Karer	Gorazd Karer	CONFLICT	N_m50.tsv
+A. Ahmed	L. Ahmed	CONFLICT	N_m50.tsv
+Juan Wang	Hui Wang	CONFLICT	N_m50.tsv
+Bo Wang	D. Y. Wang	CONFLICT	N_m50.tsv
+Ho Yun Lee	Kyung Soo Lee	CONFLICT	N_m5000.tsv
+M. Evans	T. M. Evans	CONFLICT	N_m50.tsv
+Yasemin Boztug	Yasemin Boztuğ	FOLD_EQUAL	gold
+ANA BEATRIZ SILVA COSTA	THAYANNE THYSSYANNE DE SOUZA SOARES COSTA	CONFLICT	N_m50.tsv
+Ralph, John ?	Ralph, Sally ?	CONFLICT	N_m50.tsv
+H.-S. Yang	X.-S. Yang	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Zhenhuan Fang	zhenxuan fang	CONFLICT	XH_m20.tsv
+Gianni Paulis	Andrea Paulis	CONFLICT	N_m50.tsv
+W. K. Liu	Y. Liu	CONFLICT	N_m50.tsv
+Sangshik Kim	Jung Gi Kim	CONFLICT	N_m50.tsv
+Lantao Li	Xuefei Li	CONFLICT	N_m50.tsv
+Hai-Qing Yan	Zhi-Xin Yan	CONFLICT	N_m50.tsv
+Zhang Yi	Haixian Zhang	CONFLICT	N_m50.tsv
+Begoña Pico Villares	Sonia Pico Villares	CONFLICT	N_m50.tsv
+LI Sh	Li SX	COMPATIBLE	XH_m20.tsv
+Ulukorkut, Samil	Ulukorkut, Zeliha Cepik	CONFLICT	N_m50.tsv
+Nair Regina Ritter Ribeiro	Aline Cammarano Ribeiro	CONFLICT	N_m50.tsv
+HU Yue-hui	XU Yue-hui	CONFLICT	XH_m20.tsv
+Le cadet d’Albret. Auteur du texte	Simonnet Caillau. Auteur du texte	CONFLICT	N_m50.tsv
+Suejin Kim	Yangho Kim	CONFLICT	N_m50.tsv
+Hu, Hai-Liang	Xu, Hai-liang	CONFLICT	XH_m20.tsv
+Fei-Fei Hu	Fei-Fei Xu	CONFLICT	XH_m20.tsv
+G. F. Xu	Q. N. Xu	CONFLICT	N_m50.tsv
+B. X. Liu	M. H. Liu	CONFLICT	N_m50.tsv
+H. DING	X. Ding	CONFLICT	XH_m20.tsv
+D. Y. Wang	K. Wang	CONFLICT	N_m50.tsv
+Fasiulla Khan	Abid Hasan Khan	CONFLICT	gold
+Sergei Shulga	S. Shulga	COMPATIBLE	N_m5000.tsv
+Wang Ju-Wei	Wang Chong	CONFLICT	N_m50.tsv
+Li, Runze	Li, Zhan	CONFLICT	N_m50.tsv
+Koeleman, Bobby	Genetica Groep Koeleman	CONFLICT	N_m50.tsv
+Penaluna, Kathryn	Penaluna, Andy	CONFLICT	N_m50.tsv
+Jinky Leilanie Lu	Sophia Francesca D. Lu	CONFLICT	N_m50.tsv
+Q. Zhang	F. L. Zhang	CONFLICT	N_m50.tsv
+S. McBreen	B. McBreen	CONFLICT	N_m50.tsv
+Yi-Ning Hu	Yi-Ning Xu	CONFLICT	XH_m20.tsv
+Y. H. Yan	Y. X. Yan	CONFLICT	XH_m20.tsv
+Huaifeng Li	Maolan Li	CONFLICT	N_m50.tsv
+H. Y. Zhang	Q. Y. Zhang	CONFLICT	N_m50.tsv
+S. Yang	X. Yang	CONFLICT	N_m50.tsv
+Darcy Neilson	Lee E Neilson	CONFLICT	gold
+B. Liu	K. Liu	CONFLICT	N_m50.tsv
+Sang-Seok Oh	Chang-ki Oh	CONFLICT	N_m5000.tsv
+Tianren Zhang	Keying Zhang	CONFLICT	N_m50.tsv
+E. Smith	M. Smith	CONFLICT	N_m50.tsv
+Angel López-Silvarrey-Varela	Javier López-Silvarrey-Varela	CONFLICT	N_m50.tsv
+C. X. Liu	W. M. Liu	CONFLICT	N_m50.tsv
+David A. Laplaud	D. Laplaud	COMPATIBLE	N_m50.tsv
+De São Paulo	São Paulo	COMPATIBLE	N_m50.tsv
+Kabore, Roméo	Kabore, Samuel	CONFLICT	N_m50.tsv
+H. T. SUN	X. T. Sun	CONFLICT	XH_m100.tsv
+X. H. Ma	X. X. Ma	CONFLICT	XH_m20.tsv
+F. Wang	H. Wang	CONFLICT	N_m50.tsv
+Sun Xiaoran	Sun Hongwei	CONFLICT	N_m50.tsv
+Fiona Lee	Lee, Fiona M.	COMPATIBLE	gold
+T. Wang	X. J. Wang	CONFLICT	N_m50.tsv
+Jordi Morera Camprubi	Jordi Morera	COMPATIBLE	gold
+Chenglin Wu	Linwei Wu	CONFLICT	N_m50.tsv
+Jianyu Zhang	Y. P. Zhang	CONFLICT	N_m50.tsv
+S. Yamada	A. Yamada	CONFLICT	N_m50.tsv
+Liuzhong Zhou	Huiqiong Zhou	CONFLICT	N_m50.tsv
+Jian-Guo HU	Jian-Guo Xu	CONFLICT	XH_m20.tsv
+Niya Hu	Niya Xu	CONFLICT	XH_m20.tsv
+Ha Trang Nguyen	Long Hoang Nguyen	CONFLICT	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Jia Hu	Jia XU	CONFLICT	XH_m20.tsv
+Joris Larik	Larik, Joris	FOLD_EQUAL	gold
+A. Jayachandran	D. Jayachandran	CONFLICT	N_m50.tsv
+Kazuo SUZUKI	Koichi SUZUKI	CONFLICT	N_m50.tsv
+Yue Wang	Haomin Wang	CONFLICT	N_m50.tsv
+Chung-Hsiang Wang	Qianchuan Wang	CONFLICT	N_m50.tsv
+Darwin Tree of Life Barcoding collective	Tree of Life Core Informatics collective	CONFLICT	N_m50.tsv
+Tianyang Chen	Chen Ye	CONFLICT	N_m50.tsv
+Do-Hwan Kim	Eun Jeong Kim	CONFLICT	N_m50.tsv
+LISHENG ZHANG	YING ZHANG	CONFLICT	N_m50.tsv
+Baicun Yang	Yang, Jiao	CONFLICT	gold
+Shiva Rouzbahani	Reza Rouzbahani	CONFLICT	N_m50.tsv
+Häberlin, Raymund Gottlieb	Häberlin, Franz Benedict	CONFLICT	N_m50.tsv
+R Yadav	P Yadav	CONFLICT	N_m50.tsv
+Abhik Sarkar	Maalika Sarkar	CONFLICT	N_m50.tsv
+Hu Jin	XU Jin	CONFLICT	XH_m100.tsv
+Robert L. Koegel	Lynn Koegel	CONFLICT	N_m50.tsv
+Braster, Sjaak	Braster, J.F.A.	CONFLICT	N_m50.tsv
+Honghu Sun	Hongxu Sun	CONFLICT	XH_m100.tsv
+Ashok Kumar	Arun Kumar	CONFLICT	N_m50.tsv
+Yan Chen	Qi Chen	CONFLICT	N_m50.tsv
+Xiaoqing Liu	Zhongmin Liu	CONFLICT	N_m50.tsv
+Paulo Eduardo Teodoro	Larissa Pereira Ribeiro Teodoro	CONFLICT	N_m50.tsv
+Huanli Zhou	Xuanli Zhou	CONFLICT	XH_m20.tsv
+Jiang, X.	Jiang, Y.	CONFLICT	N_m50.tsv
+Gagnaison, Jean-Claude	Gagnaison, Cyril	CONFLICT	N_m50.tsv
+Li, Kezhi	Li, Chris	CONFLICT	N_m50.tsv
+Matthew Porteus	Matthew H. Porteus	COMPATIBLE	gold
+Petot, Frédéric	Petot, Frédérique	CONFLICT	N_m50.tsv
+Wen-Zhen Li	Xipeng Li	CONFLICT	N_m50.tsv
+Cẩm Thu Nguyễn	Thu Hương Nguyễn	CONFLICT	N_m5000.tsv
+Carmen García Navarro	Teresa Requena Navarro	CONFLICT	gold
+Marija Jankovic	Marija Janković	FOLD_EQUAL	gold
+W. P. Wang	Z. Y. Wang	CONFLICT	N_m50.tsv
+Ali Zubairi	Ali Bin Sarwar Zubairi	COMPATIBLE	gold
+Hui Wang	Yufu Wang	CONFLICT	N_m50.tsv
+H. Villalobos	X. Villalobos	CONFLICT	XH_m20.tsv
+J. H. Zhou	J. X. ZHOU	CONFLICT	XH_m20.tsv
+Luis Eduardo Bravo	Juan Carlos Bravo	CONFLICT	N_m50.tsv
+D. Müller	Th. Müller	CONFLICT	N_m50.tsv
+G. S. Huang	X. Z. Huang	CONFLICT	N_m50.tsv
+Mathieu, Samuel	Mathieu, Patrick	CONFLICT	N_m50.tsv
+J. J. Song	W. M. Song	CONFLICT	N_m50.tsv
+Lanya Li	Qishan Li	CONFLICT	N_m50.tsv
+L.L. Wang	X.F. Wang	CONFLICT	N_m50.tsv
+H. B. Huang	X. B. Huang	CONFLICT	XH_m20.tsv
+Jijia Sun	Luanzi Sun	CONFLICT	gold
+AGUSTIN AVILA ROMERO	Karina Clara C. Romero	CONFLICT	gold
+T. Wang	Y. Wang	CONFLICT	N_m50.tsv
+Andreev, Yu.	Andreev, V.	CONFLICT	N_m50.tsv
+Jung Ran Park	Seon Ah Park	CONFLICT	N_m50.tsv
+E.A. THOMPSON	T. THOMPSON	CONFLICT	N_m50.tsv
+Y H Pei	Y X Pei	CONFLICT	XH_m100.tsv
+J. Y. Kim	M. S. Kim	CONFLICT	N_m50.tsv
+Marina Gay	Cynthia L. Gay	CONFLICT	gold
+Velickovic, Dusan	Velickovic, Marija	CONFLICT	N_m50.tsv
+Hiroaki ITO	Kohshi ITO	CONFLICT	N_m50.tsv
+Chen, M.	Chen, Y.	CONFLICT	N_m50.tsv
+Chen, G. M.	Chen, M.	CONFLICT	N_m50.tsv
+H. Q. Zhang	S. H. Zhang	CONFLICT	N_m50.tsv
+Hu Ying	XU Ying	CONFLICT	XH_m20.tsv
+Zhao, Jing	Zhao, Aichun	CONFLICT	N_m50.tsv
+Zhi-Jun Ou	Jing-Song Ou	CONFLICT	N_m50.tsv
+Zhaoguo Wang	Xiaochun Wang	CONFLICT	N_m50.tsv
+Zlatko Čmelik	Ranka Boljak Čmelik	CONFLICT	N_m50.tsv
+H. P. Li	X. P. Li	CONFLICT	XH_m20.tsv
+Nvidia Ai	Gpt Ai	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Nan-Nan Zhang	Jing-Ping Zhang	CONFLICT	N_m50.tsv
+Sidong Zhang	Hongke Zhang	CONFLICT	N_m50.tsv
+Kee Woong Park	Ji-Young Park	CONFLICT	N_m50.tsv
+XiaoLong Hu	XiaoLong Xu	CONFLICT	XH_m20.tsv
+K. Zhu	Z. A. Zhu	CONFLICT	N_m50.tsv
+Edward du Bray	Edward A. du Bray	COMPATIBLE	gold
+Zongliang Yu	Xudong Yu	CONFLICT	N_m50.tsv
+Kexue Li	Xia Li	CONFLICT	N_m5000.tsv
+Williams, I.	Williams, M.	CONFLICT	N_m50.tsv
+Mehboob Ali Shah	Amna Shah	CONFLICT	N_m50.tsv
+Hongzhe Liu	Rixian Liu	CONFLICT	N_m50.tsv
+Ke Liu	Zhiqing Liu	CONFLICT	N_m50.tsv
+Tatsuki Hasegawa	Jiro Hasegawa	CONFLICT	N_m50.tsv
+Diana Laura Sirghi	Florin Sirghi	CONFLICT	N_m50.tsv
+L. Liu	S. B. Liu	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Pan Zhang	Hongliang Zhang	CONFLICT	N_m5000.tsv
+Marco A. Martins	Patricia M.R.e S. Martins	CONFLICT	N_m50.tsv
+Jung, Hannes	Jung, Kurt	CONFLICT	N_m50.tsv
+CHEN Yin	CHEN Lulu	CONFLICT	N_m50.tsv
+Svyatoslav Gomon	Petro Gomon	CONFLICT	N_m50.tsv
+Tong Liu	Lei-Lei Liu	CONFLICT	gold
+Myoung-Woon Moon	M. W. Moon	COMPATIBLE	gold
+Hu, Ke	Xu, Ke	CONFLICT	XH_m20.tsv
+Shiping Chen	Shaoke Chen	CONFLICT	N_m50.tsv
+Hongliang Liu	Jianmin Liu	CONFLICT	N_m50.tsv
+H. L. Dai	J. P. Dai	CONFLICT	N_m50.tsv
+Q. Wang	L. Wang	CONFLICT	N_m50.tsv
+Kim, Jun Yup	Kim, Dae-Hyun	CONFLICT	N_m50.tsv
+Ping Wang	Huiliang Wang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Manoj Kumar	Ankit Kumar	CONFLICT	N_m50.tsv
+Shezhan Liu	ShuYang Liu	CONFLICT	N_m50.tsv
+Zhang, J. W.	Zhang, J. Z.	CONFLICT	N_m50.tsv
+Xiaodong Wang	Hongxia Wang	CONFLICT	N_m50.tsv
+Edwin Javier Barrios-Gómez	Edwin Barrios-Gómez	COMPATIBLE	gold
+Perin Ünal	Caner ÜNAL	CONFLICT	same_initial
+Yuhu Zhang	Yuxu Zhang	CONFLICT	XH_m100.tsv
+Li, Changqiao	Li, Mengran	CONFLICT	N_m50.tsv
+Nan Wang	Hao Wang	CONFLICT	N_m50.tsv
+Roger C.M. Ho	Cyrus SH Ho	CONFLICT	N_m50.tsv
+H. H. Cheng	X. H. Cheng	CONFLICT	XH_m100.tsv
+Mee-Rye Park	Hongkeun Park	CONFLICT	N_m50.tsv
+Anna Selva	Clara Selva	CONFLICT	N_m50.tsv
+Ömer Faruk YILMAZ	Yılmaz Sahin	CONFLICT	gold
+Jing Liu	Bin Liu	CONFLICT	N_m50.tsv
+Jianping Jiang	Jiang, Xi	CONFLICT	gold
+Zhang, C.	Zhang, S.	CONFLICT	N_m50.tsv
+C. Huang	C.-x. Huang	COMPATIBLE	N_m50.tsv
+Y. Lee	S. W. Lee	CONFLICT	N_m50.tsv
+Robert Kiss	Robert Kiss Phd	FOLD_EQUAL	N_m50.tsv
+H. C. Srivastava	V. K. Srivastava	CONFLICT	N_m50.tsv
+Edith L. R. Corliss	Charles H. Corliss	CONFLICT	N_m50.tsv
+J. S. Li	Lei Li	CONFLICT	N_m50.tsv
+P. Huang	Y. P. Huang	CONFLICT	N_m50.tsv
+AHMET DOGAN	Nazan N. Dogan	CONFLICT	gold
+Laura Greene Laura Greene UIUC	Miles Klein Miles Klein UIUC	CONFLICT	N_m50.tsv
+Tingting Wu	Olivia Wu	CONFLICT	N_m50.tsv
+HU YUE	XU Yue	CONFLICT	XH_m100.tsv
+S. L. Wu	Z. Wu	CONFLICT	N_m50.tsv
+Quan Ye	Tao Ye	CONFLICT	N_m5000.tsv
+Yi Wang	Yong-fei Wang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m5000.tsv
+Li, Anzhong	Li, Hao	CONFLICT	N_m5000.tsv
+Katsunori Jinnouchi	Hideaki Jinnouchi	CONFLICT	N_m5000.tsv
+Yoo, H. D.	Yoo, S.	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+N. Seixas de Melo	T. Santos Melo	CONFLICT	N_m50.tsv
+Simon Orozco Arias	Simon Orozco-Arias	FOLD_EQUAL	gold
+Yoo-Young Lee	Jeong-Won Lee	CONFLICT	N_m50.tsv
+Forbregd, Klaus	Forbregd, Grethe	CONFLICT	N_m50.tsv
+Xiao Qin Li	Ma Chao Li	CONFLICT	N_m50.tsv
+Svitlana Mushnykova	Svitlana A. Mushnykova	COMPATIBLE	gold
+Smith, Richard	Smith, Banner	CONFLICT	N_m50.tsv
+Joel Kostensalo	Kostensalo, Joel	FOLD_EQUAL	gold
+Li Liu	Cong Liu	CONFLICT	N_m50.tsv
+Qihan Li	Zihan Li	CONFLICT	N_m50.tsv
+Kseniya Krylova	K. E Krylova	COMPATIBLE	gold
+Alex Rolland Souza	Paulo Roberto Souza	CONFLICT	N_m50.tsv
+Xiaoyan Liu	Long Liu	CONFLICT	N_m50.tsv
+Jung-Ok Choi	Taejin Choi	CONFLICT	N_m50.tsv
+Stephen Murphy	Brian Murphy	CONFLICT	gold
+Jian-Ming Wu	Bo Wu	CONFLICT	N_m50.tsv
+Liwei Wang	Ren Wang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+E. Tsakadze	Z. Tsakadze	CONFLICT	N_m50.tsv
+M. Cazin	J.C. Cazin	CONFLICT	N_m5000.tsv
+H. Bernard	X. Bernard	CONFLICT	XH_m20.tsv
+Peiyu Li	Xiaolei Li	CONFLICT	N_m50.tsv
+Jun Wang	Zhao V Wang	CONFLICT	N_m5000.tsv
+H Rao	X Rao	CONFLICT	XH_m20.tsv
+Kevin Christian Bermea	Kevin C. Bermea	COMPATIBLE	gold
+Yaojie Zhao	Min Zhao	CONFLICT	N_m50.tsv
+B. L. Wang	Y. Wang	CONFLICT	N_m50.tsv
+J. F. Zhang	W. Zhang	CONFLICT	N_m50.tsv
+Wenyu Yang	Lingling Yang	CONFLICT	N_m50.tsv
+Vadiraja Bhatt Cisco	Shankar Govindan Cisco	CONFLICT	N_m50.tsv
+Guo-Qiang Hu	Guo-Qiang Xu	CONFLICT	XH_m20.tsv
+Rui Zhou	Peigen Zhou	CONFLICT	N_m50.tsv
+Thompson, Aaron	Thompson, Allison	CONFLICT	N_m50.tsv
+C H Ma	C X Ma	CONFLICT	XH_m20.tsv
+F W Yang	Y Yang	CONFLICT	N_m50.tsv
+W. J. Huang	X. Y. Huang	CONFLICT	N_m50.tsv
+Lee, S. W.	Lee, S. J.	CONFLICT	N_m50.tsv
+Jun Zhou	Jiantao Zhou	CONFLICT	N_m50.tsv
+Andrelina Santos da Conceição	Andréia Santos da Conceição	CONFLICT	N_m50.tsv
+Zuoliang Zhang	Huishu Zhang	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Wang, Duo-Zhi	Wang, Lu-Lu	CONFLICT	N_m50.tsv
+Ayelet Nudelman	Abraham Nudelman	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Ming Yang	Fengmin Yang	CONFLICT	N_m50.tsv
+Q. X. Li	R. Li	CONFLICT	N_m50.tsv
+Bo You	Yiwen You	CONFLICT	N_m5000.tsv
+Rosario D C Hirata	Mario H Hirata	CONFLICT	N_m50.tsv
+Yuwen Liu	Weiming Liu	CONFLICT	N_m5000.tsv
+Wong, CKH	Wong, WCW	CONFLICT	N_m50.tsv
+Kim, G. N.	Kim, H.	CONFLICT	N_m50.tsv
+H. Q. Zhang	Z. H. Zhang	CONFLICT	N_m50.tsv
+Huming Zhang	Xuming Zhang	CONFLICT	XH_m20.tsv
+Y. T. Zhang	Z. Y. Zhang	CONFLICT	N_m50.tsv
+Gustavo Contrera	Gustavo A Contrera	COMPATIBLE	gold
+H. Chen	S. Chen	CONFLICT	N_m50.tsv
+H. H. Liu	P. L. Liu	CONFLICT	N_m50.tsv
+Zhaohui Zhang	Zhentao Zhang	CONFLICT	N_m50.tsv
+D. H. Zhang	Shulei Zhang	CONFLICT	N_m50.tsv
+Shijie Chen	Zhenrong Chen	CONFLICT	N_m50.tsv
+T. Wang	Y. Wang	CONFLICT	N_m50.tsv
+Chuan-Yun Li	Fei Li	CONFLICT	gold
+shoufeng Yang	YANG JUAN JUAN	CONFLICT	gold
+I. C. Maris	Ioana Codrina Maris	COMPATIBLE	N_m50.tsv
+Oh, Minseok	Oh, Young Do	CONFLICT	N_m50.tsv
+Ha-Young Park	Cheol Kyu Park	CONFLICT	N_m50.tsv
+HU Qing-hua	Xu Qing-hua	CONFLICT	XH_m20.tsv
+SEVERCAN, FERİDE	SEVERCAN, METE	CONFLICT	N_m50.tsv
+Miao Li	Jiongjiong Li	CONFLICT	N_m50.tsv
+Huu Tuan Nguyen	H T Nguyen	COMPATIBLE	gold
+Rehmat Aulakh	Inderdeep Kaur Aulakh	CONFLICT	N_m50.tsv
+Ziteng Wang	Jiuxiang Wang	CONFLICT	N_m50.tsv
+Silva, Guilherme Liberato Da	Onilda Santos Da Silva	CONFLICT	N_m50.tsv
+Smith, Richard	Smith, Banner	CONFLICT	N_m50.tsv
+Xiao Hu	Xiao Xu	CONFLICT	XH_m100.tsv
+Míria  Dantas Pereira	Valéria Amanda Jerônimo Pereira	CONFLICT	N_m50.tsv
+Lee, J.	Lee, R.	CONFLICT	N_m50.tsv
+Biresh Kumar	Jeevan Kumar	CONFLICT	N_m50.tsv
+Ｋａｖａｓｉ, Ｎｏｒｂｅｒｔ	Ｋａｖａｓｉ Ｎｏｒｂｅｒｔ	FOLD_EQUAL	same_initial
+C. Wu	M. Wu	CONFLICT	N_m50.tsv
+Shizhu Li	Chunying Li	CONFLICT	N_m50.tsv
+Chen, K. F.	Chen, Z. g.	CONFLICT	N_m50.tsv
+Yue Wang	Tao Wang	CONFLICT	N_m50.tsv
+Yang, Unki	Yang, Yong	CONFLICT	N_m50.tsv
+Srisanti LMF Seran	Stefanus G Engky Seran	CONFLICT	N_m50.tsv
+Hu Wen	Xu Wen	CONFLICT	XH_m100.tsv
+Xueliang Zhang	Ling‐Ling Zhang	CONFLICT	gold
+P. Wang	Zengfu Wang	CONFLICT	N_m50.tsv
+Marina Castro	João Paulo Castro	CONFLICT	N_m50.tsv
+Md. Yeasir Arafat	ARAFAT, Md. Yeasir	FOLD_EQUAL	gold
+Cheng Lu	Aiping Lu	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Li-zhen Wang	Ming Wang	CONFLICT	N_m50.tsv
+T. J. Wang	Z. L. Wang	CONFLICT	N_m50.tsv
+Liu, Dengxiang	Liu, Liping	CONFLICT	N_m50.tsv
+Damien Jacques	Jacques Mignon	CONFLICT	gold
+K.H. Kang	K.X. Kang	CONFLICT	XH_m20.tsv
+Robert Kim	Sangwan Kim	CONFLICT	N_m5000.tsv
+Masaaki TSUJI	Chika TSUJI	CONFLICT	N_m50.tsv
+Bing Li	Peng-Fei Li	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Baker, Scott	Baker, Erin	CONFLICT	N_m50.tsv
+Chen, Pei-Chun	Chen, Szu-Tah	CONFLICT	N_m50.tsv
+N Harris	S Harris	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Jody M. Barends	Barends, Jody	COMPATIBLE	gold
+Q. H. Liu	Q. X. Liu	CONFLICT	XH_m20.tsv
+Song Hu	Song Xu	CONFLICT	XH_m20.tsv
+Wang, X.-F.	Wang, C.-J.	CONFLICT	N_m50.tsv
+Q. Y. Zhang	Y. H. Zhang	CONFLICT	N_m50.tsv
+D. Calvet	S. Calvet	CONFLICT	N_m50.tsv
+P Yes	Wagner P Yes	CONFLICT	N_m50.tsv
+Zhang, Ruihuan	zhang, ruixuan	CONFLICT	XH_m20.tsv
+B. X. Liu	C. Liu	CONFLICT	N_m50.tsv
+H.G. LI	X.G. Li	CONFLICT	XH_m100.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Thang Van Nguyen	Y. Minh Nguyen	CONFLICT	N_m50.tsv
+Yeolim Choi	Dae Eun Choi	CONFLICT	N_m50.tsv
+Davide Caimmi	Silvia Caimmi	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+J. Wang	W. Wang	CONFLICT	N_m50.tsv
+D. Y. Wang	T. Wang	CONFLICT	N_m50.tsv
+Cornelia Reiter	Hannah Reiter	CONFLICT	N_m5000.tsv
+Wang, X. N.	Wang, Y. L.	CONFLICT	N_m50.tsv
+S. Yu. Smirnov	Y. Smirnov	CONFLICT	N_m50.tsv
+Liu, Alwina Ruixin	Liu, Jian	CONFLICT	N_m50.tsv
+G. Brandt	O. Brandt	CONFLICT	N_m50.tsv
+Jimmy Hwang	J. Hwang	COMPATIBLE	N_m50.tsv
+Ana C Venhoff	Nils Venhoff	CONFLICT	N_m50.tsv
+Farzaneh Eslami	Eslami, Farzaneh	FOLD_EQUAL	gold
+Guo-Hui Hu	Guo-Hui Xu	CONFLICT	XH_m20.tsv
+Jong-Hwa Chung	Ho-Hyek Chung	CONFLICT	N_m50.tsv
+N Ahmed	R Ahmed	CONFLICT	N_m50.tsv
+Hui-Min Hu	Hui-min Xu	CONFLICT	XH_m20.tsv
+Chengyu Li	Jing Li	CONFLICT	N_m50.tsv
+Jean II de Bourbon. Auteur du texte	Philippe Pot. Auteur du texte	CONFLICT	N_m50.tsv
+Xi-Chun Hu	Xi-chun Xu	CONFLICT	XH_m20.tsv
+André Rafael  Weyermüller	André Rafael Weyermüller	FOLD_EQUAL	gold
+Osíris Luís da Cunha Fernandes	Nelson da Cruz Monteiro Fernandes	CONFLICT	N_m5000.tsv
+Hoi San Tang	Iris Yan Ki Tang	CONFLICT	N_m50.tsv
+H. X. Yang	Z. Q. Yang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Charles Sheppard	Anne Sheppard	CONFLICT	N_m50.tsv
+Gary Berg-Cross	Gary Berg Cross	FOLD_EQUAL	gold
+Tianhong Wang	Xin-Nian Wang	CONFLICT	N_m50.tsv
+J K Fraser	John K. Fraser	COMPATIBLE	N_m50.tsv
+C. Wang	H. Wang	CONFLICT	N_m50.tsv
+Hyung Jun Kim	Dong Wook Kim	CONFLICT	N_m50.tsv
+Xingyun Liang	Liang, Xingyun	FOLD_EQUAL	gold
+Li, Tong	Li, Xingguo	CONFLICT	N_m50.tsv
+Xuefei Liu	Chuanyu Liu	CONFLICT	N_m50.tsv
+Zhongfeng Zhao	Xuehua Zhao	CONFLICT	N_m50.tsv
+C. Chakrabarti	T. Chakrabarti	CONFLICT	N_m50.tsv
+Nawar Gailani	Anna N. Gailani	CONFLICT	N_m50.tsv
+Wang, Siguang	Wang, Xiangyue	CONFLICT	N_m50.tsv
+G. Chen	H. S. Chen	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Francisco Vargas	Francisco M. Vargas	COMPATIBLE	gold
+Seok San Park	Dong Soo Park	CONFLICT	N_m5000.tsv
+Kuang‐Ting Kuo	Meng‐Fai Kuo	CONFLICT	N_m50.tsv
+Oliveira, Priscila	de Oliveira, Gabriella	CONFLICT	N_m50.tsv
+Dehu YANG	Dexu Yang	CONFLICT	XH_m20.tsv
+Cheng Li	G. Li	CONFLICT	N_m50.tsv
+Jinghuan Ge	Jingxuan Ge	CONFLICT	XH_m20.tsv
+Hao Zhang	Yi Zhang	CONFLICT	gold
+H. Y. Zhang	X. M. Zhang	CONFLICT	N_m50.tsv
+Thalytta Evilly Cavalcante Silva	Thalytta Cavalcante	COMPATIBLE	gold
+Sarah Hunter	Hunter N.B. Moseley	CONFLICT	gold
+Josep Martinez-Romeu	Josep Martínez‐Romeu	FOLD_EQUAL	gold
+Shuoni Chen	Kun Chen	CONFLICT	N_m50.tsv
+J. Almeida	A.J. Almeida	CONFLICT	N_m50.tsv
+HE Hu	He Xu	CONFLICT	XH_m20.tsv
+HU Li-xia	XU Li-xia	CONFLICT	XH_m100.tsv
+E. Hansen	J. D. Hansen	CONFLICT	N_m50.tsv
+Uvarina Natalia	N.V. Uvarina	COMPATIBLE	gold
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+HU Kun	Xu Kun	CONFLICT	XH_m20.tsv
+H. B. Liu	X. X. Liu	CONFLICT	N_m50.tsv
+C. Li	Lei Li	CONFLICT	N_m50.tsv
+johnny israeli	Johnny Israeli	FOLD_EQUAL	gold
+Liu, G.	Liu, T.	CONFLICT	N_m50.tsv
+N. Sravan K Reddy	M. Sree Madhurya Reddy	CONFLICT	N_m50.tsv
+H. Zhang	Lei Zhang	CONFLICT	N_m50.tsv
+Misook Kang	Dohyung Kang	CONFLICT	N_m50.tsv
+Hu, Yuan	Xu, Yuan	CONFLICT	XH_m20.tsv
+Alina Oliynyk	Anna Oliynyk	CONFLICT	gold
+Lu, N.	Lu, M.	CONFLICT	N_m50.tsv
+Yang HU	Yang Xu	CONFLICT	XH_m20.tsv
+Soo Jung Park	Sunju Park	CONFLICT	N_m5000.tsv
+Damian Zuloaga	Araoz, Mabeli C. Zuloaga	CONFLICT	gold
+Nelson Andrés Nieto Valencia	Tatiana Mejía Valencia	CONFLICT	gold
+Christoph Bloch	Philippe Bloch	CONFLICT	N_m50.tsv
+GUO Xu	Guo HU	CONFLICT	XH_m20.tsv
+Yang, Yu Chul	Yang, Seungjin	CONFLICT	N_m50.tsv
+W.H. Li	H. Li	CONFLICT	N_m50.tsv
+Hassan Amini	Behnam Amini	CONFLICT	N_m50.tsv
+X. M. Zhang	Z. Y. Zhang	CONFLICT	N_m50.tsv
+Kim, S.	Kim, R. S.	CONFLICT	N_m50.tsv
+B. A. Shi	H. C. Shi	CONFLICT	N_m50.tsv
+B.J.G. Chua	Gail Wan Ying Chua	CONFLICT	N_m50.tsv
+Gasparini, F.	Gasparini, U.	CONFLICT	N_m50.tsv
+Yu. A. Katasonov	O. Yu. Katasonov	CONFLICT	N_m50.tsv
+Zhang J.	Zhang X.	CONFLICT	N_m50.tsv
+You Wu	LiFeng Wu	CONFLICT	N_m5000.tsv
+Sanga Lee	Haena Lee	CONFLICT	N_m50.tsv
+Junwu Zhu	Liucun Zhu	CONFLICT	N_m50.tsv
+M. Ryska	O. Ryska	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+M. Wang	Y. N. Wang	CONFLICT	N_m50.tsv
+Md Obaidur Rahman	Muhammad Aziz Rahman	CONFLICT	N_m50.tsv
+Xia Zhao	Tiejun Zhao	CONFLICT	N_m50.tsv
+Lilly H. Zondek	Theodor Zondek	CONFLICT	N_m5000.tsv
+Chen, Lu	Chen, Jinchao	CONFLICT	N_m50.tsv
+Faculdade De	Área De	CONFLICT	N_m50.tsv
+Li, Liang	Li, Quanyin	CONFLICT	N_m50.tsv
+Xiejun Zhang	Qiusheng Zhang	CONFLICT	N_m50.tsv
+Pablo De Heras Ciechomski	Heras Ciechomski	COMPATIBLE	N_m50.tsv
+Dae Won Kim	Jong Sung Kim	CONFLICT	N_m50.tsv
+Q. X. Li	Z. L. Li	CONFLICT	N_m50.tsv
+Rosinaira Gonzaga Souza	Alex O Souza	CONFLICT	gold
+Kangil Kim	Young-Kil Kim	CONFLICT	N_m50.tsv
+Nguyen Ngoc Luong	Nguyen Xuan Huy	CONFLICT	N_m50.tsv
+Wangqian Zhang	Yingqi Zhang	CONFLICT	N_m5000.tsv
+H. Zhu	X. Zhu	CONFLICT	N_m50.tsv
+Kim, Gui Nyun	Kim, Hyunyong	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Ning Wang	Yan Wang	CONFLICT	N_m50.tsv
+Li, Qiang	Li, Jingyan	CONFLICT	N_m50.tsv
+James Beck	Beck, Jacalyn	CONFLICT	gold
+Xiao Liu	Zhibo Liu	CONFLICT	N_m50.tsv
+Hui Li	Xiaohong Li	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+D. Liu	H. B. Liu	CONFLICT	N_m50.tsv
+C. Wang	Y. Wang	CONFLICT	N_m50.tsv
+Sau Peng Lee	Charles Lee	CONFLICT	N_m50.tsv
+Gabriella Coni	Gabriella de Andrade Coni	COMPATIBLE	gold
+Servizio Organizzazione Personale	Servizio Personale	COMPATIBLE	N_m50.tsv
+MUHAMMED CİHAN TEMEL	Muhammed Cihan TEMEL	FOLD_EQUAL	gold
+B. X. Zhang	Y. M. Zhang	CONFLICT	N_m50.tsv
+Chung-Hsiang Wang	Zheng Wang	CONFLICT	N_m50.tsv
+P. L. Liu	W. K. Liu	CONFLICT	N_m50.tsv
+J. J. Qin	Z. H. Qin	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Khudoyorov, Laziz	Xudoyorov, Laziz	VARIANT	XH_m20.tsv
+Lee, Kyong Sei	Lee, Kyeongpil	CONFLICT	N_m50.tsv
+Dong Hee Kim	Hyunsoo Kim	CONFLICT	N_m50.tsv
+H. L Chen	C. M. Chen	CONFLICT	N_m50.tsv
+Wang, Dayong	Wang, Xiao	CONFLICT	N_m50.tsv
+Sami Alshehri	Turki Alshehri	CONFLICT	N_m50.tsv
+J.Z. Zhang	Y.H. Zhang	CONFLICT	N_m50.tsv
+Sykora, Ivan	Sykora, Martin	CONFLICT	N_m50.tsv
+LIU Wei	LIU Yibao	CONFLICT	N_m50.tsv
+Rui Hu	Ziqing Hu	CONFLICT	N_m50.tsv
+F. X. Lu	X. L. Lu	CONFLICT	N_m50.tsv
+HU Jia-Fu	XU Jia-fu	CONFLICT	XH_m20.tsv
+H. Offret	O. Offret	CONFLICT	N_m50.tsv
+Siew Fan Wong	Eric K. C. Wong	CONFLICT	gold
+Nicholas Salkowski	Nick Salkowski	VARIANT	gold
+Jordan Wright	Jordan J. Wright	COMPATIBLE	gold
+Alfred Hermida	M. J. Hermida	CONFLICT	gold
+Q. Gao	Y. Gao	CONFLICT	N_m50.tsv
+Jianyang Hu	Hailiang Hu	CONFLICT	N_m50.tsv
+D. Lee	J. S. H. Lee	CONFLICT	N_m50.tsv
+Hulin Li	Xulin Li	CONFLICT	XH_m100.tsv
+H. A. Nguyen	K. K. Nguyen	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+J Orchard	J W Orchard	COMPATIBLE	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Y. Li	Z. J. Li	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+K. H. Xie	K. X. Xie	CONFLICT	XH_m20.tsv
+L. J. Wu	S. G. Wu	CONFLICT	N_m50.tsv
+H Y Xu	X Y Xu	CONFLICT	XH_m100.tsv
+Batuhan İnanlar	Batuhan Inanlar	FOLD_EQUAL	gold
+Jianyu Zhang	L. M. Zhang	CONFLICT	N_m50.tsv
+H.R. Zhang	Y.Q. Zhang	CONFLICT	N_m50.tsv
+Filipe Matos	João Filipe Matos	COMPATIBLE	N_m50.tsv
+Liu, Jianglai	Liu, Min	CONFLICT	N_m50.tsv
+M. Qi	T. Y. Qi	CONFLICT	N_m50.tsv
+Duan Nguyen	Toan Nguyen	CONFLICT	N_m50.tsv
+Wei Yu	Zhengsen Yu	CONFLICT	N_m50.tsv
+S. Hari Krishna	K. Mohan Krishna	CONFLICT	N_m50.tsv
+Ester Louback Ferraz	Louback, Ester	COMPATIBLE	gold
+K. Nakamura	T. Nakamura	CONFLICT	N_m50.tsv
+Firasat Hussain	Fida Hussain	CONFLICT	N_m50.tsv
+Lange, David	Lange, Johannes	CONFLICT	N_m50.tsv
+Toshiro Imai	Yoshimichi Imai	CONFLICT	N_m50.tsv
+Li F.	Li Z.	CONFLICT	N_m50.tsv
+Alpha Diallo	Aissatou Diallo	CONFLICT	N_m50.tsv
+Lee, M. y.	Lee, K.	CONFLICT	N_m50.tsv
+J. Y. Zhao	R. P. Zhao	CONFLICT	N_m50.tsv
+J. H. Cheng	J. X. Cheng	CONFLICT	XH_m20.tsv
+Mohamed El-Samahy	Mohamed A. El-Samahy	COMPATIBLE	gold
+Luciano B. Lima	Nerilson Marques Lima	CONFLICT	gold
+Chutong Zhang	Mengge Zhang	CONFLICT	N_m50.tsv
+Yan Wang	Xiaorong Wang	CONFLICT	N_m50.tsv
+YANG Hanfei	YANG Rong	CONFLICT	N_m50.tsv
+Scarlet Tatlow	Savanah Tatlow	CONFLICT	N_m50.tsv
+J. H. Xia	J. X. Xia	CONFLICT	XH_m20.tsv
+Jason Ng	Jason S Ng	COMPATIBLE	gold
+Lee, K. S.	Lee, L.	CONFLICT	N_m50.tsv
+CHEN Biyan	CHEN Chunhua	CONFLICT	N_m50.tsv
+H. H. Zhang	Yang Zhang	CONFLICT	N_m50.tsv
+Aline Joana Rolina Wohlmuth Alves dos Santos	Thaís Pires dos Santos	CONFLICT	N_m50.tsv
+Steven Van Doren	Steven R. Van Doren	COMPATIBLE	gold
+Junzheng Wang	Xiaohuan Wang	CONFLICT	N_m50.tsv
+Zhang, HY	Zhang, XY	CONFLICT	XH_m20.tsv
+Chen, Jianjun	Chen, Xiaosheng	CONFLICT	N_m50.tsv
+Hilfling-Rasmussen, Skjold	Hilfling-Rasmussen	COMPATIBLE	N_m50.tsv
+Li, C.	Li, A.	CONFLICT	N_m50.tsv
+Y. Sun	M. Sun	CONFLICT	N_m50.tsv
+Shoubiao ZHANG	Xiaohui ZHANG	CONFLICT	N_m50.tsv
+Julia‐Tatjana Maul	Lara Valeska Maul	CONFLICT	N_m50.tsv
+Matthias Zeller	Dr. M. Zeller	COMPATIBLE	N_m50.tsv
+J. Park	W. J. Park	CONFLICT	N_m50.tsv
+Jung Yeon Shim	Jae Won Shim	CONFLICT	N_m50.tsv
+Lu Liu	Y. Liu	CONFLICT	N_m50.tsv
+Maurizio Silveira Quadro	Silveira Quadro, Maurizio	FOLD_EQUAL	gold
+Hanwen Wang	Mingyuan Wang	CONFLICT	N_m50.tsv
+Smith, V. J.	Smith, E.	CONFLICT	N_m50.tsv
+Mingyu Kim	Jinyong Kim	CONFLICT	N_m50.tsv
+youxuan xu	Youxuan Xu	FOLD_EQUAL	gold
+Aznarul Islam	Abu Reza Md Towfiqul Islam	CONFLICT	N_m50.tsv
+Ju‐Hyeon Lee	Jin Hee Lee	CONFLICT	N_m50.tsv
+Tahmid Ahmed	Shifat Ahmed	CONFLICT	N_m50.tsv
+V. G. Lemeshev	O. V. Lemeshev	CONFLICT	N_m50.tsv
+Lin Wang	Yuhua Wang	CONFLICT	N_m50.tsv
+Ying Liu	Ju Liu	CONFLICT	N_m50.tsv
+Adam A. Atia	Adam A Atia	FOLD_EQUAL	gold
+T. Sun	W. Y. Sun	CONFLICT	N_m50.tsv
+H. H. Hu	X. H. Hu	CONFLICT	XH_m100.tsv
+H X Guan	X H Guan	FOLD_EQUAL	XH_m20.tsv
+Claudia Caterina Delogu	C.C. Delogu	COMPATIBLE	gold
+J. Y. Zhao	T. C. Zhao	CONFLICT	N_m50.tsv
+Hani A. Alhadrami	Albaraa H. Alhadrami	CONFLICT	N_m50.tsv
+Ying-ying Li	Hui Li	CONFLICT	N_m50.tsv
+Wang, J.	Wang, F.	CONFLICT	N_m50.tsv
+Jinggui Zhou	Qi Zhou	CONFLICT	N_m50.tsv
+Licia Pantano	Pantano, Licia	FOLD_EQUAL	gold
+José María Sánchez Sánchez	Diana Sánchez	CONFLICT	gold
+You-xiang Wang	Yun-bing Wang	CONFLICT	N_m50.tsv
+Guo-Ying Huang	Shan-Hong Huang	CONFLICT	N_m50.tsv
+C. Kim	M. Kim	CONFLICT	N_m50.tsv
+Zhuo Hu	Zhuo Xu	CONFLICT	XH_m20.tsv
+Linyang Li	Peiji Li	CONFLICT	N_m50.tsv
+Oviedo Manrique, Belis Eduardo	Oviedo Manrique, Tomas	CONFLICT	N_m50.tsv
+Q. M. Ma	Y. Ma	CONFLICT	N_m50.tsv
+Shiyu Wang	Wang, En-Hua	CONFLICT	N_m50.tsv
+Wen-Yan Sun	Shi-Chun Sun	CONFLICT	N_m50.tsv
+Zheng-Ping Xu	Zheng-ping Hu	CONFLICT	XH_m20.tsv
+Shi, J. Y.	Shi, R. S.	CONFLICT	N_m50.tsv
+Jilin Hu	Jilin Xu	CONFLICT	XH_m100.tsv
+H. Humbert	X. Humbert	CONFLICT	XH_m20.tsv
+Dongseok Kim	Kyung‐Sun Kim	CONFLICT	N_m50.tsv
+Kim, Gui Nyun	Kim, Yongsun	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Kumar, Rakesh	Kumar, Vinod	CONFLICT	N_m50.tsv
+Chang-Ju Kim	Ee-Hwa Kim	CONFLICT	N_m50.tsv
+C. Wang	Yi Wang	CONFLICT	N_m50.tsv
+Alptekin Koksal	Sarp Koksal	CONFLICT	gold
+Lei Wu	Kai Wu	CONFLICT	N_m50.tsv
+Ling-Fong Li	Xiaozhou Li	CONFLICT	N_m50.tsv
+Hu Yong	Xu Yong	CONFLICT	XH_m20.tsv
+Chun-Lai Too	Judy Too	CONFLICT	gold
+M. Wang	X. F. Wang	CONFLICT	N_m50.tsv
+Cynthia Gay	Marina Gay	CONFLICT	gold
+R. Q. Ma	Y. M. Ma	CONFLICT	N_m50.tsv
+Geoffrey R. Stone	Nancy Spector Stone	CONFLICT	N_m50.tsv
+Xiao-Ping Chen	Bo Chen	CONFLICT	N_m50.tsv
+Laura Chasmer	L.E. Chasmer	COMPATIBLE	gold
+Ryuichiro Hayashi	Hiroyuki Hayashi	CONFLICT	N_m50.tsv
+Mayra Elizabeth Pulla Vásquez	Tania Estefanía Pulla Vásquez	CONFLICT	N_m50.tsv
+Giacomo Mancuso	Mancuso, Giacomo	FOLD_EQUAL	gold
+H.‐F. Lin	X.‐F. Lin	CONFLICT	XH_m20.tsv
+WU Xu	Wu Hu	CONFLICT	XH_m20.tsv
+S. Tsiskaridze	V. Tsiskaridze	CONFLICT	N_m50.tsv
+C. M. Brown	David Norvil Brown	CONFLICT	N_m50.tsv
+DILEK TÜRKER	Gulen Türker	CONFLICT	gold
+Gordon C.C Yang	Tsung-Yin Yang	CONFLICT	N_m50.tsv
+H. Y. Chen	X. T. Chen	CONFLICT	N_m50.tsv
+HU Mei	XU MEI	CONFLICT	XH_m20.tsv
+J. Love	P. A. Love	CONFLICT	N_m50.tsv
+A.K. Ludwig	M. Ludwig	CONFLICT	N_m50.tsv
+Y.-P. Lee	J. Lee	CONFLICT	N_m50.tsv
+Tohirova, Farida	Toxirova, Farida	VARIANT	XH_m20.tsv
+Li Zhou	X. Zhou	CONFLICT	N_m50.tsv
+A. N. Zhu	Z. A. Zhu	CONFLICT	N_m50.tsv
+Shuo Wang	Yanting Wang	CONFLICT	N_m50.tsv
+Pradeep Chaudhry	PRADEEP CHAUDHRY	FOLD_EQUAL	gold
+C. Zhang	J. Zhang	CONFLICT	N_m50.tsv
+H. Ma	R. Q. Ma	CONFLICT	N_m50.tsv
+Kadlecová, Anna	Anna Kadlecová	FOLD_EQUAL	N_m5000.tsv
+Kazim Sahin	Fikrettin Sahin	CONFLICT	N_m50.tsv
+Wang, Sean-Jiun	Wang, Fuqiang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Huanqing Liu	Xuanqing Liu	CONFLICT	XH_m20.tsv
+Wang, Jing	Wang, Zhixing	CONFLICT	N_m50.tsv
+Jason Li	Yvonne Y. Li	CONFLICT	N_m50.tsv
+Raymond Lap Ming Tang	Raymond L.M. Tang	COMPATIBLE	gold
+Ronald Brinkgreve	Brinkgreve, Ronald	FOLD_EQUAL	gold
+Rami Alahmad	Alahmad, Rami	FOLD_EQUAL	gold
+Aliyu Muhammad Musa	Bashir Musa	CONFLICT	N_m50.tsv
+Daofu Yuan	Kaijun Yuan	CONFLICT	N_m50.tsv
+Majlinda Belegu	Belegu, Majlinda	FOLD_EQUAL	gold
+Xiaobin Zheng	Zhongtao Zheng	CONFLICT	N_m50.tsv
+Shi Hong-hu	Shi Hong-xu	CONFLICT	XH_m20.tsv
+Yagang Zhang	Jinfang Zhang	CONFLICT	N_m50.tsv
+Jingbo Yang	Tianqi Yang	CONFLICT	N_m50.tsv
+Xin‐Xin Li	Hui‐Jun Li	CONFLICT	N_m50.tsv
+Y X Xu	Y Q Xu	CONFLICT	N_m50.tsv
+J Szilvássy	Z Szilvássy	CONFLICT	N_m50.tsv
+Yanjun Chen	Qi Chen	CONFLICT	N_m50.tsv
+D. A. Kulikov	A. V. Kulikov	CONFLICT	N_m50.tsv
+Yi Liu	Haobin Liu	CONFLICT	N_m50.tsv
+Clotario Bladimir Cedeño Salazar	Bladimir Cedeño-Salazar	COMPATIBLE	gold
+K. Iida	H. Iida	CONFLICT	N_m50.tsv
+H.L. Cai	X.L. Cai	CONFLICT	XH_m20.tsv
+C. X. Liu	Zhiqing Liu	CONFLICT	N_m50.tsv
+Wang, Jihuan	Wang, Jixuan	CONFLICT	XH_m20.tsv
+A. Gray	K. Gray	CONFLICT	N_m50.tsv
+L. L. Wang	W. Wang	CONFLICT	N_m50.tsv
+Xue Zhang	Zhaorui Zhang	CONFLICT	N_m50.tsv
+Maşide Ari	Emrah Ari	CONFLICT	N_m50.tsv
+Kazuo SUZUKI	Hidenori SUZUKI	CONFLICT	N_m50.tsv
+Shuai Gu	Gu Danqian	CONFLICT	gold
+Irina Smirnova	I. N. Smirnova	COMPATIBLE	gold
+X Zhang	Y Zhang	CONFLICT	N_m50.tsv
+Kelsey M. Arkle	Jeanette C. Arkle	CONFLICT	N_m50.tsv
+zheng mingsen	MingSen Zheng	FOLD_EQUAL	gold
+Wang Yu-huan	Wang Yu-xuan	CONFLICT	XH_m20.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+G. Li	Z. J. Li	CONFLICT	N_m50.tsv
+A. K. Nayak	P. K. Nayak	CONFLICT	N_m50.tsv
+H. L. Ma	M. M. Ma	CONFLICT	N_m50.tsv
+Mathias Bellat	Abdelouahed Bellat	CONFLICT	gold
+H H Bui	H X Bui	CONFLICT	XH_m20.tsv
+FRANCISCO REGIS DA SILVA	TATIANA MARIA RIBERO SILVA	CONFLICT	N_m50.tsv
+HU Qing-hua	XU Qing-hua	CONFLICT	XH_m20.tsv
+Ana Paula Coêlho de Mélo Leite	Pedro Henrique Coêlho de Mélo Leite	CONFLICT	N_m50.tsv
+Văn Sơn Nguyễn	Thị Thanh Diễm Nguyễn	CONFLICT	N_m50.tsv
+Kwon, H.	Kwon, T.	CONFLICT	N_m50.tsv
+Lihua Wang	Yueyao Wang	CONFLICT	N_m50.tsv
+Marco Buffi	Buffi, Marco	FOLD_EQUAL	gold
+Chao Chen	X. R. Chen	CONFLICT	N_m50.tsv
+Eren Yılmaz	Yılmaz Şahin	CONFLICT	gold
+Veerajalandhar Allareddy	Veerasathpurush Allareddy	CONFLICT	N_m50.tsv
+Bárbara Thaís Pinheiro Silva	Odair Diogo da Silva	CONFLICT	gold
+Nhật Minh Phạm	Mạnh Hùng Phạm	CONFLICT	N_m50.tsv
+Jingqi Chen	Caifu Chen	CONFLICT	N_m50.tsv
+Meng. C. Wang	Jin Wang	CONFLICT	N_m50.tsv
+Xinyu Liu	Jing Liu	CONFLICT	N_m50.tsv
+katharine whittingham	Katharine Whittingham	FOLD_EQUAL	gold
+CaiHong LI	LiJun LI	CONFLICT	N_m50.tsv
+Violeta Mitic	Milan Mitic	CONFLICT	N_m50.tsv
+Ralph, Sally ?	Ralph, John ?	CONFLICT	same_initial
+S. W. Lee	W. M. Lee	CONFLICT	N_m50.tsv
+Geda Ye	Yonas E. Geda	CONFLICT	N_m50.tsv
+Mengmeng Zhang	Yizhe Zhang	CONFLICT	N_m50.tsv
+Y D Oh	G Oh	CONFLICT	N_m50.tsv
+Li, Xiong	Li, Lu	CONFLICT	N_m50.tsv
+June-Hyung Kim	Byung-Gee Kim	CONFLICT	N_m50.tsv
+Liu H.	Liu X.	CONFLICT	N_m50.tsv
+Yi Liu	Jianwei Liu	CONFLICT	N_m50.tsv
+Guoying Wang	Jiaxing Wang	CONFLICT	same_initial
+C-Q. Li	M. Li	CONFLICT	N_m50.tsv
+Dhruvkumar M. Patel	Dhara K. Patel	CONFLICT	N_m50.tsv
+Yihong Li	Kun Li	CONFLICT	N_m50.tsv
+Qing Li	Li-Li Li	CONFLICT	N_m50.tsv
+Jia-Xing Sun	Li-Juan Sun	CONFLICT	N_m50.tsv
+D. Jiang	Y. Jiang	CONFLICT	N_m50.tsv
+Eun Seok Kang	Minjeong Kang	CONFLICT	N_m50.tsv
+Kentaroh Miyoshi	Shinichiro Miyoshi	CONFLICT	N_m50.tsv
+Titash Das	Anirban Das	CONFLICT	N_m50.tsv
+P.P. García	M. García	CONFLICT	N_m50.tsv
+Dr MANDADAPU S.V.K.V.PRASAD	S.V.K.V.PRASAD, Dr MANDADAPU	FOLD_EQUAL	gold
+Upton, Dominic	Penney Upton	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Bryceson, Deborah Fahy.	Bryceson, Deborah Fahy	FOLD_EQUAL	N_m50.tsv
+D. Zhang	R. Zhang	CONFLICT	N_m50.tsv
+Ahmed, Nausheen	Ahmed, Mukhtiar	CONFLICT	N_m50.tsv
+Joon-Hyuk Lee	Kwang-Seok Lee	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+B S Bhadauria	B. S. Bhadauria	FOLD_EQUAL	gold
+Meng Wang	Y. F. Wang	CONFLICT	N_m50.tsv
+Ting Wang	Jianlong Wang	CONFLICT	N_m50.tsv
+João Henrique Martins Fernandes da Silva	Sabrina Luany Santos Félix da Silva	CONFLICT	N_m50.tsv
+B. J. Liu	H. M. Liu	CONFLICT	N_m50.tsv
+Riliga Wu	Xia Wu	CONFLICT	N_m50.tsv
+Jiaquan Liang	Wenting Liang	CONFLICT	N_m50.tsv
+L. M. Gan	L. H. Gan	CONFLICT	N_m50.tsv
+Emilien COLIN	Émilien Colin	FOLD_EQUAL	gold
+M Zhang	Ming Zhang	COMPATIBLE	N_m50.tsv
+Pengzhan Zhang	Leng Zhang	CONFLICT	N_m50.tsv
+William Casey	Casey, William	FOLD_EQUAL	gold
+Mandelkow, Eckhard	Mandelkow, Eva-Maria	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Freya Rowland	Jeffrey Rowland	CONFLICT	gold
+Zhang, Pengwei	Zhang, Xiangyu	CONFLICT	N_m5000.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Wang, Fan	Wang, Tianli	CONFLICT	N_m50.tsv
+Boran Hu	Boran Xu	CONFLICT	XH_m20.tsv
+Meng jie Li	Yan mei Li	CONFLICT	N_m50.tsv
+Hongliang Qi	Qi Huang	CONFLICT	gold
+S. S. Sun	Z. T. Sun	CONFLICT	N_m50.tsv
+Lisandra Leite de Mattos Alcantara	Luciana Leite de Mattos Alcantara	CONFLICT	N_m50.tsv
+D. M. Li	Ke Li	CONFLICT	N_m50.tsv
+C. K. Li	R. Li	CONFLICT	N_m50.tsv
+C. Li	K. L. Li	CONFLICT	N_m50.tsv
+HU Xiao-feng	Xu Xiao-Feng	CONFLICT	XH_m100.tsv
+Xuwen Wang	Shenjie Wang	CONFLICT	N_m50.tsv
+Wen‐rong Wang	Zhi‐ming Wang	CONFLICT	N_m5000.tsv
+F. Zhang	Y. Zhang	CONFLICT	N_m50.tsv
+H. Wang	R.-J. Wang	CONFLICT	N_m50.tsv
+Peigen Zhang	Rui Zhang	CONFLICT	N_m50.tsv
+Sharma, Archana	Sharma, Seema	CONFLICT	N_m50.tsv
+Gao, Wenya	Gao, Yanyu	CONFLICT	N_m50.tsv
+BING HU	Bing Xu	CONFLICT	XH_m20.tsv
+H C Wu	Hongzhi Wu	CONFLICT	same_initial
+D. Y. Wang	Y. L. Wang	CONFLICT	N_m50.tsv
+S. H. Zhang	S. X. Zhang	CONFLICT	XH_m20.tsv
+K. Liu	Z. A. Liu	CONFLICT	N_m50.tsv
+Cicera Celiane Januário da Silva	Juliana Maria Oliveira Silva	CONFLICT	N_m50.tsv
+Dengxiong Li	Xinrui Li	CONFLICT	N_m50.tsv
+A. D. Ruiz	J. L. Ruiz	CONFLICT	N_m50.tsv
+Yevhen Panchenko	Svetlana Panchenko	CONFLICT	gold
+Hu, Xi	Xu, Xi	CONFLICT	XH_m20.tsv
+Chris M Jones	Chris Jones	COMPATIBLE	gold
+Cao Hu	Cao Xu	CONFLICT	XH_m20.tsv
+Dragana Krstic	Dragana Krstić	FOLD_EQUAL	gold
+Nathan Allen Lane	Katie Scarlett Lane	CONFLICT	N_m50.tsv
+WANG Peng	WANG Shoufeng	CONFLICT	N_m50.tsv
+B. Y. Zhang	Z. P. Zhang	CONFLICT	N_m50.tsv
+H R Zhao	X R Zhao	CONFLICT	XH_m20.tsv
+VIVIANA INES VELLON FLORES DE SOLANO	Viviana Vellon-Flores	COMPATIBLE	gold
+Yew Chung Chan	Yon Quan Chan	CONFLICT	N_m50.tsv
+H. LUO	X. Luo	CONFLICT	XH_m100.tsv
+B Wachowicz	N Wachowicz	CONFLICT	N_m50.tsv
+Ankita Singh	Jit Singh	CONFLICT	N_m5000.tsv
+R. Wang	X. Wang	CONFLICT	N_m50.tsv
+Wenfang Chen	Yu Chen	CONFLICT	N_m50.tsv
+Peng Zhang	Lei Zhang	CONFLICT	N_m50.tsv
+H. H. Zhang	J. Z. Zhang	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Bei-Bei Hu	Bei-Bei Xu	CONFLICT	XH_m20.tsv
+P. Jones	C.E. Jones	CONFLICT	N_m50.tsv
+Wang, Xintao	Wang, Ke	CONFLICT	N_m50.tsv
+Carlos Pozo	Carlos Pozo Curo	COMPATIBLE	gold
+E Black	V Black	CONFLICT	N_m50.tsv
+Kim, Jung-Moo	Kim, Dae-Choul	CONFLICT	N_m50.tsv
+Hao Cai	Baochang Cai	CONFLICT	N_m50.tsv
+Jizong Zhao	Yuanli Zhao	CONFLICT	N_m50.tsv
+Hui Yu	Shengqing Yu	CONFLICT	N_m50.tsv
+Hu Gao	Xu GAO	CONFLICT	XH_m100.tsv
+Struer Kommune	Morsø Kommune	CONFLICT	N_m50.tsv
+Marisa Sánchez	Emilio Sánchez	CONFLICT	N_m50.tsv
+ÖZLEM KİREN GÜRLER	GÜRLER KİREN, Özlem	FOLD_EQUAL	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m5000.tsv
+Gianella Ramirez	Juan David Ramírez	CONFLICT	gold
+Jin, Shouwen	Jin, Li	CONFLICT	N_m50.tsv
+E Lawrence	G Lawrence	CONFLICT	N_m50.tsv
+L. Votano Infn	Alessandria Infn	CONFLICT	N_m50.tsv
+Xingyu Zhang	Xiaolei Zhang	CONFLICT	N_m50.tsv
+Ji-Yu Zhang	Bijiang Zhang	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m5000.tsv
+H.S. Shen	X.S. Shen	CONFLICT	XH_m20.tsv
+Huan Lu	Xuan Lu	CONFLICT	XH_m100.tsv
+Shiv Kumar	Jagdish Kumar	CONFLICT	N_m50.tsv
+Laura Conde	Laura Conde-Báez	COMPATIBLE	gold
+Yuqi Li	Bo Li	CONFLICT	N_m50.tsv
+X. R. Zhou	X. Y. Zhou	CONFLICT	N_m50.tsv
+Ing-Guey Jiang	Jiang Xiaohui	CONFLICT	gold
+P. L. Li	X. N. Li	CONFLICT	N_m50.tsv
+DIEGO JOSUÉ NIETO HERRERA	Diego Josué Nieto Herrera	FOLD_EQUAL	gold
+A Gray	C Gray	CONFLICT	N_m50.tsv
+Ruth Davis	Hilarie Davis	CONFLICT	N_m50.tsv
+Yilong Liu	Yuhan, Liu	CONFLICT	gold
+F. Guarneri	B. Guarneri	CONFLICT	N_m50.tsv
+Filipiak, Zuzanna	Filipiak, Michał	CONFLICT	N_m50.tsv
+NEBIYE DURIYE GAMZE CILIZOGLU	Gamze Yetkin Cılızoğlu	CONFLICT	gold
+Z. H. Chen	Z. X. Chen	CONFLICT	XH_m20.tsv
+E. Heron	L. Heron	CONFLICT	N_m50.tsv
+Yuwei Wu	Jianguo Wu	CONFLICT	N_m50.tsv
+Jiashan Zhang	Yan Zhang	CONFLICT	N_m50.tsv
+Medicina Deporte	Med Deporte	CONFLICT	N_m50.tsv
+Tiphaine HUYGHEBAERT-ZOUAGHI	T. Huyghebaert	COMPATIBLE	gold
+Fan Yang	Tsun-Po Yang	CONFLICT	N_m50.tsv
+MURAKAMI, Akiyoshi	MURAKAMI, Izumi	CONFLICT	N_m50.tsv
+S.H. Bian	S.X. Bian	CONFLICT	XH_m20.tsv
+William E. Jenkinson	Eric J. Jenkinson	CONFLICT	N_m50.tsv
+Minjian Dong	Wenwen Dong	CONFLICT	N_m50.tsv
+Shan Wang	Xinxiang Wang	CONFLICT	N_m50.tsv
+Uğur Aykın	Aykın, Uğur	FOLD_EQUAL	gold
+Peilin Wang	Hua Wang	CONFLICT	N_m50.tsv
+Xiaolong Liu	Ronghan Liu	CONFLICT	N_m50.tsv
+Ssu-Han Wang	Ming-Cheng Wang	CONFLICT	N_m50.tsv
+Jilin Zhang	Liang Zhang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+A Cosma	Smaranda Cosma	CONFLICT	N_m50.tsv
+Jiaotong Wang	Dong Wang	CONFLICT	N_m50.tsv
+MA Signorini	Signorini, M. A.	COMPATIBLE	N_m50.tsv
+H. Zhang	H. C. Zhang	COMPATIBLE	N_m50.tsv
+Wagner dos Reis Marques Araújo	Vitor Silva De Araujo	CONFLICT	gold
+Ruixiang Wang	Fuhao Wang	CONFLICT	N_m50.tsv
+G. M. Liu	X. Y. Liu	CONFLICT	N_m50.tsv
+H. H. Liu	X. H. Liu	CONFLICT	XH_m100.tsv
+Hongyuan Liu	Xongyuan Liu	CONFLICT	XH_m100.tsv
+Baillet Laurent Professeur	Stephan Jean-françois Professeur	CONFLICT	N_m50.tsv
+G Caruso	D Caruso	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Jie Wu	Xiao Hong Wu	CONFLICT	N_m50.tsv
+H. Fei	X. Fei	CONFLICT	XH_m100.tsv
+Nguyen, Carvell	Nguyen, TuDung T.	CONFLICT	N_m50.tsv
+Ling-ling Wang	Ling‐Ling Wang	FOLD_EQUAL	gold
+Huan Chen	Yiping Chen	CONFLICT	N_m50.tsv
+F. X. Lu	J. G. Lu	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+anna magrini	Anna Magrini	FOLD_EQUAL	gold
+Lianguo Wang	Chunqiu Wang	CONFLICT	N_m5000.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Ｋａｖａｓｉ, Ｎｏｒｂｅｒｔ	Ｋａｖａｓｉ Ｎｏｒｂｅｒｔ	FOLD_EQUAL	same_initial
+Hanling Wang	Xuege Wang	CONFLICT	N_m50.tsv
+Chung-Kon Kim	Kyung-Min Kim	CONFLICT	N_m50.tsv
+A Y Chia	J K Chia	CONFLICT	N_m50.tsv
+Wang, Man	Wang, Ziyi	CONFLICT	N_m50.tsv
+J. B. Liu	K. Y. Liu	CONFLICT	N_m50.tsv
+Marco Meyer-Conde	Meyer-Conde, Marco	FOLD_EQUAL	gold
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Wang, X. L.	Wang, Y. L.	CONFLICT	N_m50.tsv
+Ke Wang	Huijing Wang	CONFLICT	N_m50.tsv
+Shaomin Liu	Rui Liu	CONFLICT	N_m50.tsv
+H. B. Li	Z. B. Li	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m5000.tsv
+Hu De	Xu De	CONFLICT	XH_m20.tsv
+Yuheng Li	Youyou Li	CONFLICT	N_m50.tsv
+JIN OOK CHUNG	MIN YOUNG CHUNG	CONFLICT	N_m5000.tsv
+H.Y. Zheng	X.Y. Zheng	CONFLICT	XH_m20.tsv
+Hwi-Won Lee	Jong-Koo Lee	CONFLICT	N_m50.tsv
+Y.H. Liang	Y.X. Liang	CONFLICT	XH_m20.tsv
+Kumar, Vineet	Kumar, Sanjeev	CONFLICT	N_m50.tsv
+Ｋａｖａｓｉ Ｎｏｒｂｅｒｔ	Ｋａｖａｓｉ, Ｎｏｒｂｅｒｔ	FOLD_EQUAL	same_initial
+Barbara Schultz	Mark P. Schultz	CONFLICT	N_m50.tsv
+H F Xu	X F Xu	CONFLICT	XH_m20.tsv
+P. Sahoo	S. Sahoo	CONFLICT	N_m50.tsv
+Yuhuan Liu	yuxuan liu	CONFLICT	XH_m20.tsv
+HU Wen-jie	XU Wen-Jie	CONFLICT	XH_m20.tsv
+Taynara Carvalho	Guilherme Machado Carvalho	CONFLICT	gold
+Huan Gu	Xuan Gu	CONFLICT	XH_m100.tsv
+Li, A.	Li, H.	CONFLICT	N_m50.tsv
+CQ Yu	Yu J. Han	CONFLICT	gold
+Xiaojuan Zhang	Xiaoqing Zhang	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+XIBEI YANG	JINGYU YANG	CONFLICT	N_m50.tsv
+F. Li	H. J. Li	CONFLICT	N_m50.tsv
+Burdick, Stan	Burdick, Cathie	CONFLICT	N_m50.tsv
+Yan Wu	Bian Wu	CONFLICT	N_m50.tsv
+HU YUE	Xu Yue	CONFLICT	XH_m100.tsv
+Smith, Richard	Smith, Banner	CONFLICT	N_m50.tsv
+P. Chang	Ningbo Chang	CONFLICT	N_m50.tsv
+Kamalinder K Singh	Bhupinder Singh	CONFLICT	N_m50.tsv
+Smith, Richard	Smith, Francesca	CONFLICT	N_m50.tsv
+Y Inoue	A Inoue	CONFLICT	N_m50.tsv
+RENTSE WANG	CHINETHIN WANG	CONFLICT	N_m50.tsv
+T. Fonseca Martin	B. Martin	CONFLICT	N_m50.tsv
+G. Lawrence	H.M. Lawrence	CONFLICT	N_m50.tsv
+Segreteria Generale-Ufficio Personale	Servizio Personale	CONFLICT	N_m50.tsv
+Velickovic, Dusan	Velickovic, Marija	CONFLICT	N_m50.tsv
+Y. F. Wang	Z. Wang	CONFLICT	N_m50.tsv
+Y. Kim	V. Kim	CONFLICT	N_m50.tsv
+Yi-Ping Zhang	Zhen-Yang Zhang	CONFLICT	N_m50.tsv
+Natalia Korobkova	N. Yu. Korobkova	COMPATIBLE	gold
+Yuri Mironov	Yuri V Mironov	COMPATIBLE	gold
+Shijun Li	Xiaoying Li	CONFLICT	N_m50.tsv
+Alexey Petraikin	Alexey  V. Petraikin	COMPATIBLE	gold
+Zihuan Zhang	Zixuan ZHANG	CONFLICT	XH_m20.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Carter, A.A.	Carter, J.R.	CONFLICT	N_m50.tsv
+H.-X. Lin	X.-X. Lin	CONFLICT	XH_m20.tsv
+Gautam Srivastava	Govind Srivastava	CONFLICT	N_m50.tsv
+Yong-Peng Hu	Yong-Peng Xu	CONFLICT	XH_m20.tsv
+Isaiah Dela Cruz	Charlie Cruz	CONFLICT	gold
+D. V. Kostin	A. V. Kostin	CONFLICT	N_m50.tsv
+Yanwei Zhang	Shuangshang Zhang	CONFLICT	N_m50.tsv
+Jing Liu	Yuanbo Liu	CONFLICT	N_m50.tsv
+Wang, Bo	Wang, S.	CONFLICT	N_m50.tsv
+Neha Rai	Khushbu Rai	CONFLICT	N_m50.tsv
+Zhilin Hu	Zhilin Xu	CONFLICT	XH_m100.tsv
+Yao Chen	Acong Chen	CONFLICT	N_m50.tsv
+Nam-Min Lee	Byung-Hwan Lee	CONFLICT	N_m50.tsv
+W. P. Wang	Y. Wang	CONFLICT	N_m50.tsv
+Arpan Banerji	Ambarnath Banerji	CONFLICT	N_m50.tsv
+Hee Kyung Kim	Dong Seok Kim	CONFLICT	N_m50.tsv
+Ye Zhang	Weiping J. Zhang	CONFLICT	N_m50.tsv
+Zhen-Ming Hu	Zhen-Ming Xu	CONFLICT	XH_m20.tsv
+Hu, Zhao	Xu, Zhao	CONFLICT	XH_m20.tsv
+S. Costa	M. Costa	CONFLICT	N_m50.tsv
+Jia-Lin Xu	Jia-lin Hu	CONFLICT	XH_m20.tsv
+Maria del Pilar Rodrigo Álvarez	Pilar Rodrigo Álvarez	COMPATIBLE	gold
+Zachary Messina	Emily Messina	CONFLICT	N_m50.tsv
+Investigador Auxiliar Ipk	Microbiología Ipk	CONFLICT	N_m50.tsv
+Dana Alexandru	Dana-Georgeta Alexandru	COMPATIBLE	gold
+Fujun Liu	Desheng Liu	CONFLICT	N_m50.tsv
+Linlin Qin	Yiming Qin	CONFLICT	N_m50.tsv
+HU Ying-xian	XU Ying-xian	CONFLICT	XH_m20.tsv
+Zhipeng Wang	Xiaoyu Wang	CONFLICT	gold
+Jinhu Liu	Jinxu Liu	CONFLICT	XH_m20.tsv
+HU Rong	Xu Rong	CONFLICT	XH_m100.tsv
+Wang, Xin	Wang, Xiang	CONFLICT	N_m5000.tsv
+Seong Kwang Kim	Dae Hwan Kim	CONFLICT	N_m50.tsv
+Dimitrijević, Silvana	Dimitrijević, Stevan	CONFLICT	N_m50.tsv
+Ram Siya Singh	Sivendra Pratap Singh	CONFLICT	N_m50.tsv
+Zuankai Wang	Bin Wang	CONFLICT	N_m50.tsv
+Haoyang Sun	Dazhi Sun	CONFLICT	N_m50.tsv
+Linfa Chen	Lei Chen	CONFLICT	N_m50.tsv
+Xihuan Wang	Xixuan Wang	CONFLICT	XH_m20.tsv
+J. Zhao	Y. X. Zhao	CONFLICT	N_m50.tsv
+Zhong-Ying Hu	Zhong-ying XU	CONFLICT	XH_m20.tsv
+Tao Huang	Changchun Huang	CONFLICT	N_m50.tsv
+Zhangjian Chen	Tian Chen	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m5000.tsv
+Paweł Majewski	Pawel W Majewski	COMPATIBLE	gold
+Hubbard, Bryn	Hubbard, Alun	CONFLICT	N_m50.tsv
+Yu-Sheng Xu	Yu-sheng Hu	CONFLICT	XH_m20.tsv
+Yamina Silva Vidal	Maritza Vidal	CONFLICT	gold
+John Liu	Lin Liu	CONFLICT	N_m50.tsv
+Lisa Woodson	Lisa L Woodson	COMPATIBLE	gold
+Bruno Figueiredo	Ricardo Figueiredo	CONFLICT	N_m50.tsv
+W. Wang	Ziyi Wang	CONFLICT	N_m50.tsv
+Zihui Li	Maosheng Li	CONFLICT	N_m50.tsv
+Kim, Ji Hyun	Kim, Hyunyong	CONFLICT	N_m50.tsv
+Soo Joo Lee	Juneyoung Lee	CONFLICT	N_m50.tsv
+Li-Na Hu	Li-Na Xu	CONFLICT	XH_m20.tsv
+Kim, Seok-Mo	Kim, Yonjung	CONFLICT	N_m50.tsv
+Yuchen Tian	Xiaobo Tian	CONFLICT	N_m50.tsv
+Sang‐Chul Lee	Kyeong‐Yeoll Lee	CONFLICT	N_m50.tsv
+C. X. Liu	G. M. Liu	CONFLICT	N_m50.tsv
+Zhili Wang	Minggang Wang	CONFLICT	N_m50.tsv
+Yu Wen	Daiyan Wen	CONFLICT	N_m50.tsv
+Hyun Uk Kim	Jong-Bum Kim	CONFLICT	N_m50.tsv
+Li, J. W.	Li, M. H.	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Hu YingCheng	Xu Yingcheng	CONFLICT	XH_m20.tsv
+Yituo He	He, Yituo	FOLD_EQUAL	gold
+xiuqing wang	Xiuqing Wang	FOLD_EQUAL	gold
+Younghee Jung	Sook-In Jung	CONFLICT	N_m50.tsv
+Li, K.	Li, Tong	CONFLICT	N_m50.tsv
+Luca Dan	Dan N. Stone	CONFLICT	gold
+Jui-Ching Chen	Dawei Chen	CONFLICT	N_m50.tsv
+Ronghuan He	Rongxuan He	CONFLICT	XH_m20.tsv
+H.S. Chen	K.H. Chen	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Alberto Vilagrosa	A. Vilagrosa	COMPATIBLE	gold
+Xiaojing Li	Haishan Li	CONFLICT	N_m5000.tsv
+zhejing jiao	Z.J. Jiao	COMPATIBLE	gold
+Qiang He	C.-C. He	CONFLICT	gold
+Xiaokun Zhang	Liang Zhang	CONFLICT	N_m50.tsv
+S. J. Wang	B. Wang	CONFLICT	N_m50.tsv
+Ana Valéria Oliveira da Silva	Tainara Vieira da Silva	CONFLICT	N_m50.tsv
+Jianxun Chen	Lijun Chen	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Wang, Xuhao	Wang, Chunyan	CONFLICT	N_m50.tsv
+JEFFREY GABRIEL Sumboh	Jeffrey Gabriel Sumboh	FOLD_EQUAL	gold
+C.B. Wang	Y.D. Wang	CONFLICT	N_m50.tsv
+Xiao-Hong Xu	Xiao-hong Hu	CONFLICT	XH_m20.tsv
+Ｋａｖａｓｉ Ｎｏｒｂｅｒｔ	Ｋａｖａｓｉ, Ｎｏｒｂｅｒｔ	FOLD_EQUAL	same_initial
+Sa. Jain	Sh. Jain	CONFLICT	N_m50.tsv
+D. X. Liu	H. J. Liu	CONFLICT	N_m50.tsv
+Di Simone Atumano	Simone Atumano	COMPATIBLE	N_m50.tsv
+Xin Wang	Hongbiao Wang	CONFLICT	N_m50.tsv
+Lingzhi Wang	Songhu Wang	CONFLICT	N_m50.tsv
+Zixin Tang	Tianhang Tang	CONFLICT	N_m50.tsv
+Zhi-Chun Hu	zhi-chun xu	CONFLICT	XH_m20.tsv
+Vivek Kumar	Rahul Kumar	CONFLICT	N_m5000.tsv
+Ersin Y. Yazici	Ahmet Şakir YAZICI	CONFLICT	gold
+Hong-Li Xu	Hong-li Hu	CONFLICT	XH_m20.tsv
+Hu, Fang	Xu, Fang	CONFLICT	XH_m20.tsv
+Rachel J. Gilbey	Gilbey Rachel J	FOLD_EQUAL	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+D. Müller	Th. Müller	CONFLICT	N_m50.tsv
+C. Bond	S. Bond	CONFLICT	N_m50.tsv
+H Y Zhu	X Y Zhu	CONFLICT	XH_m20.tsv
+A.L. Samateh	Ahmadou L. Samateh	COMPATIBLE	N_m50.tsv
+Jie Chen	Song Chen	CONFLICT	N_m50.tsv
+H. H. Liu	K. Liu	CONFLICT	N_m50.tsv
+Arife Erdogan	Arife ERDOĞAN	FOLD_EQUAL	gold
+Suárez Castro, Ruth Milena	SUAREZ CASTRO, RUTH MILENA	FOLD_EQUAL	N_m50.tsv
+Malitha Patabendige	M. Patabendige	COMPATIBLE	gold
+Guimarães Santos	Daniel Guimarães Santos	COMPATIBLE	N_m50.tsv
+Zhang, Rui	Zhang, Liman	CONFLICT	N_m50.tsv
+Isabel Dimas	Dimas Pereira Duarte Júnior	CONFLICT	gold
+W. Terpstra	D. Terpstra	CONFLICT	N_m50.tsv
+Lei Wang	Ping Wang	CONFLICT	N_m50.tsv
+Han, Seulki	Han, Sejin	CONFLICT	N_m50.tsv
+Claudiney da Cruz Ferreira	Jeovana Beatriz A. Ferreira	CONFLICT	N_m50.tsv
+Richard Rudy	Rudy García Cobas	CONFLICT	gold
+A Ingram	T Ingram	CONFLICT	N_m50.tsv
+Andrew David Miller	Miller, Andrew D.	COMPATIBLE	gold
+Zakariya El-Machachi	Zakariya El Machachi	FOLD_EQUAL	gold
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Zhang	J. Y. Zhang	SURNAME_ONLY	N_m50.tsv
+Taehyuk Kim	Taewoo Kim	CONFLICT	N_m50.tsv
+Karla Nunes	Sara Henrique Pontes Nunes	CONFLICT	gold
+Huan Chen	Yanhui Chen	CONFLICT	N_m50.tsv
+Ann Van Eeckhaut	A. Van Eeckhaut	COMPATIBLE	gold
+Rebecca Lassell	Rebecca K.F. Lassell	COMPATIBLE	gold
+NEELESH KUMAR NEMA	Neelesh Kumar Nema	FOLD_EQUAL	gold
+H Song	X Song	CONFLICT	XH_m100.tsv
+D.F.A. Winters	N. Winters	CONFLICT	N_m5000.tsv
+Haroon Muhammad Ali	Sameer Afif Ali	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Hu, Yan	Xu, Yan	CONFLICT	XH_m100.tsv
+Rong Wang	Tian-Yang Wang	CONFLICT	N_m50.tsv
+Phillip M. Stephens	Gina S. Stephens	CONFLICT	N_m50.tsv
+Gyeong Ho Lee	Y. Y. Lee	CONFLICT	gold
+Jakeline Moreira da Silva	Ruana Carolina Cabral da Silva	CONFLICT	N_m50.tsv
+Wenyu Yang	Mingbo Yang	CONFLICT	N_m50.tsv
+Yen-Chih Huang	Chia-Chi Chang Yen-Chih Huang	COMPATIBLE	N_m50.tsv
+Ke Sun	Peng Sun	CONFLICT	N_m50.tsv
+Yang, Tianyi	Yang, Zhe	CONFLICT	N_m50.tsv
+Li, Tong	Li, Zhan	CONFLICT	N_m50.tsv
+WANG Ya-ping	WANG Jin-wei	CONFLICT	N_m50.tsv
+Liu, Yang	Liu, Yanlin	CONFLICT	N_m50.tsv
+I. M. Gregor	Kramberger, Gregor	CONFLICT	hyper
+Cheryl Wright	Scott D. Wright	CONFLICT	N_m50.tsv
+Xiaohuan Mo	Xiaoxuan Mo	CONFLICT	XH_m20.tsv
+Wu, Y.	Wu, Y. H.	COMPATIBLE	N_m50.tsv
+Xiaohong Deng	Bin Deng	CONFLICT	N_m5000.tsv
+Redcozubova Galina	Postolati Galina	CONFLICT	N_m50.tsv
+F. Z. Qi	M. Qi	CONFLICT	N_m50.tsv
+Seumalu Elora Raymond	Raymond K. Timm	CONFLICT	gold
+Thierry-Mieg, Jean	Thierry-Mieg, Danielle	CONFLICT	N_m50.tsv
+Juan José Yepes-Nuñez	Yepes-Nuñez, Juan José	FOLD_EQUAL	gold
+Shici Zhang	Ying Zhang	CONFLICT	N_m50.tsv
+Yueke Wang	Jicheng Wang	CONFLICT	N_m50.tsv
+C. H. Chen	M. L. Chen	CONFLICT	N_m50.tsv
+N.T. Malan	L. Malan	CONFLICT	N_m50.tsv
+Fikret Ucar	Mahmut Ucar	CONFLICT	gold
+Liu, C.	Liu, Ke	CONFLICT	N_m50.tsv
+M. G. Zhao	Q. Zhao	CONFLICT	N_m50.tsv
+elias soares	Elias Soares do Nascimento Lucena	COMPATIBLE	gold
+Wen-Huan Xu	Wen-Xuan Xu	CONFLICT	XH_m20.tsv
+Chen, Peng	Chen, Siyu	CONFLICT	N_m50.tsv
+Ying-Ying Xu	Ying-ying Hu	CONFLICT	XH_m20.tsv
+X. F. Wang	Y. H. Wang	CONFLICT	N_m50.tsv
+Wenwen Wang	Wen Wang	CONFLICT	N_m50.tsv
+F. H. Liu	Z. Q. Liu	CONFLICT	N_m50.tsv
+Angharad Woolley	Adele G. Woolley	CONFLICT	gold
+Long-Hua Sun	Peng Sun	CONFLICT	gold
+H. Liu	W. M. Liu	CONFLICT	N_m50.tsv
+John W. Shervais	John W Shervais	FOLD_EQUAL	gold
+Daniil Mironovich Puchin'yan	D.M. Puchinyan	COMPATIBLE	gold
+P H Chen	P X Chen	CONFLICT	XH_m100.tsv
+Paul del Giorgio	del Giorgio, Paul	FOLD_EQUAL	gold
+Taynara Carvalho	Taynara Alves de Carvalho	COMPATIBLE	gold
+H.Y. Yu	X.Y. Yu	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Sherif R. Mohamed	Sherif S. Mohamed	CONFLICT	N_m50.tsv
+Antonella Bruno	Valentina Bruno	CONFLICT	N_m50.tsv
+Yamamoto K.	Yamamoto T.	CONFLICT	N_m50.tsv
+Chen, Song	Chen, Melanie	CONFLICT	N_m50.tsv
+D C Hirsh	Dwight C. Hirsh	COMPATIBLE	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Enos Moyo	Perseverance Moyo	CONFLICT	N_m50.tsv
+Inés Corujo Martín	Martin Karamanliev	CONFLICT	gold
+H. Chéreau	X. Chéreau	CONFLICT	XH_m20.tsv
+Aaron Anderson	Ashley E. Anderson	CONFLICT	N_m5000.tsv
+Seong Yeon Park	Geonwoo Park	CONFLICT	gold
+A. Nelson	T. K. Nelson	CONFLICT	N_m50.tsv
+S H Chen	Y H Chen	CONFLICT	N_m50.tsv
+Hang Yi	Yi, Hang	FOLD_EQUAL	gold
+H. T. Zhang	X. T. Zhang	CONFLICT	XH_m20.tsv
+Minyan Wang	Lijia Wang	CONFLICT	N_m50.tsv
+Ze-Rui Li	Chun-Huan Li	CONFLICT	N_m50.tsv
+Ehsan Omidian	Zahra Omidian	CONFLICT	N_m50.tsv
+Decibel Faustino-Eslava	Decibel F. Eslava	COMPATIBLE	gold
+Kihak Im	Ki-Hak Im	FOLD_EQUAL	gold
+Furong Huang	Daosheng Huang	CONFLICT	N_m50.tsv
+H.-B. Wu	X.-B. Wu	CONFLICT	XH_m20.tsv
+Seul-Bi Lee	Jin-Soo Lee	CONFLICT	N_m50.tsv
+Caroline M. Jonsson	Christopher L. Jonsson	CONFLICT	N_m50.tsv
+J. Jeffries McWhirter	Paula T. McWhirter	CONFLICT	N_m50.tsv
+Thalyta Tavares Martins	Thalyta T. Martins	COMPATIBLE	gold
+Rongping Zhao	Liyun Zhao	CONFLICT	N_m50.tsv
+da Silva, Deijalsina Gonçaves	da Silva, Rita Natalia Batista	CONFLICT	N_m50.tsv
+T. Chen	X. T. Chen	CONFLICT	N_m50.tsv
+TANAKA, Kenji	TANAKA, Hirohiko	CONFLICT	N_m50.tsv
+Myron Nevins	Marc L Nevins	CONFLICT	N_m50.tsv
+Qinhuai Lai	Weirong Lai	CONFLICT	N_m5000.tsv
+Bertel Rune Kaale	Kristoffer Kaale	CONFLICT	N_m50.tsv
+Daniel Alber	Daniel S. Alber	COMPATIBLE	gold
+H.H. Dai	X.X. Dai	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Jeremy White	Jeremy  T. White	COMPATIBLE	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Hiwa O. Abdullah	Ari M. Abdullah	CONFLICT	N_m50.tsv
+Qilong Zhang	Jing Zhang	CONFLICT	N_m5000.tsv
+Jiayi Li	Xiaozhou Li	CONFLICT	N_m50.tsv
+H.-F. Huang	X.-F. Huang	CONFLICT	XH_m20.tsv
+Rafael Escudero-Tornero	Rafael Escudero Tornero	FOLD_EQUAL	gold
+Fumie Sato	Shigemi Sato	CONFLICT	N_m50.tsv
+Yuting Sun	Guihong Sun	CONFLICT	N_m50.tsv
+M. Johnson	K. F. Johnson	CONFLICT	N_m50.tsv
+H. X. Liu	X. H. Liu	FOLD_EQUAL	XH_m100.tsv
+Hu Wang	Bin Wang	CONFLICT	N_m50.tsv
+J. P. Zheng	W. J. Zheng	CONFLICT	N_m50.tsv
+B. Liu	F. H. Liu	CONFLICT	N_m50.tsv
+H. H. Zhang	J. W. Zhang	CONFLICT	N_m50.tsv
+J. Smith	O. P. Smith	CONFLICT	N_m50.tsv
+HU Ning	XU Ning	CONFLICT	XH_m100.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+YuXuan Lin	Yuhuan Lin	CONFLICT	XH_m20.tsv
+Minghua Liu	Xiaoxia Liu	CONFLICT	N_m50.tsv
+Mi Hu	Mi Xu	CONFLICT	XH_m100.tsv
+Kim, T. J.	Kim, S.	CONFLICT	N_m50.tsv
+Giuseppe ALTIERI	Giuseppe Altieri	FOLD_EQUAL	gold
+Alyce Maria Almeida Paes de Lira	Laís Carlos de Carvalho Lira	CONFLICT	N_m50.tsv
+Gisou van der Goot	F. G. van der Goot	CONFLICT	gold
+B. Ahmed	M.S. Ahmed	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+Zhang, A. Q.	Zhang, H. Y.	CONFLICT	N_m50.tsv
+Hu Zhiwei	XU Zhiwei	CONFLICT	XH_m20.tsv
+Ke Li	X. L. Li	CONFLICT	N_m50.tsv
+Savinda Arambepola	Mahinda Arambepola	CONFLICT	N_m50.tsv
+C. Li	Y. G. Li	CONFLICT	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Michele Arigliani	Raffaele Arigliani	CONFLICT	N_m50.tsv
+Wang, Song-Ming	Wang, Shudong	CONFLICT	N_m50.tsv
+C. Wang	S. Wang	CONFLICT	N_m50.tsv
+Juan Zhang	Pan-pan Zhang	CONFLICT	N_m50.tsv
+Kumar, D.	Kumar, A.	CONFLICT	N_m50.tsv
+Yong-Sung Lee	Kyung-Yong Lee	CONFLICT	N_m50.tsv
+Jianyu Zhang	Z. Z. Zhang	CONFLICT	N_m50.tsv
+G Costăchescu	Gh Costăchescu	COMPATIBLE	N_m50.tsv
+Gaegoung Kim	Minjung Kim	CONFLICT	N_m50.tsv
+J. J. Liang	Y. F. Liang	CONFLICT	N_m50.tsv
+Chan Duck Kim	Nung Soo Kim	CONFLICT	N_m50.tsv
+H. Y. Lu	X. Y. Lu	CONFLICT	XH_m20.tsv
+Kim, H. S.	Kim, Y.	CONFLICT	N_m50.tsv
+Sarah Robinson	Sarah C. Robinson	COMPATIBLE	gold
+Huayin Li	Yan Li	CONFLICT	N_m50.tsv
+Ryota Nakamura	Seigo Nakamura	CONFLICT	N_m50.tsv
+Valeria Sacca'	Valeria Sacca	FOLD_EQUAL	gold
+A. N. Zhu	S. H. Zhu	CONFLICT	N_m50.tsv
+V A Kozachyna	V V Kozachyna	CONFLICT	N_m5000.tsv
+N. D. Smith	R. J. E. Smith	CONFLICT	N_m50.tsv
+Martina Lamberti	Lamberti, Martina	FOLD_EQUAL	gold
+B.H. YAN	B.X. Yan	CONFLICT	XH_m20.tsv
+Zhang, B. X.	Zhang, X. Y.	CONFLICT	N_m50.tsv
+MOTOYUKI OHHIRA	MASUMI OHHIRA	CONFLICT	N_m50.tsv
+Su-In Lee	Dong-Won Lee	CONFLICT	N_m50.tsv
+Guanwu Yin	Yaran Yin	CONFLICT	gold
+Li, Hui	Li, Haifeng	CONFLICT	N_m50.tsv
+Andrea Bianchi	ANDREA BIANCHI	FOLD_EQUAL	gold
+Hiromu Tanaka	Hiroko Tanaka	CONFLICT	N_m50.tsv
+Xiao Chen	Xiuyu Chen	CONFLICT	N_m50.tsv
+Yeomyeong Kim	Hyejeong Kim	CONFLICT	N_m50.tsv
+M. O. L. Hansen	R. Hansen	CONFLICT	N_m50.tsv
+Minseok Kim	Kyunghwan Kim	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Hu, Jun-Jie	Xu, Jun-jie	CONFLICT	XH_m20.tsv
+Frederik Stübs	Frederik Stuebs	VARIANT	gold
+Hilfling-Rasmussen, Jens Carl Frederik	Hilfling-Rasmussen	COMPATIBLE	N_m50.tsv
+David Morse	Morse, D. M.	COMPATIBLE	gold
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+G. Yu	L. Q. Yu	CONFLICT	N_m50.tsv
+Liu, Tingting	Liu, Hu	CONFLICT	N_m50.tsv
+SEKI, Tetsuo	SEKI, Ryosuke	CONFLICT	N_m50.tsv
+SUVRO SANKHA DATTA	S. Sankha Datta	COMPATIBLE	gold
+Valer Micle	Valer MICLE	FOLD_EQUAL	gold
+Weihao Zhang	Shuyu Zhang	CONFLICT	N_m50.tsv
+Wu, Weijie	Wu, Bingyue	CONFLICT	N_m50.tsv
+I.V. Minin	O.V. Minin	CONFLICT	N_m5000.tsv
+H. J. Li	W. D. Li	CONFLICT	N_m50.tsv
+Schmitt, C	Schmitt, S	CONFLICT	N_m50.tsv
+Duc Chien Vo	Thi Ha Vo	CONFLICT	N_m50.tsv
+Li, C. H.	Li, H. N.	CONFLICT	N_m50.tsv
+Yi Zhang	Xiaoming Zhang	CONFLICT	N_m50.tsv
+Seung Hyun Kim	Hyoun-Ah Kim	CONFLICT	N_m50.tsv
+Gary Elkins	Gary R Elkins	COMPATIBLE	gold
+Shin Kim	Hae Won Kim	CONFLICT	N_m5000.tsv
+Deyang Guo	Weina Guo	CONFLICT	N_m5000.tsv
+Ping Wang	Haichao Wang	CONFLICT	N_m50.tsv
+Henry Goehlich	Henry Göhlich	VARIANT	gold
+Camila Durães Ferreira dos Santos	Camila D. F. dos Santos	COMPATIBLE	gold
+Raiff Dantas	Rafael Klynger da Silva. Dantas	CONFLICT	N_m50.tsv
+Luciano da Silva Souza	Laercio Duarte Souza	CONFLICT	N_m50.tsv
+Marina Andrea Scornavacche	Marina Scornavacche	COMPATIBLE	N_m50.tsv
+Li, Chih-Yang	Li, Chao	CONFLICT	N_m50.tsv
+Wenjing Wang	Wei Wang	CONFLICT	N_m50.tsv
+Segreteria Generale-Ufficio Personale	Servizio Organizzazione Personale	CONFLICT	N_m50.tsv
+Shigeaki Suzuki	Norihiro Suzuki	CONFLICT	N_m50.tsv
+Gilles Simonin	G. Simonin	COMPATIBLE	N_m50.tsv
+Larsson, Karl-Henrik	Larsson, Ellen	CONFLICT	N_m50.tsv
+Honghu Wang	Hongxu WANG	CONFLICT	XH_m20.tsv
+Jian-Fei Hu	Jian-fei Xu	CONFLICT	XH_m20.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+A. Wang	X. Wang	CONFLICT	N_m50.tsv
+Geng Wu	Yang Wu	CONFLICT	N_m50.tsv
+Yujie Chen	Haoyang Chen	CONFLICT	N_m50.tsv
+Rosa Lombardi	Lombardi, Rosa	FOLD_EQUAL	N_m5000.tsv
+Yuyang Wang	Kai Wang	CONFLICT	N_m50.tsv
+Adriane Nascimento Celestino Sardinha	Júlio Cézar de Oliveira Sardinha	CONFLICT	N_m50.tsv
+Seong Guk Park	Soo Ah Park	CONFLICT	N_m50.tsv
+Ana Carolina Zandonalide Lenza	Roberto Da Mata Lenza	CONFLICT	N_m50.tsv
+B. Jackson	P. Jackson	CONFLICT	N_m50.tsv
+B. Li	Q. Li	CONFLICT	N_m50.tsv
+Hongmiao Wu	Linkun Wu	CONFLICT	N_m50.tsv
+Justine M. Chen	Ching-Jen Chen	CONFLICT	N_m50.tsv
+Zhang, L. M.	Zhang, Z. Y.	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+J. Vogt	N. Vogt	CONFLICT	N_m50.tsv
+X. Liu	Y. Liu	CONFLICT	N_m50.tsv
+SUZUKI, Chihiro	SUZUKI, Yasuhiro	CONFLICT	N_m50.tsv
+Benhong Wang	Chaoyue Wang	CONFLICT	N_m50.tsv
+H. Mamo	X. Mamo	CONFLICT	XH_m20.tsv
+Yuxue Cao	Yanfan Cao	CONFLICT	N_m50.tsv
+Yannan Wang	Jing Wang	CONFLICT	N_m50.tsv
+Xingpeng Liu	Hengzhu Liu	CONFLICT	N_m50.tsv
+Mingjun HU	Mingjun Xu	DIFFERENT	XH_m100.tsv
+Qihuan Xu	Qixuan Hu	DIFFERENT	XH_m20.tsv
+Hu, Zhihui	Xu, Zhihui	DIFFERENT	XH_m20.tsv
+Dingwen Hu	Dingwen Xu	DIFFERENT	XH_m20.tsv
+Z Y Yang	Chen Yong	DIFFERENT	same_initial
+A. Z. Wang	De Carvalho, A. L. Moreira	DIFFERENT	hyper
+GUANYING HU	Guanying Xu	DIFFERENT	XH_m20.tsv
+A. Z. Wang	Hommels, L. B. A. H.	DIFFERENT	hyper
+Jiadong HU	Jiadong Xu	DIFFERENT	XH_m20.tsv
+Fengchao Hu	Fengchao Xu	DIFFERENT	XH_m20.tsv
+Guangcheng HU	Guangcheng Xu	DIFFERENT	XH_m20.tsv
+Danni Hu	Danni XU	DIFFERENT	XH_m20.tsv
+Zhengming Hu	Zhengming Xu	DIFFERENT	XH_m20.tsv
+Zhengwei Hu	Zhengwei Xu	DIFFERENT	XH_m20.tsv
+H D Xu	X D Hu	DIFFERENT	XH_m100.tsv
+Yanran Hu	Yanran Xu	DIFFERENT	XH_m100.tsv
+Ranjani K S	Kamber, Balz S	DIFFERENT	gold
+Honghui Hu	Honghui Xu	DIFFERENT	XH_m100.tsv
+Jinsheng Hu	Jinsheng Xu	DIFFERENT	XH_m20.tsv
+XiaoYu Hu	Xiaoyu XU	DIFFERENT	XH_m20.tsv
+Xueting Hu	Xueting Xu	DIFFERENT	XH_m20.tsv
+Y.D. Hu	Y.D. Xu	DIFFERENT	XH_m20.tsv
+Qinghui Hu	Qinghui Xu	DIFFERENT	XH_m20.tsv
+Yunhan Hu	Yunhan Xu	DIFFERENT	XH_m20.tsv
+James Hu	James Xu	DIFFERENT	XH_m100.tsv
+Z. Zheng	Zhang, Jinlong	DIFFERENT	hyper
+Mengjie Hu	Mengjie Xu	DIFFERENT	XH_m100.tsv
+Yunteng Hu	Yunteng Xu	DIFFERENT	XH_m20.tsv
+Xianming Hu	Xianming Xu	DIFFERENT	XH_m100.tsv
+Dongyang Hu	Dongyang Xu	DIFFERENT	XH_m20.tsv
+Biddappa M A	A Eapen	DIFFERENT	gold
+P. Żychowski	P. Żyła	DIFFERENT	same_initial
+Xiaoping Hu	Xiaoping Xu	DIFFERENT	XH_m100.tsv
+Xingjun Hu	Xingjun Xu	DIFFERENT	XH_m20.tsv
+Xiaoqiang Hu	Xiaoqiang Xu	DIFFERENT	XH_m20.tsv
+Hue Xui	Xue Hui	DIFFERENT	XH_m20.tsv
+Weijun Hu	Weijun Xu	DIFFERENT	XH_m100.tsv
+X J Hu	X J Xu	DIFFERENT	XH_m20.tsv
+Fengtian Hu	Fengtian Xu	DIFFERENT	XH_m20.tsv
+Yijie HU	Yijie Xu	DIFFERENT	XH_m20.tsv
+A. J. Barr	Viehhauser, G. H. A.	DIFFERENT	hyper
+R. Pedro	Kowalewski, R.	DIFFERENT	hyper
+Junyue Hu	Junyue Xu	DIFFERENT	XH_m20.tsv
+Jiabing Hu	Jiabing Xu	DIFFERENT	XH_m20.tsv
+M. Primavera	Taibah, Reem Hani M.	DIFFERENT	hyper
+Senlin Hu	Senlin Xu	DIFFERENT	XH_m20.tsv
+HU, Yaping	Xu, Yaping	DIFFERENT	XH_m20.tsv
+Daping Hu	Daping Xu	DIFFERENT	XH_m20.tsv
+F. Ahmadov	Schune, Ph.	DIFFERENT	hyper
+Hu, Xuemeng	Xu, Xuemeng	DIFFERENT	XH_m20.tsv
+Hu, Shaowen	Xu, Shaowen	DIFFERENT	XH_m20.tsv
+Naveenraj X	X Xiao	DIFFERENT	gold
+K. Zhang	Huang, Xiaozhong	DIFFERENT	hyper
+YunFa Hu	Yunfa Xu	DIFFERENT	XH_m20.tsv
+Mingjiang Hu	Mingjiang Xu	DIFFERENT	XH_m20.tsv
+Xiaoge Hu	Xiaoge Xu	DIFFERENT	XH_m20.tsv
+V. M. Édel'Shteǐn	T. M. Éneev	DIFFERENT	same_initial
+Hu, Weimin	Xu, Weimin	DIFFERENT	XH_m20.tsv
+Mingguang Hu	Mingguang Xu	DIFFERENT	XH_m20.tsv
+Pingfan Hu	Pingfan Xu	DIFFERENT	XH_m20.tsv
+Zhenfei Hu	Zhenfei Xu	DIFFERENT	XH_m20.tsv
+Q. HU	Q. Xu	DIFFERENT	XH_m20.tsv
+Xinfa Hu	Xinfa Xu	DIFFERENT	XH_m20.tsv
+A. Z. Wang	Pereira Peixoto, A. P.	DIFFERENT	hyper
+GuoHua Hu	Guohua XU	DIFFERENT	XH_m20.tsv
+Jilei Hu	Jilei Xu	DIFFERENT	XH_m100.tsv
+L.J. Hu	L.J. Xu	DIFFERENT	XH_m20.tsv
+QiaoQiao Xu	Qiaoqiao Hu	DIFFERENT	XH_m20.tsv
+Tianqing Hu	Tianqing Xu	DIFFERENT	XH_m20.tsv
+Lidong Hu	Lidong Xu	DIFFERENT	XH_m20.tsv
+Xiuli Hu	Xiuli XU	DIFFERENT	XH_m100.tsv
+N. Nishu	Li, Shu	DIFFERENT	hyper
+Yichen Hu	Yichen Xu	DIFFERENT	XH_m100.tsv
+Hu, Junwei	Xu, Junwei	DIFFERENT	XH_m20.tsv
+Shifen Hu	Shifen Xu	DIFFERENT	XH_m20.tsv
+Guocai Hu	Guocai Xu	DIFFERENT	XH_m100.tsv
+A. Basalaev	Tee, A. S.	DIFFERENT	hyper
+Lipeng Hu	Lipeng Xu	DIFFERENT	XH_m100.tsv
+Yonghui Hu	Yonghui Xu	DIFFERENT	XH_m20.tsv
+G. A. Mendes A	L. R. Da Silva A	DIFFERENT	N_m5000.tsv
+J. Pretel	Jones, T. J.	DIFFERENT	hyper
+Gaoyuan Hu	Gaoyuan Xu	DIFFERENT	XH_m20.tsv
+Zhiqiang HU	Zhiqiang XU	DIFFERENT	XH_m20.tsv
+Hu, Guanjun	Xu, Guanjun	DIFFERENT	XH_m20.tsv
+Jingjie Hu	Jingjie Xu	DIFFERENT	XH_m20.tsv
+Jieping Hu	Jieping Xu	DIFFERENT	XH_m100.tsv
+Yehong HU	Yehong Xu	DIFFERENT	XH_m20.tsv
+Haiyang Hu	Haiyang XU	DIFFERENT	XH_m20.tsv
+Yanguang Hu	Yanguang XU	DIFFERENT	XH_m20.tsv
+ZhiQi Hu	Zhiqi Xu	DIFFERENT	XH_m20.tsv
+Zhiqing Hu	Zhiqing Xu	DIFFERENT	XH_m20.tsv
+Hu, Xiaoming	Xu, Xiaoming	DIFFERENT	XH_m20.tsv
+H M Xu	X M Hu	DIFFERENT	XH_m100.tsv
+Jinqi Hu	Jinqi Xu	DIFFERENT	XH_m20.tsv
+Hu, Zhiwei	Xu, Zhiwei	DIFFERENT	XH_m100.tsv
+Shaobo Hu	Shaobo Xu	DIFFERENT	XH_m100.tsv
+YongJian Xu	Yongjian HU	DIFFERENT	XH_m20.tsv
+Zhangming Hu	Zhangming Xu	DIFFERENT	XH_m20.tsv
+Nascu Andrei	Andrei  Anatol'evich Konovalov	DIFFERENT	gold
+Z. J. Hu	Z. J. Xu	DIFFERENT	XH_m20.tsv
+Xiumei Hu	Xiumei Xu	DIFFERENT	XH_m100.tsv
+Haihua Hu	Haihua Xu	DIFFERENT	XH_m20.tsv
+Jixiang HU	Jixiang Xu	DIFFERENT	XH_m20.tsv
+Jianbang Hu	Jianbang Xu	DIFFERENT	XH_m20.tsv
+J. Han	Khubua, J.	DIFFERENT	hyper
+Hu Hu	xu Xu	DIFFERENT	XH_m100.tsv
+Thomas Wiswa John	John J.V. McMurray	DIFFERENT	gold
+L. E. OXMAN	L. E. Ohman	DIFFERENT	XH_m20.tsv
+Weizhao Hu	Weizhao Xu	DIFFERENT	XH_m20.tsv
+Yushuai Hu	Yushuai Xu	DIFFERENT	XH_m20.tsv
+Yicong Hu	Yicong Xu	DIFFERENT	XH_m20.tsv
+Hairong Hu	Hairong Xu	DIFFERENT	XH_m20.tsv
+R.C. Hu	R.C. Xu	DIFFERENT	XH_m100.tsv
+Tingyan Hu	Tingyan Xu	DIFFERENT	XH_m20.tsv
+Zilong Hu	Zilong Xu	DIFFERENT	XH_m20.tsv
+Yuanhui Hu	Yuanhui Xu	DIFFERENT	XH_m20.tsv
+Robert Luh	Robert Lux	DIFFERENT	XH_m20.tsv
+D. A. Baron Moreno	Bruni, Graziano	DIFFERENT	hyper
+Mingliang Hu	Mingliang Xu	DIFFERENT	XH_m20.tsv
+Q. Y. Li	Otero Y Garzon, Gustavo	DIFFERENT	hyper
+I-M. Dinu	Nikolic-Audit, I.	DIFFERENT	hyper
+Kaijin Hu	Kaijin Xu	DIFFERENT	XH_m100.tsv
+Xiaofei Hu	Xiaofei Xu	DIFFERENT	XH_m100.tsv
+M. D. Hank	Bossio Sola, J. D.	DIFFERENT	hyper
+Guifen Hu	Guifen Xu	DIFFERENT	XH_m20.tsv
+Luwen Hu	Luwen Xu	DIFFERENT	XH_m20.tsv
+MingLiang Xu	Mingliang Hu	DIFFERENT	XH_m20.tsv
+A. E. Jaspan	Vandewall, E. R.	DIFFERENT	hyper
+H J Hu	H J Xu	DIFFERENT	XH_m20.tsv
+QIUHUI HU	Qiuhui Xu	DIFFERENT	XH_m20.tsv
+Hu, F	Xu, F	DIFFERENT	XH_m20.tsv
+Jinwei Hu	Jinwei Xu	DIFFERENT	XH_m100.tsv
+Y.Y. Hu	Y.Y. Xu	DIFFERENT	XH_m20.tsv
+Xiaoyun Hu	Xiaoyun Xu	DIFFERENT	XH_m20.tsv
+Qinxin Hu	Qinxin Xu	DIFFERENT	XH_m20.tsv
+G. Iacobucci	Rojas, J. G. R. Guerrero	DIFFERENT	hyper
+Haojun Hu	Haojun Xu	DIFFERENT	XH_m100.tsv
+Xiaofeng Hu	Xiaofeng Xu	DIFFERENT	XH_m100.tsv
+Chengzhen Hu	Chengzhen Xu	DIFFERENT	XH_m20.tsv
+J. A. Frost	Rojas, J. G. R. Guerrero	DIFFERENT	hyper
+Zhenghao Hu	Zhenghao Xu	DIFFERENT	XH_m100.tsv
+Beidi Hu	Beidi Xu	DIFFERENT	XH_m20.tsv
+Weitong Hu	Weitong Xu	DIFFERENT	XH_m20.tsv
+Ziyao Hu	Ziyao Xu	DIFFERENT	XH_m20.tsv
+S. Gargiulo	Haghighat, S. Ketabchi	DIFFERENT	hyper
+I. Sayago Galvan	Han, Yi Fei	DIFFERENT	hyper
+Xuewen Hu	Xuewen Xu	DIFFERENT	XH_m100.tsv
+Hu, Zhongliang	Xu, Zhongliang	DIFFERENT	XH_m20.tsv
+Haiying Hu	Haiying Xu	DIFFERENT	XH_m100.tsv
+Litian Hu	Litian Xu	DIFFERENT	XH_m20.tsv
+D. M. Jones	Panchal, D. K.	DIFFERENT	hyper
+Yongle Hu	Yongle Xu	DIFFERENT	XH_m100.tsv
+Hu, Hongjie	Xu, Hongjie	DIFFERENT	XH_m20.tsv
+Beili Hu	Beili Xu	DIFFERENT	XH_m20.tsv
+Shengxuan Hu	Shengxuan Xu	DIFFERENT	XH_m20.tsv
+Yiwei Hu	Yiwei Xu	DIFFERENT	XH_m20.tsv
+Xuexiang Hu	Xuexiang Xu	DIFFERENT	XH_m100.tsv
+F. Bendebba	Rühr, F.	DIFFERENT	hyper
+Yongbiao Hu	Yongbiao Xu	DIFFERENT	XH_m20.tsv
+Jiashun Hu	Jiashun Xu	DIFFERENT	XH_m20.tsv
+ZeYu Xu	Zeyu Hu	DIFFERENT	XH_m20.tsv
+X.L. Hu	X.L. Xu	DIFFERENT	XH_m100.tsv
+A. V. Akimov	McPherson, R. A.	DIFFERENT	hyper
+M. G. D. Gololo	Rojas, J. G. R. Guerrero	DIFFERENT	hyper
+J-P. Meyer	Lassnig, Mario	DIFFERENT	hyper
+Xinran Hu	Xinran Xu	DIFFERENT	XH_m100.tsv
+Yunbin Hu	Yunbin Xu	DIFFERENT	XH_m100.tsv
+Shuangyue Xu	Shuangyue hu	DIFFERENT	XH_m20.tsv
+B. Das A	H. Meirovitch A	DIFFERENT	N_m50.tsv
+Zhendong Hu	Zhendong Xu	DIFFERENT	XH_m20.tsv
+Mingjuan Hu	Mingjuan Xu	DIFFERENT	XH_m20.tsv
+KeWei Hu	Kewei Xu	DIFFERENT	XH_m20.tsv
+XiaoLi Hu	Xiaoli Xu	DIFFERENT	XH_m20.tsv
+I-M. Dinu	Yang, Yi-Lin	DIFFERENT	hyper
+Suisui Hu	Suisui Xu	DIFFERENT	XH_m20.tsv
+Liqun Hu	Liqun Xu	DIFFERENT	XH_m20.tsv
+M. Donadelli	Taibah, Reem Hani M.	DIFFERENT	hyper
+Yuefeng HU	Yuefeng Xu	DIFFERENT	XH_m20.tsv
+ZHONGLI HU	Zhongli Xu	DIFFERENT	XH_m20.tsv
+F. Malek	Ledroit-Guillon, F.	DIFFERENT	hyper
+Shaodan Hu	Shaodan Xu	DIFFERENT	XH_m20.tsv
+Shengbao Hu	Shengbao Xu	DIFFERENT	XH_m20.tsv
+Qianwen Hu	Qianwen Xu	DIFFERENT	XH_m20.tsv
+J. Zhu	Ju, Xiangyang	DIFFERENT	hyper
+Hongwei Hu	Hongwei Xu	DIFFERENT	XH_m100.tsv
+Peizhou Hu	Peizhou Xu	DIFFERENT	XH_m20.tsv
+Anqun Hu	Anqun Xu	DIFFERENT	XH_m20.tsv
+A. M. Wharton	Viehhauser, G. H. A.	DIFFERENT	hyper
+C.-J. Hu	C.-J. Xu	DIFFERENT	XH_m20.tsv
+J.L. Hu	J.L. Xu	DIFFERENT	XH_m100.tsv
+A. Behera	Starchenko, E. A.	DIFFERENT	hyper
+Zhongying Hu	Zhongying Xu	DIFFERENT	XH_m20.tsv
+Haiyan Hu	Haiyan XU	DIFFERENT	XH_m20.tsv
+Zhanqi Hu	Zhanqi Xu	DIFFERENT	XH_m20.tsv
+B. Chen	Hommels, L. B. A. H.	DIFFERENT	hyper
+Horbachova Oleksandra	Oleksandra Ptashnyk	DIFFERENT	gold
+C. Sawyer	Vetterli, M. C.	DIFFERENT	hyper
+Wenting Hu	wenting xu	DIFFERENT	XH_m100.tsv
+Wenqiang Xu	wenqiang hu	DIFFERENT	XH_m20.tsv
+Guangji Hu	Guangji Xu	DIFFERENT	XH_m20.tsv
+E. M. Hu	E. M. Xu	DIFFERENT	XH_m20.tsv
+XIAOLI HU	Xiaoli XU	DIFFERENT	XH_m20.tsv
+ChenHua Xu	Chenhua Hu	DIFFERENT	XH_m20.tsv
+Shanying Hu	Shanying Xu	DIFFERENT	XH_m20.tsv
+X.L. Hu	X.L. Xu	DIFFERENT	XH_m20.tsv
+WEIPENG HU	Weipeng Xu	DIFFERENT	XH_m20.tsv
+Shiguang Hu	Shiguang Xu	DIFFERENT	XH_m20.tsv
+Megumi Tashiro	Megumi Tasxiro	DIFFERENT	XH_m20.tsv
+Esther M. Hu	Esther M. Xu	DIFFERENT	XH_m20.tsv
+JianFeng Xu	Jianfeng Hu	DIFFERENT	XH_m20.tsv
+Mingyang Hu	Mingyang Xu	DIFFERENT	XH_m100.tsv
+Hu, Xiaoyun	Xu, Xiaoyun	DIFFERENT	XH_m100.tsv
+A. S. Mete	Hommels, L. B. A. H.	DIFFERENT	hyper
+Yunfei Hu	Yunfei XU	DIFFERENT	XH_m100.tsv
+Zeyuan Hu	Zeyuan Xu	DIFFERENT	XH_m20.tsv
+P. A. Love	Hommels, L. B. A. H.	DIFFERENT	hyper
+HongBing Xu	Hongbing Hu	DIFFERENT	XH_m20.tsv
+Yueyao Hu	Yueyao Xu	DIFFERENT	XH_m20.tsv
+H. Lyons	Chiu, Y. H.	DIFFERENT	hyper
+Renhao Hu	Renhao Xu	DIFFERENT	XH_m20.tsv
+R.C. Hu	R.C. Xu	DIFFERENT	XH_m20.tsv
+A. Lister	Chelkov, G. A.	DIFFERENT	hyper
+Chenglong Hu	Chenglong Xu	DIFFERENT	XH_m20.tsv
+Shuyang Hu	Shuyang Xu	DIFFERENT	XH_m100.tsv
+Xiaobing Hu	Xiaobing Xu	DIFFERENT	XH_m100.tsv
+F. Braren	Coelho Barrue, R. F.	DIFFERENT	hyper
+Jinshan Hu	Jinshan XU	DIFFERENT	XH_m20.tsv
+Jianwei Hu	Jianwei Xu	DIFFERENT	XH_m20.tsv
+J. Han	Kuechler, J. T.	DIFFERENT	hyper
+Yueming Hu	Yueming Xu	DIFFERENT	XH_m20.tsv
+Changyong Hu	Changyong Xu	DIFFERENT	XH_m20.tsv
+Mingtao Hu	Mingtao Xu	DIFFERENT	XH_m20.tsv
+Weitao Hu	Weitao Xu	DIFFERENT	XH_m20.tsv
+Mingfeng Hu	Mingfeng Xu	DIFFERENT	XH_m20.tsv
+J. Mah	J. Max	DIFFERENT	XH_m20.tsv
+Xuerui Hu	Xuerui Xu	DIFFERENT	XH_m20.tsv
+D. Melini	Malone, Claire	DIFFERENT	hyper
+J. T. P. Burr	Carter, J. W. S.	DIFFERENT	hyper
+XiuJian Hu	Xiujian Xu	DIFFERENT	XH_m20.tsv
+DECHAO HU	Dechao Xu	DIFFERENT	XH_m20.tsv
+Yufang Hu	Yufang Xu	DIFFERENT	XH_m100.tsv
+Wenyang Hu	Wenyang Xu	DIFFERENT	XH_m20.tsv
+Wenshuo Hu	Wenshuo Xu	DIFFERENT	XH_m20.tsv
+Guangling Hu	Guangling Xu	DIFFERENT	XH_m20.tsv
+Yinghe Hu	Yinghe Xu	DIFFERENT	XH_m20.tsv
+Shengpeng Hu	Shengpeng Xu	DIFFERENT	XH_m20.tsv
+J.J. Hu	J.J. Xu	DIFFERENT	XH_m20.tsv
+I. Naryshkin	Liu, Yi	DIFFERENT	hyper
+M. Mlynarikova	Perez, M. Villaplana	DIFFERENT	hyper
+Zeyang Hu	Zeyang XU	DIFFERENT	XH_m20.tsv
+Bingcheng Hu	Bingcheng Xu	DIFFERENT	XH_m100.tsv
+Jinxiang Hu	Jinxiang Xu	DIFFERENT	XH_m20.tsv
+Yizhen Hu	Yizhen Xu	DIFFERENT	XH_m20.tsv
+Robin Hu	Robin Xu	DIFFERENT	XH_m100.tsv
+Jiahao Hu	Jiahao Xu	DIFFERENT	XH_m20.tsv
+S. Snyder	Haghighat, S. Ketabchi	DIFFERENT	hyper
+Kehan Hu	Kehan Xu	DIFFERENT	XH_m20.tsv
+A. Schwartzman	Schegelsky, V. A.	DIFFERENT	hyper
+G. A. Mullier	Cooper-Sarkar, A. M.	DIFFERENT	hyper
+J-P. Meyer	Da Cunha Sargedas De Sousa, M. J.	DIFFERENT	hyper
+A. Lucotte	Stewart, Graeme A.	DIFFERENT	hyper
+Tianran Hu	Tianran Xu	DIFFERENT	XH_m20.tsv
+A. Stabile	Affolder, A. A.	DIFFERENT	hyper
+Hu, Xindi	Xu, Xindi	DIFFERENT	XH_m100.tsv
+XIANGUO HU	Xianguo Xu	DIFFERENT	XH_m20.tsv
+Xinwei Hu	Xinwei XU	DIFFERENT	XH_m20.tsv
+Caroline Mourão Melo	Oberle E. Marie	DIFFERENT	same_initial
+L. Hu	L. Xu	DIFFERENT	XH_m100.tsv
+T.I. Ostapenko ; Zaporozhsky interregional transplant center, Ukraina	I. I. Urbanovich	DIFFERENT	same_initial
+Jianmeng Hu	Jianmeng Xu	DIFFERENT	XH_m20.tsv
+Sihuang Hu	Sihuang Xu	DIFFERENT	XH_m20.tsv
+Y. H. Hu	Y. X. Xu	DIFFERENT	XH_m20.tsv
+H. Yamauchi	Chiu, Y. H.	DIFFERENT	hyper
+Xiaolan Hu	Xiaolan Xu	DIFFERENT	XH_m20.tsv
+Guocheng HU	Guocheng Xu	DIFFERENT	XH_m20.tsv
+YingYing Hu	Yingying XU	DIFFERENT	XH_m20.tsv
+Zhenshun Hu	Zhenshun Xu	DIFFERENT	XH_m20.tsv
+Xiaoting Hu	Xiaoting Xu	DIFFERENT	XH_m100.tsv
+Ziye Hu	Ziye Xu	DIFFERENT	XH_m20.tsv
+Hongyan Hu	Hongyan XU	DIFFERENT	XH_m20.tsv
+Xinhao Hu	Xinhao Xu	DIFFERENT	XH_m100.tsv
+Lichao Hu	Lichao Xu	DIFFERENT	XH_m20.tsv
+Jianguo Hu	Jianguo Xu	DIFFERENT	XH_m20.tsv
+QiQi Xu	Qiqi Hu	DIFFERENT	XH_m20.tsv
+Zhenyuan Hu	Zhenyuan Xu	DIFFERENT	XH_m20.tsv
+Xinhao Hu	Xinhao Xu	DIFFERENT	XH_m20.tsv
+R.H. Hu	R.X. Xu	DIFFERENT	XH_m20.tsv
+Wenlei Hu	Wenlei Xu	DIFFERENT	XH_m20.tsv
+YiXiang Xu	Yixiang Hu	DIFFERENT	XH_m20.tsv
+SHANQING HU	Shanqing Xu	DIFFERENT	XH_m20.tsv
+Shuyan Hu	Shuyan Xu	DIFFERENT	XH_m100.tsv
+Kevin Hu	Kevin Xu	DIFFERENT	XH_m100.tsv
+XiaoJun Xu	Xiaojun HU	DIFFERENT	XH_m20.tsv
+Chuanyu Hu	Chuanyu Xu	DIFFERENT	XH_m100.tsv
+Xiaofen Hu	Xiaofen Xu	DIFFERENT	XH_m20.tsv
+C. Reh	C. Rex	DIFFERENT	XH_m20.tsv
+Hu, Lulu	Xu, Lulu	DIFFERENT	XH_m20.tsv
+Wenxia Hu	Wenxia Xu	DIFFERENT	XH_m20.tsv
+Wayne Hu	Wayne Xu	DIFFERENT	XH_m20.tsv
+Yinchao Hu	Yinchao Xu	DIFFERENT	XH_m100.tsv
+Xiaoxiang Hu	xiaoxiang xu	DIFFERENT	XH_m100.tsv
+Hu, Yizhou	Xu, Yizhou	DIFFERENT	XH_m100.tsv
+X. Y. Hu	X. Y. Xu	DIFFERENT	XH_m20.tsv
+Chuanzhen Hu	Chuanzhen Xu	DIFFERENT	XH_m20.tsv
+Haoyang Hu	Haoyang Xu	DIFFERENT	XH_m20.tsv
+Shuangqing Hu	Shuangqing Xu	DIFFERENT	XH_m20.tsv
+G. Hu	G. XU	DIFFERENT	XH_m20.tsv
+Yuhui Hu	Yuhui Xu	DIFFERENT	XH_m20.tsv
+J. Bracinik	Liu, J. K. K.	DIFFERENT	hyper
+Xiaoping XU	xiaoping Hu	DIFFERENT	XH_m20.tsv
+Fengtao Hu	Fengtao Xu	DIFFERENT	XH_m20.tsv
+D. HU	D. Xu	DIFFERENT	XH_m20.tsv
+Hengxiang Hu	Hengxiang Xu	DIFFERENT	XH_m20.tsv
+Hu, H	Xu, H	DIFFERENT	XH_m20.tsv
+ZhenXing Hu	Zhenxing Xu	DIFFERENT	XH_m20.tsv
+LiJun Xu	Lijun Hu	DIFFERENT	XH_m100.tsv
+Yuanquan Hu	Yuanquan Xu	DIFFERENT	XH_m100.tsv
+Wenpei Hu	Wenpei Xu	DIFFERENT	XH_m20.tsv
+Renhao Hu	Renhao Xu	DIFFERENT	XH_m100.tsv
+X.-S. Zhou	Changsheng Zhao	DIFFERENT	same_initial
+Pradeepmon T G	Jaime J. Gutiérrez G	DIFFERENT	gold
+D. Gillberg	Sultan, D. M. S.	DIFFERENT	hyper
+J.-H. Hu	J.-X. Xu	DIFFERENT	XH_m20.tsv
+Yifu Hu	Yifu Xu	DIFFERENT	XH_m20.tsv
+Xinyuan Hu	Xinyuan Xu	DIFFERENT	XH_m20.tsv
+Hu, Lidan	Xu, Lidan	DIFFERENT	XH_m20.tsv
+Linli Hu	Linli Xu	DIFFERENT	XH_m20.tsv
+A. Gorišek	Goshaw, A. T.	DIFFERENT	hyper
+Mingzhen Hu	Mingzhen Xu	DIFFERENT	XH_m20.tsv
+G. A. Mullier	Wiik-Fuchs, L. A. M.	DIFFERENT	hyper
+Qiuyue Hu	Qiuyue Xu	DIFFERENT	XH_m20.tsv
+Hu Hu	Xu XU	DIFFERENT	XH_m20.tsv
+Yanxue Hu	Yanxue Xu	DIFFERENT	XH_m20.tsv
+ZongRui Xu	Zongrui Hu	DIFFERENT	XH_m20.tsv
+WanFu Xu	Wanfu Hu	DIFFERENT	XH_m20.tsv
+A. Z. Wang	Solodkov, A. A.	DIFFERENT	hyper
+DingYu Hu	Dingyu Xu	DIFFERENT	XH_m20.tsv
+Liqun HU	Liqun Xu	DIFFERENT	XH_m100.tsv
+Yawen Hu	Yawen Xu	DIFFERENT	XH_m100.tsv
+J Huan	J Xuan	DIFFERENT	XH_m20.tsv
+Yujiao Hu	Yujiao Xu	DIFFERENT	XH_m20.tsv
+Xiaobo HU	Xiaobo Xu	DIFFERENT	XH_m20.tsv
+ZiHui Xu	Zihui Hu	DIFFERENT	XH_m20.tsv
+Zhonghua Hu	Zhonghua Xu	DIFFERENT	XH_m100.tsv
+Zhirui Hu	Zhirui Xu	DIFFERENT	XH_m20.tsv
+Shaohui Xu	shaohui Hu	DIFFERENT	XH_m20.tsv
+S.Y. Hu	S.Y. Xu	DIFFERENT	XH_m20.tsv
+Bingxin Hu	Bingxin Xu	DIFFERENT	XH_m20.tsv
+Qingyang Hu	Qingyang Xu	DIFFERENT	XH_m20.tsv
+Chaoxing Hu	Chaoxing Xu	DIFFERENT	XH_m20.tsv
+C. Meyer	Abusleme Hoffman, A. C.	DIFFERENT	hyper
+WENBIN XU	Wenbin HU	DIFFERENT	XH_m20.tsv
+Chengcheng Hu	Chengcheng Xu	DIFFERENT	XH_m100.tsv
+Zhaoming Hu	Zhaoming Xu	DIFFERENT	XH_m100.tsv
+Qingwen Hu	Qingwen Xu	DIFFERENT	XH_m100.tsv
+C X Hu	C X Xu	DIFFERENT	XH_m20.tsv
+Yueting Hu	Yueting Xu	DIFFERENT	XH_m20.tsv
+Changhu Xu	Changxu Hu	DIFFERENT	XH_m20.tsv
+HuiYu Hu	Huiyu Xu	DIFFERENT	XH_m20.tsv
+Chengxiang Hu	Chengxiang Xu	DIFFERENT	XH_m20.tsv
+Shaohua Hu	Shaohua Xu	DIFFERENT	XH_m20.tsv
+Zijing Hu	Zijing Xu	DIFFERENT	XH_m20.tsv
+I. A. Budagov	De Carvalho, A. L. Moreira	DIFFERENT	hyper
+Xiangrong Hu	Xiangrong Xu	DIFFERENT	XH_m20.tsv
+Xingcheng Hu	Xingcheng Xu	DIFFERENT	XH_m20.tsv
+P. U. E. Onyisi	Khoda, Elham E.	DIFFERENT	hyper
+WenLong Xu	Wenlong Hu	DIFFERENT	XH_m100.tsv
+G.Y. HU	G.Y. Xu	DIFFERENT	XH_m20.tsv
+H.H. Hu	H.X. Xu	DIFFERENT	XH_m20.tsv
+A. Carbone	Abusleme Hoffman, A. C.	DIFFERENT	hyper
+Jielong Hu	Jielong Xu	DIFFERENT	XH_m20.tsv
+Yonghong Hu	Yonghong Xu	DIFFERENT	XH_m20.tsv
+Y J Hu	Y J Xu	DIFFERENT	XH_m20.tsv
+Xiaozhao Hu	Xiaozhao Xu	DIFFERENT	XH_m20.tsv
+Zhongya Hu	Zhongya Xu	DIFFERENT	XH_m20.tsv
+Hu, Xiaoyi	Xu, Xiaoyi	DIFFERENT	XH_m20.tsv
+Yucheng Hu	Yucheng Xu	DIFFERENT	XH_m100.tsv
+Bingyuan Hu	Bingyuan Xu	DIFFERENT	XH_m20.tsv
+S. L. Voldbjerg	James S. Vrentas	DIFFERENT	same_initial
+Pengnan Hu	Pengnan Xu	DIFFERENT	XH_m20.tsv
+Shengqing Hu	Shengqing Xu	DIFFERENT	XH_m20.tsv
+Weipeng Hu	Weipeng Xu	DIFFERENT	XH_m100.tsv
+S. S. Hu	S. S. Xu	DIFFERENT	XH_m20.tsv
+Guangbin Hu	Guangbin Xu	DIFFERENT	XH_m20.tsv
+Peiying Hu	Peiying Xu	DIFFERENT	XH_m20.tsv
+Xiaoyu HU	Xiaoyu XU	DIFFERENT	XH_m20.tsv
+GuoYi Hu	Guoyi Xu	DIFFERENT	XH_m20.tsv
+Yuefei Hu	Yuefei Xu	DIFFERENT	XH_m20.tsv
+Jiajia Hu	Jiajia Xu	DIFFERENT	XH_m100.tsv
+Sujuan Hu	Sujuan Xu	DIFFERENT	XH_m20.tsv
+Zhiheng Hu	Zhiheng Xu	DIFFERENT	XH_m100.tsv
+R Joh	R Jox	DIFFERENT	XH_m20.tsv
+Y. El Ghazali	González Andana, R. Y.	DIFFERENT	hyper
+HongYun Hu	Hongyun Xu	DIFFERENT	XH_m20.tsv
+Hu, Qingyang	xu, qingyang	DIFFERENT	XH_m20.tsv
+K X Hu	K X Xu	DIFFERENT	XH_m20.tsv
+Fengying Hu	Fengying Xu	DIFFERENT	XH_m100.tsv
+Jianhang Hu	Jianhang Xu	DIFFERENT	XH_m20.tsv
+Jingjie Hu	Jingjie Xu	DIFFERENT	XH_m100.tsv
+Haicheng Hu	Haicheng Xu	DIFFERENT	XH_m20.tsv
+Z. H. Hu	Z. X. Xu	DIFFERENT	XH_m20.tsv
+Hu, Yuxue	Xu, Yuxue	DIFFERENT	XH_m20.tsv
+JIAJIE XU	Jiajie Hu	DIFFERENT	XH_m20.tsv
+Yanqiu Hu	Yanqiu Xu	DIFFERENT	XH_m20.tsv
+Yanlan Hu	Yanlan Xu	DIFFERENT	XH_m20.tsv
+G.-G. Hu	G.-G. Xu	DIFFERENT	XH_m20.tsv
+A. Di Domenico	Martin, T. A.	DIFFERENT	hyper
+BALASUBRAMANYAM D	Earp, Brian D	DIFFERENT	gold
+Zhixiang Hu	Zhixiang Xu	DIFFERENT	XH_m20.tsv
+Hu, X.	Xu, H.	DIFFERENT	XH_m20.tsv
+ZHENGYU HU	Zhengyu Xu	DIFFERENT	XH_m20.tsv
+Longqin Hu	Longqin Xu	DIFFERENT	XH_m20.tsv
+K. E. Penski	Vandewall, E. R.	DIFFERENT	hyper
+WEIWEI XU	WeiWei Hu	DIFFERENT	XH_m20.tsv
+Xiaofan Hu	Xiaofan Xu	DIFFERENT	XH_m100.tsv
+I. Hinchliffe	Aleksandrov, I. N.	DIFFERENT	hyper
+Sherri Christian	Christian Multunas	DIFFERENT	gold
+B.D. Hu	B.D. Xu	DIFFERENT	XH_m20.tsv
+YingYing XU	Yingying Hu	DIFFERENT	XH_m100.tsv
+Zhiwen Hu	Zhiwen XU	DIFFERENT	XH_m20.tsv
+Wangbin Hu	Wangbin Xu	DIFFERENT	XH_m20.tsv
+Peijie Hu	Peijie Xu	DIFFERENT	XH_m20.tsv
+Siwei Hu	Siwei Xu	DIFFERENT	XH_m20.tsv
+Guoxiang Hu	Guoxiang Xu	DIFFERENT	XH_m20.tsv
+Haiting Hu	Haiting XU	DIFFERENT	XH_m20.tsv
+Dongpo Hu	Dongpo Xu	DIFFERENT	XH_m20.tsv
+Youwei Hu	Youwei Xu	DIFFERENT	XH_m20.tsv
+Mingwei Hu	Mingwei Xu	DIFFERENT	XH_m100.tsv
+Hu, Xiaodan	Xu, Xiaodan	DIFFERENT	XH_m20.tsv
+HS Xu	XS Hu	DIFFERENT	XH_m20.tsv
+Wenpeng Hu	Wenpeng Xu	DIFFERENT	XH_m20.tsv
+FengCheng Hu	Fengcheng Xu	DIFFERENT	XH_m20.tsv
+W. Hu	W. XU	DIFFERENT	XH_m20.tsv
+Linda Hu	Linda Xu	DIFFERENT	XH_m20.tsv
+Lanjuan Hu	Lanjuan Xu	DIFFERENT	XH_m20.tsv
+Xiulan Hu	Xiulan XU	DIFFERENT	XH_m20.tsv
+T. Moa	Neep, T. J.	DIFFERENT	hyper
+Emily Mahon	Emily Maxon	DIFFERENT	XH_m20.tsv
+A. Tricoli	Abouelfadl Mohamed, A. Tarek	DIFFERENT	hyper
+Zhongming Hu	Zhongming Xu	DIFFERENT	XH_m20.tsv
+Yongping Hu	Yongping Xu	DIFFERENT	XH_m20.tsv
+A. J. Barr	Kong, A. X. Y.	DIFFERENT	hyper
+Zesheng Hu	Zesheng Xu	DIFFERENT	XH_m20.tsv
+Wenyuan Hua	Wenyuan Xua	DIFFERENT	XH_m20.tsv
+K. Sato	Henderson, R. C. W.	DIFFERENT	hyper
+K. Hu	K. Xu	DIFFERENT	XH_m20.tsv
+Jane Joseph	Joseph Maria Kumar Irudayaraj	DIFFERENT	gold
+Haoran Hu	Haoran Xu	DIFFERENT	XH_m100.tsv
+Mingming HU	Mingming XU	DIFFERENT	XH_m20.tsv
+H Q Xu	X Q Hu	DIFFERENT	XH_m20.tsv
+Guixin Hu	Guixin Xu	DIFFERENT	XH_m20.tsv
+Linxu Hu	Linxu Xu	DIFFERENT	XH_m20.tsv
+C. Weber	Pinheiro Pereira, B. C.	DIFFERENT	hyper
+I. A. Connelly	Viehhauser, G. H. A.	DIFFERENT	hyper
+Hengwei Hu	Hengwei Xu	DIFFERENT	XH_m20.tsv
+Calasean Natalia	Natalia LOPATIUK	DIFFERENT	gold
+Hu, Yanming	Xu, Yanming	DIFFERENT	XH_m20.tsv
+QingJie Hu	Qingjie Xu	DIFFERENT	XH_m20.tsv
+Xiaojiong Hu	Xiaojiong Xu	DIFFERENT	XH_m20.tsv
+Qianting HU	Qianting Xu	DIFFERENT	XH_m20.tsv
+Liwei Hu	Liwei XU	DIFFERENT	XH_m20.tsv
+M. G. D. Gololo	Panduro Vazquez, J. G.	DIFFERENT	hyper
+Zhihua Hu	Zhihua Xu	DIFFERENT	XH_m20.tsv
+Hu, Pengfei	Xu, Pengfei	DIFFERENT	XH_m20.tsv
+Hu, Zhiyong	Xu, Zhiyong	DIFFERENT	XH_m20.tsv
+Longxin Hu	Longxin Xu	DIFFERENT	XH_m20.tsv
+Xinjuan Hu	Xinjuan Xu	DIFFERENT	XH_m20.tsv
+Jiameng Hu	Jiameng Xu	DIFFERENT	XH_m100.tsv
+Shuxin HU	Shuxin Xu	DIFFERENT	XH_m100.tsv
+Guoying XU	guoying Hu	DIFFERENT	XH_m20.tsv
+Donghong Hu	Donghong Xu	DIFFERENT	XH_m20.tsv
+H.X. Xu	X.H. Hu	DIFFERENT	XH_m20.tsv
+Yueqin Hu	Yueqin Xu	DIFFERENT	XH_m20.tsv
+J. S. Tafoya Vargas	Vermeulen, J. C.	DIFFERENT	hyper
+Weiran Hu	Weiran Xu	DIFFERENT	XH_m20.tsv
+Qichuan Hu	Qichuan Xu	DIFFERENT	XH_m20.tsv
+A. Hendrich	A. Hendricx	DIFFERENT	XH_m20.tsv
+Jinlei Hu	Jinlei Xu	DIFFERENT	XH_m20.tsv
+Dongxia Hu	Dongxia Xu	DIFFERENT	XH_m100.tsv
+Yige Hu	Yige Xu	DIFFERENT	XH_m20.tsv
+Shaojun Hu	Shaojun Xu	DIFFERENT	XH_m100.tsv
+Yining Hu	Yining Xu	DIFFERENT	XH_m20.tsv
+Guowei Hu	Guowei Xu	DIFFERENT	XH_m20.tsv
+Yourui Hu	Yourui Xu	DIFFERENT	XH_m20.tsv
+I. Hess	I. Xess	DIFFERENT	XH_m20.tsv
+Rongyao Hu	Rongyao Xu	DIFFERENT	XH_m20.tsv
+A. Duperrin	Chelkov, G. A.	DIFFERENT	hyper
+Zhanhong Hu	Zhanhong Xu	DIFFERENT	XH_m20.tsv
+Hongli Hu	Hongli Xu	DIFFERENT	XH_m100.tsv
+JIANGANG XU	Jiangang Hu	DIFFERENT	XH_m20.tsv
+Chaochao HU	Chaochao Xu	DIFFERENT	XH_m20.tsv
+Fengyun Hu	Fengyun Xu	DIFFERENT	XH_m100.tsv
+Fumao Hu	Fumao Xu	DIFFERENT	XH_m100.tsv
+Zhenbo Hu	Zhenbo Xu	DIFFERENT	XH_m20.tsv
+Anqun Hu	Anqun Xu	DIFFERENT	XH_m100.tsv
+Yuxin Hu	Yuxin Xu	DIFFERENT	XH_m100.tsv
+XIAOJUN XU	Xiaojun Hu	DIFFERENT	XH_m20.tsv
+Zhihong Hu	Zhihong Xu	DIFFERENT	XH_m100.tsv
+J. R. Dandoy	Kowalewski, R.	DIFFERENT	hyper
+Hu, Hanyi	Xu, Hanyi	DIFFERENT	XH_m100.tsv
+A. A. Talyshev	Abouelfadl Mohamed, A. Tarek	DIFFERENT	hyper
+X-Y. Hu	X-Y. Xu	DIFFERENT	XH_m20.tsv
+D. P. C. Sankey	Sultan, D. M. S.	DIFFERENT	hyper
+Xiaodong Hu	Xiaodong Xu	DIFFERENT	XH_m20.tsv
+Zhiqiang 强 Shen 沈志	Shan-Shan Zhao	DIFFERENT	X_m50.tsv
+Peisong Hu	Peisong Xu	DIFFERENT	XH_m20.tsv
+Instytut Historii Sztuki <Danzig>	Institut Français D'Archéologie Orientale <Al-Qāhira>	DIFFERENT	same_initial
+Jimmy Hu	Jimmy Xu	DIFFERENT	XH_m20.tsv
+Suqiong Hu	Suqiong Xu	DIFFERENT	XH_m20.tsv
+Zhenhao Hu	Zhenhao Xu	DIFFERENT	XH_m100.tsv
+V. Maksimovic	Bouhova-Thacker, E. V.	DIFFERENT	hyper
+Sujun Hu	Sujun Xu	DIFFERENT	XH_m100.tsv
+Zhiwei Hu	Zhiwei Xu	DIFFERENT	XH_m100.tsv
+Gangqiang Hu	Gangqiang Xu	DIFFERENT	XH_m20.tsv
+Junying Hu	Junying XU	DIFFERENT	XH_m20.tsv
+Yulong Hu	Yulong Xu	DIFFERENT	XH_m20.tsv
+Xinwei Hu	Xinwei Xu	DIFFERENT	XH_m20.tsv
+Hu, Zeyu	Xu, Zeyu	DIFFERENT	XH_m20.tsv
+L Hue	L Xue	DIFFERENT	XH_m100.tsv
+Jianpeng Hu	Jianpeng Xu	DIFFERENT	XH_m100.tsv
+M. Della Pietra	Vokac, Petr	DIFFERENT	hyper
+C. Y. Hu	C. Y. Xu	DIFFERENT	XH_m100.tsv
+Minglei Hu	Minglei Xu	DIFFERENT	XH_m20.tsv
+Yunzhang Hu	Yunzhang Xu	DIFFERENT	XH_m20.tsv
+S. K. Huiberts	Chow, E. Y. S.	DIFFERENT	hyper
+Shiqian Hu	Shiqian Xu	DIFFERENT	XH_m20.tsv
+Defu Hu	Defu Xu	DIFFERENT	XH_m20.tsv
+Zifu Hu	Zifu Xu	DIFFERENT	XH_m20.tsv
+Enming Hu	Enming Xu	DIFFERENT	XH_m20.tsv
+Alice Hu	Alice Xu	DIFFERENT	XH_m20.tsv
+Weizhi Hu	Weizhi Xu	DIFFERENT	XH_m100.tsv
+Yunlong Hu	Yunlong Xu	DIFFERENT	XH_m20.tsv
+M. Toscani	Sultan, D. M. S.	DIFFERENT	hyper
+Yajie Hu	Yajie Xu	DIFFERENT	XH_m20.tsv
+Hanfeng Hu	Hanfeng Xu	DIFFERENT	XH_m20.tsv
+A. Annovi	Viehhauser, G. H. A.	DIFFERENT	hyper
+Zhencheng Hu	Zhencheng Xu	DIFFERENT	XH_m20.tsv
+Baroni Francesca	Francesca Y E Frati	DIFFERENT	gold
+Yankai Hu	Yankai Xu	DIFFERENT	XH_m20.tsv
+Yubin Hu	Yubin Xu	DIFFERENT	XH_m20.tsv
+Ziying HU	Ziying Xu	DIFFERENT	XH_m20.tsv
+X.F. Hu	X.F. Xu	DIFFERENT	XH_m20.tsv
+Y.H. Xu	Y.X. Hu	DIFFERENT	XH_m20.tsv
+Shuqing Hu	Shuqing Xu	DIFFERENT	XH_m20.tsv
+Hu, Xiaohui	Xu, Xiaohui	DIFFERENT	XH_m20.tsv
+Linlin Hu	Linlin Xu	DIFFERENT	XH_m100.tsv
+Andres Alejandro Aguirre Pablo	Alonso Diez, Pablo	DIFFERENT	gold
+Jiani Hu	Jiani XU	DIFFERENT	XH_m20.tsv
+Xingjian Hu	Xingjian Xu	DIFFERENT	XH_m20.tsv
+J. Lieber Marin	Baron Moreno, D. A.	DIFFERENT	hyper
+Yanyan HU	Yanyan XU	DIFFERENT	XH_m20.tsv
+Qichen Hu	Qichen Xu	DIFFERENT	XH_m100.tsv
+Hu, Xinxin	Xu, Xinxin	DIFFERENT	XH_m100.tsv
+Zhengguo Hu	Zhengguo Xu	DIFFERENT	XH_m20.tsv
+W. Z. Hu	W. Z. Xu	DIFFERENT	XH_m20.tsv
+Qiuyan Hu	Qiuyan Xu	DIFFERENT	XH_m100.tsv
+Xinxin Hu	Xinxin Xu	DIFFERENT	XH_m20.tsv
+Fengjun Hu	Fengjun Xu	DIFFERENT	XH_m20.tsv
+Xiaoshu Hu	Xiaoshu Xu	DIFFERENT	XH_m20.tsv
+N. A. Styles	Cooper-Sarkar, A. M.	DIFFERENT	hyper
+YIXIAO XU	Yixiao Hu	DIFFERENT	XH_m20.tsv
+A. J. Barr	Poveda, J.	DIFFERENT	hyper
+G. Brooijmans	Panduro Vazquez, J. G.	DIFFERENT	hyper
+Yanna Hu	Yanna Xu	DIFFERENT	XH_m100.tsv
+WeiYi Xu	Weiyi Hu	DIFFERENT	XH_m20.tsv
+QinFeng Hu	Qinfeng Xu	DIFFERENT	XH_m20.tsv
+Jialu HU	Jialu Xu	DIFFERENT	XH_m20.tsv
+R. Y. González Andana	Cunningham, W. R.	DIFFERENT	hyper
+Xinyue Hu	Xinyue Xu	DIFFERENT	XH_m20.tsv
+Jihao Hu	Jihao Xu	DIFFERENT	XH_m20.tsv
+Lihe Hu	Lihe Xu	DIFFERENT	XH_m20.tsv
+J. Hua	J. Xua	DIFFERENT	XH_m20.tsv
+Huirong Hu	Huirong XU	DIFFERENT	XH_m20.tsv
+Yuqin Hu	Yuqin Xu	DIFFERENT	XH_m100.tsv
+Jinjie Hu	Jinjie Xu	DIFFERENT	XH_m20.tsv
+T. M. Éneev	V. M. Édel'Shteǐn	DIFFERENT	same_initial
+Yimin Hu	Yimin Xu	DIFFERENT	XH_m20.tsv
+Q. Hu	Xu, Riley	DIFFERENT	hyper
+Lihua Hu	Lihua Xu	DIFFERENT	XH_m100.tsv
+Yanmei Hu	Yanmei Xu	DIFFERENT	XH_m20.tsv
+Xujun Hu	Xujun Xu	DIFFERENT	XH_m20.tsv
+Yunfeng Hu	Yunfeng XU	DIFFERENT	XH_m20.tsv
+Chenggang Hu	Chenggang Xu	DIFFERENT	XH_m100.tsv
+Yunkai Hu	Yunkai Xu	DIFFERENT	XH_m20.tsv
+Zhongbo Hu	Zhongbo Xu	DIFFERENT	XH_m20.tsv
+Xiaoru Hu	Xiaoru Xu	DIFFERENT	XH_m20.tsv
+Ashok S	S Smadici	DIFFERENT	gold
+D. P. Hu	D. P. Xu	DIFFERENT	XH_m100.tsv
+Yanwei Hu	Yanwei Xu	DIFFERENT	XH_m100.tsv
+GuoRong Hu	Guorong Xu	DIFFERENT	XH_m20.tsv
+Hu, Zhenlin	Xu, Zhenlin	DIFFERENT	XH_m100.tsv
+Lingqing Hu	Lingqing Xu	DIFFERENT	XH_m20.tsv
+Hu, P.	Xu, P.	DIFFERENT	XH_m20.tsv
+Jiancong Hu	Jiancong Xu	DIFFERENT	XH_m100.tsv
+D. M. Jones	Sultan, D. M. S.	DIFFERENT	hyper
+Qinghan Hu	Qinghan Xu	DIFFERENT	XH_m20.tsv
+B. Rauh	B. Raux	DIFFERENT	XH_m20.tsv
+Hu, Anran	Xu, Anran	DIFFERENT	XH_m20.tsv
+Zhiyu Hu	Zhiyu Xu	DIFFERENT	XH_m20.tsv
+S.O. Osmanova	S. L. Olsen	DIFFERENT	same_initial
+Yanting Hu	Yanting Xu	DIFFERENT	XH_m100.tsv
+Yiqun Hu	Yiqun Xu	DIFFERENT	XH_m20.tsv
+Uvarina Natalia	Natalia P. Senchina	DIFFERENT	gold
+Yanyan Hu	Yanyan Xu	DIFFERENT	XH_m20.tsv
+Danling Hu	Danling Xu	DIFFERENT	XH_m100.tsv
+F. M. Garay Walls	Roepe-Gier, Amber	DIFFERENT	hyper
+H. KHAN	X. Han	DIFFERENT	XH_m20.tsv
+Jinyu Hu	Jinyu Xu	DIFFERENT	XH_m100.tsv
+Huaguang Hu	Huaguang Xu	DIFFERENT	XH_m20.tsv
+Heres, S	XERES, S	DIFFERENT	XH_m20.tsv
+Haixu Hu	Haixu Xu	DIFFERENT	XH_m20.tsv
+Haijiang Hu	Haijiang Xu	DIFFERENT	XH_m20.tsv
+M. Aoki	Vetterli, M. C.	DIFFERENT	hyper
+ZhiFeng Xu	Zhifeng Hu	DIFFERENT	XH_m20.tsv
+Guannan Hu	Guannan Xu	DIFFERENT	XH_m20.tsv
+Jiahao Hu	Jiahao Xu	DIFFERENT	XH_m100.tsv
+A. Świerzowski	A. Świątek	DIFFERENT	same_initial
+Mingxiang Hu	Mingxiang Xu	DIFFERENT	XH_m100.tsv
+J. Bracinik	Pater, J. R.	DIFFERENT	hyper
+Xiaoli Hu	xiaoli xu	DIFFERENT	XH_m20.tsv
+JERRY XU	Jerry Hu	DIFFERENT	XH_m20.tsv
+Liangbo Hu	Liangbo Xu	DIFFERENT	XH_m100.tsv
+L. Zhang	Jones, R. W. L.	DIFFERENT	hyper
+A. Kahn	Schaffer, A. C.	DIFFERENT	hyper
+Ruijuan Hu	Ruijuan Xu	DIFFERENT	XH_m20.tsv
+Jingdong HU	Jingdong Xu	DIFFERENT	XH_m100.tsv
+HONGZHONG XU	Hongzhong Hu	DIFFERENT	XH_m20.tsv
+WenJun Hu	wenjun xu	DIFFERENT	XH_m20.tsv
+Qianqian Hu	Qianqian Xu	DIFFERENT	XH_m100.tsv
+Zhihang Hu	Zhihang Xu	DIFFERENT	XH_m20.tsv
+JIangfeng Hu	Jiangfeng Xu	DIFFERENT	XH_m20.tsv
+HaiPing Xu	haiping hu	DIFFERENT	XH_m20.tsv
+Juan Hu	Juan Xu	DIFFERENT	XH_m20.tsv
+Fengping Hu	Fengping Xu	DIFFERENT	XH_m20.tsv
+Songnian Hu	Songnian Xu	DIFFERENT	XH_m20.tsv
+G. Brooijmans	Rojas, J. G. R. Guerrero	DIFFERENT	hyper
+Xuyang Hu	Xuyang Xu	DIFFERENT	XH_m20.tsv
+J. I. Carlotto	Swiatlowski, Maximilian J.	DIFFERENT	hyper
+Yahan Hu	Yahan Xu	DIFFERENT	XH_m20.tsv
+Hu, Xiaomei	Xu, Xiaomei	DIFFERENT	XH_m100.tsv
+Guofu Hu	Guofu XU	DIFFERENT	XH_m20.tsv
+B. Hu	B. XU	DIFFERENT	XH_m20.tsv
+Yanyan Hu	Yanyan Xu	DIFFERENT	XH_m100.tsv
+Y.H. Hu	Y.H. Xu	DIFFERENT	XH_m20.tsv
+S. Tealdi	S. Timoshenkov	DIFFERENT	same_initial
+TengTeng Xu	Tengteng Hu	DIFFERENT	XH_m20.tsv
+Jinjing Hu	Jinjing Xu	DIFFERENT	XH_m20.tsv
+Zhengwei Hu	Zhengwei Xu	DIFFERENT	XH_m100.tsv
+Guorong Hu	Guorong Xu	DIFFERENT	XH_m100.tsv
+Y M Hu	Y M Xu	DIFFERENT	XH_m20.tsv
+Zongyuan Hu	Zongyuan Xu	DIFFERENT	XH_m20.tsv
+Yayun HU	Yayun Xu	DIFFERENT	XH_m20.tsv
+H. HU	H. XU	DIFFERENT	XH_m20.tsv
+W. X. Hu	W. X. XU	DIFFERENT	XH_m20.tsv
+A. Cueto	Pereira Peixoto, A. P.	DIFFERENT	hyper
+C H HU	C X Xu	DIFFERENT	XH_m20.tsv
+Tony Hu	Tony Xu	DIFFERENT	XH_m20.tsv
+R. D. Tillett A	N. J. B. Mcfarlane A	DIFFERENT	N_m50.tsv
+Haoqing Hu	Haoqing Xu	DIFFERENT	XH_m20.tsv
+I. Naryshkin	Jiang, Yi	DIFFERENT	hyper
+T T Hu	T T Xu	DIFFERENT	XH_m20.tsv
+Shuyue Hu	Shuyue Xu	DIFFERENT	XH_m20.tsv
+Hingming Hu	Xingming Xu	DIFFERENT	XH_m20.tsv
+Junli Hu	Junli Xu	DIFFERENT	XH_m100.tsv
+Shaohui Hu	Shaohui Xu	DIFFERENT	XH_m20.tsv
+Binjie Hu	Binjie Xu	DIFFERENT	XH_m20.tsv
+Xiaoyan HU	Xiaoyan Xu	DIFFERENT	XH_m20.tsv
+Hu, Jialiang	Xu, Jialiang	DIFFERENT	XH_m100.tsv
+ZhiJun Xu	Zhijun Hu	DIFFERENT	XH_m20.tsv
+Miaomiao Hu	Miaomiao Xu	DIFFERENT	XH_m100.tsv
+Xiaojie Hu	Xiaojie Xu	DIFFERENT	XH_m20.tsv
+Xiaoyan Hu	Xiaoyan Xu	DIFFERENT	XH_m20.tsv
+R. Gupta	Billoud, T. R. V.	DIFFERENT	hyper
+Yongpeng Hu	Yongpeng Xu	DIFFERENT	XH_m20.tsv
+Junyuan Hu	Junyuan Xu	DIFFERENT	XH_m100.tsv
+Wayne Hu	Wayne Xu	DIFFERENT	XH_m100.tsv
+Y. X. Hu	Y. X. Xu	DIFFERENT	XH_m20.tsv
+Hongbo Hu	Hongbo Xu	DIFFERENT	XH_m20.tsv
+Yamei Hu	Yamei Xu	DIFFERENT	XH_m20.tsv
+TianCi Xu	Tianci Hu	DIFFERENT	XH_m20.tsv
+Kehui Hu	Kehui Xu	DIFFERENT	XH_m20.tsv
+Zhongjun Hu	Zhongjun Xu	DIFFERENT	XH_m20.tsv
+J. Chan	Chen, Hucheng	DIFFERENT	hyper
+Hu, Yixin	Xu, Yixin	DIFFERENT	XH_m100.tsv
+Yingcheng Hu	Yingcheng Xu	DIFFERENT	XH_m20.tsv
+Qiangsheng Hu	Qiangsheng Xu	DIFFERENT	XH_m20.tsv
+Xiangang Hu	Xiangang Xu	DIFFERENT	XH_m20.tsv
+YiLin Xu	Yilin Hu	DIFFERENT	XH_m20.tsv
+Tianyong Hu	Tianyong Xu	DIFFERENT	XH_m20.tsv
+A. Hu	A. Xu	DIFFERENT	XH_m20.tsv
+C. Anastopoulos	Schaffer, A. C.	DIFFERENT	hyper
+Jinghuan Xu	Jingxuan Hu	DIFFERENT	XH_m20.tsv
+Chuanlin Hu	Chuanlin Xu	DIFFERENT	XH_m20.tsv
+H P Hu	X P Xu	DIFFERENT	XH_m20.tsv
+Guangjun Hu	Guangjun Xu	DIFFERENT	XH_m100.tsv
+Yihang Hu	Yihang Xu	DIFFERENT	XH_m20.tsv
+Tianliang Hu	Tianliang Xu	DIFFERENT	XH_m20.tsv
+Dianwen Hu	Dianwen Xu	DIFFERENT	XH_m20.tsv
+T. XU	T. hu	DIFFERENT	XH_m20.tsv
+A. Verbytskyi	Cui, Zhaoyuan	DIFFERENT	hyper
+L. Fountas	Garcia-Sciveres, Maurice	DIFFERENT	hyper
+J. Yan	Onyisi, P. U. E.	DIFFERENT	hyper
+K. Peters	Santra, Arka	DIFFERENT	hyper
+P. M. Tuts	Pascuzzi, Vincent	DIFFERENT	hyper
+R. Piegaia	Testa, Marianna	DIFFERENT	hyper
+W. R. Cunningham	Schanet, Eric	DIFFERENT	hyper
+P. Jenni	Frattari, Guglielmo	DIFFERENT	hyper
+M. G. Foti	Lampoudis, Christos	DIFFERENT	hyper
+A. Hoecker	Ta, Duc Bao	DIFFERENT	hyper
+J. Pretel	Carra, Sonia	DIFFERENT	hyper
+A. Carbone	Stonjek, Stefan	DIFFERENT	hyper
+C. Kirfel	Fiorini, Luca	DIFFERENT	hyper
+H. Yamauchi	White, Andrew	DIFFERENT	hyper
+F. G. Gravili	Marchiori, Giovanni	DIFFERENT	hyper
+S. K. Huiberts	Tanasini, Martino	DIFFERENT	hyper
+R. Ferrari	Seiss, Todd Michael	DIFFERENT	hyper
+M. Bhamjee	Leitgeb, Clara Elisabeth	DIFFERENT	hyper
+T. Lyubushkina	Birman, Mattias	DIFFERENT	hyper
+R. Ferrari	Bruscino, Nello	DIFFERENT	hyper
+R. Sobie	Varni, Carlo	DIFFERENT	hyper
+G. A. Mullier	Giannetti, Paola	DIFFERENT	hyper
+C. Scheulen	Mosidze, Maia	DIFFERENT	hyper
+S. Martin-Haugh	Ospanov, Rustem	DIFFERENT	hyper
+T. R. Wyatt	Sfyrla, Anna	DIFFERENT	hyper
+M. P. Casado	Hansen, Dines	DIFFERENT	hyper
+M. Villaplana Perez	Schune, Ph.	DIFFERENT	hyper
+G. Watts	Scheulen, Chris	DIFFERENT	hyper
+K. Tackmann	Soualah, Rachik	DIFFERENT	hyper
+L. Pascual Dominguez	Antrim, Daniel Joseph	DIFFERENT	hyper
+S. Amoroso	Erdmann, Johannes	DIFFERENT	hyper
+M. Spousta	Genest, Marie-Helene	DIFFERENT	hyper
+L. Aperio Bella	Olszewski, Andrzej	DIFFERENT	hyper
+S. V. Zeißner	Mikuz, Marko	DIFFERENT	hyper
+H. Cohen	Meloni, Federico	DIFFERENT	hyper
+V. Tsiskaridze	Narayan, Rohin Thampilali	DIFFERENT	hyper
+V. Fadeyev	Karentzos, Efstathios	DIFFERENT	hyper
+J. Khubua	Konstantinidis, Nikolaos	DIFFERENT	hyper
+T. Kaji	Sandesara, Jay Ajitbhai	DIFFERENT	hyper
+T. Andeen	Hong, Jiangliu	DIFFERENT	hyper
+I. Dawson	Przybycien, Mariusz	DIFFERENT	hyper
+C. Zeitnitz	Meng, Lingxin	DIFFERENT	hyper
+N. M. Hartman	Abusleme Hoffman, A. C.	DIFFERENT	hyper
+Patrick, M. Koch	Ye-Fei 飞 Yuan 袁业	DIFFERENT	X_m50.tsv
+C. Deutsch	Clavijo Columbie, Jose Manuel	DIFFERENT	hyper
+N. Nishu	Beretta, Matteo Mario	DIFFERENT	hyper
+C. Lampoudis	Kazakos, Stergios	DIFFERENT	hyper
+K. Hamano	Da Silva Gomes, Agostinho	DIFFERENT	hyper
+A. J. Barr	Cranmer, Kyle Stuart	DIFFERENT	hyper
+B. Batool	Sherwood, Peter	DIFFERENT	hyper
+N. Morange	Yue, Luzhan	DIFFERENT	hyper
+J. Yan	Hooberman, Benjamin Henry	DIFFERENT	hyper
+S. Schmitt	Caron, Sascha	DIFFERENT	hyper
+G. Alimonti	Di Gregorio, Giulia	DIFFERENT	hyper
+P. M. Tuts	Li, Zhiyuan	DIFFERENT	hyper
+W. R. Cunningham	Bhatta, Somadutta	DIFFERENT	hyper
+D. Godin	Seidel, Sally	DIFFERENT	hyper
+H. Yamauchi	Kuchler, Daniela	DIFFERENT	hyper
+M. Liu	Bold, Tomasz	DIFFERENT	hyper
+C. Deutsch	Atkin, Ryan Justin	DIFFERENT	hyper
+A. Prades Ibanez	Otero Y Garzon, Gustavo	DIFFERENT	hyper
+A. Ventura	Tarem, Shlomit	DIFFERENT	hyper
+M. Stolarski	Danninger, Matthias	DIFFERENT	hyper
+G. Sekhniaidze	Starchenko, Jenya	DIFFERENT	hyper
+F. Nechansky	Dimitrievska, Aleksandra	DIFFERENT	hyper
+S. Simsek	Gemme, Claudia	DIFFERENT	hyper
+M. Goblirsch-Kolb	Antel, Claire	DIFFERENT	hyper
+R. Ferrari	Walker, Rodney	DIFFERENT	hyper
+F. Klimpel	Kirk, Julie	DIFFERENT	hyper
+O. Smirnova	Kvita, Jiri	DIFFERENT	hyper
+R. Müller	Haug, Sigve	DIFFERENT	hyper
+S. Su	Chisholm, Andrew Stephen	DIFFERENT	hyper
+Mitat Öztürk	ÇİMEN, Ömer	DIFFERENT	same_initial
+F. Klimpel	Lyubushkina, Tatiana	DIFFERENT	hyper
+P. Sommer	Nomura, Marcelo Ayumu	DIFFERENT	hyper
+K. Takeda	Yao, Wei-Ming	DIFFERENT	hyper
+M. B. Norfolk	Francavilla, Paolo	DIFFERENT	hyper
+K. Kordas	Meloni, Federico	DIFFERENT	hyper
+S. George	Sonay, Anil	DIFFERENT	hyper
+J. Guo	Sjoelin, Joergen	DIFFERENT	hyper
+Z.M. Ilina	O.A. Illarionova	DIFFERENT	same_initial
+A. Prades Ibanez	Primavera, Margherita	DIFFERENT	hyper
+M. Cobal	Carquin Lopez, Edson	DIFFERENT	hyper
+P. Bechtle	Andreazza, Attilio	DIFFERENT	hyper
+A. V. Akimov	Landon, Murrough	DIFFERENT	hyper
+R. Vuillermet	Leigh, Matthew	DIFFERENT	hyper
+F. M. Garay Walls	Murrone, Alessia	DIFFERENT	hyper
+T. Andeen	Liu, Minghui	DIFFERENT	hyper
+F. Bendebba	Lanni, Francesco	DIFFERENT	hyper
+Y. Yamazaki	Merola, Leonardo	DIFFERENT	hyper
+B. Reynolds	Smiesko, Juraj	DIFFERENT	hyper
+J. S. Tafoya Vargas	Lister, Alison	DIFFERENT	hyper
+M. Faucci Giannelli	Schroeder, Frederic	DIFFERENT	hyper
+L. Henkelmann	Nass, Christian	DIFFERENT	hyper
+P. V. Tsiareshka	Scuri, Fabrizio	DIFFERENT	hyper
+C. M. Hawkes	Schaarschmidt, Jana	DIFFERENT	hyper
+E. Kasimi	Spano, Francesco	DIFFERENT	hyper
+S. Schmitt	Jia, Jiangyong	DIFFERENT	hyper
+N. Govender	Mellado Garcia, Bruce	DIFFERENT	hyper
+J. A. Aguilar-Saavedra	Proffitt, Mason	DIFFERENT	hyper
+T. Carli	Richter-Was, Elzbieta	DIFFERENT	hyper
+E. Pasqualucci	Alimonti, Gianluca	DIFFERENT	hyper
+S. Ganguly	Djama, Fares	DIFFERENT	hyper
+T. Lyubushkina	Tikhomirov, Vladimir	DIFFERENT	hyper
+M. P. Giordani	Majewski, Stephanie	DIFFERENT	hyper
+K. Kawade	Dopke, Jens	DIFFERENT	hyper
+M. Shiyakova	Lyubushkin, Vladimir	DIFFERENT	hyper
+H. Herde	Pasquali, Federica	DIFFERENT	hyper
+J. Donini	Menke, Sven	DIFFERENT	hyper
+M. C. Kruse	Leopold, Alexander	DIFFERENT	hyper
+M. Hrabovsky	Fox, Harald	DIFFERENT	hyper
+P. Postolache	Love, Peter	DIFFERENT	hyper
+A. Skaf	Lee, Shih-Chang	DIFFERENT	hyper
+P. B. Shatalov	Hayes, Christopher Robyn	DIFFERENT	hyper
+K. Maj	Sampsonidis, Dimos	DIFFERENT	hyper
+L. D. Christopher	Zheng, Zhi	DIFFERENT	hyper
+A. S. Mete	Robles Gajardo, Carolina Michel	DIFFERENT	hyper
+D. W. Miller	Formica, Andrea	DIFFERENT	hyper
+I. Turk Cakir	Phillips, Peter	DIFFERENT	hyper
+M. Unal	Drobac, Alec Swenson	DIFFERENT	hyper
+H-C. Schultz-Coulon	Ilic, Nikolina	DIFFERENT	hyper
+J. Lieber Marin	Miralles Lopez, Marcos	DIFFERENT	hyper
+A. Trzupek	Gasiorowski, Sean Joseph	DIFFERENT	hyper
+J. Ye	Montella, Marco	DIFFERENT	hyper
+M. Toscani	Tafirout, Reda	DIFFERENT	hyper
+V. W. S. Wong	Yeh, Yoran	DIFFERENT	hyper
+V. A. Mitsou	Lari, Tommaso	DIFFERENT	hyper
+K. Bachas	Gee, Carolyn	DIFFERENT	hyper
+S. Kabana	Madar, Romain	DIFFERENT	hyper
+M. Kuze	Kim, Young-Kee	DIFFERENT	hyper
+T. Guillemin	Lee, Suhyun	DIFFERENT	hyper
+D. Gillberg	Kakati, Nilotpal	DIFFERENT	hyper
+E. Voevodina	Shaked Renous, Dan	DIFFERENT	hyper
+S. Snyder	Flick, Tobias	DIFFERENT	hyper
+S. Simsek	Schoeffel, Laurent Olivier	DIFFERENT	hyper
+L. Longo	Moreno Llacer, Maria	DIFFERENT	hyper
+G. Watts	Cardillo, Fabio	DIFFERENT	hyper
+J. Donini	Stoicea, Gabriel	DIFFERENT	hyper
+A. Basalaev	Lammers, Sabine Wedam	DIFFERENT	hyper
+P. Postolache	Villhauer, Elena Michelle	DIFFERENT	hyper
+M. Battaglia	Kvita, Jiri	DIFFERENT	hyper
+A. Khanov	Morinaga, Masahiro	DIFFERENT	hyper
+H. Herde	Bruschi, Marco	DIFFERENT	hyper
+C. Luci	Pani, Priscilla	DIFFERENT	hyper
+S. Gonzalez Fernandez	Grinstein, Sebastian	DIFFERENT	hyper
+S. Epari	Zhu, Hongbo	DIFFERENT	hyper
+N. A. Styles	Stupak, John	DIFFERENT	hyper
+E. Von Toerne	Weber, Sebastian Mario	DIFFERENT	hyper
+P. A. Love	Tafoya Vargas, Juan Salvador	DIFFERENT	hyper
+A. Khanov	Malek, Fairouz	DIFFERENT	hyper
+R. Müller	Zhulanov, Vladimir	DIFFERENT	hyper
+G. Mikenberg	Tarem, Shlomit	DIFFERENT	hyper
+C. Bohm	Kyriacou, Nicholas	DIFFERENT	hyper
+I. Ravinovich	Zhu, Junjie	DIFFERENT	hyper
+A. Prades Ibanez	Terzo, Stefano	DIFFERENT	hyper
+M. Faucci Giannelli	Denisov, Serguei	DIFFERENT	hyper
+P. Bellos	Milke, Chris	DIFFERENT	hyper
+A. Nag	Jejelava, Juansher	DIFFERENT	hyper
+L. A. M. Wiik-Fuchs	Balasubramanian, Rahul	DIFFERENT	hyper
+I-M. Dinu	Thomas, David William	DIFFERENT	hyper
+M-S. Barisits	Shrif, Esra Mohammed	DIFFERENT	hyper
+P. Starovoitov	Jeanty, Laura	DIFFERENT	hyper
+G. Palacino	Das, Sruthy Jyothi	DIFFERENT	hyper
+A. Kahn	White, Martin John	DIFFERENT	hyper
+A. Mehta	Ambler, Alessandro	DIFFERENT	hyper
+G. Watts	Ushioda, Risa	DIFFERENT	hyper
+A. Lucotte	Meloni, Federico	DIFFERENT	hyper
+W. D. Heidorn	Shinner, James David	DIFFERENT	hyper
+C. Weber	Hadzic, Sejla	DIFFERENT	hyper
+M. Togawa	Dabrowski, Wladyslaw	DIFFERENT	hyper
+V. Fadeyev	Teuscher, Richard	DIFFERENT	hyper
+J. G. R. Guerrero Rojas	Hays, Jonathan	DIFFERENT	hyper
+C. Rizzi	Kaczmarska, Anna	DIFFERENT	hyper
+M. G. D. Gololo	Lammers, Sabine Wedam	DIFFERENT	hyper
+G. Iacobucci	Coccaro, Andrea	DIFFERENT	hyper
+C. Luci	Minashvili, Irakli	DIFFERENT	hyper
+L. Rinaldi	Stroynowski, Ryszard	DIFFERENT	hyper
+A. Polini	Li, Bing	DIFFERENT	hyper
+G. Borissov	Das, Sruthy Jyothi	DIFFERENT	hyper
+S. Tapprogge	Padilla Aranda, Cristobal	DIFFERENT	hyper
+F. Braren	Delitzsch, Chris Malena	DIFFERENT	hyper
+E. Kasimi	Boveia, Antonio	DIFFERENT	hyper
+C. Kirfel	Livan, Michele	DIFFERENT	hyper
+A. Angerami	Andrean, Stefio Yosse	DIFFERENT	hyper
+L. Pascual Dominguez	Seixas, Jose	DIFFERENT	hyper
+M. P. Giordani	Wong, Vincent Wai Sum	DIFFERENT	hyper
+M. Bhamjee	Yamazaki, Tomohiro	DIFFERENT	hyper
+P. Jenni	Zhang, Jinlong	DIFFERENT	hyper
+F. Vazeille	Hohn, David	DIFFERENT	hyper
+V O'Dell	Giulio Ottonello	DIFFERENT	same_initial
+S. H. Abidi	Guan, Wen	DIFFERENT	hyper
+P. Bartos	Gonella, Laura	DIFFERENT	hyper
+R. M. Barnett	Lu, Yun-Ju	DIFFERENT	hyper
+S. Spagnolo	Ridel, Melissa	DIFFERENT	hyper
+M. Montella	Bellos, Panagiotis	DIFFERENT	hyper
+A. Camplani	Onyisi, P. U. E.	DIFFERENT	hyper
+E. Petit	Danninger, Matthias	DIFFERENT	hyper
+S. Hellman	Rizzi, Chiara	DIFFERENT	hyper
+K. Takeda	Harkusha, Siarhei	DIFFERENT	hyper
+P. B. Shatalov	Krieter, Ferdinand	DIFFERENT	hyper
+M. Stolarski	Bandieramonte, Marilena	DIFFERENT	hyper
+M. Javurkova	Schimmel Brener, Roy	DIFFERENT	hyper
+D. Camarero Munoz	Robinson, Dave	DIFFERENT	hyper
+A. J. Myers	Sandoval Usme, Carlos	DIFFERENT	hyper
+A. Ferrari	Knue, Andrea Helen	DIFFERENT	hyper
+I. M. Gregor	Gonzalez Sevilla, Sergio	DIFFERENT	hyper
+B. Trocmé	Weber, Christian	DIFFERENT	hyper
+F. Schroeder	Kado, Marumi	DIFFERENT	hyper
+U. Schäfer	Umaka, Ejiro Naomi	DIFFERENT	hyper
+C. Luci	Aboulhorma, Asmaa	DIFFERENT	hyper
+K. Desch	Ziolkowski, Michal	DIFFERENT	hyper
+S. Gargiulo	Krueger, Hans	DIFFERENT	hyper
+A. Ruiz-Martinez	Weirich, Marcel	DIFFERENT	hyper
+G. Tateno	Morinaga, Masahiro	DIFFERENT	hyper
+J. K. Anders	Bold, Tomasz	DIFFERENT	hyper
+F. Klimpel	Lammers, Sabine Wedam	DIFFERENT	hyper
+N. Fritzsche	Oh, Alexander	DIFFERENT	hyper
+V. Garonne	Munoz Martinez, Jose Luis	DIFFERENT	hyper
+M. Vandenbroucke	Mathisen, Thomas	DIFFERENT	hyper
+T. A. Martin	Kurashige, Hisaya	DIFFERENT	hyper
+S. Kaur	Wang, Chenliang	DIFFERENT	hyper
+A. Gorišek	Wu, Minlin	DIFFERENT	hyper
+M. Shiyakova	Sioli, Maximiliano	DIFFERENT	hyper
+T. Kaji	Giraud, Pierre-Francois	DIFFERENT	hyper
+K. Mönig	Da Cunha Sargedas De Sousa, M. J.	DIFFERENT	hyper
+T. A. Martin	Naseri, Mohsen	DIFFERENT	hyper
+G. Artoni	Mcfayden, Josh	DIFFERENT	hyper
+A. Stabile	Gutierrez Zagazeta, Luis Felipe	DIFFERENT	hyper
+M. P. Giordani	Ting, Edmund Xiang Lin	DIFFERENT	hyper
+S. Harkusha	Maniatis, Ioannis Michail	DIFFERENT	hyper
+V. Chiarella	Dawson, Ian	DIFFERENT	hyper
+F. Schroeder	Bussey, Peter John	DIFFERENT	hyper
+B. Zhou	Buzykaev, Alexey	DIFFERENT	hyper
+D. Biswas	Xiotidis, Ioannis	DIFFERENT	hyper
+Albinas Żalnierukas	B. Żabiński	DIFFERENT	same_initial
+I. A. Connelly	Komarek, Tomas	DIFFERENT	hyper
+A. A. Myers	Gazis, Evangelos	DIFFERENT	hyper
+M. Hance	Nachman, B. P.	DIFFERENT	hyper
+F. M. Follega	Gardner Jr., Robert William	DIFFERENT	hyper
+F. Vogel	Panchal, D. K.	DIFFERENT	hyper
+G. Giugliarelli	Landgraf, Ulrich	DIFFERENT	hyper
+K. Peters	Verkerke, Wouter	DIFFERENT	hyper
+F. Klimpel	Fanti, Marcello	DIFFERENT	hyper
+P. Starovoitov	Ilg, Armin	DIFFERENT	hyper
+X. Lou	D'Onofrio, Adelina	DIFFERENT	hyper
+A. Grummer	Chu, Xiaotong	DIFFERENT	hyper
+M. Mlynarikova	Santi, Lorenzo	DIFFERENT	hyper
+A. Ilg	Vranjes Milosavljevic, Marija	DIFFERENT	hyper
+I-M. Dinu	Dedovich, Dmitri	DIFFERENT	hyper
+T. T. Rinn	Gorini, Edoardo	DIFFERENT	hyper
+J. Ye	Kordas, Kostas	DIFFERENT	hyper
+P. A. Erland	Sato, Koji	DIFFERENT	hyper
+R. M. Bianchi	Lipeles, Elliot	DIFFERENT	hyper
+S. Amoroso	Massarotti, Paolo	DIFFERENT	hyper
+Z. O. Earnshaw	Penzin, Maksim	DIFFERENT	hyper
+A. Z. Wang	Jakoubek, Tomas	DIFFERENT	hyper
+J. I. Carlotto	South, David	DIFFERENT	hyper
+G. Sekhniaidze	Siral, Ismet	DIFFERENT	hyper
+R. Wölker	Mosidze, Maia	DIFFERENT	hyper
+N. M. Hartman	Vilucchi, Elisabetta	DIFFERENT	hyper
+I. Hinchliffe	Dreyer, Etienne	DIFFERENT	hyper
+V. A. Mitsou	Rieck, Patrick	DIFFERENT	hyper
+P. B. Shatalov	Boisvert, Veronique	DIFFERENT	hyper
+C. Deutsch	Chen, Jiayi	DIFFERENT	hyper
+K. Dette	Wang, Xiaoning	DIFFERENT	hyper
+O. Biebel	Paramonov, Alexander	DIFFERENT	hyper
+S. Schmitt	Barone, Gaetano	DIFFERENT	hyper
+T. Dado	Ezzarqtouni, Sanae	DIFFERENT	hyper
+D. Godin	Garg, Rocky Bala	DIFFERENT	hyper
+N. Nishu	Thielmann, Oliver	DIFFERENT	hyper
+C. Nass	Hubner, Michael	DIFFERENT	hyper
+Y. F. Hu	Boehler, Michael	DIFFERENT	hyper
+K. Jakobs	Nitschke, Jan-Eric	DIFFERENT	hyper
+P. Conde Muiño	Masik, Jiri	DIFFERENT	hyper
+J. Bracinik	Zhu, Yifan	DIFFERENT	hyper
+P. Bartos	Corrigan, Eric Edward	DIFFERENT	hyper
+F. M. Follega	Bernardi, Gregorio	DIFFERENT	hyper
+M. Lassnig	Stelzer, Bernd	DIFFERENT	hyper
+T. A. Beermann	Heilman, Jesse	DIFFERENT	hyper
+M. Unal	Auricchio, Silvia	DIFFERENT	hyper
+S. González de la Hoz	Xella, Stefania	DIFFERENT	hyper
+V. Castillo Gimenez	Myers, Ava Anne	DIFFERENT	hyper
+L. Fountas	Schaffer, R. D.	DIFFERENT	hyper
+M. Bauce	Aoki, Takumi	DIFFERENT	hyper
+S. Lee	Coadou, Yann	DIFFERENT	hyper
+L. Feligioni	Bakshi Gupta, Debottam	DIFFERENT	hyper
+A. Dell’Acqua	Gombas, Jason Peter	DIFFERENT	hyper
+M. O. Evans	Jaspan, Adam Elliott	DIFFERENT	hyper
+K. Ran	Chen, Jiayi	DIFFERENT	hyper
+J. Han	Krasny, Mieczyslaw Witold	DIFFERENT	hyper
+C. Nass	Sikora, Rafal	DIFFERENT	hyper
+M. Kuze	Smizanska, Maria	DIFFERENT	hyper
+M. Habedank	Panduro Vazquez, J. G.	DIFFERENT	hyper
+S. Istin	Barak, Liron	DIFFERENT	hyper
+D. Schaile	Hays, Chris	DIFFERENT	hyper
+S. Epari	Goussiou, Anna	DIFFERENT	hyper
+Y. Tsujikawa	Petukhova, K.	DIFFERENT	hyper
+S. B. Klein	Liu, Peilian	DIFFERENT	hyper
