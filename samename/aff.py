@@ -6,9 +6,11 @@
 
 Scope (Nick, 9 Dec 2026): EXACT means the same affiliation, i.e. the same place however it is printed (punctuation,
 case, abbreviations, word order, an added or dropped address / city / postcode / country, an acronym, a translation).
-A separate, lower level means the same institution but a different affiliation (two departments of one university),
-judged with the affiliation matcher's institution ids and ROR. Levels below that are proposed in #3107's PLAN.md and
-are built only after Nick's OK; until then every pair that is not EXACT returns NOT_EXACT (or NO_ORG).
+Strings only (Nick, 9 Dec 2026: no hints; compare_aff should one day replace the affiliation matcher, so the
+matcher's institution ids are a baseline to beat, never an input). What it knows about institutions comes from the
+bundled ROR / OpenAlex tables. Levels agreed 9 Dec: EXACT, NESTED, SAME_INSTITUTION (other unit or other campus of
+one institution), DIFFERENT (look-alike names in another place included), NO_ORG. Until the institution families are
+built, every pair that is not EXACT returns NOT_EXACT (or NO_ORG).
 
 Rule families (each measured on #3107's Opus-labelled gold pairs before it is used):
   1. rendering: identical, #1911's letters-and-digits key, abbreviations (Univ. / Dept. / Inst. and any word cut short
@@ -464,9 +466,8 @@ def _country_code(k):
     return SAME_COUNTRY.get(cc, cc)
 
 
-def compare_aff(a, b, hints_a=None, hints_b=None):
-    """AffResult(level, lr, reasons). hints: {'institution_ids': [OpenAlex I-ids from the affiliation matcher],
-    'country': 'XX'} (used by the institution levels, not yet by family 1)."""
+def compare_aff(a, b):
+    """AffResult(level, lr, reasons) for two printed affiliation strings; the strings are the only input."""
     lv, reasons = _level(a, b)
     return AffResult(lv, level_lr(lv), reasons)
 
