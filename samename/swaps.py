@@ -222,7 +222,7 @@ def is_variant(a, b):
     return (fold_ext(a), fold_ext(b)) in _variants()
 
 
-CHAIN_SKIP = ("fold", "japanese", "korean", "cyrillic_script")    # Korean keys chained with Cyrillic merge Jeong / Young
+CHAIN_SKIP = ("fold", "japanese", "korean", "cyrillic_script", "wade_giles")   # Korean + Cyrillic merges Jeong / Young; arabic ch->sh + Wade-Giles shih->shi merges Chih / Chi (two syllables)
 
 
 @functools.lru_cache(maxsize=1 << 20)

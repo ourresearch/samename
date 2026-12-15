@@ -24,7 +24,6 @@ SAME = [   # one name: accepted with the switches on
     ("Victoriya A. Ryzhova", "Viktoria A. Ryzhova"),               # spelling c/k + Cyrillic iy
     ("Kirill Degtyarev", "Kyryl Degtyarev"),
     ("Aleksii Tsapko", "Alexey Tsapko"),
-    ("Chih-Wei Tseng", "Chi-Wei Tseng"),                           # Wade-Giles shih + arabic
     ("Ahmed Shawky", "Ahmed Shawqi"),
 ]
 
@@ -33,6 +32,7 @@ DIFFERENT = [   # stay not accepted with the switches on
     ("Qian Wang", "Qin Wang"),
     ("Xiangyang Li", "Xiangrong Li"),
     ("Tatsuya Ito", "Takuya Ito"),           # N_m50: ts -> c -> k must not chain; Japanese names not chained
+    ("Chih-Cheng Lai", "Chi-Cheng Lai"),     # Wade-Giles chih / chi are two syllables (blind judge: UNSURE on all 10)
     ("Maria Pappas", "Marina Pappas"),
     ("Janet Smith", "Janis Smith"),
     ("Luca Rossi", "Laura Rossi"),
