@@ -47,6 +47,20 @@ Scope (Nick, 9 Dec 2026): **EXACT = the same affiliation**, the same place howev
 
 Status: rule families 1 (rendering) and 2 (institutions). The strings are the only input (Nick, 9 Dec: no hints; the aim is to replace the affiliation matcher one day, so its institution ids are a baseline, not an input). Levels: `EXACT` (same affiliation however printed), `NESTED` (one string is inside the other: a department and its university), `SAME_INSTITUTION` (other unit or campus of one institution), `RELATED` (different institutions under one parent, e.g. two Chinese Academy of Sciences institutes), `DIFFERENT` (look-alike names in another place included), `NO_ORG` (a string names no organisation). Institution knowledge comes from the bundled ROR / OpenAlex tables. Measured on Opus draws (#3107 EXPLORE): EXACT is judged the same affiliation on 199 of 200 fresh held-out EXACT calls, and catches 128 of 217 same-affiliation pairs one ORCID iD printed (uniform draws). Likelihood ratios: `samename/data/aff_level_lr.csv` (`build/calibrate_aff.py`). Tables: `aff_places.tsv` (`build/aff_places.py`), `aff_ror_names.tsv.gz` and `aff_institutions.tsv.gz` (`build/aff_ror.py`). ~0.8 ms a pair after a ~7 s first call (loading the ROR name index).
 
+## compare_journal: printed journal names (oxjob #3511)
+
+The third master function: are two printed journal (source) names the same journal name?
+
+```python
+from samename import compare_journal
+r = compare_journal("J. Am. Chem. Soc.", "Journal of the American Chemical Society")
+r.level    # 'EXACT'
+r.lr       # None until fitted on judged pairs (#3511 ACCEPTANCE Test 2)
+r.reasons  # ['abbreviations']
+```
+
+Scope (proposed 15 Dec 2026, waits for Nick's yes): **EXACT = the same title, however printed**: case, accents, punctuation and spacing (walden's letters-and-digits key), `&` / `and`, a leading `The`, ISO 4 / NLM abbreviations, words run together, a medium, place or start-year qualifier (`(Print)`, `(Basel)`) or an acronym on one side, volume / issue / pages tails, a conference's year and ordinal. Same name, not same journal: two journals that share a name are EXACT here, as two people who share a name are for `compare()`. Levels: `EXACT`, `SUBTITLE` (one adds a subtitle), `RELATED` (one title family, another section or series: Physical Review A / B), `DIFFERENT` (other place or start year included; names in two scripts until the registry family is built), `NO_NAME` (an ISSN, DOI, URL or generic word). Strings only. Tables: `journal_abbr.tsv`, `journal_abbr_tokens.txt` (NLM title / ISO 4 pairs) and `journal_words.tsv` (OpenAlex source names), built by `build/journal_tables.py`; places from `aff_places.tsv`. ~0.2 ms a pair.
+
 Layout:
 - `samename/data/`: rule tables (CSV), each row with its source. Built by `build/`, never edited by hand unless the file says so.
 - `build/`: scripts that build the tables from public sources (`~/ox/oxdata/same-name-master-function/sources/`).

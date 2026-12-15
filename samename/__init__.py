@@ -872,3 +872,4 @@ def rarity(name):
 
 
 from .aff import compare_aff  # noqa: E402,F401  (oxjob #3107: printed affiliations)
+from .journal import compare_journal  # noqa: E402,F401  (oxjob #3511: printed journal names)
