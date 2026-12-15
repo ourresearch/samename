@@ -5,6 +5,7 @@ samename's rule tables in `samename/data/` are built from the sources below by t
 | Table(s) | Source | Licence |
 |---|---|---|
 | `jmnedict_names.tsv.gz`, part of `unihan_japanese.tsv` | JMnedict and KANJIDIC2, Electronic Dictionary Research and Development Group (EDRDG), https://www.edrdg.org/ | CC BY-SA 4.0 (EDRDG licence, https://www.edrdg.org/edrdg/licence.html) |
+| `greek_romanizations.tsv` | English Wikipedia, "Romanization of Greek" (rev. 1360821942, retrieved 15 Dec 2026): its tables of BGN/PCGN 1962, ELOT 743 (types 1 and 2), UN 1987, ISO 843:1997, ALA-LC 2010 and the traditional Latinized spellings, applied to Greek given names from Wikidata (given-name items with a Greek-script native label or Greek label, CC0) | CC BY-SA 4.0 (Wikipedia tables); names CC0 |
 | `palladius.tsv` | Russian Wikipedia, "Транскрипционная система Палладия" (Palladius system syllable table), retrieved 4 Dec 2026 | CC BY-SA 4.0 |
 | `han_hokkien.csv` | ChhoeTaigi database (https://github.com/ChhoeTaigi/ChhoeTaigiDatabase): iTaigi Chinese-Taiwanese dictionary (CC0) and the Taiwan-Chinese online dictionary (CC BY-SA 4.0) | CC BY-SA 4.0 |
 | `han_cantonese.csv`, `han_pinyin.csv`, `korean_hanja.tsv`, `korean_spellings.tsv`, `kanji_variants.tsv`, part of `unihan_japanese.tsv` | Unicode Han Database (Unihan), https://www.unicode.org/charts/unihan.html | Unicode License v3 (https://www.unicode.org/license.txt) |
