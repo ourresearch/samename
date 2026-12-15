@@ -26,7 +26,7 @@ from samename.aff import LEVELS, compare_aff  # noqa: E402
 J = os.path.expanduser("~/ox/oxdata/same-affiliation-master-function/judge")
 GOLD = os.path.expanduser("~/ox/oxdata/same-affiliation-master-function/gold")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../samename/data/aff_level_lr.csv")
-DRAWS = {"O": ["D1_O", "D5_O", "D9_O"], "C": ["D2_C", "D6_C"]}
+DRAWS = {"O": ["D1_O", "D5_O", "D9_O", "D11_O"], "C": ["D2_C", "D6_C"]}   # D11_O (rubric v2) added 15 Dec after its held-out check
 POOLS = {"O": "O_m1000.tsv", "C": "C_m20000.tsv"}
 PRECISION = ["D3_EX", "D7_EX", "D8_EX"]
 csv.field_size_limit(10 ** 7)
