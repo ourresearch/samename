@@ -45,6 +45,11 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "compound_korean": False,    # ... also any two Korean syllables (Unihan) beside a Korean surname: OFF (fresh Opus draw
                                  # 73 / 78 one name; Chi / Ching-Chieh read as Korean chi + eh)
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
+    # oxjob #3500 (given-name spelling and romanization variants; EXPLORE § 4-6 there): chain and Greek validated
+    # (gold +1 / 0 new wrong; fresh blind Opus 276 / 276 one name; co-author set: no two different names), Korean failed
+    "chain_families": False,     # two romanization families in a row (Arcady / Arkadiy = spelling c/k + Cyrillic iy/y)
+    "greek_romanization": False, # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
+    "korean_syllables": False,   # beside a Korean surname, syllable by syllable one Hangul syllable (Gyu / Kyu: RR / McCune-Reischauer)
 }
 
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
@@ -411,6 +416,74 @@ def _compound_part(x, y):
     return f"part of a compound given name ({s_} + {l_[len(s_):]}, {src})"
 
 
+_GREEK = None
+
+
+def _greek(x, y):
+    """the Greek given name both words spell by the published romanization systems (data/greek_romanizations.tsv,
+    build/greek_romanization.py: Wikipedia "Romanization of Greek" tables x Wikidata Greek given names), or None;
+    4+ letters each"""
+    global _GREEK
+    if _GREEK is None:
+        import csv, os
+        from .text import DATA
+        _GREEK = collections.defaultdict(set)
+        for r in csv.DictReader(open(os.path.join(DATA, "greek_romanizations.tsv"), encoding="utf-8"), delimiter="\t"):
+            _GREEK[r["latin"]].add(r["greek"])
+    a, b = swaps.fold_ext(x), swaps.fold_ext(y)
+    if a == b or min(len(a), len(b)) < 4:
+        return None
+    common = _GREEK.get(a, set()) & _GREEK.get(b, set())
+    return min(common) if common else None
+
+
+_KO_SP = None
+
+
+def _ko_segs(w, depth=0):
+    """readings of a Latin word as 1-3 romanized Korean syllables (data/korean_spellings.tsv, from Unihan)"""
+    if not w:
+        return [[]]
+    if depth == 3:
+        return []
+    out = []
+    for k in range(1, min(7, len(w)) + 1):
+        if w[:k] in _KO_SP:
+            out += [[w[:k]] + rest for rest in _ko_segs(w[k:], depth + 1)]
+    return out
+
+
+def _korean_latin(x, y):
+    """beside a common Korean surname: the two given words read as the same Hangul syllables, syllable by syllable,
+    with the fewest syllables each word allows (Seong is one syllable, never se + ong); returns the Hangul or None"""
+    global _KO_SP
+    sp = _SURPOS.get()
+    if not sp or not (sp[0][1] in KOREAN_SURNAMES or sp[1][1] in KOREAN_SURNAMES):
+        return None
+    if _KO_SP is None:
+        import csv, os
+        from .text import DATA
+        _KO_SP = collections.defaultdict(set)
+        for r in csv.reader(open(os.path.join(DATA, "korean_spellings.tsv"), encoding="utf-8"), delimiter="\t"):
+            if "\uac00" <= r[0] <= "\ud7a3":
+                for t in r[1].split():
+                    _KO_SP[t].add(r[0])
+    a, b = swaps.fold_ext(x), swaps.fold_ext(y)
+    if a == b:
+        return None
+    pa, pb = _ko_segs(a), _ko_segs(b)
+    if not pa or not pb:
+        return None
+    na, nb = min(map(len, pa)), min(map(len, pb))
+    if na != nb:
+        return None
+    for p in (p for p in pa if len(p) == na):
+        for q in (q for q in pb if len(q) == nb):
+            if all(_KO_SP[u] & _KO_SP[v] for u, v in zip(p, q)):
+                return "".join(min(_KO_SP[u] & _KO_SP[v]) for u, v in zip(p, q))
+    return None
+
+
 def _hg(x, y):
     """Ukrainian г is h in Ukrainian romanization, g in Russian-style (Horbachova / Gorbachova, Hennadiy / Gennadiy):
     equal once h and g are one letter, 4+ letters; used only with the Cyrillic-origin gate of samename.xh"""
@@ -475,6 +548,12 @@ def _given_rel(x, y):
         return 2, f"short form (Wiktionary {v[1]} {v[2]}, {v[0]})"
     if FEATURES["compound_part"] and (why := _compound_part(x, y)):
         return 2, why
+    if FEATURES["greek_romanization"] and (g := _greek(x, y)):
+        return 2, f"one Greek name, two romanizations ({g}; ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC)"
+    if FEATURES["korean_syllables"] and (k := _korean_latin(x, y)):
+        return 2, f"one Korean name, two romanizations ({k})"
+    if FEATURES["chain_families"] and (c := swaps.same_name_chain(x, y)):
+        return 2, f"swaps:{c}"
     if xh.token_pair(x, y):
         return 2, "xh?"
     if _hg(x, y):

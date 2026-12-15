@@ -220,3 +220,24 @@ def _variants():
 
 def is_variant(a, b):
     return (fold_ext(a), fold_ext(b)) in _variants()
+
+
+CHAIN_SKIP = ("fold", "japanese", "korean", "cyrillic_script")    # Korean keys chained with Cyrillic merge Jeong / Young
+
+
+@functools.lru_cache(maxsize=1 << 20)
+def same_name_chain(a, b, statuses=("v1",)):
+    """two romanization families in a row (oxjob #3500): 'f1+f2' if a and b get one key from family f1 then f2
+    (Arcady / Arkadiy: spelling c -> k, then Cyrillic iy -> y), else None. The pinyin guard holds."""
+    fa, fb = fold_ext(a), fold_ext(b)
+    if both_pinyin(a, b) or min(len(fa), len(fb)) < 3 or not (re.search("[aeiouy]", fa) and re.search("[aeiouy]", fb)):
+        return None                                   # glued initials (Kh / KhKh) are no given name
+    fams = [f for f in rules(statuses) if f not in CHAIN_SKIP]
+    for f1 in fams:
+        ka, kb = family_key(a, f1, statuses), family_key(b, f1, statuses)
+        for f2 in fams:
+            if f2 == f1 or (f2 == "spelling" and (ka.count("c") > fa.count("c") or kb.count("c") > fb.count("c"))):
+                continue                              # ts -> c (Cyrillic) then c -> k (spelling) would make ts = k
+            if family_key(ka, f2, statuses) == family_key(kb, f2, statuses):
+                return f"{f1}+{f2}"
+    return None
