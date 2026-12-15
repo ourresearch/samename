@@ -38,7 +38,10 @@ import unicodedata
 from .text import DATA, fold
 
 LEVELS = ["EXACT", "NESTED", "SAME_INSTITUTION", "RELATED", "DIFFERENT", "NO_ORG"]   # agreed 9 Dec (#3107)
-AffResult = collections.namedtuple("AffResult", "level lr reasons")
+# lr: likelihood ratio of "same affiliation" (EXACT is the same-affiliation level); lr_inst: likelihood ratio of "same
+# institution" (EXACT, NESTED or SAME_INSTITUTION), Nick 15 Dec 2026: for author matching a move between units of one
+# institution is still evidence. Both measured on the same Opus-labelled pairs (build/calibrate_aff.py).
+AffResult = collections.namedtuple("AffResult", "level lr reasons lr_inst")
 
 FEATURES = {
     "abbreviations": True,      # Univ. / Dept. / any word cut short with a full stop
@@ -637,9 +640,9 @@ def _family2(sa, sb, reasons):
 
 
 def compare_aff(a, b):
-    """AffResult(level, lr, reasons) for two printed affiliation strings; the strings are the only input."""
+    """AffResult(level, lr, reasons, lr_inst) for two printed affiliation strings; the strings are the only input."""
     lv, reasons = _level(a, b)
-    return AffResult(lv, level_lr(lv), reasons)
+    return AffResult(lv, level_lr(lv), reasons, level_lr(lv, kind="inst"))
 
 
 def _level(a, b):
@@ -716,12 +719,18 @@ def _lr_table():
     p = os.path.join(DATA, "aff_level_lr.csv")
     if not os.path.exists(p):
         return {}
-    return {(r["group"], r["level"]): float(r["fit_lr"]) for r in csv.DictReader(open(p, encoding="utf-8"))}
+    t = {}
+    for r in csv.DictReader(open(p, encoding="utf-8")):
+        t[(r["group"], r["level"], "aff")] = float(r["fit_lr"])
+        if r.get("fit_lr_inst"):
+            t[(r["group"], r["level"], "inst")] = float(r["fit_lr_inst"])
+    return t
 
 
-def level_lr(level, pool="O"):
-    """likelihood ratio of a level: P(level | same affiliation) / P(level | not the same affiliation), measured on
-    #3107's Opus-labelled pairs (data/aff_level_lr.csv, build/calibrate_aff.py). pool 'O': two strings printed with one
-    ORCID iD (one person's seats: the AER / MatchAuthors use; the default); 'C': co-authors on one work. None before
-    calibration."""
-    return _lr_table().get((pool, level))
+def level_lr(level, pool="O", kind="aff"):
+    """likelihood ratio of a level, measured on #3107's Opus-labelled pairs (data/aff_level_lr.csv,
+    build/calibrate_aff.py). kind 'aff': P(level | same affiliation) / P(level | not the same affiliation); 'inst':
+    P(level | same institution) / P(level | not the same institution), where same institution = judged SAME, NESTED or
+    SAME_INSTITUTION. pool 'O': two strings printed with one ORCID iD (one person's seats: the AER / MatchAuthors use;
+    the default); 'C': co-authors on one work. None before calibration."""
+    return _lr_table().get((pool, level, kind))

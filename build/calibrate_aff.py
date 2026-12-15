@@ -8,6 +8,10 @@ Label SAME = same affiliation; every other label except UNCLEAR = not the same (
 CONFLICT, DIFFERENT). Counts get +0.5 (Jeffreys) so a level never seen among "not the same" pairs gets a finite LR. The precision draws
 (D3_EX, D7_EX, D8_EX: pairs compare_aff calls EXACT whose #1911 key differs) are reported beside the table, not used
 in the fit: they are not uniform.
+Second ratio (Nick, 15 Dec 2026): LR_inst(level) = P(level | same institution) / P(level | not the same institution), where
+same institution = label SAME, NESTED or SAME_INSTITUTION. Rubric v1's CONFLICT mixed "another campus" (now
+SAME_INSTITUTION) with "look-alike name elsewhere" (now DIFFERENT), so those pairs take their rubric v2 label from
+RELABEL_V2.jsonl (judge.py RELABEL_V2); v1 and v2 differ only there.
   python3 build/calibrate_aff.py   -> samename/data/aff_level_lr.csv, prints the table
 """
 import collections
@@ -33,6 +37,13 @@ def rows(draw):
     return [json.loads(l) for l in open(p, encoding="utf-8")] if os.path.exists(p) else []
 
 
+def relabels():
+    return {(r["a"], r["b"]): r["label"] for r in rows("RELABEL_V2") if r["label"] not in ("UNCLEAR", "MISSING")}
+
+
+INST = {"SAME", "NESTED", "SAME_INSTITUTION"}
+
+
 def upper95(k, n):
     """one-sided 95% upper bound of a binomial share (Clopper-Pearson; k = 0 gives 1 - 0.05^(1/n))"""
     if n == 0:
@@ -54,29 +65,36 @@ def main():
     prec_n = sum(1 for r in prec if compare_aff(r["a"], r["b"]).level == "EXACT")
     q_hi = upper95(prec_wrong, prec_n)
     out = []
+    rl = relabels()
     for g, draws in DRAWS.items():
         judged = [r for d in draws for r in rows(d) if r["label"] not in ("UNCLEAR", "MISSING")]
         if not judged:
             continue
-        p, q = collections.Counter(), collections.Counter()
+        p, q, pi, qi = (collections.Counter() for _ in range(4))
         for r in judged:
             lv = compare_aff(r["a"], r["b"]).level
-            (p if r["label"] == "SAME" else q)[lv] += 1
-        tp, tq = sum(p.values()), sum(q.values())
+            lab = rl.get((r["a"], r["b"]), r["label"]) if r["label"] == "CONFLICT" else r["label"]
+            (p if lab == "SAME" else q)[lv] += 1
+            if lab != "CONFLICT":                    # a CONFLICT pair with no v2 label is left out of the inst fit
+                (pi if lab in INST else qi)[lv] += 1
+        tp, tq, tpi, tqi = sum(p.values()), sum(q.values()), sum(pi.values()), sum(qi.values())
         pool = list(csv.DictReader(open(f"{GOLD}/{POOLS[g]}", encoding="utf-8"), delimiter="\t",
                                    quoting=csv.QUOTE_NONE, escapechar="\\"))
         share = collections.Counter(compare_aff(r["a"], r["b"]).level for r in pool)
         for lv in LEVELS:
             lr = ((p[lv] + 0.5) / (tp + 1)) / ((q[lv] + 0.5) / (tq + 1))
-            out.append([g, lv, p[lv], q[lv], f"{lr:.3g}", f"{share[lv] / len(pool):.4f}"])
+            lri = ((pi[lv] + 0.5) / (tpi + 1)) / ((qi[lv] + 0.5) / (tqi + 1))
+            out.append([g, lv, p[lv], q[lv], f"{lr:.3g}", pi[lv], qi[lv], f"{lri:.3g}", f"{share[lv] / len(pool):.4f}"])
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["group", "level", "same", "not_same", "fit_lr", "pool_share"])
+        w.writerow(["group", "level", "same", "not_same", "fit_lr", "inst_same", "inst_not_same", "fit_lr_inst",
+                    "pool_share"])
         w.writerows(out)
     print(f"precision draws: {prec_wrong} of {prec_n} EXACT calls judged not the same; 95% upper bound {q_hi:.4f}")
-    print(f"{'group':5} {'level':10} {'same':>5} {'not':>5} {'LR':>8} {'pool share':>10}")
+    print(f"{'':16} {'same affiliation':>22} {'same institution':>22}")
+    print(f"{'group':5} {'level':16} {'same':>6} {'not':>6} {'LR':>8} {'same':>6} {'not':>6} {'LR':>8} {'pool share':>10}")
     for r in out:
-        print(f"{r[0]:5} {r[1]:10} {r[2]:5} {r[3]:5} {r[4]:>8} {r[5]:>10}")
+        print(f"{r[0]:5} {r[1]:16} {r[2]:6} {r[3]:6} {r[4]:>8} {r[5]:6} {r[6]:6} {r[7]:>8} {r[8]:>10}")
     print("->", OUT)
 
 

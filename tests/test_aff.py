@@ -98,4 +98,4 @@ def test_identical_and_1911_key_are_exact():
 
 def test_result_shape():
     r = compare_aff("Dept. of Physics, Univ. of Vienna", "Department of Physics, University of Vienna, Austria")
-    assert r.level == "EXACT" and r.reasons and (r.lr is None or r.lr > 1)
+    assert r.level == "EXACT" and r.reasons and (r.lr is None or r.lr > 1) and (r.lr_inst is None or r.lr_inst > 1)
