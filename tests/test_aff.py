@@ -1,4 +1,4 @@
-"""samename.compare_aff on hand cases and pairs Opus judged in oxjob #3107 (draws D1-D9, rubric v1;
+"""samename.compare_aff on hand cases and pairs Opus judged in oxjob #3107 (draws D1-D11, rubrics v1 and v2;
 ~/ox/oxdata/same-affiliation-master-function/judge/). Expected level, or a set of acceptable levels."""
 import os
 import sys
@@ -76,6 +76,28 @@ CASES = [
     ("Hunan Normal University", "Hunan University of Arts and Science", "DIFFERENT"),                    # D2
     ("Nara Institute of Science and Technology, Japan", "Nara Sangyo University, Japan", "DIFFERENT"),    # D2
     ("Warszawa 2017, s", "t. 120, 2008, s. 141 i n", "NO_ORG"),
+    # 15 Dec (#3107): DIFFERENT's misses (judged one institution)
+    ("Department of Otolaryngology-Head & Neck Surgery, Stanford University School of Medicine, Stanford, California, U.S.A",
+     "Department of Otolaryngology–Head and Neck Surgery, Division of Laryngology Stanford University School of Medicine Stanford California USA", {"NESTED", "SAME_INSTITUTION"}),
+    ("Biomolecular Medicine, Department of Surgery and Cancer, Imperial College, London, UK",
+     "Department of Epidemiology and Biostatistics, Imperial College, St Mary's Campus, Norfolk Place, London, UK", "SAME_INSTITUTION"),
+    ("Immunology & Inflammation Research, Sanofi, Cambridge, USA", "Large Molecules Research, Sanofi, Cambridge, USA", "SAME_INSTITUTION"),
+    ("Unifesp,  Brasil", "Universidade Federal de Sao Paulo, Campus Baixada Santista, Departamento de Politicas Publicas e Saude Coletiva . Santos, Brasil", "NESTED"),
+    ("Suomen ympäristökeskus", "Finnish Environment Institute, Joensuu, Finland", {"EXACT", "NESTED"}),
+    ("Ankara Şehir Hastanesi", "Department of Anesthesia and Reanimation , Ankara City Hospital , Ankara , Turkey", "NESTED"),
+    ("Department of Oncology, University of Turin, Strada Provinciale 142, 10060 Candiolo, Italy",
+     "Department of Oncology, University of Turin, Regione Gonzole 10, 10143 Orbassano, Italy", "SAME_INSTITUTION"),
+    ("Biology Department, Woods Hole Oceanographic Institution, Woods Hole, MA 02543, USA",
+     "Marine Mammal Center, Woods Hole Oceanographic Institution 4 , Woods Hole, MA 02543 , USA", "SAME_INSTITUTION"),
+    ("ENGELHARD CORPORATION", "Engelhard Corp", "EXACT"),
+    # ... and the look-alikes they must not join
+    ("Department of Electrical Engineering, University of Sao Paulo, Sao Paulo, Brazil",
+     "Department of Marine Sciences, Federal University of Sao Paulo, Santos, Brazil", "DIFFERENT"),
+    ("Wuhan University of Technology, Wuhan, China", "Wuhan University of Science and Technology, Wuhan, China", "DIFFERENT"),
+    ("Department of Neurosurgery, The Fourth Affiliated Hospital of China Medical University, Shenyang, China",
+     "Department of Neurosurgery, The Fourth Affiliated Hospital of China Medical University, Taichung City, China", "DIFFERENT"),
+    ("Department of Urology, Jönköping County Council, Jönköping, Sweden",
+     "Department of Urology, Sahlgrenska Academy, University of Göteborg, Göteborg, Sweden", "DIFFERENT"),
 ]
 
 

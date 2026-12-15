@@ -53,6 +53,11 @@ FEATURES = {
     "several": True,            # one string lists more affiliations (parts between ;) than the other: never EXACT
     "place_conflict": True,     # both name a city (or a country) and none is shared: never EXACT (GSK Mumbai / Wavre)
     "unit_word": True,          # 'Department' printed on one side only
+    "ror_relations": True,      # ROR parent / related links beside OpenAlex lineage (15 Dec, #3107)
+    "ror_runs": True,           # a ROR name anywhere inside a part, one-word names, acronyms of any case (15 Dec)
+    "same_part": True,          # both print one institution part, ROR or not (15 Dec, #3107)
+    "scripts": True,            # words in any script are words (Cyrillic, Greek, Han ...), not dropped (15 Dec, #3107)
+    "one_site": True,           # same unit, one ROR institution, another city: SAME_INSTITUTION (15 Dec, #3107)
     "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
                                 # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
 }
@@ -74,7 +79,7 @@ ABBR = {   # printed short forms -> one canonical word (both sides are mapped, s
     "econ": "economics", "economic": "economics", "polytech": "polytechnic", "div": "division", "grp": "group",
     "programme": "program", "organisation": "organization", "organisations": "organization", "st": "saint",
     "ste": "sainte", "mt": "mount", "ft": "fort", "gen": "general", "hosps": "hospital", "hospitals": "hospital",
-    "clin": "clinical", "surg": "surgery", "surgical": "surgery", "eye": "eye", "ctr.": "center",
+    "corp": "corporation", "corpn": "corporation", "clin": "clinical", "surg": "surgery", "surgical": "surgery", "eye": "eye", "ctr.": "center",
     "behaviour": "behavior", "behavioural": "behavior", "behavioral": "behavior", "labour": "labor",
     "colour": "color", "fibre": "fiber", "theatre": "theater", "tumour": "tumor", "paediatrics": "pediatrics",
     "paediatric": "pediatrics", "pediatric": "pediatrics", "anaesthesia": "anesthesia", "anaesthesiology":
@@ -94,6 +99,19 @@ ABBR = {   # printed short forms -> one canonical word (both sides are mapped, s
     "klinikum": "hospital", "academia": "academy", "akademie": "academy", "akademia": "academy",
     "nacional": "national", "nazionale": "national", "nationale": "national",
     "grupo": "group", "gruppe": "group", "divisao": "division",
+    # 15 Dec 2026 (#3107): more organisation words in other languages, so a translated name meets its English one
+    # ('Ankara Sehir Hastanesi' / 'Ankara City Hospital', 'Rize Devlet Hastanesi' / 'Rize State Hospital')
+    "universitesi": "university", "hastanesi": "hospital", "fakultesi": "faculty", "enstitusu": "institute",
+    "bolumu": "department", "yuksekokulu": "school", "devlet": "state", "sehir": "city", "arastirma": "research",
+    "egitim": "education", "merkezi": "center", "ospedaliera": "hospital", "ospedaliero": "hospital",
+    "estatal": "state", "statale": "state", "universitario": "university", "universitaria": "university",
+    "universitaire": "university", "rumah": "hospital", "sakit": "", "politecnica": "polytechnic",
+    "politecnico": "polytechnic", "uniwersytetu": "university", "instytutu": "institute",
+    "университет": "university", "университета": "university", "институт": "institute", "института": "institute",
+    "академия": "academy", "академии": "academy", "больница": "hospital", "факультет": "faculty",
+    "кафедра": "department", "лаборатория": "laboratory", "центр": "center", "государственныи": "state",
+    "государственного": "state", "национальныи": "national", "исследовательскии": "research",
+    "техническии": "technical", "медицинскии": "medicine",
 }
 STOP = {"of", "the", "and", "for", "in", "at", "on", "de", "del", "della", "delle", "degli", "dei", "di", "des", "du",
         "la", "le", "les", "l", "d", "y", "e", "et", "und", "fur", "der", "die", "das", "do", "da", "dos", "an", "a",
@@ -110,7 +128,7 @@ ORG = {"university", "universidade", "universite", "universitat", "universita", 
        "escola", "faculty", "facultad", "faculdade", "faculte", "fakultat", "department", "departamento",
        "departement", "dipartimento", "division", "section", "unit", "group", "program", "chair", "team", "service",
        "branch", "office", "society", "association", "consortium", "network", "organization", "agency", "authority",
-       "trust", "board", "commission", "survey", "station", "centre", "zentrum", "centrum", "csic", "cnrs", "inserm",
+       "trust", "board", "commission", "institution", "survey", "station", "centre", "zentrum", "centrum", "csic", "cnrs", "inserm",
        "nih", "cas", "ras", "nasa", "kfa", "kek", "cern", "embl", "lab", "labs", "gymnasium", "seminary",
        "conservatory", "polyclinic", "infirmary", "sanatorium", "dispensary", "pharma", "pharmaceuticals", "bank",
        "museo", "musee", "biobank", "registry", "consultancy", "consulting", "ngo", "plc", "srl", "spa", "bv",
@@ -194,7 +212,7 @@ def _tokens(seg):
     prev = ""
     for m in re.finditer(r"[^\W_]+(\.)?", seg):
         raw = m.group(0).rstrip(".")
-        for part in re.split(r"[^a-z0-9]+", fold(raw)):
+        for part in re.split(r"[\W_]+" if FEATURES["scripts"] else r"[^a-z0-9]+", fold(raw)):
             if not part:
                 continue
             w = ABBR.get(part, part) if FEATURES["abbreviations"] else part
@@ -244,7 +262,7 @@ def parse(s):
     """[Seg]: the string cut at , ; ( ) | and spaced dashes; each part kind org / address / title / other. Trailing
     address words of an org part ('Chinese Academy of Sciences Sanya China') become an address part."""
     s = _clean(s)
-    raws = [p.strip() for p in re.split(r"[,;()\[\]|]|\s[-–—]\s|·", s) if p.strip()]
+    raws = [p.strip() for p in re.split(r"[,;()\[\]|]|\s[-–—/]\s|·", s) if p.strip()]
     if FEATURES["ror_names"]:   # 'University of California', 'Los Angeles' -> one part when ROR knows the joined name
         merged, i = [], 0
         while i < len(raws):
@@ -407,13 +425,19 @@ def _intermediate(longer, extra, shorter):
     return not left and len(orgs) - removed >= 2 and len(sorgs) >= 2
 
 
-RANK = {**{w: 1 for w in ("group", "team", "laboratory", "laboratorio", "laboratoire", "unit", "section", "division",
+RANK = {**{w: 2 for w in ("bolumu", "anabilim", "katedra", "zaklad", "kafedra", "tanszek", "jurusan", "otdel")},
+        **{w: 3 for w in ("fakultesi", "enstitusu", "yuksekokulu", "wydzial", "fakulta", "ustav", "fakultet", "intezet",
+                          "fakultas", "sekolah", "xueyuan", "yanjiusuo", "gakubu", "kenkyusho")},
+        **{w: 4 for w in ("universitesi", "hastanesi", "daigaku", "daehak", "daehakgyo", "daxue", "yiyuan", "egyetem",
+                          "yliopisto", "politeknik", "byoin", "universitatea")},
+        **{w: 1 for w in ("group", "team", "laboratory", "laboratorio", "laboratoire", "unit", "section", "division",
                           "chair", "program", "service", "lab")},
         **{w: 2 for w in ("department", "departamento", "departement", "dipartimento", "clinic", "clinica")},
         **{w: 3 for w in ("school", "faculty", "facultad", "faculdade", "faculte", "fakultat", "college", "institute",
                           "institut", "instituto", "istituto", "center", "centre", "zentrum", "ecole", "escuela")},
         **{w: 4 for w in ("university", "universidade", "universite", "universitat", "universita", "universiteit",
                           "hospital", "academy", "akademie", "academia", "ministry", "agency", "council", "company",
+                          "institution",
                           "corporation", "foundation", "polytechnic", "hochschule")}}
 
 
@@ -493,17 +517,86 @@ def _ror_words():
             k = tuple(t.w for t in _tokens(r["name"]))
             if len(k) >= 2 and set(k) & ORG:
                 out[k].add(r["ror"])
+            if k and not all(w in GENERIC or w in ORG for w in k):
+                _ROR_ANY[k].add(r["ror"])
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _ror_any():
+    """every ROR label and alias (not acronyms) as canonical words in order -> ROR ids, any length: one-word names
+    ('Sanofi', 'Fermilab') and names without an organisation word ('Erasmus MC', 'Virginia Tech'); built with
+    _ror_words' pass"""
+    _ror_words()
+    return _ROR_ANY
+
+
+_ROR_ANY = collections.defaultdict(set)
+
+
+@functools.lru_cache(maxsize=1)
+def _ror_rel():
+    """ROR id -> {'parent': {...}, 'child': {...}, 'related': {...}} (build/aff_ror.py, aff_ror_rel.tsv.gz)"""
+    out = collections.defaultdict(lambda: collections.defaultdict(set))
+    p = os.path.join(DATA, "aff_ror_rel.tsv.gz")
+    if os.path.exists(p):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                out[r["ror"]][r["type"]].add(r["other"])
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _shared_names():
+    """institutions (OpenAlex ids) with a ROR name another body also has ('China Medical University': Shenyang and
+    Taichung): a different city then may well be the other body"""
+    oa = {r: i for r, (i, _a, _r) in _ror_inst().items()}
+    return {oa.get(r, r) for ids in _ror_words().values() if len(ids) > 1 for r in ids}
+
+
+@functools.lru_cache(maxsize=1)
+def _mega():
+    """institutions with 50+ ROR children (CNRS, INRAE, INSERM, CSIC, CAS, Max Planck, big universities' joint units):
+    a string naming one and another naming one of its children are not one inside the other unless that is all the
+    first names"""
+    oa = {r: i for r, (i, _a, _r) in _ror_inst().items()}
+    return {oa.get(r, r) for r, d in _ror_rel().items() if len(d.get("child", ())) >= 50}
+
+
+@functools.lru_cache(maxsize=1)
+def _inst_type():
+    """OpenAlex institution id (or a ROR id OpenAlex lacks) -> type (education, healthcare, government, facility ...)"""
+    out = {}
+    with gzip.open(os.path.join(DATA, "aff_institutions.tsv.gz"), "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            out[r["id"]] = r["type"]
     return out
 
 
 @functools.lru_cache(maxsize=1)
 def _ror_inst():
-    """ROR id -> (OpenAlex institution id, {ancestor ids})"""
-    out = {}
+    """ROR id -> (OpenAlex institution id, {ancestor ids}, {related ids}). Ancestors: OpenAlex lineage plus ROR parents
+    (two levels: 'University of Science, VNU-HCM' -> 'Vietnam National University Ho Chi Minh City'); related: ROR
+    'related' links (a university and its teaching hospital), as OpenAlex ids where OpenAlex has the ROR id"""
+    oa = {}
     with gzip.open(os.path.join(DATA, "aff_institutions.tsv.gz"), "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             if r["ror"]:
-                out[r["ror"]] = (r["id"], set(r["ancestors"].split()))
+                oa[r["ror"]] = (r["id"], set(r["ancestors"].split()))
+    rel = _ror_rel() if FEATURES["ror_relations"] else {}
+    oid = lambda r: oa[r][0] if r in oa else r      # noqa: E731
+    out = {}
+    for r, (i, anc) in oa.items():
+        anc = set(anc)
+        for p in rel.get(r, {}).get("parent", ()):
+            anc.add(oid(p))
+            anc |= {oid(q) for q in rel.get(p, {}).get("parent", ())}
+            anc |= oa.get(p, (None, set()))[1]
+        out[r] = (i, anc, {oid(q) for q in rel.get(r, {}).get("related", ())})
+    for r in rel:                                   # ROR ids OpenAlex lacks
+        if r not in out:
+            anc = {oid(p) for p in rel[r].get("parent", ())}
+            out[r] = (r, anc, {oid(q) for q in rel[r].get("related", ())})
     return out
 
 
@@ -546,40 +639,101 @@ def _top(orgs, matched):
     return max(range(len(orgs)), key=lambda i: (_rank(orgs[i]), i)) if orgs else None
 
 
+def _partial_ok(ws, i, n, unit_part, around=False):
+    """a ROR name found inside a longer part counts when it has a word that is not generic ('Institute of Technology'
+    never does) and the words around it are a unit before it ('Department of Radiology [Beijing Friendship Hospital]')
+    or a school after it ('[Stanford University] School of Medicine'), or only generic words; never a name in the
+    middle of other distinctive words ('Birla [Institute of Technology] and Science', '"G. d'Annunzio" [University of
+    Chieti]')"""
+    key = ws[i:i + n]
+    if all(w in GENERIC for w in key):
+        return False
+    before, after = ws[:i], ws[i + n:]
+    plain = lambda w: w in GENERIC or w in TITLE or bool(_places().get(w))   # noqa: E731
+    for side in ((before,) if after or around else ()) + (after,):   # a name that ends the part may follow anything
+        if any(not plain(w) for w in side) and not any(RANK.get(w, 0) in (1, 2, 3) for w in side):
+            return False
+    return not unit_part or n >= 2
+
+
+Inst = collections.namedtuple("Inst", "anc how rel key")   # ancestor ids, how found, related ids, words matched
+
+
 def _insts(segs):
-    """OpenAlex institutions (id -> ancestor ids) whose ROR name is printed in the string: the longest runs of words in an
-    organisation part (with the next part, for 'Indian Institute of Technology', 'Dharwad') that are a ROR label or
-    alias; acronym parts by ROR acronyms. ROR ids OpenAlex lacks count as their own id."""
-    found, ambiguous = {}, []
+    """OpenAlex institutions (id -> (ancestor ids, how, related ids)) whose ROR name is printed in the string. how:
+    'name' (a ROR label or alias of 1-3 bodies), 'ambig' (a name of 4+ bodies printed in a part that is not a unit:
+    'Sanofi', 'AstraZeneca'; kept only for 'same institution'), 'acronym' (ROR acronyms; same). Found: runs of words
+    of an organisation part (with the next part, for 'Indian Institute of Technology', 'Dharwad'), longest first and
+    anywhere in the part ('Stanford University School of Medicine' -> Stanford University); a one-word ROR name only
+    when it is the part's only distinctive word ('Engelhard Corp'); acronyms printed in capitals anywhere, or any
+    one-word part ('Unifesp'). 'Institute of Botany'-like names of 4+ bodies count as 'name' when their parent is
+    printed too. ROR ids OpenAlex lacks count as their own id."""
+    found, ambiguous, keys = {}, [], {}
+    runs = FEATURES["ror_runs"]
     for k, sg in enumerate(segs):
         if sg.kind not in ("org", "other", "acronym"):
             continue
-        if sg.kind == "acronym" or (len(sg.toks) == 1 and sg.toks[0].raw.isupper()):
-            if len(sg.toks) == 1 and len(sg.toks[0].w) >= 3:
+        one = len(sg.toks) == 1
+        if sg.kind == "acronym" or (one and sg.toks[0].raw.isupper()) or (runs and one):
+            if one and len(sg.toks[0].w) >= 3:
                 for r in _ror_names().get(sg.toks[0].w, ()):
                     found.setdefault(r, "acronym")
-            continue
+                    keys.setdefault(r, (sg.toks[0].w,))
+            if not runs or sg.kind == "acronym":
+                continue
         ws = [t.w for t in sg.toks]
         nxt = [t.w for t in segs[k + 1].toks] if k + 1 < len(segs) and segs[k + 1].kind in ("address", "org") else []
+        hits = []
         hit = _ror_words().get(tuple(ws + nxt)) if nxt else None
-        for i in range(len(ws)):       # else the longest ending of the part that is a ROR name ('Department of
-            hit = hit or _ror_words().get(tuple(ws[i:]))     # Radiology Beijing Friendship Hospital')
-            if hit:
-                break
-        if hit and len(hit) <= 3:
-            for r in hit:
-                found[r] = "name"
-        elif hit:                      # 'Institute of Botany' names 40 bodies: keep those whose parent is printed too
-            ambiguous.append(hit)
+        if hit:
+            hits.append((hit, tuple(ws + nxt)))
+        elif not runs:
+            for i in range(len(ws)):       # else the longest ending of the part that is a ROR name ('Department of
+                hit = _ror_words().get(tuple(ws[i:]))   # Radiology Beijing Friendship Hospital')
+                if hit:
+                    hits.append((hit, tuple(ws[i:])))
+                    break
+        else:
+            free = [True] * len(ws)
+            unit_part = _rank_max(sg) in (1, 2)
+            for n in range(len(ws), 0, -1):
+                for i in range(len(ws) - n + 1):
+                    if not all(free[i:i + n]):
+                        continue
+                    key = tuple(ws[i:i + n])
+                    if n < len(ws) and not _partial_ok(ws, i, n, unit_part):
+                        continue
+                    hit = _ror_words().get(key) if n >= 2 else None
+                    if not hit and (n >= 2 or (not unit_part and all(w in GENERIC or w in ORG
+                                                                      for w in ws[:i] + ws[i + 1:]))):
+                        hit = _ror_any().get(key)
+                    if hit and not (RANK.get(key[0], 0) in (1, 2) and not any(RANK.get(w, 0) >= 3 for w in key)):
+                        hits.append((hit, key))          # not 'Department of Urology': ROR lists a few bodies
+                        free[i:i + n] = [False] * n      # by such names, and every hospital has one
+            for t in sg.toks:
+                if t.raw.isupper() and 3 <= len(t.w) <= 8 and not one:
+                    for r in _ror_names().get(t.w, ()):
+                        found.setdefault(r, "acronym")
+                        keys.setdefault(r, (t.w,))
+        for hit, key in hits:
+            if len(hit) <= 3:
+                for r in hit:
+                    found[r] = "name"
+                    keys[r] = key
+            else:                      # 'Institute of Botany' names 40 bodies: keep those whose parent is printed too
+                ambiguous.append((hit, key, _rank_max(sg) not in (1, 2)))
     out = {}
     for r, how in found.items():
-        oid, anc = _ror_inst().get(r, (r, set()))
-        out[oid] = (anc, how)
-    for hit in ambiguous:
+        oid, anc, rel = _ror_inst().get(r, (r, set(), set()))
+        if oid not in out or how == "name":
+            out[oid] = Inst(anc, how, rel, keys.get(r, ()))
+    for hit, key, not_unit in ambiguous:
         for r in hit:
-            oid, anc = _ror_inst().get(r, (r, set()))
+            oid, anc, rel = _ror_inst().get(r, (r, set(), set()))
             if anc & set(out):
-                out[oid] = (anc, "name")
+                out[oid] = Inst(anc, "name", rel, key)
+            elif runs and not_unit and oid not in out:
+                out[oid] = Inst(anc, "ambig", rel, key)
     return out
 
 
@@ -602,6 +756,38 @@ def _unit_in(u, others):
     return False
 
 
+def _inst_parts(segs):
+    """organisation parts that can name the institution: any of institution rank (institute / school / university ...)
+    and the last part that is more than organisation words ('Sanofi', 'Erasmus MC', 'Texas Instruments')"""
+    orgs = [sg for sg in segs if sg.kind in ("org", "other") and not (len(sg.toks) == 1 and sg.toks[0].raw.isupper())]
+    out = [sg for sg in orgs if _rank_max(sg) >= 3]
+    last = next((sg for sg in reversed(orgs) if not all(t.w in ORG for t in sg.toks)), None)
+    if last is not None and last not in out:
+        out.append(last)
+    return [[t.w for t in sg.toks] for sg in out]
+
+
+def _same_part(sa, sb):
+    """both strings print one institution part: the same words ('Imperial College'), or one inside the other with only
+    a unit around it ('University of Pecs [Medical School]', '[Amsterdam Institute for Social Science Research]
+    University of Amsterdam'), never with a name word added ('Wuhan University of [Science and] Technology'). The part
+    needs a word that is not generic (a place counts: 'University of Saarland'), and the strings no city or country
+    that differs"""
+    pa, pb = _place_set(sa), _place_set(sb)
+    if any(pa[k] and pb[k] and not pa[k] & pb[k] for k in ("country", "city")):
+        return False
+    for x in _inst_parts(sa):
+        for y in _inst_parts(sb):
+            short, long_ = (x, y) if len(x) <= len(y) else (y, x)
+            if all(w in GENERIC for w in short):
+                continue
+            n = len(short)
+            for i in range(len(long_) - n + 1):
+                if long_[i:i + n] == short and (n == len(long_) or _partial_ok(long_, i, n, False, around=True)):
+                    return True
+    return False
+
+
 def _family2(sa, sb, reasons):
     """level for two strings that are not EXACT: NESTED, SAME_INSTITUTION, RELATED or DIFFERENT"""
     ca, cb = _content(sa), _content(sb)
@@ -612,24 +798,59 @@ def _family2(sa, sb, reasons):
                 and w in inst_w(sa) and w in inst_w(sb)]
     ia, ib = _insts(sa), _insts(sb)
     shared = set(ia) & set(ib)
-    named = lambda d: {i for i, (_, how) in d.items() if how == "name"}   # noqa: E731
+    if FEATURES["ror_runs"]:   # a name ROR found on one side whose words the other prints, with a word that is neither
+        for x, y, cy in ((ia, ib, cb), (ib, ia, ca)):                  # generic nor a place: one institution printed
+            for i, v in list(x.items()):                             # two ways ('Birla Institute of Technology
+                spans = _place_spans([Tok(w, w, False, False) for w in v.key])   # and Science, Pilani Campus')
+                if v.how == "name" and len(v.key) >= 2 and all(cy[w] for w in v.key) \
+                        and any(w not in GENERIC and not _places().get(w) and j not in spans
+                                for j, w in enumerate(v.key)) \
+                        and not any(u.how == "name" and set(v.key) < set(u.key) for u in y.values()):
+                    shared.add(i)              # not when the other names a longer one: 'Federal University of Sao Paulo'
+                    y.setdefault(i, v)
+    named = lambda d: {i for i, v in d.items() if v.how == "name"}   # noqa: E731
     if not shared and named(ia) and named(ib):
-        anc_a = set(ia) | set().union(*(a for a, _ in ia.values()))
-        anc_b = set(ib) | set().union(*(a for a, _ in ib.values()))
-        if set(ia) & anc_b or set(ib) & anc_a:
-            return "NESTED", ["one institution is part of the other in OpenAlex"]
+        typ, mega = _inst_type(), _mega()
+        up = lambda d: {x for v in d.values() for x in v.anc if typ.get(x) != "government"}   # noqa: E731
+        anc_a, anc_b = set(ia) | up(ia), set(ib) | up(ib)
+        for hi, lo, anc_lo in ((ia, ib, anc_b), (ib, ia, anc_a)):
+            # one string's institution is the other's, or above it: every institution it names (CNRS / INRAE-size
+            # parents only so; they hold 50+ separate bodies and a string printing one names another of its labs)
+            link = set(hi) & anc_lo
+            if named(hi) <= anc_lo or (link and link - mega):
+                if any(typ.get(x) == "healthcare" for x in named(lo) - anc_lo - set(hi)) and \
+                        any(typ.get(x) == "education" for x in named(hi)):
+                    return "RELATED", ["a hospital and its university (OpenAlex lineage or ROR parent)"]
+                return "NESTED", ["one institution is part of the other (OpenAlex lineage or ROR parent)"]
         if anc_a & anc_b:
-            return "RELATED", ["different institutions with a common parent in OpenAlex"]
+            return "RELATED", ["different institutions with a common parent (OpenAlex or ROR)"]
+        rel_a = set().union(*(v.rel for v in ia.values()))
+        rel_b = set().union(*(v.rel for v in ib.values()))
+        if rel_a & anc_b or rel_b & anc_a:
+            return "RELATED", ["different institutions related in ROR"]
         return "DIFFERENT", ["different institutions in ROR"]
     if not (shared or distinct):
-        return "DIFFERENT", ["no organisation in common"]
-    leaves = lambda d: {i for i in named(d) if not any(i in a for a, _ in d.values())}   # noqa: E731
+        if FEATURES["same_part"] and _same_part(sa, sb):
+            distinct = ["(one institution part)"]
+        else:
+            return "DIFFERENT", ["no organisation in common"]
+    leaves = lambda d: {i for i in named(d) if not any(i in v.anc for v in d.values())}   # noqa: E731
     if shared:
         la, lb = leaves(ia) - shared, leaves(ib) - shared
-        if la and lb:      # 'Institute of Botany, CAS' / 'Institute of Zoology, CAS'
+        tied = lambda x, y, d: any(j in d[i].anc or j in d[i].rel for i in x for j in y)   # noqa: E731
+        if la and lb and (tied(la, lb, ia) or tied(lb, la, ib)):     # 'Amsterdam UMC' / 'VUmc': ROR ties them
+            la = lb = set()
+        typ = _inst_type()
+        hosp = lambda s_: any(typ.get(x) == "healthcare" for x in s_)   # noqa: E731
+        uni = any(typ.get(x) == "education" for x in shared)
+        if la and lb and (not uni or (hosp(la) and hosp(lb))):   # a university's institutes are its units; two of its
+            # hospitals, or 'Institute of Botany, CAS' / 'Institute of Zoology, CAS', are different bodies
             return "RELATED", ["different institutions under one parent in OpenAlex"]
     why = "one institution in ROR" if shared else "institution words in common"
     iw = set(distinct) | {w for sg in sa + sb if _rank_max(sg) >= 4 for t in sg.toks for w in [t.w]}
+    iw |= {w for d in (ia, ib) for i in shared if i in d for w in d[i].key}   # the institution's name as either
+                                                                            # string prints it ('Unifesp', 'Suomen
+                                                                            # ymparistokeskus') is not a unit
     xa = [u for u in _units(sa, iw) if not _unit_in(u, _units(sb, iw))]
     xb = [u for u in _units(sb, iw) if not _unit_in(u, _units(sa, iw))]
     if xa and xb:
@@ -698,7 +919,18 @@ def _level(a, b):
         pa, pb = _place_set(sa), _place_set(sb)
         for kind in ("country", "city"):
             if pa[kind] and pb[kind] and not pa[kind] & pb[kind]:
-                return "DIFFERENT", [f"look-alike name, different {kind} ({', '.join(sorted(pa[kind]))} / {', '.join(sorted(pb[kind]))})"]
+                where = f"{', '.join(sorted(pa[kind]))} / {', '.join(sorted(pb[kind]))}"
+                if kind == "city" and FEATURES["one_site"]:   # one institution ROR names without doubt, another
+                    ia, ib = _insts(sa), _insts(sb)          # city: a site of it ('University of Turin, Candiolo')
+                    na = {i for i, v in ia.items() if v.how == "name"}
+                    if na and na == {i for i, v in ib.items() if v.how == "name"} \
+                            and not any(i in _shared_names() for i in na) \
+                            and not any(len(_ror_words().get(v.key[x:y], ())) > 1 for v in ia.values()
+                                        if v.how == "name" for x in range(len(v.key))
+                                        for y in range(x + 2, len(v.key) + 1)):   # '... Hospital of China Medical
+                        # University': ROR has two China Medical Universities, so Taichung may be the other one
+                        return "SAME_INSTITUTION", [f"one institution in ROR, another city ({where})"]
+                return "DIFFERENT", [f"look-alike name, different {kind} ({where})"]
     if ea or eb or not any(w not in GENERIC for w in common):
         return _family2(sa, sb, reasons)
     if addr_a != addr_b:

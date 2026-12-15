@@ -4,12 +4,15 @@
                           acronyms), folded, with the ROR id: tells a campus or city that is part of an organisation's
                           name ("University of California, Los Angeles") from an address, and later bridges
                           translations (Universität Wien = University of Vienna).
+  aff_ror_rel.tsv.gz      ROR relationships (parent / child / related / successor / predecessor) between active
+                          organisations: a member institution and its system ('University of Science, VNU-HCM' /
+                          'Vietnam National University Ho Chi Minh City'), which OpenAlex lineage often lacks.
   aff_institutions.tsv.gz OpenAlex institutions (the ids the affiliation matcher returns): ROR id, country, city, type,
                           and lineage (ancestor ids), for the institution-level answers (same institution, nested,
                           related).
 Sources: ROR data (CC0) as copied into `openalex.institutions.ror`; OpenAlex institutions (CC0)
 `openalex.institutions.institutions` + `institution_ancestors`. Read on desk via ~/ox/scripts/dbx.py (~$0.10).
-  python3 build/aff_ror.py
+  python3 build/aff_ror.py            (all three; --rel-only: aff_ror_rel.tsv.gz alone)
 """
 import csv, gzip, os, re, sys
 
@@ -21,6 +24,9 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../samename/dat
 NAMES = """
 SELECT REPLACE(id, 'https://ror.org/', '') AS ror, n.value AS name, n.lang AS lang, ARRAY_JOIN(n.types, ' ') AS types
 FROM openalex.institutions.ror LATERAL VIEW EXPLODE(names) x AS n WHERE status = 'active'"""
+REL = """
+SELECT REPLACE(id, 'https://ror.org/', '') AS ror, LOWER(r.type) AS type, REPLACE(r.id, 'https://ror.org/', '') AS other
+FROM openalex.institutions.ror LATERAL VIEW EXPLODE(relationships) x AS r WHERE status = 'active'"""
 INST = """
 SELECT i.id, REPLACE(i.ror_id, 'https://ror.org/', '') AS ror, i.display_name, i.country, i.city, i.type,
        ARRAY_JOIN(FILTER(a.lineage_ids, x -> x <> i.id), ' ') AS ancestors
@@ -34,6 +40,15 @@ def key(s):
 
 def main():
     from dbx import sql
+    rel = sql(REL, expect_min=1)
+    with gzip.open(f"{DATA}/aff_ror_rel.tsv.gz", "wt", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["ror", "type", "other"])
+        for r in sorted(rel, key=lambda r: (r["ror"], r["type"], r["other"])):
+            w.writerow([r["ror"], r["type"], r["other"]])
+    print(len(rel), "relationships")
+    if "--rel-only" in sys.argv:
+        return
     names = sql(NAMES, expect_min=1)
     with gzip.open(f"{DATA}/aff_ror_names.tsv.gz", "wt", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
