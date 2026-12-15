@@ -110,12 +110,64 @@ def _digraph_initial(raw):
     return samename.FEATURES.get("variant_initials") and bool(re.fullmatch(r"[A-Z][a-z]{1,2}\.", raw))
 
 
+_FORCE_CAPS = contextvars.ContextVar("force_caps", default=False)
+
+
+def caps_initial_tokens(name):
+    """#3502 (samename switch caps_initials): the raw tokens of a mixed-case name that may be capital initials printed
+    together ('Loftin, KA', 'ME Cissé', 'Allott, TEH'): capitals only, no dot, 2-3 letters (4 with no vowel: 'HJGM'),
+    in a name that also has lower-case letters, and not before a comma (there it is the surname: 'SEKI, Tetsuo').
+    Most such tokens are surnames printed in capitals ('Xiang ZHAO', 'WANG Di'), so samename reads them this way only
+    as a second reading, when the first gives worse than COMPATIBLE."""
+    name = repair(name)
+    name = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", name or "")
+    if not re.search("[a-z]", fold(name)) or not re.search("[a-z]", name):
+        return frozenset()
+    head, comma, tail = name.partition(",")
+    out = set()
+    for raw in re.split(r"[\s,;]+", tail if comma else name):
+        raw = raw.strip("-")
+        letters = re.sub(r"[^A-Za-z]", "", fold(raw))
+        if raw.isupper() and "." not in raw and (
+                2 <= len(letters) <= 3 or (len(letters) == 4 and not re.search("[aeiouy]", letters))):
+            out.add(raw)
+    if out and not comma:   # 'Fatma Zehra TAN', 'Khalida ALİ': a 3-letter syllable printed last is a surname in capitals
+        words = [r.strip("-") for r in re.split(r"[\s,;]+", name) if re.sub(r"[^A-Za-z]", "", fold(r))]
+        for t in list(out):
+            low = re.sub(r"[^a-z]", "", fold(t))
+            if len(low) == 3 and re.fullmatch("[^aeiou][aeiou][^aeiou]|[aeiou][^aeiou][aeiou]", low) \
+                    and (words[-1] == t or len([w for w in words if w != t and len(w) > 1 and not w.isupper()]) >= 2):
+                out.discard(t)
+    if out:                 # 'MA Yu', 'LI Wei', 'Jian LV', 'KIM Min-ho': an East Asian surname beside an East Asian given name
+        from . import KOREAN_SURNAMES, LU, _syllable_sets, dialect
+        py, ko = _syllable_sets()
+        rest = [w for raw in re.split(r"[\s,;]+", name) if raw.strip("-") not in out
+                for w in re.split(r"[^a-z]+", fold(raw)) if len(w) >= 2]
+        chinese = rest and all(_syl_word(w, py) for w in rest)
+        korean = rest and all(_syl_word(w, ko) for w in rest)
+        out = {t for t in out if not ((chinese and (fold(t) in dialect._surname_spellings() or fold(t) in LU))
+                                      or (korean and fold(t) in KOREAN_SURNAMES))}
+    return frozenset(out)
+
+
+def _syl_word(w, syls):
+    """w is one, two or three syllables of the set, each with a vowel (Wei, Yushen, Minho)"""
+    @functools.lru_cache(maxsize=None)
+    def go(j, k):
+        if j == len(w):
+            return True
+        return k < 3 and any(w[j:e] in syls and re.search("[aeiouy]", w[j:e]) and go(e, k + 1)
+                             for e in range(j + 1, min(len(w), j + 6) + 1))
+    return go(0, 0)
+
+
 def latin_parts(name):
     """(words, initials) of a Latin name, in order. Initials: 'W.H.', 'W', or 2-3 capitals with no vowel ('WH');
     'HO' (a surname in capitals) stays a word."""
     words, inits = [], []
     name = repair(name)
     _ALLCAPS.set(bool(re.search("[A-Z]", name)) and name == name.upper())
+    forced = caps_initial_tokens(name) if _FORCE_CAPS.get() else ()
     name = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", name or "")     # D’Anna, Dement’ev, O'Brien: one word
     for raw in re.split(r"[\s,;]+", name):
         raw = raw.strip("-")
@@ -125,7 +177,7 @@ def latin_parts(name):
         if _digraph_initial(raw):
             inits.append(letters.lower())                          # Yu. / Ju. / Ye.: one Cyrillic initial
             continue
-        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or _caps_initials(raw, letters):
+        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or _caps_initials(raw, letters) or raw in forced:
             inits += list(letters.lower())
         else:
             words += [w for w in re.split(r"[^a-z]+", fold(raw)) if w]

@@ -44,6 +44,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "compound_part": True,       # first part of a compound given name printed alone (Jong / Jonghwa; Wikidata; #3501)
     "compound_korean": False,    # ... also any two Korean syllables (Unihan) beside a Korean surname: OFF (fresh Opus draw
                                  # 73 / 78 one name; Chi / Ching-Chieh read as Korean chi + eh)
+    "caps_initials": True,       # #3502: 'Loftin, KA' / Keith A. Loftin: capitals in a mixed-case name re-read as initials when the first reading fails
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
     # oxjob #3500 (given-name spelling and romanization variants; EXPLORE § 4-6 there): chain and Greek validated
     # (gold +1 / 0 new wrong; fresh blind Opus 276 / 276 one name; co-author set: no two different names), Korean failed
@@ -92,9 +93,10 @@ def _parts(name):
     return [w for w in words if len(w) >= 2] + [], inits + [w for w in words if len(w) == 1]
 
 
-def _ordered(name):
+def _ordered(name, whole=None):
     """the name's parts in printed order: [(token, is_initial)]"""
     out = []
+    forced = han.caps_initial_tokens(whole or name) if han._FORCE_CAPS.get() else ()   # whole: the full name, for a part
     for raw in re.split(r"[\s,;]+", re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", han.repair(name))):
         raw = raw.strip("-")
         letters = re.sub(r"[^A-Za-z]", "", fold(raw))
@@ -103,7 +105,7 @@ def _ordered(name):
         if han._digraph_initial(raw):
             out.append((letters.lower(), True))
             continue
-        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or han._caps_initials(raw, letters):
+        if ("." in raw and len(letters) <= 3) or len(letters) == 1 or han._caps_initials(raw, letters) or raw in forced:
             out += [(c, True) for c in letters.lower()]
         else:
             out += [(w, len(w) == 1) for w in re.split(r"[^a-z]+", fold(raw)) if w]
@@ -244,7 +246,8 @@ def _particles(name):
 def _first_given(name, surname):
     """the first given part in printed order: after the comma in "Family, Given", else the first part that is not the
     paired surname (or a piece of it when it was joined), a particle or an optional word"""
-    order = _ordered(name.split(",", 1)[1]) if "," in name and _ordered(name.split(",", 1)[1]) else _ordered(name)
+    tail = _ordered(name.split(",", 1)[1], name) if "," in name else None
+    order = tail or _ordered(name)
     parts = _particles(name)
     for t, ini in order:
         if t == surname or (not ini and len(t) >= 2 and t in surname and len(surname) > len(t)) \
@@ -897,6 +900,27 @@ def compare(a, b, hints_a=None, hints_b=None):
                 r = _latin(a2, b2, hints_a, hints_b)
                 if RANK[r.level] < RANK[best.level]:
                     best = Result(r.level, r.reasons + ["name in parentheses used"])
+    if FEATURES["caps_initials"] and RANK[best.level] > RANK["COMPATIBLE"]:
+        best = _caps_retry(a, b, hints_a, hints_b, best)
+    return best
+
+
+def _caps_retry(a, b, hints_a, hints_b, best):
+    """#3502: read 2-3 capitals in a mixed-case name as glued initials ('Loftin, KA' = K. A. Loftin, 'ME Cissé'), only
+    when the first reading gives worse than COMPATIBLE, and keep the second reading only if it reaches COMPATIBLE"""
+    toks = han.caps_initial_tokens(a) | han.caps_initial_tokens(b)
+    if not toks:
+        return best
+    tok = han._FORCE_CAPS.set(True)
+    try:
+        ia, ib = han.latin_parts(a)[1], han.latin_parts(b)[1]
+        if len(ia) >= 2 and sorted(ia) == sorted(ib) and ia != ib:     # AM Barros / MA Barros: two people (co-authors)
+            return best
+        r = _latin_dj(a, b, hints_a, hints_b)
+    finally:
+        han._FORCE_CAPS.reset(tok)
+    if RANK[r.level] <= RANK["COMPATIBLE"]:
+        return Result(r.level, r.reasons + [f"capitals read as initials ({', '.join(sorted(toks))})"])
     return best
 
 
