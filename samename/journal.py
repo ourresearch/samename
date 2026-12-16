@@ -502,9 +502,40 @@ def _section_tail(toks):
     return toks, None
 
 
-def compare_journal(a, b):
+def compare_journal(a, b, registry=None):
+    """registry (optional, family 2): load_registry(path). Two names that are known titles of one source (display
+    name, alternate title, NLM title or abbreviation, a merged duplicate's name) become EXACT with the reason
+    'known titles of one source (registry)': same journal, not always the same printed name (translations, former
+    titles). Only names that strings alone call SUBTITLE, RELATED or DIFFERENT are looked up."""
     level, reasons = _level(a, b)
+    if registry is not None and level in ("SUBTITLE", "RELATED", "DIFFERENT"):
+        ka, kb = registry_key(a), registry_key(b)
+        ia, ib = registry.get(ka), registry.get(kb)
+        # one key says nothing: both names fold to it, so the registry would only repeat the key (and / for)
+        if ka != kb and ia and ib and ia & ib and min(len(ia), len(ib)) <= REGISTRY_MAX:
+            return JournalResult("EXACT", None, sorted(set(reasons) | {"known titles of one source (registry)"}))
     return JournalResult(level, None, reasons)
+
+
+REGISTRY_MAX = 3     # a name the registry gives to more than 3 sources on both sides is no evidence
+
+
+def registry_key(name):
+    """compare_journal's tokens of a name, as build/journal_registry.py keys its table ('' for no name)"""
+    p, _ = _parse(name or "")
+    return "" if _generic(p) else " ".join(p.toks)
+
+
+@functools.lru_cache(maxsize=4)
+def load_registry(path):
+    """{name key: frozenset of source ids} from build/journal_registry.py's .tsv.gz"""
+    import gzip
+    out = {}
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            k, ids = line.rstrip("\n").split("\t")
+            out[k] = frozenset(ids.split(","))
+    return out
 
 
 def _content2(s):

@@ -155,3 +155,26 @@ def test_identical_and_empty():
     assert compare_journal("Nature", "Nature").level == "EXACT"
     assert compare_journal("", "Nature").level == "NO_NAME"
     assert compare_journal(None, None).level == "NO_NAME"
+
+
+def test_registry(tmp_path):
+    """family 2: names a registry gives one source become EXACT; no registry, a one-key match or a crowded name changes nothing"""
+    import gzip
+    from samename.journal import load_registry, registry_key
+    rows = [("Meitan Xuebao", "S1"), ("煤炭学报", "S1"), ("Justice and Law", "S2"),
+            ("Chimica Acta", "S3"), ("Revue de Chimie", "S4"), ("Revue de Chimie", "S5"), ("Revue de Chimie", "S6"),
+            ("Revue de Chimie", "S7"), ("Chimica Acta", "S4"), ("Chimica Acta", "S5"), ("Chimica Acta", "S6")]
+    keys = {}
+    for name, sid in rows:
+        keys.setdefault(registry_key(name), set()).add(sid)
+    p = tmp_path / "reg.tsv.gz"
+    with gzip.open(p, "wt", encoding="utf-8") as f:
+        for k, ids in keys.items():
+            f.write(f"{k}\t{','.join(sorted(ids))}\n")
+    reg = load_registry(str(p))
+    assert compare_journal("Meitan Xuebao", "煤炭学报").level == "DIFFERENT"               # strings alone: unchanged
+    r = compare_journal("Meitan Xuebao", "煤炭学报", registry=reg)
+    assert r.level == "EXACT" and "known titles of one source (registry)" in r.reasons
+    assert compare_journal("Justice and Law", "Justice for Law", registry=reg).level == "DIFFERENT"   # one key: no evidence
+    assert compare_journal("Chimica Acta", "Revue de Chimie", registry=reg).level == "DIFFERENT"   # both on 4 sources
+    assert compare_journal("Nature", "Nature Communications", registry=reg).level == "DIFFERENT"   # not in the registry
