@@ -40,6 +40,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "given_tables": True,        # first-name variants from public tables (ORCID self-stated, JRC-Names, Wikidata, nicknames)
     "palladius": True,           # Chinese names in Cyrillic by the Palladius system (Ма Цзиньюй = Ma Jinyu)
     "fast_different": True,      # compare(): answer DIFFERENT at once when two Latin names share no gate key (_gate_keys)
+    "short_forms": True,         # short forms of given names from Wiktionary (Des / Desmond, Nikos / Niko; #3501)
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
 }
 
@@ -341,6 +342,32 @@ def _given_table(x, y):
     return None
 
 
+_SF = None
+CYRILLIC_LANGS = {"Russian", "Ukrainian", "Bulgarian", "Belarusian", "Serbo-Croatian", "Macedonian"}
+
+
+def _short_form(x, y):
+    """(rel, lang, page) if Wiktionary glosses one first name as a short form of the other (data/given_short_forms.tsv,
+    build/wiktionary_short_forms.py; #3501): Des / Desmond, Nikos / Niko (Greek vocative). Names romanized from
+    Cyrillic are also keyed by their Cyrillic romanization family (Tetjana = Tetiana = Tetyana)."""
+    global _SF
+    if _SF is None:
+        import csv, os
+        from .text import DATA
+        _SF = {}
+        for r in csv.DictReader(open(os.path.join(DATA, "given_short_forms.tsv"), encoding="utf-8"), delimiter="\t"):
+            v = (r["rel"], r["lang"], r["page"])
+            _SF[("w", r["short"], r["long"])] = v
+            if r["lang"] in CYRILLIC_LANGS:
+                _SF[("c", swaps.family_key(r["short"], "cyrillic"), swaps.family_key(r["long"], "cyrillic"))] = v
+    a, b = swaps.fold_ext(x), swaps.fold_ext(y)
+    for s_, l_ in ((a, b), (b, a)):
+        v = _SF.get(("w", s_, l_)) or _SF.get(("c", swaps.family_key(s_, "cyrillic"), swaps.family_key(l_, "cyrillic")))
+        if v:
+            return v
+    return None
+
+
 def _hg(x, y):
     """Ukrainian г is h in Ukrainian romanization, g in Russian-style (Horbachova / Gorbachova, Hennadiy / Gennadiy):
     equal once h and g are one letter, 4+ letters; used only with the Cyrillic-origin gate of samename.xh"""
@@ -401,6 +428,8 @@ def _given_rel(x, y):
         return 2, "Ukrainian / Russian form (#2186 table, romanized)"
     if FEATURES["given_tables"] and (v := _given_table(x, y)):
         return 2, f"first-name variant (public tables: ORCID {v[0]} (lift {v[4]:.3g}), JRC {v[1]}{', #2597 ' + v[2] if v[2] else ''})"
+    if FEATURES["short_forms"] and (v := _short_form(x, y)):
+        return 2, f"short form (Wiktionary {v[1]} {v[2]}, {v[0]})"
     if xh.token_pair(x, y):
         return 2, "xh?"
     if _hg(x, y):

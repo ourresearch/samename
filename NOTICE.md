@@ -19,6 +19,7 @@ samename's rule tables in `samename/data/` are built from the sources below by t
 | `aff_institutions.tsv.gz`, `aff_level_lr.csv` | OpenAlex institutions and Opus-judged OpenAlex affiliation pairs (oxjob #3107) | CC0 1.0 |
 | `journal_abbr.tsv`, `journal_abbr_tokens.txt` (journal-title word abbreviations) | NLM Catalog (US National Library of Medicine): journal titles with their ISO 4 abbreviations, via OpenAlex's `nlm_catalog` copy (oxjob #3511) | US Government work, public domain |
 | `journal_words.tsv` (words of journal names) | OpenAlex sources (oxjob #3511) | CC0 1.0 |
+| `given_short_forms.tsv` | English Wiktionary (https://en.wiktionary.org/), given-name entries in 33 languages, via kaikki.org's wiktextract extracts (https://kaikki.org/), retrieved 15 Dec 2026 (oxjob #3501) | CC BY-SA 4.0 |
 | `name_token_freq.tsv.gz`, `level_lr*.csv`, `translit_swaps.csv`, `ukru_*`, `ukru_latin_given.tsv`, counts in other tables | OpenAlex (https://openalex.org) | CC0 1.0 |
 
 Korean surname spellings also follow Wikipedia's "List of Korean surnames" (CC BY-SA 4.0); the Đ = dj / gj rule follows Wikipedia's "Gaj's Latin alphabet" (CC BY-SA 4.0); Hong Kong spellings follow Wikipedia's "Hong Kong Government Cantonese Romanisation".
