@@ -61,6 +61,15 @@ FEATURES = {
     "acronym_place": True,      # an acronym's ROR bodies must fit the printed country (16 Dec, #3107)
     "joint_body": True,         # a body with 2+ ROR parents (VIB-UGent, NIFE) beside one parent: RELATED (16 Dec)
     "hospital_unit": True,      # a hospital printed in one string only, one institution in common: RELATED (16 Dec)
+    "translate": True,          # subject and unit words in es / pt / it / fr / de -> English (16 Dec, #3107)
+    "unit_acronym": True,       # both print one unit acronym (CyPS, DIST, INAMOL): the units are one (16 Dec, #3107)
+    "unit_fuzzy": True,         # units whose distinctive words differ by a subset or one stem: one unit (16 Dec)
+    "unit_in_faculty": False,   # a department beside the faculty / school its subject names: NESTED. OFF (16 Dec,
+                                # 2,680 judged pairs: with institutes / centres 6 right, 22 wrong; faculty vs
+                                # department only 1 right, 3 wrong: belonging needs knowledge strings don't carry)
+    "street_units": True,       # a part with a street or campus word ('Campus Drive') is no unit (16 Dec)
+    "ror_clean": True,          # no ROR name that shrinks to places only or to one word ('AT&T (Netherlands)') (16 Dec)
+    "hospital_named": True,     # a hospital whose name holds the other's university name: RELATED (16 Dec)
     "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
                                 # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
 }
@@ -187,6 +196,56 @@ def _ror_names():
     return out
 
 
+# words of other languages that name a subject -> the English word (not unit words such as 'Groupe': in English
+# they make a ROR name look like 'Department of Urology', which the ROR lookup skips) (16 Dec 2026, #3107: one unit
+# printed in two languages, 'Dipartimento di Scienze della Vita' / 'Department of Life Sciences'; ~15 of 91 judged
+# pairs called SAME_INSTITUTION that are the same affiliation). Accents are folded before lookup.
+_TR = {
+    "science": "ciencias ciencia ciencies ciencies scienze scienza wissenschaften wissenschaft",
+    "physics": "fisica physique physik fizika", "chemistry": "quimica chimica chimie chemie kemia",
+    "mathematics": "matematica matematicas mathematiques mathematik matematika matematicas",
+    "biology": "biologia biologie", "engineering": "ingenieria ingegneria ingenierie engenharia ingenieurwesen",
+    "medicine": "medicina medecine medizin", "life": "vita vida vie", "health": "salud salute sante saude gesundheit",
+    "economics": "economia economie okonomie", "agriculture": "agraria agricultura agricoltura",
+    "agronomy": "agronomia agronomie", "technology": "tecnologia technologie tecnologias tecnologie",
+    "history": "historia storia histoire geschichte", "geography": "geografia geographie",
+    "geology": "geologia geologie", "psychology": "psicologia psychologie", "philosophy": "filosofia philosophie",
+    "law": "derecho diritto droit direito", "education": "educacion educazione educacao",
+    "environmental": "ambientale ambientali ambiental ambientales environnemental environnementale environnementales",
+    "environment": "ambiente environnement umwelt", "analytical": "analytische analitica analitico analytique",
+    "applied": "aplicada aplicadas aplicado applicata applicate applicato appliquee appliquees angewandte",
+    "molecular": "molecolare moleculaire molekulare", "cellular": "celular cellulare cellulaire",
+    "organic": "organica organique organische", "surgery": "cirugia chirurgia chirurgie cirurgia",
+    "pharmacy": "farmacia pharmacie", "pharmacology": "farmacologia pharmacologie pharmakologie",
+    "pediatrics": "pediatria pediatrie padiatrie", "cardiology": "cardiologia cardiologie kardiologie",
+    "neurology": "neurologia neurologie", "oncology": "oncologia oncologie onkologie",
+    "radiology": "radiologia radiologie", "nephrology": "nefrologia nephrologie",
+    "ophthalmology": "oftalmologia ophtalmologie", "microbiology": "microbiologia microbiologie mikrobiologie",
+    "pathology": "patologia pathologie", "psychiatry": "psiquiatria psichiatria psychiatrie",
+    "anatomy": "anatomia anatomie", "physiology": "fisiologia physiologie",
+    "biochemistry": "bioquimica biochimica biochimie biochemie", "genetics": "genetica genetique genetik",
+    "ecology": "ecologia ecologie okologie", "botany": "botanica botanique botanik", "zoology": "zoologia zoologie",
+    "statistics": "estadistica statistica statistique statistik",
+    "electronics": "elettronica electronica electronique elektronik", "electrical": "electrica elettrica electrique",
+    "mechanical": "mecanica meccanica mecanique", "materials": "materiales materiali materiaux werkstoffe",
+    "food": "alimentos alimenti", "energy": "energia energie", "information": "informacion informazione informacao",
+    "communication": "comunicacion comunicazione comunicacao", "social": "sociales sociali sociaux soziale",
+    "political": "politicas politiche politiques", "natural": "naturales naturali naturelles",
+    "nursing": "enfermeria infermieristica enfermagem", "architecture": "arquitectura architettura architektur",
+    "public": "publica pubblica publique", "research": "investigacion investigaciones ricerca ricerche recherche "
+    "recherches forschung pesquisa pesquisas", "development": "desarrollo sviluppo developpement entwicklung "
+    "desenvolvimento", "innovation": "innovacion innovazione", "experimental": "sperimentale experimentale",
+    "advanced": "avanzados avanzadas avanzati avancees", "studies": "estudios studi etudes studien estudos",
+    "geosciences": "geociencias geoscienze geosciences geowissenschaften",
+    "biotechnology": "biotecnologia biotecnologias biotecnologie biotechnologie",
+    "translational": "traslazionale traslacional translacional translationnelle",
+    "otolaryngology": "otorhinolaryngology otorrinolaringologia otorinolaringoiatria",
+    "veterinary": "veterinaria veterinaire veterinarmedizin", "dentistry": "odontologia odontoiatria",
+}
+TRANSLATE = {w: en for en, ws in _TR.items() for w in ws.split()}
+TRANSLATE.update({w: "medicine" for w in ("mediche", "medici", "medicas", "medicos", "medicales", "medizinische")})
+
+
 # --- parsing -----------------------------------------------------------------------------------------------------
 Tok = collections.namedtuple("Tok", "w raw abbr conn")     # canonical word, printed word, printed with a full stop,
                                                            # follows a connector (of / de / at ...)
@@ -219,6 +278,8 @@ def _tokens(seg):
             if not part:
                 continue
             w = ABBR.get(part, part) if FEATURES["abbreviations"] else part
+            if FEATURES["translate"] and w not in ORG:     # 'groupe' stays an organisation word
+                w = TRANSLATE.get(w, w)
             conn, prev = prev in CONNECT, part
             if w == "" or w in STOP or (len(w) == 1 and not w.isdigit()):
                 continue
@@ -518,6 +579,9 @@ def _ror_words():
             if "acronym" in r["types"]:
                 continue
             k = tuple(t.w for t in _tokens(r["name"]))
+            if FEATURES["ror_clean"] and k and (all(_places().get(w) for w in k) or (
+                    len(k) == 1 and len(re.findall(r"[^\W_]+", r["name"])) > 1)):
+                continue      # 'AT&T (Netherlands)' -> 'netherlands', 'Q-Pharm' -> 'pharmacy': a place or a cut name
             if len(k) >= 2 and set(k) & ORG:
                 out[k].add(r["ror"])
             if k and not all(w in GENERIC or w in ORG for w in k):
@@ -811,6 +875,8 @@ def _units(segs, inst_words):
     not words of a ROR name found in the string"""
     return [collections.Counter(t.w for t in sg.toks) for sg in segs
             if sg.kind in ("org", "other") and _rank_max(sg) < 4
+            and not (FEATURES["street_units"] and any(t.w in UNIT_STREET for t in sg.toks)
+                     and not any(RANK.get(t.w, 0) for t in sg.toks))   # not 'State Road Research Institute'
             and not set(t.w for t in sg.toks) <= inst_words
             and not (len(sg.toks) == 1 and sg.toks[0].raw.isupper())]
 
@@ -822,6 +888,19 @@ def _unit_in(u, others):
         du, do = _pair_off(u - o, o - u, set(u), set(o), set())
         if all(w in GENERIC for w in du) and all(w in GENERIC for w in do):
             return True
+        if FEATURES["unit_fuzzy"]:   # one unit renamed or cut ('Neurology' / 'Neurology and Geriatrics'; 'Catalysis'
+            # / 'Catalytic Chemistry'; 'Cellular and Molecular [Endocrine] Research Center')
+            gen = lambda w: w in ORG or RANK.get(w, 0) > 0 or w in STOP   # noqa: E731   unit words only: 'Medicine'
+            xu = {w for w in (u - o) if not gen(w)}                       # vs 'Surgery' is a difference here
+            xo = {w for w in (o - u) if not gen(w)}
+            core = {w for w in u if not gen(w)} & {w for w in o if not gen(w)}
+            stem = lambda x, y: len(x) >= 5 and len(y) >= 5 and x[:5] == y[:5]   # noqa: E731
+            xu2 = {x for x in xu if not any(stem(x, y) for y in xo)}
+            xo2 = {y for y in xo if not any(stem(x, y) for x in xu)}
+            first = lambda c: next((w for w in c if not gen(w)), None)   # noqa: E731   first distinctive word
+            if core and (not xu2 or not xo2) and len(xu2 | xo2) <= max(1, len(core)) \
+                    and (len(core) >= 2 or first(u) == first(o)):   # 'Neurology [and Geriatrics]', not
+                return True                                         # '[Theoretical] Physics', '[Colorectal] Surgery'
     return False
 
 
@@ -857,9 +936,43 @@ def _same_part(sa, sb):
     return False
 
 
+def _printed_acronyms(segs):
+    """acronyms a string prints: an acronym part ('(CyPS)'), or a capitalised word of 3-10 letters with a capital
+    after its first letter ('INAMOL', 'HydroModE'); never a place"""
+    out = set()
+    for sg in segs:
+        if sg.kind in ("address", "title"):
+            continue
+        for t in sg.toks:
+            r = t.raw
+            if (sg.kind == "acronym" or (3 <= len(r) <= 10 and r[0].isupper() and any(c.isupper() for c in r[1:])
+                                         and not r.isdigit() and not (r[1].isupper() and r[2:].islower()))) \
+                    and not _places().get(t.w):                 # not "L'Étoile", "D'Alembert" (apostrophe dropped)
+                out.add(t.w)
+    return out
+
+
+_FACULTY = {"school", "faculty", "facultad", "faculdade", "faculte", "fakultat", "college", "ecole", "escuela",
+            "fakultesi", "wydzial", "fakulta", "fakultet", "fakultas", "sekolah", "xueyuan", "gakubu"}
+_DEPT = {"department", "departamento", "departement", "dipartimento", "division", "section", "bolumu", "anabilim",
+         "katedra", "zaklad", "kafedra", "tanszek", "jurusan", "otdel"}
+_NOT_DEPT = {"institute", "institut", "instituto", "istituto", "center", "centre", "zentrum", "laboratory", "program"}
+UNIT_STREET = {"drive", "road", "rd", "street", "avenue", "ave", "boulevard", "blvd", "lane", "via", "strada", "rua",
+          "calle", "avenida", "av", "jalan", "ro", "gil", "gasse", "strasse", "str", "weg", "platz", "heights", "campus",
+          "carretera", "rodovia", "estrada", "viale", "piazza", "piazzale", "rue", "chaussee", "ul", "ulica"}
+_GEN_PLACE = {"general", "national", "state", "federal", "central", "science", "research", "studies", "applied",
+              "advanced"}   # words too broad to tie a department to a faculty ('Faculty of Science')
+
+
 HOSPITAL = {"hospital", "universitetshospital", "universitetssygehus", "sygehus", "sjukhus", "sjukhuset",
             "universitetssjukhuset", "universitetssjukhus", "krankenhaus", "ziekenhuis", "hospitalario", "hospitalar",
             "hospitalier", "hospitaliere", "chu", "chru", "irccs"}
+
+
+def _sub_run(short, long_):
+    """short appears in long_ as consecutive words"""
+    n = len(short)
+    return any(tuple(long_[i:i + n]) == tuple(short) for i in range(len(long_) - n + 1))
 
 
 def _has_hospital(segs):
@@ -926,6 +1039,13 @@ def _family2(sa, sb, reasons):
         rel_b = set().union(*(v.rel for v in ib.values()))
         if rel_a & anc_b or rel_b & anc_a:
             return "RELATED", ["different institutions related in ROR"]
+        if FEATURES["hospital_named"]:   # 'Uppsala University Hospital' / 'Uppsala University': a hospital named after
+            for x, y in ((ia, ib), (ib, ia)):                                   # the university (OpenAlex lacks the tie)
+                for i in named(x):
+                    for j in named(y):
+                        if typ.get(i) == "healthcare" and typ.get(j) == "education" and len(y[j].key) >= 2 \
+                                and _sub_run(y[j].key, x[i].key):
+                            return "RELATED", ["a hospital named after the university"]
         return "DIFFERENT", ["different institutions in ROR"]
     if not (shared or distinct):
         if FEATURES["same_part"] and _same_part(sa, sb):
@@ -955,14 +1075,31 @@ def _family2(sa, sb, reasons):
         # Nick, 16 Dec 2026: a hospital is never NESTED in a university, even when the string prints it under one
         # ('Second Affiliated Hospital, Zhejiang University' / 'School of Public Health, Zhejiang University'). Not
         # when a string adds the hospital as another affiliation after ';' (the pair is compared on what they share),
-        # nor when the other string's units are all printed beside the hospital (the hospital is where the unit sits:
+        # nor when a unit of the other string is printed beside the hospital too (the hospital is where it sits:
         # 'State Key Laboratory of Reproductive Medicine, [Women's Hospital of] Nanjing Medical University')
         ha, hb = _has_hospital(sa), _has_hospital(sb)
-        uni_ = not shared or any(_inst_type().get(x) == "education" for x in shared)   # the body in common: a university
+        uni_ = any(_inst_type().get(x) == "education" for x in shared)   # the body in common: a university in ROR
         if ha != hb and uni_:
-            other_units, other_extra = (_units(sb, iw), xb) if ha else (_units(sa, iw), xa)
-            if not (other_units and not other_extra):
+            ua, ub = _units(sa, set()), _units(sb, set())
+            if not any(_unit_in(u, ub) for u in ua):   # no unit printed in both
                 return "RELATED", ["a hospital and its university (hospital printed in one string only)"]
+    if xa and xb and FEATURES["unit_acronym"]:
+        common = _printed_acronyms(sa) & _printed_acronyms(sb)
+        common -= {w for d in (ia, ib) for i in shared if i in d for w in d[i].key}   # not the institution's own
+        common -= {w for d in (ia, ib) for v in d.values() if v.how in ("acronym", "weak") for w in v.key}
+        common -= iw                                    # a word of the institution's name ('MGM Institute of ...')
+        sh_ror = {_oa2ror().get(i, i) for i in shared}
+        common = {w for w in common if not set(_ror_names().get(w, ())) & sh_ror}   # 'ULg': the university's own
+        if common:
+            return "NESTED", [f"{why}; one unit acronym in both ({', '.join(sorted(common))})"]
+    if xa and xb and FEATURES["unit_in_faculty"]:   # 'Department of Environmental Engineering' / 'Faculty of
+        # Engineering': the department belongs to the faculty its subject names (one stem in common)
+        rk = lambda u: max((RANK.get(w, 0) for w in u), default=0)   # noqa: E731
+        dist = lambda u: {w[:5] for w in u if not (w in ORG or RANK.get(w, 0) or w in STOP or w in _GEN_PLACE)}  # noqa: E731
+        for hi_, lo_ in ((xa, xb), (xb, xa)):
+            if all(set(u) & _FACULTY for u in hi_) and all(set(u) & _DEPT and not set(u) & _NOT_DEPT for u in lo_) \
+                    and all(any(dist(h) & dist(l) for h in hi_) for l in lo_):
+                return "NESTED", [f"{why}; a unit inside the other's faculty or school (subject in common)"]
     if xa and xb:
         return "SAME_INSTITUTION", [f"{why}; units differ"]
     if xa or xb:

@@ -121,6 +121,29 @@ CASES = [
      "VIB-UGent Center for Inflammation Research, Ghent, Belgium", "RELATED"),
     ("Georgia Institute of Technology and Emory University, Atlanta, United States",
      "Wallace H Coulter Department of Biomedical Engineering, Atlanta, United States", "NESTED"),
+    # one unit printed two ways (16 Dec 2026): a translation, an acronym in both, a renamed or cut name, a street part
+    ("Department of Life Sciences, University of Siena, Siena, Italy",
+     "Dipartimento di Scienze della Vita, Università di Siena, Via Aldo Moro 2, 53100 Siena, Italy", "EXACT"),
+    ("Department of Chemistry, Federal University of Espírito Santo, 29075-910, Vitória, ES, Brazil",
+     "Departamento de Química, Universidade Federal do Espírito Santo, 29075-910 Vitória-ES, Brazil", "EXACT"),
+    ("Group of Catalysis and Separation Processes (CyPS), Department of Chemical Engineering and Materials, Universidad Complutense of Madrid, 28040, Madrid",
+     "Grupo de Catálisis y Procesos de Separación (CyPS), Departamento de Ingeniería Química y de Materiales, Universidad Complutense de Madrid, 28040 Madrid",
+     {"EXACT", "NESTED"}),
+    ("Department of Neurology, Gifu University Graduate School of Medicine, Gifu, Japan",
+     "Department of Neurology and Geriatrics, Gifu University Graduate School of Medicine, Gifu, Japan", {"EXACT", "NESTED"}),
+    ("Institute of Physics, Jagiellonian University, Kraków, Poland",
+     "Institute of Theoretical Physics, Jagiellonian University, Kraków, Poland", "SAME_INSTITUTION"),
+    ("Division of Cardiovascular Medicine, Saitama Medical Center, Jichi Medical University, Saitama, Japan",
+     "Division of Cardiovascular Surgery, Saitama Medical Center, Jichi Medical University, Saitama, Japan", "SAME_INSTITUTION"),
+    ("Department of Plant Sciences, College of Agriculture and Bioresources, 51 Campus Drive, University of Saskatchewan, Saskatoon, Canada",
+     "Department of Plant Sciences, College of Agriculture and Bioresources, Campus Drive, University of Saskatchewan, Saskatoon, Canada",
+     {"EXACT", "NESTED"}),
+    ("Swiss Tropical Institute, Basel, Switzerland", "Swiss Tropical Institute, P.O. Box, CH-4002, Basel, Switzerland", "EXACT"),
+    # a ROR name that shrinks to a place ('AT&T (Netherlands)') ties nothing
+    ("Delft University of Technology, Delft, The Netherlands",
+     "Department of Software Science, Radboud University, Nijmegen, The Netherlands", "DIFFERENT"),
+    ("Department of Medical Sciences, Uppsala University Hospital, Uppsala, Sweden",
+     "Department of Statistics, Uppsala University, Uppsala, Sweden", "RELATED"),
 ]
 
 
