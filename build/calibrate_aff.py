@@ -11,7 +11,8 @@ in the fit: they are not uniform.
 Second ratio (Nick, 15 Dec 2026): LR_inst(level) = P(level | same institution) / P(level | not the same institution), where
 same institution = label SAME, NESTED or SAME_INSTITUTION. Rubric v1's CONFLICT mixed "another campus" (now
 SAME_INSTITUTION) with "look-alike name elsewhere" (now DIFFERENT), so those pairs take their rubric v2 label from
-RELABEL_V2.jsonl (judge.py RELABEL_V2); v1 and v2 differ only there.
+RELABEL_V2.jsonl (judge.py RELABEL_V2); v1 and v2 differ only there. Rubric v3 (16 Dec 2026) moves a body formally part
+of another from RELATED to NESTED: every pair judged RELATED takes its v3 label from RELABEL_V3.jsonl.
   python3 build/calibrate_aff.py   -> samename/data/aff_level_lr.csv, prints the table
 """
 import collections
@@ -38,7 +39,12 @@ def rows(draw):
 
 
 def relabels():
-    return {(r["a"], r["b"]): r["label"] for r in rows("RELABEL_V2") if r["label"] not in ("UNCLEAR", "MISSING")}
+    """(a, b) -> label under the current rubric: RELABEL_V2 (v1's CONFLICT pairs), then RELABEL_V3 (every pair judged
+    RELATED, re-judged after Nick's 16 Dec ruling: a body formally part of another is NESTED; hospitals stay RELATED)"""
+    out = {}
+    for d in ("RELABEL_V2", "RELABEL_V3"):
+        out.update({(r["a"], r["b"]): r["label"] for r in rows(d) if r["label"] != "MISSING"})
+    return out
 
 
 INST = {"SAME", "NESTED", "SAME_INSTITUTION"}
@@ -67,13 +73,14 @@ def main():
     out = []
     rl = relabels()
     for g, draws in DRAWS.items():
-        judged = [r for d in draws for r in rows(d) if r["label"] not in ("UNCLEAR", "MISSING")]
+        judged = [dict(r, label=rl.get((r["a"], r["b"]), r["label"])) for d in draws for r in rows(d)]
+        judged = [r for r in judged if r["label"] not in ("UNCLEAR", "MISSING")]
         if not judged:
             continue
         p, q, pi, qi = (collections.Counter() for _ in range(4))
         for r in judged:
             lv = compare_aff(r["a"], r["b"]).level
-            lab = rl.get((r["a"], r["b"]), r["label"]) if r["label"] == "CONFLICT" else r["label"]
+            lab = r["label"]
             (p if lab == "SAME" else q)[lv] += 1
             if lab != "CONFLICT":                    # a CONFLICT pair with no v2 label is left out of the inst fit
                 (pi if lab in INST else qi)[lv] += 1
