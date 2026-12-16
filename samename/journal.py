@@ -68,7 +68,8 @@ CONF_WORDS = EVENT_WORDS | {"proceedings", "forum"}     # names whose years and 
 TYPE_WORDS = {"journal", "jurnal", "jornal", "revista", "revue", "rivista", "zeitschrift", "dergisi", "magazine",
               "bulletin", "boletin", "boletim", "tijdschrift", "tidsskrift", "czasopismo", "casopis", "zhurnal",
               "vestnik", "majalah", "international"}
-GENERIC_TYPE = {"journal", "jurnal", "jornal", "revista", "revue", "rivista", "zeitschrift", "dergisi", "majalah"}
+GENERIC_TYPE = {"journal", "jurnal", "jornal", "revista", "revue", "rivista", "zeitschrift", "dergisi", "majalah",
+                "مجله", "مجلة", "فصلنامه", "دوفصلنامه", "ماهنامه"}        # Persian / Arabic: journal, quarterly, biannual, monthly
 TITLE_WORDS = {"annals", "annales", "anales", "anais", "annali", "acta", "studia", "scripta", "transactions",
                "commentationes", "folia", "bulletin", "proceedings", "zeszyty", "prace", "trudy", "izvestiya"}
 ORG_WORDS = {"university", "universitat", "universidad", "universidade", "universite", "universita",
@@ -433,8 +434,10 @@ def _variants(p):
             continue                                     # 'Storia di Venezia : Rivista'
         if keep.start == 1 and len(ws) > 1 and ws[1] in STOP:
             continue                                     # 'Journal of Geo-sciences' is not 'Geosciences'
+        # a leading 'Revista' / 'Jurnal' (not 'Journal of') before 2+ words; elsewhere only before a brand word or 4+ words
+        lead2 = keep.start == 1 and len(t) >= 2
         if (dropped in GENERIC_TYPE and t and not _generic_toks(t)
-                and (len(t) >= 4 or any(counts.get(w, 0) < BRAND_RARE and not w.isdigit() for w in t))):
+                and (lead2 or len(t) >= 4 or any(counts.get(w, 0) < BRAND_RARE and not w.isdigit() for w in t))):
             out.append((t, p.abbr[keep], {"generic 'Journal' / 'Revista' added or dropped"}))
     if p.eq:
         out.append((p.toks[:p.eq], p.abbr[:p.eq], {"parallel title added or dropped"}))

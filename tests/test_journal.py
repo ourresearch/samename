@@ -58,6 +58,10 @@ CASES = [
     ("Proceedings of the 4th Pacific Rim Workshop", "Pacific Rim Workshop (PRW)", "EXACT"),          # 'the 4th' kept
     ("Irish Theol Q", "The Irish theological quarterly", "EXACT"),                                    # not a volume tail
     ("Bulletin of X Society, Series 2", "Bulletin of X Society, Series 3", "RELATED"),                # numbered series stay
+    # 16 Dec, round 4 (tuned on D14-D17)
+    ("Revista Estudios Andinos", "Estudios Andinos", "EXACT"),                                       # leading 'Revista'
+    ("Revista Medicina", "Medicina", "DIFFERENT"),                                                    # one common word
+    ("فصلنامه مطالعات مالی", "مطالعات مالی", "EXACT"),                                                  # 'quarterly'
     # rendering: EXACT
     ("J. Am. Chem. Soc.", "Journal of the American Chemical Society", "EXACT"),                     # ISO 4
     ("Ann Otol Rhinol Laryngol", "The Annals of otology, rhinology, and laryngology", "EXACT"),       # NLM
