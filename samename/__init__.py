@@ -41,6 +41,9 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "palladius": True,           # Chinese names in Cyrillic by the Palladius system (Ма Цзиньюй = Ma Jinyu)
     "fast_different": True,      # compare(): answer DIFFERENT at once when two Latin names share no gate key (_gate_keys)
     "short_forms": True,         # short forms of given names from Wiktionary (Des / Desmond, Nikos / Niko; #3501)
+    "compound_part": True,       # first part of a compound given name printed alone (Jong / Jonghwa; Wikidata; #3501)
+    "compound_korean": False,    # ... also any two Korean syllables (Unihan) beside a Korean surname: OFF (fresh Opus draw
+                                 # 73 / 78 one name; Chi / Ching-Chieh read as Korean chi + eh)
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
 }
 
@@ -368,6 +371,46 @@ def _short_form(x, y):
     return None
 
 
+_COMP = None
+COMP_STOP = {"et", "al", "de", "da", "do", "di", "du", "la", "le", "el", "md", "dr", "jr", "sr", "bin", "van", "von",
+             "der", "den", "del", "dos", "das", "abd", "abu", "ibn", "ul", "ur", "mc", "mac", "st"}
+
+
+def _compound_part(x, y):
+    """the longer word is a compound given name whose first part is the shorter word, by Wikidata: a given-name item
+    with "has part(s)" (P527) naming the part (Jong-hwa = Jong + Hwa, Chan-hee, Annemarie, Mohammadreza;
+    data/given_compounds.tsv, build/wikidata_compound_given.py; #3501). Then 'part of a compound given name',
+    COMPATIBLE like an initial (Jong fits Jonghwa and Jongmin). Not beside a Chinese surname: one-syllable Chinese
+    given names are names of their own (Wei / Weiming)."""
+    global _COMP
+    s_, l_ = sorted((x, y), key=len)
+    if len(s_) < 2 or not l_.startswith(s_) or s_ in COMP_STOP:
+        return None
+    if _COMP is None:
+        import csv, os
+        from .text import DATA
+        _COMP = {}
+        for r in csv.DictReader(open(os.path.join(DATA, "given_compounds.tsv"), encoding="utf-8"), delimiter="\t"):
+            _COMP[(r["compound"], r["first"])] = r["item"]
+    sp = _SURPOS.get()
+    surs = {sp[0][1], sp[1][1]} if sp else set()
+    item = _COMP.get((l_, s_))
+    if not item and FEATURES["compound_korean"] and surs & KOREAN_SURNAMES and l_ not in _syllable_sets()[0] \
+            and any(a == s_ for a, b in _syllables(l_, next(iter(surs & KOREAN_SURNAMES)))):
+        item = "Unihan Korean syllables"                # Jongkyu = jong + kyu beside a Korean surname
+    if not item or l_ in _syllable_sets()[1]:          # Hyeon is one Korean syllable, not Hye + on
+        return None
+    printed = _PRINTED.get()
+    if printed and (l_ not in printed or s_ not in printed):     # not a join samename made: Juan Carlos / Juan
+        return None
+    if (swaps.surname_share(l_) or 0) >= 0.5:          # the long word is mostly a surname
+        return None
+    if surs & set(dialect._surname_spellings()) and not surs & KOREAN_SURNAMES:
+        return None
+    src = item if item.startswith("Unihan") else f"Wikidata {item}"
+    return f"part of a compound given name ({s_} + {l_[len(s_):]}, {src})"
+
+
 def _hg(x, y):
     """Ukrainian г is h in Ukrainian romanization, g in Russian-style (Horbachova / Gorbachova, Hennadiy / Gennadiy):
     equal once h and g are one letter, 4+ letters; used only with the Cyrillic-origin gate of samename.xh"""
@@ -430,6 +473,8 @@ def _given_rel(x, y):
         return 2, f"first-name variant (public tables: ORCID {v[0]} (lift {v[4]:.3g}), JRC {v[1]}{', #2597 ' + v[2] if v[2] else ''})"
     if FEATURES["short_forms"] and (v := _short_form(x, y)):
         return 2, f"short form (Wiktionary {v[1]} {v[2]}, {v[0]})"
+    if FEATURES["compound_part"] and (why := _compound_part(x, y)):
+        return 2, why
     if xh.token_pair(x, y):
         return 2, "xh?"
     if _hg(x, y):
@@ -550,12 +595,15 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
                 pairs.append((r, x, y, why))
     pairs.sort()
     used_a, used_b = set(), set()
+    comp = []                                        # (side printing the short part, the rest of the compound)
     for r, x, y, why in pairs:                       # strongest relations first, each word (by position) used once
         ix = next((k for k, w in enumerate(ga) if w == x and k not in used_a), None)
         iy = next((k for k, w in enumerate(gb) if w == y and k not in used_b), None)
         if ix is None or iy is None:
             continue
         used_a.add(ix); used_b.add(iy)
+        if why.startswith("part of a compound"):
+            comp.append((0 if len(x) < len(y) else 1, max(x, y, key=len)[min(len(x), len(y)):]))
         worst = max(worst, r)
         if r >= 2:
             reasons.append(f"{x} / {y}: " + {"xh?": "x / kh / h (origin signal)", "hg?": "Ukrainian h / g (origin signal)"}.get(why, why))
@@ -576,7 +624,15 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
                 worst = max(worst, 3)
                 reasons.append(f"{x} / {y}: middle-name typo (one letter or OCR)")
     ia, ib = list(ia), list(ib)
-    partial = False
+    partial = bool(comp)
+    for side, rest in comp:    # the side printing only the first part may add an initial for the rest, nothing else
+        words, inits = (la, ia) if side == 0 else (lb, ib)
+        if words:                                    # Young-Min / Youngman: 'min' is not 'man'
+            return Result("CONFLICT", reasons + [f"compound given name: the rest '{rest}' does not fit {words}"])
+        if inits:
+            if rest[0] not in inits:                 # Eun A. / Eunjin: A. is not jin
+                return Result("CONFLICT", reasons + [f"compound given name: the rest '{rest}' does not fit {inits}"])
+            inits.remove(rest[0])
     printed = _PRINTED.get()
     by_initial = set()
     sp0 = _SURPOS.get()

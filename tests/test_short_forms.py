@@ -39,3 +39,27 @@ def test_switch_off():
         assert compare("Desmond K Wintour", "Des Wintour").level == "CONFLICT"
     finally:
         samename.FEATURES.update(old)
+
+
+COMPOUND_ACCEPT = [
+    ("Jonghwa Bhak", "Jong Bhak"),                      # Wikidata Jong-hwa: has part Jong (1), Hwa (2)
+    ("Chanhee Park", "Park, Chan"),                     # Wikidata Chan-hee
+    ("Jong H. Bhak", "Jonghwa Bhak"),                   # the initial H. fits the rest, hwa
+]
+COMPOUND_REJECT = [
+    ("Christina Smith", "Chris Smith"),                 # no Wikidata compound Chris + Tina (VARIANT by #2597 is fine)
+    ("Jonghwa Lee", "Jongmin Lee"),                     # two different compounds
+    ("Jong K. Bhak", "Jonghwa Bhak"),                   # K. is not hwa
+    ("Juan Sebastián Olmos Núñez", "Juan Carlos Núñez"),  # a join samename made is no compound
+]
+
+
+def test_compound():
+    for a, b in COMPOUND_ACCEPT:
+        r = compare(a, b)
+        assert r.level == "COMPATIBLE" and any("compound" in x for x in r.reasons), (a, b, r)
+    for a, b in COMPOUND_REJECT:
+        r = compare(a, b)
+        assert not any("part of a compound" in x for x in r.reasons) or r.level == "CONFLICT", (a, b, r)
+        if (a, b) != ("Christina Smith", "Chris Smith"):
+            assert RANK[r.level] > RANK["COMPATIBLE"], (a, b, r)
