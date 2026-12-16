@@ -98,6 +98,17 @@ CASES = [
      "Department of Neurosurgery, The Fourth Affiliated Hospital of China Medical University, Taichung City, China", "DIFFERENT"),
     ("Department of Urology, Jönköping County Council, Jönköping, Sweden",
      "Department of Urology, Sahlgrenska Academy, University of Göteborg, Göteborg, Sweden", "DIFFERENT"),
+    # an acronym names bodies all over the world: only those in the printed country, else only one the other string
+    # names (16 Dec 2026)
+    ("INEGI, Faculdade de Engenharia, Universidade do Porto, Porto, Portugal",
+     "Instituto Nacional de Estadística y Geografía, Aguascalientes, Mexico", "DIFFERENT"),
+    ("KTH, Stockholm, Sweden", "Khyber Teaching Hospital, Peshawar, Pakistan", "DIFFERENT"),
+    ("Centre d'Immunophénomique (CIPHE), Marseille, France",
+     "Chartered Institute of Plumbing and Heating Engineering, Hornchurch, UK", "DIFFERENT"),
+    ("UPM, Kuala Lumpur, Malaysia", "Universidad Politecnica de Madrid, Madrid, Spain", "DIFFERENT"),
+    ("UPM, Madrid", "Universidad Politecnica de Madrid, Madrid, Spain", {"EXACT", "NESTED"}),
+    ("UPM, Serdang, Malaysia", "Universiti Putra Malaysia, Serdang, Selangor, Malaysia", {"EXACT", "NESTED"}),
+    ("Coordenação em Biodiversidade INPA Manaus Brazil", "Instituto Nacional de Pesquisas da Amazônia, Brazil", "NESTED"),
 ]
 
 

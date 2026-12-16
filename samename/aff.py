@@ -58,6 +58,7 @@ FEATURES = {
     "same_part": True,          # both print one institution part, ROR or not (15 Dec, #3107)
     "scripts": True,            # words in any script are words (Cyrillic, Greek, Han ...), not dropped (15 Dec, #3107)
     "one_site": True,           # same unit, one ROR institution, another city: SAME_INSTITUTION (15 Dec, #3107)
+    "acronym_place": True,      # an acronym's ROR bodies must fit the printed country (16 Dec, #3107)
     "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
                                 # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
 }
@@ -656,6 +657,64 @@ def _partial_ok(ws, i, n, unit_part, around=False):
     return not unit_part or n >= 2
 
 
+@functools.lru_cache(maxsize=1)
+def _ror_country():
+    """ROR id -> ISO country code, from OpenAlex institutions ('United States' -> US); ROR ids OpenAlex lacks: none"""
+    out = {}
+    with gzip.open(os.path.join(DATA, "aff_institutions.tsv.gz"), "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if r["ror"] and r["country"]:
+                cc = _country_codes().get(fold(r["country"]).strip())
+                if cc:
+                    out[r["ror"]] = SAME_COUNTRY.get(cc, cc)
+    return out
+
+
+def _acronym_place(found, keys, segs):
+    """keep an acronym's ROR bodies only where the string allows them: an acronym names bodies all over the world
+    ('INEGI': a Porto institute and Mexico's statistics office; 'KTH': Khyber Teaching Hospital). With a printed
+    country, only bodies in it ('wrong country': dropped); with none, an acronym of one body stays an acronym hit, one of
+    several becomes 'weak', which counts only where the other string names the body or prints the acronym too ('UPM'
+    beside 'Universidad Politecnica de Madrid'; _resolve_weak). (16 Dec 2026, #3107: in 4,442 judged strings, 188 of
+    626 acronym lookups named only bodies in another country than the one printed)"""
+    countries = _place_set(segs)["country"]
+    by_key = collections.defaultdict(list)
+    for r, how in found.items():
+        if how == "acronym":
+            by_key[keys.get(r, ())].append(r)
+    out = dict(found)
+    for key, rs in by_key.items():
+        if countries:
+            keep = [r for r in rs if _ror_country().get(r) in countries]
+            if not keep and len(rs) == 1 and rs[0] not in _ror_country():
+                keep = rs                       # the one body, of unknown country
+            weak = keep if len(keep) > 3 else []
+            for r in set(rs) - set(keep):
+                del out[r]
+        else:
+            weak = rs if len(rs) > 1 else []
+        for r in weak:
+            out[r] = "weak"
+    return out
+
+
+_HOW_RANK = {"name": 3, "acronym": 2, "ambig": 1, "weak": 0}
+
+
+def _resolve_weak(ia, ib):
+    """a 'weak' acronym hit (one of several bodies, no country printed) stays only where the other string has the same
+    body: named, an acronym hit, or the same weak acronym; it then counts as an acronym hit"""
+    for x, y in ((ia, ib), (ib, ia)):
+        for i, v in list(x.items()):
+            if v.how == "weak":
+                if i in y:
+                    x[i] = v._replace(how="acronym")
+                    if y[i].how == "weak":
+                        y[i] = y[i]._replace(how="acronym")
+                else:
+                    del x[i]
+
+
 Inst = collections.namedtuple("Inst", "anc how rel key")   # ancestor ids, how found, related ids, words matched
 
 
@@ -722,10 +781,12 @@ def _insts(segs):
                     keys[r] = key
             else:                      # 'Institute of Botany' names 40 bodies: keep those whose parent is printed too
                 ambiguous.append((hit, key, _rank_max(sg) not in (1, 2)))
+    if FEATURES["acronym_place"]:
+        found = _acronym_place(found, keys, segs)
     out = {}
     for r, how in found.items():
         oid, anc, rel = _ror_inst().get(r, (r, set(), set()))
-        if oid not in out or how == "name":
+        if oid not in out or _HOW_RANK[how] > _HOW_RANK[out[oid].how]:
             out[oid] = Inst(anc, how, rel, keys.get(r, ()))
     for hit, key, not_unit in ambiguous:
         for r in hit:
@@ -797,6 +858,8 @@ def _family2(sa, sb, reasons):
     distinct = [w for w in common if w not in GENERIC and not _places().get(w)
                 and w in inst_w(sa) and w in inst_w(sb)]
     ia, ib = _insts(sa), _insts(sb)
+    if FEATURES["acronym_place"]:
+        _resolve_weak(ia, ib)
     shared = set(ia) & set(ib)
     if FEATURES["ror_runs"]:   # a name ROR found on one side whose words the other prints, with a word that is neither
         for x, y, cy in ((ia, ib, cb), (ib, ia, ca)):                  # generic nor a place: one institution printed
