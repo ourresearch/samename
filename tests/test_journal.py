@@ -23,6 +23,28 @@ CASES = [
     ("Revista Andina SUR", "Revista Andina", "DIFFERENT"),                                            # SUR is no stop word
     ("BOTANICA - JOURNAL OF PLANT SCIENCE", "Journal of Plant Science", "DIFFERENT"),                 # caps, no acronym
     ("Medical Journal EN", "Medical Journal", "EXACT"),                                               # edition note
+    # 16 Dec, round 2 (tuned on D6-D9)
+    ("Yıl: 2019 Sayı: 3", "Türk Eğitim Dergisi", "NO_NAME"),                                          # a volume line
+    ("ark:/12345/abc.v1i2", "Revista de Historia", "NO_NAME"),                                        # ARK id
+    ("Studi Danteschi : nuova serie : V, 2, 2018.", "Studi Danteschi", "EXACT"),                      # new series note
+    ("Revista Ciència. Núm. 12 (1990)", "Revista Ciència", "EXACT"),
+    ("Journal of Urban Geographies", "Journal of Urban Geography", "EXACT"),                          # -ies
+    ("Bulletin of Mining Researches", "Bulletin of Mining Research", "EXACT"),                        # -es
+    ("Jurnal Ilmu Hukum | Journal of Legal Studies", "Jurnal Ilmu Hukum", "EXACT"),                   # parallel after |
+    ("Jurnal Ilmu Sosial (JIS Journal)", "Jurnal Ilmu Sosial", "EXACT"),                              # acronym + Journal
+    ("Taruna", "JURNAL TARUNA", "EXACT"),                                                             # generic word
+    ("Physics", "Journal of Physics", "DIFFERENT"),                                                   # not for common words
+    ("Universität Hamburg - Journal of Law", "Universität Hamburg - Journal of Medicine", "DIFFERENT"),
+    ("Annals of Warsaw University. Botany", "Annals of Warsaw University. Zoology", "RELATED"),        # one title family
+    ("SINERGI Jurnal Ilmu Ekonomi", "Sinergi - Jurnal Teknik Mesin", "RELATED"),                      # brand family
+    ("Asian Journal of Chemistry", "Asian Journal of Physics", "DIFFERENT"),
+    ("Biology and Social Science", "Biology of the Social Sciences", "DIFFERENT"),                    # and / of + plural
+    ("مجلة الدراسات الإسلامیة", "مجلة الدراسات الإسلامية", "EXACT"),                                    # Persian ye
+    ("鉄道ファン-ジャ-ナル", "鉄道ファンジャーナル", "EXACT"),
+    ("Etudes francaises (Periodical)", "Etud Fr", "SUBTITLE"),                                         # abbr, not plural
+    ("Premier Journal of Law", "Premier Journal of Medicine", "DIFFERENT"),                            # 'Journal of'
+    ("Volume 3: Heat Transfer; Fluids Engineering", "Volume 3: Pipelines; Risers", "DIFFERENT"),        # titled volumes
+    ("Rassegna : nuova serie di «Studi storici»", "Rassegna", "RELATED"),                             # not stripped inside
     # rendering: EXACT
     ("J. Am. Chem. Soc.", "Journal of the American Chemical Society", "EXACT"),                     # ISO 4
     ("Ann Otol Rhinol Laryngol", "The Annals of otology, rhinology, and laryngology", "EXACT"),       # NLM

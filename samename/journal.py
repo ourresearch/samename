@@ -68,6 +68,11 @@ CONF_WORDS = EVENT_WORDS | {"proceedings", "forum"}     # names whose years and 
 TYPE_WORDS = {"journal", "jurnal", "jornal", "revista", "revue", "rivista", "zeitschrift", "dergisi", "magazine",
               "bulletin", "boletin", "boletim", "tijdschrift", "tidsskrift", "czasopismo", "casopis", "zhurnal",
               "vestnik", "majalah", "international"}
+GENERIC_TYPE = {"journal", "jurnal", "jornal", "revista", "revue", "rivista", "zeitschrift", "dergisi", "majalah"}
+TITLE_WORDS = {"annals", "annales", "anales", "anais", "annali", "acta", "studia", "scripta", "transactions",
+               "commentationes", "folia", "bulletin", "proceedings", "zeszyty", "prace", "trudy", "izvestiya"}
+ORG_WORDS = {"university", "universitat", "universidad", "universidade", "universite", "universita",
+             "college", "press", "publishing", "publications", "publisher", "publishers"}
 ONE_HAND = {"a": {"america"}}
 WORD_COMMON = 100   # a word in >= 100 source names is a whole word, never read as an abbreviation unless cut with '.'   # U S A = United States of America (NLM's equal-length pairs rarely show it)
 ROMAN = re.compile(r"^(?=[ivxlc]+$)c{0,3}(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$")
@@ -76,17 +81,24 @@ ORDINAL_WORDS = ("first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|ten
                  "thirtieth|thirty[- ]?\\w+|fortieth|forty[- ]?\\w+|fiftieth|fifty[- ]?\\w+")
 
 URL = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
+ARK = re.compile(r"(?i)\bark:/\S+")
+NEWSERIES = re.compile(r"(?i)[\s:.,;]*\b(?:new|nuova|nouvelle|nueva|nova|neue)\s+(?:series|serie|série|folge)\b\.?"
+                       r"(?=\s*(?:[:;,.]|$))")
 DOI = re.compile(r"(?i)\b(?:doi:\s*)?10\.\d{4,9}/\S+")
 ISSN = re.compile(r"\b\d{4}-?\d{3}[\dXx]\b")
 EMAIL = re.compile(r"\S+@\S+\.\w+")
 CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 # volume / issue / pages tails: 'Vol 3, Iss 1, Pp 41-46 (2006)', '; Vol. 11 No. 3(41) (2021): ...', 'No. 14', ': 1, 2024'
-VOLTAIL = re.compile(r"(?i)[\s,;.:(\[]*\b(?:vol(?:ume|\.)?|iss(?:ue)?|no|nr|n[°º]|num(?:ero|ber|\.)?|pp?|pages?|"
-                     r"tome|tomo|t|bd|band|jg|jahrgang|suppl(?:ement)?|año|ano|god|том|вып(?:уск)?|№)\.?\s*"
+VOLTAIL = re.compile(r"(?i)[\s,;.:(\[]*\b(?:vol(?:ume|\.)?|iss(?:ue)?|no|nr|n[°º]|n[uú]m(?:ero|ber|\.)?|pp?|pages?|"
+                     r"y[ıi]l|say[ıi]|cilt|"
+                     r"tome|tomo|t|bd|band|jg|jahrgang|suppl(?:ement)?|año|ano|god|том|вып(?:уск)?|№)[.:]?\s*"
                      r"(?:\d|[IVXLC]+\b).*$")
 NUMTAIL = re.compile(r"[\s,;:.(\[/-]*[^\w]*(?:\d[\d\s,;:./()\[\]-]*)$")         # a tail with digits and no letters
 COLONTAIL = re.compile(r"\s*:\s*(?:[IVXLC]+|\d+)(?:\s*,\s*\d+)*\s*,\s*(?:1[5-9]|20)\d\d\s*\.?\s*$")
+ARABIC = str.maketrans({"ی": "ي", "ى": "ي", "ک": "ك", "ە": "ه"})   # Persian / Arabic letter forms of one word
 KANJI = dict(zip("一二三四五六七八九", "123456789"))
+VOLPAIR = re.compile(r"(?i)\b(?:vol(?:ume)?|iss(?:ue)?|no|nr|n[uú]m(?:ero|ber)?|pp?|pages?|y[ıi]l|say[ıi]|cilt|"
+                     r"tome|tomo|band|jahrgang|año|ano|том|вып(?:уск)?)[.:]?\s*(?:\d+|[IVXLC]+\b)")
 YEAR = re.compile(r"(?<![\d.])['’]?(?:1[89]|20)\d\d(?![\d.])")
 TOKEN = re.compile(r"[^\W_]+")
 
@@ -108,7 +120,7 @@ def _tables():
             counts[w] = int(n)
     # words NLM uses as abbreviations that are rare as whole words in source names (Dent, Med, Sci; not Cell, Art)
     abbr_tok = {t for t in abbr_tok if counts.get(t, 0) < WORD_COMMON}
-    return one, contract, abbr_tok, set(counts)
+    return one, contract, abbr_tok, counts
 
 
 def _kanji(m):
@@ -132,8 +144,9 @@ def _roman(t):
 def _words(s):
     """folded word tokens (letters or digits; any script), possessive 's dropped, apostrophes inside words dropped"""
     s = re.sub(r"(?<=第)[一二三四五六七八九十]+|[一二三四五六七八九十]+(?=[部編巻号集])", _kanji, s or "")
-    s = re.sub(r"(?<=\w)['’ʼ]s\b", "", s)
-    s = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", s)
+    s = re.sub(r"(?<=\w)['’ʼʹ]s\b", "", s)
+    s = re.sub(r"(?<=\w)['’ʼʹ`´](?=\w)", "", s)
+    s = re.sub(r"(?<=[\u30a0-\u30ff])[-－‐ｰ](?=[\u30a0-\u30ff])", "ー", s).translate(ARABIC)
     return [t for t in TOKEN.findall(fold(s))]
 
 
@@ -148,17 +161,24 @@ def _clean(s):
     why = []
     s = html.unescape(html.unescape(s or ""))
     s = unicodedata.normalize("NFKC", CTRL.sub(" ", s.replace("\\n", " ").replace("\\t", " ")))
-    t = EMAIL.sub(" ", URL.sub(" ", DOI.sub(" ", s)))
+    t = EMAIL.sub(" ", URL.sub(" ", DOI.sub(" ", ARK.sub(" ", s))))
     t2 = ISSN.sub(" ", t)
     if t2 != s:
         why.append("identifier dropped")
     s = t2
+    t = NEWSERIES.sub(" ", s)
+    if t != s and re.search(r"[^\W\d_]", t):
+        s, why = t, why + ["'new series' note dropped"]
     m = COLONTAIL.search(s)
     if m and re.search(r"[^\W\d_]", s[:m.start()]):
         s, why = s[:m.start()], why + ["volume / issue dropped"]
     m = VOLTAIL.search(s)
     if m and m.start() > 0 and re.search(r"[^\W\d_]", s[:m.start()]):
         s, why = s[:m.start()], why + ["volume / issue dropped"]
+    elif m and not re.search(r"[^\W\d_]", s[:m.start()]):
+        rest = VOLPAIR.sub(" ", s)
+        if not re.search(r"[^\W\d_]{3,}", rest):                  # 'Yıl: 2016 Sayı: 2', not 'Volume 4: Energy ...'
+            s, why = "", why + ["volume / issue dropped"]
     words = set(_words(s))
     if words & CONF_WORDS:
         t = s
@@ -252,7 +272,7 @@ def _parse(s):
     abbr = [x or style_abbr for x in short]
     bounds = {i for i, k in enumerate(kept) if k[2] and i > 0}
     eq = None
-    m = re.search(r"\s=\s", text)
+    m = re.search(r"\s[=|]\s", text)
     if m:
         eq = len(_tok_info(text[:m.start()])[0])
         eq = eq if 0 < eq < len(toks) else None
@@ -296,10 +316,12 @@ def _tok_match(x, y, xa, ya):
     if x.isdigit() or y.isdigit():
         r = _roman(y) if x.isdigit() else _roman(x)
         return "roman numeral" if r is not None and r == int(x if x.isdigit() else y) else None
-    if min(len(x), len(y)) >= 4 and (x + "s" == y or y + "s" == x):
-        return "singular / plural"
     if (xa and _abbr(x, y)) or (ya and _abbr(y, x)):
         return "abbreviations"
+    if min(len(x), len(y)) >= 4:
+        for u, v in ((x, y), (y, x)):
+            if v in (u + "s", u + "es") or (u.endswith("y") and v == u[:-1] + "ies"):
+                return "singular / plural"
     if len(x) > 3 and _umlaut(x) == _umlaut(y):
         return "umlaut spelling"
     if len(x) >= 8 and len(y) >= 8 and x[0] == y[0] and _damerau1(x, y):
@@ -382,8 +404,9 @@ def _qual_kind(q):
         return "place"                                       # (Lahore), (London, England : 1955), (Berl), (Rockville)
     if set(ws) & SECTION_WORDS or re.search(r"[\u3000-\u9fff\uff00-\uffef]", q) and len(q.strip()) <= 3:
         return "section"                                     # (Suppl), (Proceedings), (下), (A版)
-    if re.fullmatch(r"[A-Z][A-Z0-9&-]{1,11}", q.strip()) and len(ws) == 1:
-        return "acronym"
+    q2 = " ".join(w for w in q.split() if fold(w) not in TYPE_WORDS)
+    if re.fullmatch(r"[A-Z][A-Z0-9&-]{1,11}", q2.strip()):
+        return "acronym"                                       # (JMP), (J-P3K), (TAY Journal)
     return "other"
 
 
@@ -397,6 +420,15 @@ def _variants(p):
     out = [base]
     if p.lead and p.toks and p.toks[0] == _words(p.lead)[0] and len(p.toks) > 1:
         out.append((p.toks[1:], p.abbr[1:], {"acronym added or dropped"}))
+    one, contract, abbr_tok, counts = _tables()
+    for keep in (slice(1, None), slice(None, -1)):
+        t = p.toks[keep]
+        dropped = p.toks[0] if keep.start == 1 else p.toks[-1]
+        if keep.stop == -1 and len(p.toks) - 1 in p.bounds:
+            continue
+        if (dropped in GENERIC_TYPE and t and not _generic_toks(t)
+                and (len(t) >= 4 or any(counts.get(w, 0) < WORD_COMMON and not w.isdigit() for w in t))):
+            out.append((t, p.abbr[keep], {"generic 'Journal' / 'Revista' added or dropped"}))
     if p.eq:
         out.append((p.toks[:p.eq], p.abbr[:p.eq], {"parallel title added or dropped"}))
         out.append((p.toks[p.eq:], p.abbr[p.eq:], {"parallel title added or dropped"}))
@@ -476,7 +508,7 @@ def _conj_swap(a, b):
             else:
                 if content:
                     out.append(cur)
-                content.append(w)
+                content.append(w[:-3] + "y" if w.endswith("ies") and len(w) > 5 else w[:-1] if w.endswith("s") and len(w) > 4 else w)
                 cur = set()
         return content, out
     ca, ga = gaps(a)
@@ -545,13 +577,40 @@ def _level1(a, b):
     sb, ib = _section_tail(pb.toks)
     if (ia or ib) and ia != ib and sa and sb and _align(sa, sb, pa.abbr[:len(sa)], pb.abbr[:len(sb)]) is not None:
         return "RELATED", ["other section or series"] + noise
+    if _brand_family(pa, pb):
+        return "RELATED", ["same main title, different subtitles (no separator printed)"] + noise
     if pa.script != pb.script:
         return "DIFFERENT", ["names in two scripts (translations need the registry tables)"] + noise
     return "DIFFERENT", noise
 
 
+def _brand_family(pa, pb):
+    """both names are one brand word(s) followed by a type word and different words: a family of journals"""
+    def split(p):
+        ws = _words(p.text)
+        for k, w in enumerate(ws):
+            if w in GENERIC_TYPE and k + 1 < len(ws) and ws[k + 1] in STOP:
+                return None, None                          # 'Baltic Journal of X' / '... of Y': two journals
+            if w in GENERIC_TYPE:
+                break
+        for i, t in enumerate(p.toks):
+            if t in GENERIC_TYPE:
+                return (p.toks[:i], p.toks[i + 1:]) if i >= 1 else (None, None)
+        return None, None
+    (ma, ra), (mb, rb) = split(pa), split(pb)
+    if not ma or not mb or not ra or not rb or ra == rb:
+        return False
+    counts = _tables()[3]
+    rare = any(counts.get(w, 0) < WORD_COMMON and not w.isdigit() for w in ma)
+    return rare and not any(_is_place_word(w) for w in ma) and _align(ma, mb, pa.abbr[:len(ma)], pb.abbr[:len(mb)]) is not None
+
+
 def _generic(p):
-    return not p.toks or all(t in GENERIC or t.isdigit() for t in p.toks)
+    return _generic_toks(p.toks)
+
+
+def _generic_toks(toks):
+    return not toks or all(t in GENERIC or t.isdigit() for t in toks)
 
 
 def _subtitle(pa, pb):
@@ -567,6 +626,8 @@ def _subtitle(pa, pb):
             if set(rest) & SECTION_WORDS or (len(rest) == 1 and (len(rest[0]) == 1 or ROMAN.match(rest[0]))):
                 return "RELATED", ["other section or series"]
             if a_sub:
+                if _generic_toks(main_b) or (set(main_b) & ORG_WORDS and not set(main_b) & (TYPE_WORDS | TITLE_WORDS)):
+                    return "DIFFERENT", ["shared prefix is a university, a press or a volume number"]
                 if set(main_b + rest + rest_a) & EVENT_WORDS:   # editions of one conference (Nick, 16 Dec: EXACT)
                     ea, eb = ([t for t in r if not (t.isdigit() or ROMAN.match(t) or _is_place_word(t))] for r in (rest_a, rest))
                     if ea == eb:
