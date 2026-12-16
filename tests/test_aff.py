@@ -109,12 +109,13 @@ CASES = [
     ("UPM, Madrid", "Universidad Politecnica de Madrid, Madrid, Spain", {"EXACT", "NESTED"}),
     ("UPM, Serdang, Malaysia", "Universiti Putra Malaysia, Serdang, Selangor, Malaysia", {"EXACT", "NESTED"}),
     ("Coordenação em Biodiversidade INPA Manaus Brazil", "Instituto Nacional de Pesquisas da Amazônia, Brazil", "NESTED"),
-    # a hospital is never NESTED in a university, even printed under it (Nick, 16 Dec 2026); a joint body of several
-    # parents is not part of one of them
+    # a hospital is never NESTED in a university, even printed under it (Nick, 16 Dec 2026), but a university's own
+    # hospital is part of it: SAME_INSTITUTION (Nick, 16 Dec 2026, rubric v4); a joint body of several parents is not
+    # part of one of them
     ("College of Computer Science and Technology, Zhejiang University, China",
-     "Eye Center of the Second Affiliated Hospital, School of Medicine, Zhejiang University, Hangzhou, Zhejiang, China", "RELATED"),
+     "Eye Center of the Second Affiliated Hospital, School of Medicine, Zhejiang University, Hangzhou, Zhejiang, China", "SAME_INSTITUTION"),
     ("International Center for Aging and Cancer, Hainan Academy of Medical Sciences, Hainan Medical University, Haikou, 571199 China",
-     "The First Affiliated Hospital, Hainan Medical University, Haikou, 570102, PR China", "RELATED"),
+     "The First Affiliated Hospital, Hainan Medical University, Haikou, 570102, PR China", "SAME_INSTITUTION"),
     ("CIMT - Centre for Innovative Medical Technology, Odense University Hospital, Kloevervaenget 8, DK-5000, Odense, Denmark",
      "Centre for Innovative Medical Technology, Odense Universitetshospital, Odense, Denmark", {"EXACT", "NESTED"}),
     ("Department of Biomedical Molecular Biology, Ghent University, Ghent, Belgium",
@@ -143,7 +144,13 @@ CASES = [
     ("Delft University of Technology, Delft, The Netherlands",
      "Department of Software Science, Radboud University, Nijmegen, The Netherlands", "DIFFERENT"),
     ("Department of Medical Sciences, Uppsala University Hospital, Uppsala, Sweden",
-     "Department of Statistics, Uppsala University, Uppsala, Sweden", "RELATED"),
+     "Department of Statistics, Uppsala University, Uppsala, Sweden", "SAME_INSTITUTION"),
+    ("Dept of Vascular Surgery, Turku Univ Hosp, Turku, Finland", "Dept of Biostatistics, Univ of Turku, Turku, Finland",
+     "SAME_INSTITUTION"),   # known miss: 'Universitätsklinikum Erlangen' / 'University of Erlangen-Nuremberg' (RELATED)
+    # known miss: two sites of Copenhagen University Hospital (Rigshospitalet / Hvidovre) say RELATED
+    # a university system's members stay RELATED
+    ("Division of Cardiology, Department of Medicine, University of Texas Southwestern Medical Center, Dallas, TX",
+     "Department of Internal Medicine, The University of Texas Health Science Center at Houston, Houston, TX", "RELATED"),
 ]
 
 

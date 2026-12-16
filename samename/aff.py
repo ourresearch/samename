@@ -70,6 +70,16 @@ FEATURES = {
     "street_units": True,       # a part with a street or campus word ('Campus Drive') is no unit (16 Dec)
     "ror_clean": True,          # no ROR name that shrinks to places only or to one word ('AT&T (Netherlands)') (16 Dec)
     "hospital_named": True,     # a hospital whose name holds the other's university name: RELATED (16 Dec)
+    "hospital_sites": False,        # two hospitals under one hospital body: SAME_INSTITUTION. OFF (16 Dec, 3,064
+                                    # judged pairs): 1 right, 2 wrong (a spurious shared 'University Hospital')
+    "hospital_named_rel": True,     # the university's name words in the hospital's, any order, and a ROR tie
+    "hospital_ror_related": False,  # a hospital ROR lists as 'related' to a university, and that university:
+                                    # SAME_INSTITUTION. OFF (16 Dec, rubric v4, 3,064 judged pairs): 5 right, 32 wrong;
+                                    # ROR's 'related' also ties universities to hospitals that are separate bodies
+    "own_hospital": True,       # a university's own hospital is part of it: the hospital rules say SAME_INSTITUTION, not
+                                # RELATED (Nick, 16 Dec 2026, rubric v4: 'Department of Medicine, X University Hospital'
+                                # vs 'Department of Physics, X University' is SAME_INSTITUTION; the function is a feature
+                                # for AER seat matching)
     "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
                                 # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
 }
@@ -975,6 +985,11 @@ def _sub_run(short, long_):
     return any(tuple(long_[i:i + n]) == tuple(short) for i in range(len(long_) - n + 1))
 
 
+def _hosp_level():
+    """A university and its own hospital: one institution under rubric v4 (Nick, 16 Dec 2026), never NESTED."""
+    return "SAME_INSTITUTION" if FEATURES["own_hospital"] else "RELATED"
+
+
 def _has_hospital(segs):
     """an organisation part names a hospital (any language), not as '... College and Hospital'; in a part read as a
     place, only a word that is no English word ('Universitetshospital')"""
@@ -1021,7 +1036,7 @@ def _family2(sa, sb, reasons):
             if named(hi) <= anc_lo or (link and link - mega):
                 if any(typ.get(x) == "healthcare" for x in named(lo) - anc_lo - set(hi)) and \
                         any(typ.get(x) == "education" for x in named(hi)):
-                    return "RELATED", ["a hospital and its university (OpenAlex lineage or ROR parent)"]
+                    return _hosp_level(), ["a hospital and its university (OpenAlex lineage or ROR parent)"]
                 if FEATURES["joint_body"]:   # 'VIB-UGent Center for Inflammation Research' / 'Ghent University': a
                     # joint body of several parents is not part of one of them (Opus, rubric v3, 16 Dec 2026)
                     oa2ror = _oa2ror()
@@ -1034,18 +1049,34 @@ def _family2(sa, sb, reasons):
                         return "RELATED", ["a joint body of several parents and one of its parents (ROR)"]
                 return "NESTED", ["one institution is part of the other (OpenAlex lineage or ROR parent)"]
         if anc_a & anc_b:
+            # not 'a hospital and another body of its university' (16 Dec, rubric v4): 1 right, 1 wrong (a common
+            # parent can be a university system: UT Southwestern / UT Health Houston)
             return "RELATED", ["different institutions with a common parent (OpenAlex or ROR)"]
-        rel_a = set().union(*(v.rel for v in ia.values()))
-        rel_b = set().union(*(v.rel for v in ib.values()))
-        if rel_a & anc_b or rel_b & anc_a:
-            return "RELATED", ["different institutions related in ROR"]
         if FEATURES["hospital_named"]:   # 'Uppsala University Hospital' / 'Uppsala University': a hospital named after
             for x, y in ((ia, ib), (ib, ia)):                                   # the university (OpenAlex lacks the tie)
                 for i in named(x):
                     for j in named(y):
                         if typ.get(i) == "healthcare" and typ.get(j) == "education" and len(y[j].key) >= 2 \
                                 and _sub_run(y[j].key, x[i].key):
-                            return "RELATED", ["a hospital named after the university"]
+                            return _hosp_level(), ["a hospital named after the university"]
+        rel_a = set().union(*(v.rel for v in ia.values()))
+        rel_b = set().union(*(v.rel for v in ib.values()))
+        if rel_a & anc_b or rel_b & anc_a:
+            if FEATURES["hospital_named_rel"]:   # 'Turku University Hospital' / 'University of Turku': the university's
+                # words in another order, and ROR lists the two as related ('University of Washington Medical Center' /
+                # 'Washington University' share the words but no ROR tie)
+                for x, y, rx in ((ia, ib, rel_a), (ib, ia, rel_b)):
+                    for i in named(x):
+                        for j in named(y):
+                            if typ.get(i) == "healthcare" and typ.get(j) == "education" and j in rx \
+                                    and len(y[j].key) >= 2 and set(y[j].key) <= set(x[i].key):
+                                return _hosp_level(), ["a hospital named after the university (ROR related)"]
+            if FEATURES["hospital_ror_related"]:   # ROR lists a university hospital as 'related' to its university
+                for x, y, rx in ((ia, ib, rel_a), (ib, ia, rel_b)):
+                    if any(typ.get(i) == "healthcare" for i in named(x)) and \
+                            any(typ.get(j) == "education" and j in rx for j in named(y)):
+                        return "SAME_INSTITUTION", ["a hospital and its university (ROR related)"]
+            return "RELATED", ["different institutions related in ROR"]
         return "DIFFERENT", ["different institutions in ROR"]
     if not (shared or distinct):
         if FEATURES["same_part"] and _same_part(sa, sb):
@@ -1063,6 +1094,11 @@ def _family2(sa, sb, reasons):
         uni = any(typ.get(x) == "education" for x in shared)
         if la and lb and (not uni or (hosp(la) and hosp(lb))):   # a university's institutes are its units; two of its
             # hospitals, or 'Institute of Botany, CAS' / 'Institute of Zoology, CAS', are different bodies
+            if FEATURES["own_hospital"] and uni:
+                return "SAME_INSTITUTION", ["two hospitals of one university (OpenAlex)"]
+            if FEATURES["hospital_sites"] and hosp(shared) and hosp(la) and hosp(lb):   # 'Copenhagen University
+                # Hospital, Rigshospitalet' / '... (Hvidovre Hospital)': two sites of one hospital body
+                return "SAME_INSTITUTION", ["two hospitals of one hospital body (OpenAlex)"]
             return "RELATED", ["different institutions under one parent in OpenAlex"]
     why = "one institution in ROR" if shared else "institution words in common"
     iw = set(distinct) | {w for sg in sa + sb if _rank_max(sg) >= 4 for t in sg.toks for w in [t.w]}
@@ -1082,7 +1118,7 @@ def _family2(sa, sb, reasons):
         if ha != hb and uni_:
             ua, ub = _units(sa, set()), _units(sb, set())
             if not any(_unit_in(u, ub) for u in ua):   # no unit printed in both
-                return "RELATED", ["a hospital and its university (hospital printed in one string only)"]
+                return _hosp_level(), ["a hospital and its university (hospital printed in one string only)"]
     if xa and xb and FEATURES["unit_acronym"]:
         common = _printed_acronyms(sa) & _printed_acronyms(sb)
         common -= {w for d in (ia, ib) for i in shared if i in d for w in d[i].key}   # not the institution's own

@@ -12,7 +12,8 @@ Second ratio (Nick, 15 Dec 2026): LR_inst(level) = P(level | same institution) /
 same institution = label SAME, NESTED or SAME_INSTITUTION. Rubric v1's CONFLICT mixed "another campus" (now
 SAME_INSTITUTION) with "look-alike name elsewhere" (now DIFFERENT), so those pairs take their rubric v2 label from
 RELABEL_V2.jsonl (judge.py RELABEL_V2); v1 and v2 differ only there. Rubric v3 (16 Dec 2026) moves a body formally part
-of another from RELATED to NESTED: every pair judged RELATED takes its v3 label from RELABEL_V3.jsonl.
+of another from RELATED to NESTED: every pair judged RELATED takes its v3 label from RELABEL_V3.jsonl. Rubric v4 (16 Dec
+2026, Nick) counts a university's own hospital as part of it: every pair still RELATED takes its v4 label from RELABEL_V4.jsonl.
   python3 build/calibrate_aff.py   -> samename/data/aff_level_lr.csv, prints the table
 """
 import collections
@@ -40,9 +41,10 @@ def rows(draw):
 
 def relabels():
     """(a, b) -> label under the current rubric: RELABEL_V2 (v1's CONFLICT pairs), then RELABEL_V3 (every pair judged
-    RELATED, re-judged after Nick's 16 Dec ruling: a body formally part of another is NESTED; hospitals stay RELATED)"""
+    RELATED, re-judged after Nick's 16 Dec ruling: a body formally part of another is NESTED), then RELABEL_V4 (every pair
+    still RELATED, re-judged after his second 16 Dec ruling: a university's own hospital is part of it)"""
     out = {}
-    for d in ("RELABEL_V2", "RELABEL_V3"):
+    for d in ("RELABEL_V2", "RELABEL_V3", "RELABEL_V4"):
         out.update({(r["a"], r["b"]): r["label"] for r in rows(d) if r["label"] != "MISSING"})
     return out
 
