@@ -1,5 +1,10 @@
 """compare_journal: are two printed journal (source) names the same journal? (oxjob #3511)
 
+DEPRECATED (Nick, 16 Dec 2026). Its intended use, a journal feature for AER seat matching, is served by comparing the
+two works' source ids (FEATURES.md #17 in oxjob #3216): on 7,339 same-ORCID and 27,472 namesake seat pairs, 96.5% of
+pairs had a source id on both works, and name comparison added a same-journal call beyond the ids on 4 same-author
+pairs (1 right). Kept working and tested for old callers; no further rule rounds, no LR fit. #3511 EXPLORE § 11.
+
     from samename import compare_journal
     r = compare_journal("J. Am. Chem. Soc.", "Journal of the American Chemical Society")
     r.level, r.lr, r.reasons   # 'EXACT', <likelihood ratio, None until fitted>, ['abbreviations']
@@ -38,6 +43,7 @@ import html
 import os
 import re
 import unicodedata
+import warnings
 
 from .text import DATA, fold
 
@@ -502,11 +508,19 @@ def _section_tail(toks):
     return toks, None
 
 
+_WARNED = False
+
+
 def compare_journal(a, b, registry=None):
     """registry (optional, family 2): load_registry(path). Two names that are known titles of one source (display
     name, alternate title, NLM title or abbreviation, a merged duplicate's name) become EXACT with the reason
     'known titles of one source (registry)': same journal, not always the same printed name (translations, former
     titles). Only names that strings alone call SUBTITLE, RELATED or DIFFERENT are looked up."""
+    global _WARNED
+    if not _WARNED:
+        _WARNED = True
+        warnings.warn("compare_journal is deprecated (oxjob #3511, 16 Dec 2026): for AER compare the works' source ids "
+                      "(oxjob #3216 FEATURES.md #17)", DeprecationWarning, stacklevel=2)
     level, reasons = _level(a, b)
     if registry is not None and level in ("SUBTITLE", "RELATED", "DIFFERENT"):
         ka, kb = registry_key(a), registry_key(b)
