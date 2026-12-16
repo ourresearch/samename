@@ -47,8 +47,8 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "dj": True,                  # đ / Đ also read as dj (ASCII Serbian: Djokovic) and gj (pre-1892 Croatian: Gjuro), not only d
     # oxjob #3500 (given-name spelling and romanization variants; EXPLORE § 4-6 there): chain and Greek validated
     # (gold +1 / 0 new wrong; fresh blind Opus 276 / 276 one name; co-author set: no two different names), Korean failed
-    "chain_families": False,     # two romanization families in a row (Arcady / Arkadiy = spelling c/k + Cyrillic iy/y)
-    "greek_romanization": False, # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
+    "chain_families": True,      # two romanization families in a row (Arcady / Arkadiy = spelling c/k + Cyrillic iy/y)
+    "greek_romanization": True,  # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
     "korean_syllables": False,   # beside a Korean surname, syllable by syllable one Hangul syllable (Gyu / Kyu: RR / McCune-Reischauer)
 }
 
