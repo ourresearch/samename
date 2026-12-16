@@ -72,6 +72,12 @@ FEATURES = {
     "hospital_named": True,     # a hospital whose name holds the other's university name: RELATED (16 Dec)
     "hospital_sites": False,        # two hospitals under one hospital body: SAME_INSTITUTION. OFF (16 Dec, 3,064
                                     # judged pairs): 1 right, 2 wrong (a spurious shared 'University Hospital')
+    "wd_owned": False,              # Wikidata: one body is owned by or a subsidiary of the other (P749 / P127 / P355 /
+                                    # P1830). OFF (16 Dec, 3,504 judged pairs): 6 right, 5 wrong at any chain depth
+                                    # (CHOP / Penn, Odense UH / SDU); 'part of' 2 / 5 and 'affiliation' 2 / 21 worse.
+                                    # Wikidata rarely holds the hospital ties Opus wants (Kochi, Prince of Wales / CUHK)
+    "wd_part": False,               # Wikidata 'part of' / 'has part' (P361 / P527) as well
+    "wd_affiliated": False,         # Wikidata 'affiliation' (P1416) as well
     "hospital_named_rel": True,     # the university's name words in the hospital's, any order, and a ROR tie
     "hospital_ror_related": False,  # a hospital ROR lists as 'related' to a university, and that university:
                                     # SAME_INSTITUTION. OFF (16 Dec, rubric v4, 3,064 judged pairs): 5 right, 32 wrong;
@@ -637,6 +643,36 @@ def _oa2ror():
     return {i: r for r, (i, _a, _r) in _ror_inst().items()}
 
 
+WD_DEPTH = 3   # steps up Wikidata's parent chain
+
+
+@functools.lru_cache(maxsize=1)
+def _wd_ties():
+    """(kind) -> ROR id -> parent ROR ids, from Wikidata (build/aff_wikidata.py, aff_wd_ties.tsv.gz): 'owned' (parent
+    organization, part of, owned by) and 'affiliated' (affiliation). ROR calls a hospital 'related' to a university
+    whether the university owns it or not; Wikidata often says which."""
+    out = {k: collections.defaultdict(set) for k in ("owned", "part", "affiliated")}
+    p = os.path.join(DATA, "aff_wd_ties.tsv.gz")
+    if os.path.exists(p):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                kind = "part" if r["prop"] in ("P361", "P527") else r["kind"]   # 'part of' / 'has part': loose
+                out[kind][r["child"]].add(r["parent"])                         # (campuses, alliances, systems)
+    return out
+
+
+@functools.lru_cache(maxsize=200_000)
+def _wd_up(ror, kind="owned", depth=None):
+    """every Wikidata parent of a ROR id, up to `depth` steps"""
+    up, frontier = set(), {ror}
+    for _ in range(depth or WD_DEPTH):
+        frontier = {q for r in frontier for q in _wd_ties()[kind].get(r, ())} - up - {ror}
+        if not frontier:
+            break
+        up |= frontier
+    return frozenset(up)
+
+
 @functools.lru_cache(maxsize=1)
 def _mega():
     """institutions with 50+ ROR children (CNRS, INRAE, INSERM, CSIC, CAS, Max Planck, big universities' joint units):
@@ -1048,6 +1084,20 @@ def _family2(sa, sb, reasons):
                     if linked and all(len(par(x)) >= 2 and len(par(x) & hi_ror) < 2 for x in linked):
                         return "RELATED", ["a joint body of several parents and one of its parents (ROR)"]
                 return "NESTED", ["one institution is part of the other (OpenAlex lineage or ROR parent)"]
+        if FEATURES["wd_owned"] or FEATURES["wd_affiliated"]:   # Wikidata says one body is part of the other
+            oa2ror, mega_r = _oa2ror(), {_oa2ror().get(m, m) for m in mega}
+            kinds = [k for k, f in (("owned", "wd_owned"), ("part", "wd_part"), ("affiliated", "wd_affiliated"))
+                     if FEATURES[f]]
+            for hi, lo in ((ia, ib), (ib, ia)):
+                hi_r = {oa2ror.get(i, i) for i in named(hi)}
+                for x in named(lo) - set(hi):
+                    for kind in kinds:
+                        link = _wd_up(oa2ror.get(x, x), kind) & hi_r
+                        if not link or not (link - mega_r or len(hi_r) == len(link)):
+                            continue
+                        if typ.get(x) == "healthcare" and any(typ.get(i) == "education" for i in named(hi)):
+                            return _hosp_level(), [f"a hospital and its university (Wikidata, {kind})"]
+                        return "NESTED", [f"one institution is part of the other (Wikidata, {kind})"]
         if anc_a & anc_b:
             # not 'a hospital and another body of its university' (16 Dec, rubric v4): 1 right, 1 wrong (a common
             # parent can be a university system: UT Southwestern / UT Health Houston)
