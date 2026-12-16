@@ -11,6 +11,18 @@ from samename import compare_journal  # noqa: E402
 from samename.journal import LEVELS  # noqa: E402
 
 CASES = [
+    # 16 Dec round (tuned on #3511's judged draws D1-D5)
+    ("Quaderni di filologia : XII, 2, 2019", "Quaderni di filologia", "EXACT"),                       # colon volume tail
+    ("Revista de Ciencias Sociales = Journal of Social Sciences", "Revista de Ciencias Sociales", "EXACT"),  # parallel
+    ("Journal of Pure and Applied Sciences", "Journal of Pure and Applied Science", "EXACT"),          # plural
+    ("Bulletin of the Institute - Part III: Optics", "Bulletin of the Institute. Part 3, Optics", "EXACT"),  # roman
+    ("東京大学紀要. 第三部", "東京大学紀要. 第3部", "EXACT"),                                               # kanji numeral
+    ("Ciência Rural/Revista ciência rural", "Revista Ciência Rural", "EXACT"),                        # two names, '/'
+    ("Estudios del Hombre (Arte y Cultura)", "Estudios del Hombre Arte y Cultura", "EXACT"),          # bracketed words
+    ("Theology of Culture", "Theology and Culture", "DIFFERENT"),                                     # of / and
+    ("Revista Andina SUR", "Revista Andina", "DIFFERENT"),                                            # SUR is no stop word
+    ("BOTANICA - JOURNAL OF PLANT SCIENCE", "Journal of Plant Science", "DIFFERENT"),                 # caps, no acronym
+    ("Medical Journal EN", "Medical Journal", "EXACT"),                                               # edition note
     # rendering: EXACT
     ("J. Am. Chem. Soc.", "Journal of the American Chemical Society", "EXACT"),                     # ISO 4
     ("Ann Otol Rhinol Laryngol", "The Annals of otology, rhinology, and laryngology", "EXACT"),       # NLM

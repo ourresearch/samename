@@ -47,7 +47,8 @@ JournalResult = collections.namedtuple("JournalResult", "level lr reasons")
 
 STOP = set("""of the and in on for a an at to with from by de du des la le les l d et en pour sur del las los el y e
 da do das dos em para der die das und fur zur zum im di della delle dello degli per i il lo het een van voor
-en og och""".split()) | {"&", "+"}
+en og och den dem af nel nella nelle sul sulla contro tra fra""".split()) | {"&", "+"}
+CONJ = {"and", "&", "+", "und", "et", "y", "e", "en", "og", "och"}
 GENERIC = {"journal", "journals", "jurnal", "revista", "revue", "rivista", "zeitschrift", "proceedings", "proceeding",
            "conference", "unknown", "none", "null", "nan", "na", "n", "a", "other", "others", "misc", "miscellaneous",
            "article", "articles", "paper", "papers", "thesis", "theses", "dissertation", "dissertations", "repository",
@@ -84,6 +85,8 @@ VOLTAIL = re.compile(r"(?i)[\s,;.:(\[]*\b(?:vol(?:ume|\.)?|iss(?:ue)?|no|nr|n[°
                      r"tome|tomo|t|bd|band|jg|jahrgang|suppl(?:ement)?|año|ano|god|том|вып(?:уск)?|№)\.?\s*"
                      r"(?:\d|[IVXLC]+\b).*$")
 NUMTAIL = re.compile(r"[\s,;:.(\[/-]*[^\w]*(?:\d[\d\s,;:./()\[\]-]*)$")         # a tail with digits and no letters
+COLONTAIL = re.compile(r"\s*:\s*(?:[IVXLC]+|\d+)(?:\s*,\s*\d+)*\s*,\s*(?:1[5-9]|20)\d\d\s*\.?\s*$")
+KANJI = dict(zip("一二三四五六七八九", "123456789"))
 YEAR = re.compile(r"(?<![\d.])['’]?(?:1[89]|20)\d\d(?![\d.])")
 TOKEN = re.compile(r"[^\W_]+")
 
@@ -108,9 +111,28 @@ def _tables():
     return one, contract, abbr_tok, set(counts)
 
 
+def _kanji(m):
+    t = m.group(0)
+    if "十" not in t:
+        return "".join(KANJI[c] for c in t)
+    a, _, b = t.partition("十")
+    return str(int(KANJI.get(a, "1")) * 10 + int(KANJI.get(b, "0")))
+
+
+def _roman(t):
+    if not t or not ROMAN.match(t):
+        return None
+    v = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+    n = 0
+    for i, c in enumerate(t):
+        n += -v[c] if i + 1 < len(t) and v[c] < v[t[i + 1]] else v[c]
+    return n
+
+
 def _words(s):
     """folded word tokens (letters or digits; any script), possessive 's dropped, apostrophes inside words dropped"""
-    s = re.sub(r"(?<=\w)['’ʼ]s\b", "", s or "")
+    s = re.sub(r"(?<=第)[一二三四五六七八九十]+|[一二三四五六七八九十]+(?=[部編巻号集])", _kanji, s or "")
+    s = re.sub(r"(?<=\w)['’ʼ]s\b", "", s)
     s = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", s)
     return [t for t in TOKEN.findall(fold(s))]
 
@@ -131,6 +153,9 @@ def _clean(s):
     if t2 != s:
         why.append("identifier dropped")
     s = t2
+    m = COLONTAIL.search(s)
+    if m and re.search(r"[^\W\d_]", s[:m.start()]):
+        s, why = s[:m.start()], why + ["volume / issue dropped"]
     m = VOLTAIL.search(s)
     if m and m.start() > 0 and re.search(r"[^\W\d_]", s[:m.start()]):
         s, why = s[:m.start()], why + ["volume / issue dropped"]
@@ -158,7 +183,7 @@ def _clean(s):
     return re.sub(r"\s+", " ", s).strip(" ,;:/=-.").strip(), sorted(set(why))
 
 
-Parsed = collections.namedtuple("Parsed", "text toks abbr bounds quals lead script")
+Parsed = collections.namedtuple("Parsed", "text toks abbr bounds quals lead script eq")
 
 
 def _script(s):
@@ -194,10 +219,12 @@ def _tok_info(text):
     # drop stop words and a lone possessive s, keep flags of the next kept token
     kept, carry = [], False
     single = [len(o[3]) == 1 and o[3].isupper() for o in out]
+    mixed = any(c.islower() for c in text)
     for i, (tok, period, new_part, raw) in enumerate(out):
         # a capital single letter at the end or beside another (Physical Review A; U S A) is a word, not a stop word
         letter = single[i] and (i == len(out) - 1 or (i > 0 and single[i - 1]) or (i + 1 < len(out) and single[i + 1]))
-        if (tok in STOP or tok == "s") and not letter:
+        acronym = mixed and len(raw) >= 2 and raw.isupper() and tok not in MEDIUM     # not 'AIN Journal EN
+        if (tok in STOP or tok == "s") and not letter and not acronym:
             carry = carry or new_part
             continue
         kept.append((tok, period, new_part or carry, raw))
@@ -216,7 +243,7 @@ def _parse(s):
         text = text[:m.start()].strip(" ,;:")
     lead = None
     m = re.match(r"^([A-Z][A-Z0-9&-]{1,11})\s*[:\-–—]\s+(?=\w)", text)   # 'PRACS: Revista ...'
-    if m:
+    if m and any(c.islower() for c in text[m.end():]):
         lead = m.group(1)
     kept, abbr_tok, words = _tok_info(re.sub(r"(?<![\w-])([A-Za-z])-(?=[A-Za-z]{2})", r"\1", text))   # E-health
     toks = [k[0] for k in kept]
@@ -224,7 +251,12 @@ def _parse(s):
     style_abbr = sum(short) * 2 >= max(1, len(kept))       # printed in abbreviated style: any word may be cut short
     abbr = [x or style_abbr for x in short]
     bounds = {i for i, k in enumerate(kept) if k[2] and i > 0}
-    return Parsed(text, toks, abbr, bounds, quals, lead, _script(text)), why
+    eq = None
+    m = re.search(r"\s=\s", text)
+    if m:
+        eq = len(_tok_info(text[:m.start()])[0])
+        eq = eq if 0 < eq < len(toks) else None
+    return Parsed(text, toks, abbr, bounds, quals, lead, _script(text), eq), why
 
 
 def _damerau1(x, y):
@@ -262,7 +294,10 @@ def _tok_match(x, y, xa, ya):
     if x == y:
         return "same"
     if x.isdigit() or y.isdigit():
-        return None
+        r = _roman(y) if x.isdigit() else _roman(x)
+        return "roman numeral" if r is not None and r == int(x if x.isdigit() else y) else None
+    if min(len(x), len(y)) >= 4 and (x + "s" == y or y + "s" == x):
+        return "singular / plural"
     if (xa and _abbr(x, y)) or (ya and _abbr(y, x)):
         return "abbreviations"
     if len(x) > 3 and _umlaut(x) == _umlaut(y):
@@ -362,6 +397,9 @@ def _variants(p):
     out = [base]
     if p.lead and p.toks and p.toks[0] == _words(p.lead)[0] and len(p.toks) > 1:
         out.append((p.toks[1:], p.abbr[1:], {"acronym added or dropped"}))
+    if p.eq:
+        out.append((p.toks[:p.eq], p.abbr[:p.eq], {"parallel title added or dropped"}))
+        out.append((p.toks[p.eq:], p.abbr[p.eq:], {"parallel title added or dropped"}))
     acr = [i for i, t in enumerate(p.toks) if i > 0 and i == len(p.toks) - 1 and len(t) >= 2
            and t == _initials(p.toks[:i])]
     for i in acr:
@@ -422,7 +460,56 @@ def compare_journal(a, b):
     return JournalResult(level, None, reasons)
 
 
+def _content2(s):
+    return [w for w in _words(s) if w not in STOP]
+
+
+def _conj_swap(a, b):
+    """'Theology of Mission' / 'Theology and Mission': same content words, but 'and' on one side where the other has
+    'of' / 'for' / 'in' (stop words alone tell the two titles apart)"""
+    def gaps(s):
+        ws = _words(re.sub(r"[&+]", " and ", _clean(s)[0]))
+        out, cur, content = [], set(), []
+        for w in ws:
+            if w in STOP:
+                cur.add(w)
+            else:
+                if content:
+                    out.append(cur)
+                content.append(w)
+                cur = set()
+        return content, out
+    ca, ga = gaps(a)
+    cb, gb = gaps(b)
+    if ca != cb or len(ca) < 2:
+        return False
+    return any(x and y and bool(x & CONJ) != bool(y & CONJ) for x, y in zip(ga, gb))
+
+
 def _level(a, b):
+    level, why = _level1(a, b)
+    if level == "EXACT":
+        if "identical" not in why and _conj_swap(a, b):
+            return "DIFFERENT", ["'and' on one side where the other has 'of' / 'for'"]
+        return level, why
+    if level == "NO_NAME":
+        return level, why
+    for x, y in ((a, b), (b, a)):        # two names printed with '/': 'Ciência Agronômica/Revista ciência agronômica'
+        parts = re.split(r"\s*/\s*", x or "")
+        if len(parts) >= 2 and all(len(_content2(q)) >= 2 for q in parts):
+            for q in parts:
+                lv, w = _level1(q, y)
+                if lv == "EXACT":
+                    return lv, sorted(set(w) | {"one of two names printed with '/'"})
+    da, db = (re.sub(r"[(\[]([^()\[\]\d]*[^\W\d_][^()\[\]\d]*)[)\]]", r" \1 ", s or "") for s in (a, b))
+    if (da, db) != (a, b):                # words in brackets that are part of the title: '... (بهبود و تحول)'
+        lv, w = _level1(da, db)
+        if lv == "EXACT":
+            return lv, sorted(set(w) | {"words in brackets read as part of the title"})
+    return level, why
+
+
+def _level1(a, b):
     if (a or "") == (b or "") and a:
         pa, _ = _parse(a)
         return ("EXACT", ["identical"]) if pa.toks and not _generic(pa) else ("NO_NAME", ["no journal name"])
@@ -438,6 +525,8 @@ def _level(a, b):
     for ta, fa, ra in _variants(pa):
         for tb, fb, rb in _variants(pb):
             k = _align(ta, tb, fa, fb)
+            if k is not None and "singular / plural" in k and min(len(ta), len(tb)) < 3:
+                k = None                                          # Cell / Cells: two journals
             if k is not None:
                 why = set(k) | ra | rb
                 if best is None or len(why) < len(best):
@@ -478,6 +567,10 @@ def _subtitle(pa, pb):
             if set(rest) & SECTION_WORDS or (len(rest) == 1 and (len(rest[0]) == 1 or ROMAN.match(rest[0]))):
                 return "RELATED", ["other section or series"]
             if a_sub:
+                if set(main_b + rest + rest_a) & EVENT_WORDS:   # editions of one conference (Nick, 16 Dec: EXACT)
+                    ea, eb = ([t for t in r if not (t.isdigit() or ROMAN.match(t) or _is_place_word(t))] for r in (rest_a, rest))
+                    if ea == eb:
+                        return "EXACT", ["conference edition (year / ordinal / place) dropped"]
                 if set(rest_a) & SECTION_WORDS or (len(rest_a) == 1 and len(rest_a[0]) == 1):
                     return "RELATED", ["other section or series"]
                 return "RELATED", ["same main title, different subtitles (sections of one title)"]
