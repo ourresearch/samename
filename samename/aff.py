@@ -72,6 +72,10 @@ FEATURES = {
     "hospital_named": True,     # a hospital whose name holds the other's university name: RELATED (16 Dec)
     "hospital_sites": False,        # two hospitals under one hospital body: SAME_INSTITUTION. OFF (16 Dec, 3,064
                                     # judged pairs): 1 right, 2 wrong (a spurious shared 'University Hospital')
+    "de_inflect": True,             # German adjective -en forms to -e (Technischen -> Technische) (16 Dec)
+    "next_prefix": True,            # a part's ending + the next part's first words make a ROR name (16 Dec)
+    "inverted_univ": True,          # 'Minnesota Univ.' / 'Liege University' read as 'University of X' (16 Dec)
+    "trailing_acronym": True,       # a ROR name followed only by acronyms in capitals ('KIT ITIV') (16 Dec)
     "wd_owned": False,              # Wikidata: one body is owned by or a subsidiary of the other (P749 / P127 / P355 /
                                     # P1830). OFF (16 Dec, 3,504 judged pairs): 6 right, 5 wrong at any chain depth
                                     # (CHOP / Penn, Odense UH / SDU); 'part of' 2 / 5 and 'affiliation' 2 / 21 worse.
@@ -284,6 +288,13 @@ def _clean(s):
     return s.strip(" .,;:")
 
 
+def _de_inflect(w):
+    """a German adjective's -en form to its -e form: technischen -> technische, tierarztlichen -> tierarztliche"""
+    if w == "freien":
+        return "freie"
+    return w[:-1] if re.fullmatch(r"[a-z]{2,}(isch|lich)en", w) else w
+
+
 def _tokens(seg):
     out = []
     seg = re.sub(r"(?<=\w)['’ʼ`´](?=\w)", "", seg)
@@ -293,6 +304,8 @@ def _tokens(seg):
         for part in re.split(r"[\W_]+" if FEATURES["scripts"] else r"[^a-z0-9]+", fold(raw)):
             if not part:
                 continue
+            if FEATURES["de_inflect"]:      # 'der Technischen Universität' -> technische ('Technischen Universität
+                part = _de_inflect(part)     # München' found LMU, not TUM: #3107 AER sample, 16 Dec)
             w = ABBR.get(part, part) if FEATURES["abbreviations"] else part
             if FEATURES["translate"] and w not in ORG:     # 'groupe' stays an organisation word
                 w = TRANSLATE.get(w, w)
@@ -862,6 +875,21 @@ def _insts(segs):
         nxt = [t.w for t in segs[k + 1].toks] if k + 1 < len(segs) and segs[k + 1].kind in ("address", "org") else []
         hits = []
         hit = _ror_words().get(tuple(ws + nxt)) if nxt else None
+        pre_free = None
+        if not hit and nxt and runs and FEATURES["next_prefix"]:   # 'Technische Univ Darmstadt Germany' (Darmstadt
+            for i in range(len(ws)):         # went to the address part), 'CHU Liège GIGAI3': the part's ending and
+                for j in range(len(nxt) - 1, 0, -1):   # the next part's first words make a ROR name
+                    if not all(_places().get(w) for w in nxt[:j]):   # only a place joins: not 'University of
+                        continue                                       # Oxford', 'School of Archaeology'
+                    key = tuple(ws[i:] + nxt[:j])
+                    h = _ror_words().get(key) or _ror_any().get(key)
+                    if h and set(ws[i:]) - GENERIC and len(h) <= 3:   # not 'CHU' + 'Liège': with generic words
+                        # alone it broke 8 judged pairs to fix 1 ('Michigan State University' + 'East Lansing')
+                        hits.append((h, key))
+                        pre_free = [x < i for x in range(len(ws))]
+                        break
+                if pre_free:
+                    break
         if hit:
             hits.append((hit, tuple(ws + nxt)))
         elif not runs:
@@ -871,7 +899,7 @@ def _insts(segs):
                     hits.append((hit, tuple(ws[i:])))
                     break
         else:
-            free = [True] * len(ws)
+            free = pre_free or [True] * len(ws)
             unit_part = _rank_max(sg) in (1, 2)
             for n in range(len(ws), 0, -1):
                 for i in range(len(ws) - n + 1):
@@ -879,8 +907,14 @@ def _insts(segs):
                         continue
                     key = tuple(ws[i:i + n])
                     if n < len(ws) and not _partial_ok(ws, i, n, unit_part):
-                        continue
+                        caps = [t for t in sg.toks[i + n:]]   # 'Karlsruhe Institute of Technology ITIV': a name
+                        if not (FEATURES["trailing_acronym"] and i == 0 and caps   # then acronyms in capitals
+                                and all(t.raw.isupper() and len(t.w) >= 2 for t in caps)):
+                            continue
                     hit = _ror_words().get(key) if n >= 2 else None
+                    if not hit and FEATURES["inverted_univ"] and n >= 2 and key[-1] == "university" \
+                            and not set(key[:-1]) & ORG:   # 'Minnesota Univ.', 'Liege University': 'University of X'
+                        hit = _ror_words().get(("university",) + key[:-1])     # when 'X University' is no ROR name
                     if not hit and (n >= 2 or (not unit_part and all(w in GENERIC or w in ORG
                                                                       for w in ws[:i] + ws[i + 1:]))):
                         hit = _ror_any().get(key)

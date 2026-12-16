@@ -148,6 +148,16 @@ CASES = [
     ("Dept of Vascular Surgery, Turku Univ Hosp, Turku, Finland", "Dept of Biostatistics, Univ of Turku, Turku, Finland",
      "SAME_INSTITUTION"),   # known miss: 'Universitätsklinikum Erlangen' / 'University of Erlangen-Nuremberg' (RELATED)
     # known miss: two sites of Copenhagen University Hospital (Rigshospitalet / Hvidovre) say RELATED
+    # same-person seat pairs of the AER frame f1 that read as DIFFERENT (16 Dec 2026): German inflection, a city in
+    # the next part, an inverted name, a name then an acronym
+    ("Chirurgische Klinik und Poliklinik, Technische Universität München, Klinikum rechts der Isar, Ismaninger Straße 22, 81675, München, Deutschland",
+     "Chir. Klinik d. Technischen Universität München, Ismaningerstr. 22, D-8000, München 80, Deutschland", {"EXACT", "NESTED", "SAME_INSTITUTION"}),
+    ("Ecological Networks Research Group, Dept of Biology, Technische Univ Darmstadt Germany", "Technical University of Darmstadt", "NESTED"),
+    ("School of Physics & Astronomy, University of Minnesota, Minneapolis, MN 55455, USA", "Dept. Phys., Minnesota Univ., Minneapolis, MN, USA",
+     {"EXACT", "NESTED"}),
+    ("Karlsruhe Institute of Technology ITIV, Engesserstrasse. 5, Karlsruhe, Germany",
+     "Institute for Information Processing Technologies (ITIV), Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany",
+     {"EXACT", "NESTED", "SAME_INSTITUTION"}),
     # a university system's members stay RELATED
     ("Division of Cardiology, Department of Medicine, University of Texas Southwestern Medical Center, Dallas, TX",
      "Department of Internal Medicine, The University of Texas Health Science Center at Houston, Houston, TX", "RELATED"),
