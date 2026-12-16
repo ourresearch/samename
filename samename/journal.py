@@ -47,8 +47,8 @@ JournalResult = collections.namedtuple("JournalResult", "level lr reasons")
 
 STOP = set("""of the and in on for a an at to with from by de du des la le les l d et en pour sur del las los el y e
 da do das dos em para der die das und fur zur zum im di della delle dello degli per i il lo het een van voor
-en og och den dem af nel nella nelle sul sulla contro tra fra""".split()) | {"&", "+"}
-CONJ = {"and", "&", "+", "und", "et", "y", "e", "en", "og", "och"}
+en og och den dem af nel nella nelle sul sulla contro tra fra dan serta untuk dari pada bagi yang dalam""".split()) | {"&", "+"}
+CONJ = {"and", "&", "+", "und", "et", "y", "e", "en", "og", "och", "dan", "serta"}
 GENERIC = {"journal", "journals", "jurnal", "revista", "revue", "rivista", "zeitschrift", "proceedings", "proceeding",
            "conference", "unknown", "none", "null", "nan", "na", "n", "a", "other", "others", "misc", "miscellaneous",
            "article", "articles", "paper", "papers", "thesis", "theses", "dissertation", "dissertations", "repository",
@@ -83,17 +83,19 @@ ORDINAL_WORDS = ("first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|ten
 
 URL = re.compile(r"(?i)\b(?:https?://|www\.)\S+")
 ARK = re.compile(r"(?i)\bark:/\S+")
-NEWSERIES = re.compile(r"(?i)[\s:.,;]*\b(?:new|nuova|nouvelle|nueva|nova|neue)\s+(?:series|serie|série|folge)\b\.?"
+NEWSERIES = re.compile(r"(?i)[\s:.,;]*\b(?:new|nuova|nouvelle|nueva|nova|neue|prima|seconda|terza|quarta|quinta|sesta|"
+                       r"settima|first|second|third|fourth|fifth|sixth|seventh|\d+(?:st|nd|rd|th|a|e|ª|º))"
+                       r"\s+(?:series|serie|série|folge|reihe)\b\.?"
                        r"(?=\s*(?:[:;,.]|$))")
 DOI = re.compile(r"(?i)\b(?:doi:\s*)?10\.\d{4,9}/\S+")
 ISSN = re.compile(r"\b\d{4}-?\d{3}[\dXx]\b")
 EMAIL = re.compile(r"\S+@\S+\.\w+")
 CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 # volume / issue / pages tails: 'Vol 3, Iss 1, Pp 41-46 (2006)', '; Vol. 11 No. 3(41) (2021): ...', 'No. 14', ': 1, 2024'
-VOLTAIL = re.compile(r"(?i)[\s,;.:(\[]*\b(?:vol(?:ume|\.)?|iss(?:ue)?|no|nr|n[°º]|n[uú]m(?:ero|ber|\.)?|pp?|pages?|"
+VOLTAIL = re.compile(r"(?i)[\s,;.:(\[]*\b(?:vol(?:ume|\.)?|iss(?:ue)?|no|nr|n[°º]|n(?=\.\s*\d)|n[uú]m(?:ero|ber|\.)?|pp?|pages?|"
                      r"y[ıi]l|say[ıi]|cilt|"
                      r"tome|tomo|t|bd|band|jg|jahrgang|suppl(?:ement)?|año|ano|god|том|вып(?:уск)?|№)[.:]?\s*"
-                     r"(?:\d|[IVXLC]+\b).*$")
+                     r"(?:(?-i:[A-Z][A-Za-z]{0,2})\s+\d|\d|[IVXLC]+\b).*$")   # 'Iss Rg 15'; never 'the 4th' or 'Theol'
 NUMTAIL = re.compile(r"[\s,;:.(\[/-]*[^\w]*(?:\d[\d\s,;:./()\[\]-]*)$")         # a tail with digits and no letters
 COLONTAIL = re.compile(r"\s*:\s*(?:[IVXLC]+|\d+)(?:\s*,\s*\d+)*\s*,\s*(?:1[5-9]|20)\d\d\s*\.?\s*$")
 ARABIC = str.maketrans({"ی": "ي", "ى": "ي", "ک": "ك", "ە": "ه"})   # Persian / Arabic letter forms of one word
@@ -170,6 +172,7 @@ def _clean(s):
     t = NEWSERIES.sub(" ", s)
     if t != s and re.search(r"[^\W\d_]", t):
         s, why = t, why + ["'new series' note dropped"]
+    s = re.sub(r"([^\W\d_]+)\s*/\s*([^\W\d_]+)", lambda m: m.group(1) if fold(m.group(1)) == fold(m.group(2)) else m.group(0), s)
     m = COLONTAIL.search(s)
     if m and re.search(r"[^\W\d_]", s[:m.start()]):
         s, why = s[:m.start()], why + ["volume / issue dropped"]
@@ -440,6 +443,11 @@ def _variants(p):
            and t == _initials(p.toks[:i])]
     for i in acr:
         out.append((p.toks[:i], p.abbr[:i], {"acronym added or dropped"}))
+    k = len(p.toks)
+    while k > 0 and len(p.toks[k - 1]) == 1:
+        k -= 1
+    if 2 <= len(p.toks) - k < k and "".join(p.toks[k:]) == _initials([t for t in p.toks[:k] if t not in TYPE_WORDS]):
+        out.append((p.toks[:k], p.abbr[:k], {"acronym added or dropped"}))
     if set(p.toks) & EVENT_WORDS:            # a conference: its organiser's acronym (IEEE, SPE) and 'proceedings'
         for toks, ab, why in list(out):
             if len(toks) > 2 and re.match(r"^[A-Z][A-Z&]{1,5}\s+\w", p.text) and toks[0] == _words(p.text)[0]:
@@ -581,8 +589,9 @@ def _level1(a, b):
     sb, ib = _section_tail(pb.toks)
     if (ia or ib) and ia != ib and sa and sb and _align(sa, sb, pa.abbr[:len(sa)], pb.abbr[:len(sb)]) is not None:
         return "RELATED", ["other section or series"] + noise
-    if _brand_family(pa, pb):
-        return "RELATED", ["same main title, different subtitles (no separator printed)"] + noise
+    fam = _brand_family(pa, pb)
+    if fam:
+        return fam[0], fam[1] + noise
     if pa.script != pb.script:
         return "DIFFERENT", ["names in two scripts (translations need the registry tables)"] + noise
     return "DIFFERENT", noise
@@ -606,7 +615,12 @@ def _brand_family(pa, pb):
         return False
     counts = _tables()[3]
     rare = any(counts.get(w, 0) < WORD_COMMON and not w.isdigit() for w in ma)
-    return rare and not any(_is_place_word(w) for w in ma) and _align(ma, mb, pa.abbr[:len(ma)], pb.abbr[:len(mb)]) is not None
+    if not rare or any(_is_place_word(w) for w in ma) or _align(ma, mb, pa.abbr[:len(ma)], pb.abbr[:len(mb)]) is None:
+        return None
+    near = _near(ra, rb, pa.abbr[len(ma) + 1:], pb.abbr[len(mb) + 1:])
+    if near is not None:
+        return "EXACT", sorted(near)
+    return "RELATED", ["same main title, different subtitles (no separator printed)"]
 
 
 def _generic(p):
@@ -617,13 +631,34 @@ def _generic_toks(toks):
     return not toks or all(t in GENERIC or t.isdigit() for t in toks)
 
 
+def _near(A, B, fa, fb):
+    """A and B align once one word, or a trailing run of place words, is taken out of the longer (both 2+ words)"""
+    if len(A) < len(B):
+        A, B, fa, fb = B, A, fb, fa
+    if len(B) < 2 or len(A) - len(B) > 3:
+        return None
+    if len(A) - len(B) == 1:
+        for k in range(len(A)):
+            if A[k] in SECTION_WORDS or A[k].isdigit() or len(A[k]) == 1:
+                continue
+            r = _align(A[:k] + A[k + 1:], B, fa[:k] + fa[k + 1:], fb)
+            if r is not None:
+                return r | {"a word added or dropped in the subtitle"}
+    n = len(B)
+    if all(_is_place_word(w) for w in A[n:]):
+        r = _align(A[:n], B, fa[:n], fb)
+        if r is not None:
+            return r | {"place added to the subtitle"}
+    return None
+
+
 def _subtitle(pa, pb):
     """pa's title (all of it, or its main part) is pb's main part: SUBTITLE, or RELATED when the rest names a section"""
-    for i in sorted(pb.bounds):
-        main_b = pb.toks[:i]
-        rest = pb.toks[i:]
-        cands = [(pa.toks, pa.abbr, False)] + [(pa.toks[:j], pa.abbr[:j], True) for j in sorted(pa.bounds)]
-        for ta, fa, a_sub in cands:
+    cands = [(pa.toks, pa.abbr, False)] + [(pa.toks[:j], pa.abbr[:j], True) for j in sorted(pa.bounds)]
+    for ta, fa, a_sub in cands:                 # all of pa first: '高知論叢. 社会科学' / '高知論叢 : 社会科学 : Kochi ...'
+        for i in sorted(pb.bounds):
+            main_b = pb.toks[:i]
+            rest = pb.toks[i:]
             if _align(ta, main_b, fa, pb.abbr[:i]) is None:
                 continue
             rest_a = pa.toks[len(ta):]
@@ -638,6 +673,9 @@ def _subtitle(pa, pb):
                         return "EXACT", ["conference edition (year / ordinal / place) dropped"]
                 if set(rest_a) & SECTION_WORDS or (len(rest_a) == 1 and len(rest_a[0]) == 1):
                     return "RELATED", ["other section or series"]
+                near = _near(rest_a, rest, pa.abbr[len(ta):], pb.abbr[i:])
+                if near is not None:
+                    return "EXACT", sorted(near)
                 return "RELATED", ["same main title, different subtitles (sections of one title)"]
             return "SUBTITLE", ["subtitle added or dropped"]
     # no separator printed (registry names lost their colons, #3431): 'Sainsmat' / 'Sainsmat Jurnal Ilmiah ...'

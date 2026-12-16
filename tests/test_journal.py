@@ -47,6 +47,17 @@ CASES = [
     ("Premier Journal of Law", "Premier Journal of Medicine", "DIFFERENT"),                            # 'Journal of'
     ("Volume 3: Heat Transfer; Fluids Engineering", "Volume 3: Pipelines; Risers", "DIFFERENT"),        # titled volumes
     ("Rassegna : nuova serie di «Studi storici»", "Rassegna", "RELATED"),                             # not stripped inside
+    # 16 Dec, round 3 (tuned on D10-D13)
+    ("Lentera : Jurnal Sosial Budaya", "Lentera Jurnal Sosial dan Budaya", "EXACT"),                   # Indonesian 'dan'
+    ("Harmoni: Jurnal Pendidikan Seni dan Budaya", "Harmoni Jurnal Seni dan Budaya", "EXACT"),        # one word dropped
+    ("Atti della Società Ligure : terza serie", "Atti della Società Ligure", "EXACT"),                # ordinal series
+    ("Historia - Legal Studies, Iss Hs 12, Pp 1-9 (2010)", "Historia - Legal Studies", "EXACT"),     # 'Iss Hs 12'
+    ("Studi medievali n. 12 (2001)", "Studi medievali", "EXACT"),                                     # 'n. 12'
+    ("Ágora/Agora. Revista de Filosofía", "Ágora: Revista de Filosofía", "EXACT"),                   # word printed twice
+    ("Zeitschrift für Klinische Psychologie K&P", "Zeitschrift für Klinische Psychologie", "EXACT"),       # trailing initials
+    ("Proceedings of the 4th Pacific Rim Workshop", "Pacific Rim Workshop (PRW)", "EXACT"),          # 'the 4th' kept
+    ("Irish Theol Q", "The Irish theological quarterly", "EXACT"),                                    # not a volume tail
+    ("Bulletin of X Society, Series 2", "Bulletin of X Society, Series 3", "RELATED"),                # numbered series stay
     # rendering: EXACT
     ("J. Am. Chem. Soc.", "Journal of the American Chemical Society", "EXACT"),                     # ISO 4
     ("Ann Otol Rhinol Laryngol", "The Annals of otology, rhinology, and laryngology", "EXACT"),       # NLM
