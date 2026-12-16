@@ -74,6 +74,7 @@ TITLE_WORDS = {"annals", "annales", "anales", "anais", "annali", "acta", "studia
 ORG_WORDS = {"university", "universitat", "universidad", "universidade", "universite", "universita",
              "college", "press", "publishing", "publications", "publisher", "publishers"}
 ONE_HAND = {"a": {"america"}}
+BRAND_RARE = 10     # a word in < 10 source names reads as a brand ('Konversi' / 'JURNAL KONVERSI'); 'Fire' (66) does not
 WORD_COMMON = 100   # a word in >= 100 source names is a whole word, never read as an abbreviation unless cut with '.'   # U S A = United States of America (NLM's equal-length pairs rarely show it)
 ROMAN = re.compile(r"^(?=[ivxlc]+$)c{0,3}(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$")
 ORDINAL_WORDS = ("first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|"
@@ -421,13 +422,16 @@ def _variants(p):
     if p.lead and p.toks and p.toks[0] == _words(p.lead)[0] and len(p.toks) > 1:
         out.append((p.toks[1:], p.abbr[1:], {"acronym added or dropped"}))
     one, contract, abbr_tok, counts = _tables()
+    ws = _words(p.text)
     for keep in (slice(1, None), slice(None, -1)):
         t = p.toks[keep]
         dropped = p.toks[0] if keep.start == 1 else p.toks[-1]
         if keep.stop == -1 and len(p.toks) - 1 in p.bounds:
-            continue
+            continue                                     # 'Storia di Venezia : Rivista'
+        if keep.start == 1 and len(ws) > 1 and ws[1] in STOP:
+            continue                                     # 'Journal of Geo-sciences' is not 'Geosciences'
         if (dropped in GENERIC_TYPE and t and not _generic_toks(t)
-                and (len(t) >= 4 or any(counts.get(w, 0) < WORD_COMMON and not w.isdigit() for w in t))):
+                and (len(t) >= 4 or any(counts.get(w, 0) < BRAND_RARE and not w.isdigit() for w in t))):
             out.append((t, p.abbr[keep], {"generic 'Journal' / 'Revista' added or dropped"}))
     if p.eq:
         out.append((p.toks[:p.eq], p.abbr[:p.eq], {"parallel title added or dropped"}))

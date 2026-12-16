@@ -34,6 +34,8 @@ CASES = [
     ("Jurnal Ilmu Sosial (JIS Journal)", "Jurnal Ilmu Sosial", "EXACT"),                              # acronym + Journal
     ("Taruna", "JURNAL TARUNA", "EXACT"),                                                             # generic word
     ("Physics", "Journal of Physics", "DIFFERENT"),                                                   # not for common words
+    ("Journal of Marine Geo-sciences", "Marine Geosciences", "DIFFERENT"),                           # 'Journal of' kept
+    ("Food Safety Journal", "Food Safety", "DIFFERENT"),                                              # words not rare
     ("Universität Hamburg - Journal of Law", "Universität Hamburg - Journal of Medicine", "DIFFERENT"),
     ("Annals of Warsaw University. Botany", "Annals of Warsaw University. Zoology", "RELATED"),        # one title family
     ("SINERGI Jurnal Ilmu Ekonomi", "Sinergi - Jurnal Teknik Mesin", "RELATED"),                      # brand family
