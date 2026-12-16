@@ -54,6 +54,15 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "name_flags": True,          # compare() sets Result.given_names_match and Result.surname_in_other_and_given_names_match (#3503); level unchanged
     "sio_initials": False,       # #3503: let an initial stand for the first given name in surname_in_other_and_given_names_match
                                  # (S. K. Young / Sara Young-Baird): OFF, LR 40 vs 141 strict; what it adds is mostly hyphenated-surname typos
+    # gaps found by #3490 on faculty-list names (#2844 EXPLORE § 26), each measured on its own:
+    "given_typo": True,          # gap 1: one-letter typo in a long, rare given name (Phaneendra / Phaneedra) -> TYPO
+    "truncated": True,           # gap 2: last letter cut from a hyphenated word (Wang Jian-pin, Cao Hai-ji / 曹海锦) -> COMPATIBLE
+    "truncated_syllable": False, # gap 2: a Han given name's last syllable cut (卢振明 / Lu Zhen): OFF, Opus 0 of 50 one name
+    "taiwan_latin": True,        # gap 3: Wade-Giles / Tongyong / passport spelling vs pinyin, both Latin (Chih-Wei Chang)
+    "camel_caps": True,          # gap 4: camel-case pinyin with the surname in capitals glued on (WanGuoHOU)
+    "connector_join": True,      # gap 5: three words glued over a connector (Anwar-ul-Haq / Anwarulhaq, Abd el Kader)
+    "encoding_damage": True,     # gap 6: '?' or U+FFFD printed for a letter (Miros?aw, W?thrich) -> TYPO
+    "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
@@ -401,7 +410,7 @@ def _short_form(x, y):
         from .text import DATA
         _SF = {}
         for r in csv.DictReader(open(os.path.join(DATA, "given_short_forms.tsv"), encoding="utf-8"), delimiter="\t"):
-            v = (r["rel"], r["lang"], r["page"])
+            v = (r["rel"], r["lang"], r["page"], r.get("both_genders") == "1")
             _SF[("w", r["short"], r["long"])] = v
             if r["lang"] in CYRILLIC_LANGS:
                 _SF[("c", swaps.family_key(r["short"], "cyrillic"), swaps.family_key(r["long"], "cyrillic"))] = v
@@ -582,7 +591,10 @@ def _given_rel(x, y):
     if FEATURES["given_tables"] and (v := _given_table(x, y)):
         return 2, f"first-name variant (public tables: ORCID {v[0]} (lift {v[4]:.3g}), JRC {v[1]}{', #2597 ' + v[2] if v[2] else ''})"
     if FEATURES["short_forms"] and (v := _short_form(x, y)):
-        return 2, f"short form (Wiktionary {v[1]} {v[2]}, {v[0]})"
+        if not v[3]:
+            return 2, f"short form (Wiktionary {v[1]} {v[2]}, {v[0]})"
+        if FEATURES["weak_short_forms"] and min(len(x), len(y)) >= 4:     # Chris / Christina; not Ada / Adam, Sam
+            return 3, f"clipped short form, also a name of the other gender (Wiktionary {v[1]} {v[2]})"
     if FEATURES["compound_part"] and (why := _compound_part(x, y)):
         return 2, why
     if FEATURES["greek_romanization"] and (g := _greek(x, y)):
@@ -597,7 +609,40 @@ def _given_rel(x, y):
         return 2, "hg?"
     if swaps.likely_typo(x, y):
         return 3, "typo by frequency (#2597)"
+    if FEATURES["given_typo"] and _long_given_typo(x, y):
+        return 3, "given-name typo (one letter inside a long, rare name)"
     return None, ""
+
+
+GIVEN_TYPO_MIN_LEN = 8          # both spellings this long or longer (7 joined Brijesh / Brajesh, Gurseen / Gurmeen)
+GIVEN_TYPO_MAX_RARE = 1000      # the rarer spelling printed in at most this many names (two common names are two names)
+
+
+def _long_given_typo(x, y):
+    """#3490 gap 1: Phaneendra / Phaneedra, Govindsamy / Govindswamy, Ayiguzali / Ayiguzhali. One Damerau edit, both 8+
+    letters, same first letter and same last two letters (an edit at the end makes another name: Christian /
+    Christina, Daniela / Daniele), both words as printed (not glued by _joins: Francesca de / Francesco de), not two
+    pinyin words (Xiangyang / Xiangrong stay apart) nor two Korean two-syllable names (Sangwoo / Sungwoo), and the
+    rarer spelling used in at most GIVEN_TYPO_MAX_RARE printed names (Michele / Michelle are two common names)"""
+    printed = _PRINTED.get()
+    if printed and (x not in printed or y not in printed):     # not words glued here: Francesca de / Francesco de
+        return False
+    fx, fy = swaps.fold_ext(x), swaps.fold_ext(y)
+    if min(len(fx), len(fy)) < GIVEN_TYPO_MIN_LEN or fx[0] != fy[0] or fx[-2:] != fy[-2:] or swaps.both_pinyin(x, y):
+        return False
+    if not swaps._damerau1(fx, fy):
+        return False
+    ko = _syllable_sets()[1]
+    if any(fx[:k] in ko and fx[k:] in ko for k in range(1, len(fx))) and \
+            any(fy[:k] in ko and fy[k:] in ko for k in range(1, len(fy))):
+        return False                                   # two Korean syllable pairs: Sangwoo / Sungwoo are two names
+    fr = swaps._freq()
+    return min(fr.get(fx, swaps.ABSENT), fr.get(fy, swaps.ABSENT)) <= GIVEN_TYPO_MAX_RARE
+
+
+CONNECTORS = {"ul", "ud", "ur", "us", "uz", "un", "al", "el", "ad", "ed", "ar", "as", "an", "at", "az", "ush", "ibn"}
+# Arabic-origin compounds print a connector (the article al / el / ul and its assimilated forms) between two words:
+# Anwar-ul-Haq = Anwarulhaq, Abd el Kader = Abdelkader, Nur ud Din = Nuruddin (#3490 gap 5)
 
 
 def _joins(words):
@@ -607,6 +652,10 @@ def _joins(words):
         return out
     for i in range(len(words) - 1):
         out.append(words[:i] + [words[i] + words[i + 1]] + words[i + 2:])
+    if FEATURES["connector_join"]:
+        for i in range(len(words) - 2):
+            if words[i + 1] in CONNECTORS:
+                out.append(words[:i] + [words[i] + words[i + 1] + words[i + 2]] + words[i + 3:])
     if len(words) <= 5:                                    # Amir Hasan Ahmadzadeh Nanva: two joins
         for i in range(len(words) - 1):
             for j in range(i + 2, len(words) - 1):
@@ -835,6 +884,8 @@ def _gate_keys(name):
     if not words or not toks:
         return None
     every = set(words) | set(toks) | {words[i] + words[i + 1] for i in range(len(words) - 1)}
+    if FEATURES["connector_join"]:
+        every |= {words[i] + words[i + 1] + words[i + 2] for i in range(len(words) - 2) if words[i + 1] in CONNECTORS}
     out = set()
     for w in every:
         out |= _word_keys(w)
@@ -842,12 +893,119 @@ def _gate_keys(name):
 
 
 def _compare(a, b, hints_a=None, hints_b=None):
-    """Result(level, reasons) for two printed names. hints: {'country': ISO code, 'affiliation': text} per side."""
+    """compare()'s level and reasons: the main reading (_compare_core), then, when it does not accept, the #3490 rescues
+    (encoding damage, Taiwanese spellings, truncated names)"""
     a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
     if not a or not b:
         return Result("DIFFERENT", ["empty"])
     if a == b:
         return Result("EXACT", [])
+    r = _compare_core(a, b, hints_a, hints_b)
+    if RANK[r.level] <= RANK["COMPATIBLE"]:
+        return r
+    sa, sb = _script(a), _script(b)
+    for rescue in (_rescue_damage, _rescue_taiwan, _rescue_truncated):
+        r2 = rescue(a, b, sa, sb, hints_a, hints_b)
+        if r2 is not None and RANK[r2.level] < RANK[r.level]:
+            r = r2
+            if RANK[r.level] <= RANK["COMPATIBLE"]:
+                break
+    return r
+
+
+DAMAGE = re.compile("[?\ufffd]")       # '?' or the Unicode replacement character printed for a letter
+
+
+def _rescue_damage(a, b, sa, sb, hints_a, hints_b):
+    """#3490 gap 6: a letter lost to an encoding error ('Miros?aw', 'W\ufffdthrich'): each damaged word is read as a word
+    of the other name with the same letters around one unknown letter; then the names are compared again, TYPO at best"""
+    if not FEATURES["encoding_damage"]:
+        return None
+    for x, y, flip in ((a, b, False), (b, a, True)):
+        if not re.search(r"\w[?\ufffd]|[?\ufffd]\w", x) or DAMAGE.search(y):
+            continue
+        ywords = [w for w in re.split(r"[\s,;\-.]+", y) if w]
+        fixed, seen = x, []
+        for t in set(re.findall(r"[^\s,;\-]*[?\ufffd][^\s,;\-]*", x)):
+            core = t.strip(".")
+            pat = "".join("." if DAMAGE.match(c) else re.escape(fold(c)) for c in core)
+            hit = next((w for w in ywords if len(w) == len(core) and re.fullmatch(pat, fold(w))), None)
+            if hit:
+                fixed = fixed.replace(core, hit); seen.append(f"{core} = {hit}")
+        if not seen:
+            continue
+        r = _compare_core(*((y, fixed) if flip else (fixed, y)), hints_a, hints_b)
+        if RANK[r.level] <= RANK["COMPATIBLE"]:
+            lv = r.level if RANK[r.level] >= RANK["TYPO"] else "TYPO"
+            return Result(lv, r.reasons + [f"a letter lost to encoding damage ({'; '.join(seen)})"])
+    return None
+
+
+def _rescue_taiwan(a, b, sa, sb, hints_a, hints_b):
+    """#3490 gap 3: one Latin name in pinyin, the other in Wade-Giles / Tongyong / passport spellings ('Zhang Zhiwei' /
+    'Chih-Wei Chang'): the second is read as every pinyin name it can stand for (samename.taiwan); VARIANT when a reading
+    pairs every part (a reading that only fits with a part left out or as a typo is not taken: Ming-Ta Lee / Ming-An Lee)"""
+    if not FEATURES["taiwan_latin"] or sa != "latin" or sb != "latin":
+        return None
+    from . import taiwan
+    best = None
+    for x, y in ((a, b), (b, a)):
+        wx, ix = han.latin_parts(x)
+        wy, iy = han.latin_parts(y)
+        if not taiwan.pinyin_shaped(wy):
+            continue
+        for reading in taiwan.readings(wx, ix):
+            name = " ".join(reading + [i.upper() + "." for i in ix])
+            r = _latin(name, y, hints_a, hints_b)
+            if RANK[r.level] <= RANK["VARIANT"] and (best is None or RANK[r.level] < RANK[best.level]):
+                best = Result("VARIANT",
+                              r.reasons + [f"Taiwanese / Wade-Giles spelling read as pinyin ({name})"])
+    return best
+
+
+HYPHEN_END = re.compile(r"[^\W\d_]-[^\W\d_]{2,}\W*$")   # the printed name ends in the second part of a hyphenated word
+
+
+def _rescue_truncated(a, b, sa, sb, hints_a, hints_b):
+    """#3490 gap 2: a source cut the name short. Only when the cut name ends in a hyphenated word ('Cao Hai-ji', 'Wang
+    Jian-pin'): without that shape a lost last letter cannot be told from two names (Wang Jin / Wang Jing, Zhao Hu / Zhao
+    Hua are co-authors; #2844 EXPLORE § 26). Latin vs Latin: the cut name, letters run together, is the other (in printed
+    order or with its first or last word moved to the other end) minus its last letter, 6+ letters left. Han vs Latin:
+    the Latin name spells the Han name once a last letter is put back ('Cao Hai-ji' / 曹海锦). truncated_syllable: the
+    Latin name spells the Han name without its given name's last character, given name printed last ('Lu Zhen' /
+    卢振明). COMPATIBLE: one side has less."""
+    if sa == sb == "latin" and FEATURES["truncated"]:
+        for x, y in ((a, b), (b, a)):
+            yt, xt = tokens(y), tokens(x)
+            Y = "".join(yt)
+            if len(Y) < 6 or len(xt) < 2 or not HYPHEN_END.search(y):
+                continue
+            for order in (xt, xt[1:] + xt[:1], xt[-1:] + xt[:-1]):
+                if len(order[-1]) >= 2 and "".join(order)[:-1] == Y:
+                    return Result("COMPATIBLE", [f"'{y}' is '{x}' with its last letter cut (a source that truncates names)"])
+        return None
+    if {sa, sb} == {"han", "latin"} and (FEATURES["truncated"] or FEATURES["truncated_syllable"]):
+        h, l = (a, b) if sa == "han" else (b, a)
+        lt = tokens(l)
+        if len(lt) < 2 or han.latin_parts(l)[1]:
+            return None
+        if FEATURES["truncated"] and len("".join(lt)) >= 5 and HYPHEN_END.search(l):
+            for c in "abcdefghijklmnopqrstuvwxyz":
+                f = han.fits(h, l + c)
+                if "pinyin" in f or "taiwan" in f:
+                    return Result("COMPATIBLE", [f"Han characters read in {'pinyin' if 'pinyin' in f else 'taiwan'} once "
+                                                 f"a cut last letter is put back ('{l}' + '{c}')"])
+        if FEATURES["truncated_syllable"]:
+            chars = han.HAN.findall(h)
+            if len(chars) == 3 and lt and any(han._spell(chars[:1], lt[0], s) for s in ("pinyin", "taiwan")):
+                f = han.fits("".join(chars[:2]), l)
+                if f.get("pinyin") == "full" or f.get("taiwan") == "full":
+                    return Result("COMPATIBLE", [f"Latin name spells {''.join(chars[:2])}: the given name's last character "
+                                                 "cut (surname printed first)"])
+    return None
+
+
+def _compare_core(a, b, hints_a=None, hints_b=None):
     sa, sb = _script(a), _script(b)
     if sa == sb == "latin" and FEATURES["fast_different"] and not hints_a and not hints_b:
         ka, kb = _gate_keys(a), _gate_keys(b)

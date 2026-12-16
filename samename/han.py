@@ -66,11 +66,33 @@ def repair(name):
     s = re.sub(r"¨([aeiouAEIOU])", lambda m: m.group(1) + "\u0308", s)
     s = re.sub(r"([aeiouAEIOU])¨", lambda m: m.group(1) + "\u0308", s)
     s = unicodedata.normalize("NFC", s)
+    s = _camel_caps(s)
     s = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", s)
     parts = s.split()
     if len(parts) >= 4 and len(parts) % 2 == 0 and parts[:len(parts) // 2] == parts[len(parts) // 2:]:   # not Chen Chen
         s = " ".join(parts[:len(parts) // 2])
     return s
+
+
+CAMEL_CAPS = re.compile(r"\b((?:[A-Z][a-z]+){2,3})([A-Z]{2,})\b")
+
+
+def _camel_caps(s):
+    """#3490 gap 4: pinyin syllables in camel case with the surname glued on in capitals ('WanGuoHOU' = Wan Guo HOU, for
+    侯万国): split the capitals off when they spell a Chinese surname and the camel-case part is pinyin; only with
+    samename's camel_caps switch"""
+    import samename
+    if not samename.FEATURES.get("camel_caps") or not CAMEL_CAPS.search(s):
+        return s
+    from .dialect import _surname_spellings
+    from .text import is_pinyin
+
+    def split(m):
+        given, sur = m.group(1), m.group(2)
+        if sur.lower() in _surname_spellings() and is_pinyin(given.lower()):
+            return given + " " + sur
+        return m.group(0)
+    return CAMEL_CAPS.sub(split, s)
 
 
 import contextvars

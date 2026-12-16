@@ -4,7 +4,7 @@ Source: kaikki.org's wiktextract extracts of English Wiktionary, part of speech 
 (https://kaikki.org/dictionary/<Language>/pos-name/kaikki.org-dictionary-<Language>-by-pos-name.jsonl), kept in
 ~/ox/oxdata/samename-short-forms/sources/kaikki/ (retrieved.txt has the date). Wiktionary text is CC BY-SA 4.0.
 
-Rows (data/given_short_forms.tsv): short, long, rel, lang, page, ambiguous
+Rows (data/given_short_forms.tsv): short, long, rel, lang, page, ambiguous, both_genders
   rel = short_form   a given-name sense glossed "diminutive / short form / pet form / nickname / shortening /
                      hypocoristic / clipping / contraction of the ... given name(s) X, Y and Z"
         etymology    an etymology template clipping / contraction / short for / hypocoristic naming the long form
@@ -15,6 +15,8 @@ Rows (data/given_short_forms.tsv): short, long, rel, lang, page, ambiguous
   ambiguous = 1 when the short form is glossed as the short form of male and of female names (Chris: Christopher
         and Christina; Dan: Daniel and Danielle; Ali: Alistair and Alison). A table only joins listed pairs, so an
         ambiguous short form is still no looser than an initial (C. Smith is already COMPATIBLE with both).
+  both_genders = 1 for an otherwise dropped row whose short form is a clipping (a prefix) of the long form (Chris /
+        Christina; Chris is also a male name; #2844 gap 7): samename reads it only with weak_short_forms on, as TYPO.
 Names in other scripts are written with the entry's own romanization (Νίκος -> nikos, Микола -> mykola).
 Words are folded with swaps.fold_ext. Joined compound forms (Giambattista, contraction of Giovanni Battista) are
 written with the two words glued (giovannibattista), because samename also reads two adjacent words glued.
@@ -145,20 +147,28 @@ def main():
 
     # a short form that is also a given name of the other gender in its own right is two names, not one:
     # Andrea (Greek vocative of Andreas; a female name in English, German, Italian), Anne (Swedish for Arne), George
-    dropped = []
+    # Exception (oxjob #2844 / #3490 gap 7, 16 Dec 2026): a clipped short form (a prefix of the long form, rel
+    # short_form, glossed as a short form of the long name) is kept, marked both_genders = 1, even when it is also an
+    # own name of the other gender: Chris is a male given name and a diminutive of Christina. samename reads these rows
+    # as weaker (TYPO), and only with its weak_short_forms switch on. Andrea / Andreas (greek_case) stays dropped.
+    dropped, both = [], set()
     for (ks, kl) in list(rows):
         g = row_gender.get((ks, kl))
         other = {"male": "female", "female": "male"}.get(g)
         if other and other in own_sense.get(ks, ()):
+            if rows[(ks, kl)][0] == "short_form" and kl.startswith(ks):
+                both.add((ks, kl))
+                continue
             dropped.append((ks, kl))
             del rows[(ks, kl)]
     print("dropped (short form is an own name of the other gender):", len(dropped), dropped[:15])
+    print("kept as both_genders (clipped short forms):", len(both), sorted(both))
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["short", "long", "rel", "lang", "page", "ambiguous"])
+        w.writerow(["short", "long", "rel", "lang", "page", "ambiguous", "both_genders"])
         for (ks, kl), (rel, lang, page) in sorted(rows.items()):
             amb = int(len(gender_of.get(ks, set()) - {"unisex"}) > 1)
-            w.writerow([ks, kl, rel, lang, page, amb])
+            w.writerow([ks, kl, rel, lang, page, amb, int((ks, kl) in both)])
     print(len(rows), "pairs;", collections.Counter(v[0] for v in rows.values()))
 
 
