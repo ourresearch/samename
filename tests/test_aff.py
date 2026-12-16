@@ -109,6 +109,18 @@ CASES = [
     ("UPM, Madrid", "Universidad Politecnica de Madrid, Madrid, Spain", {"EXACT", "NESTED"}),
     ("UPM, Serdang, Malaysia", "Universiti Putra Malaysia, Serdang, Selangor, Malaysia", {"EXACT", "NESTED"}),
     ("Coordenação em Biodiversidade INPA Manaus Brazil", "Instituto Nacional de Pesquisas da Amazônia, Brazil", "NESTED"),
+    # a hospital is never NESTED in a university, even printed under it (Nick, 16 Dec 2026); a joint body of several
+    # parents is not part of one of them
+    ("College of Computer Science and Technology, Zhejiang University, China",
+     "Eye Center of the Second Affiliated Hospital, School of Medicine, Zhejiang University, Hangzhou, Zhejiang, China", "RELATED"),
+    ("International Center for Aging and Cancer, Hainan Academy of Medical Sciences, Hainan Medical University, Haikou, 571199 China",
+     "The First Affiliated Hospital, Hainan Medical University, Haikou, 570102, PR China", "RELATED"),
+    ("CIMT - Centre for Innovative Medical Technology, Odense University Hospital, Kloevervaenget 8, DK-5000, Odense, Denmark",
+     "Centre for Innovative Medical Technology, Odense Universitetshospital, Odense, Denmark", {"EXACT", "NESTED"}),
+    ("Department of Biomedical Molecular Biology, Ghent University, Ghent, Belgium",
+     "VIB-UGent Center for Inflammation Research, Ghent, Belgium", "RELATED"),
+    ("Georgia Institute of Technology and Emory University, Atlanta, United States",
+     "Wallace H Coulter Department of Biomedical Engineering, Atlanta, United States", "NESTED"),
 ]
 
 

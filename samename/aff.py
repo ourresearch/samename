@@ -59,6 +59,8 @@ FEATURES = {
     "scripts": True,            # words in any script are words (Cyrillic, Greek, Han ...), not dropped (15 Dec, #3107)
     "one_site": True,           # same unit, one ROR institution, another city: SAME_INSTITUTION (15 Dec, #3107)
     "acronym_place": True,      # an acronym's ROR bodies must fit the printed country (16 Dec, #3107)
+    "joint_body": True,         # a body with 2+ ROR parents (VIB-UGent, NIFE) beside one parent: RELATED (16 Dec)
+    "hospital_unit": True,      # a hospital printed in one string only, one institution in common: RELATED (16 Dec)
     "unit_only": False,         # a unit printed without its institution: OFF (D1_O, 9 Dec: 2 right, 3 wrong, e.g.
                                 # 'Department of Chemistry, Isfahan' / '..., Shiraz University')
 }
@@ -556,6 +558,12 @@ def _shared_names():
 
 
 @functools.lru_cache(maxsize=1)
+def _oa2ror():
+    """OpenAlex institution id -> ROR id"""
+    return {i: r for r, (i, _a, _r) in _ror_inst().items()}
+
+
+@functools.lru_cache(maxsize=1)
 def _mega():
     """institutions with 50+ ROR children (CNRS, INRAE, INSERM, CSIC, CAS, Max Planck, big universities' joint units):
     a string naming one and another naming one of its children are not one inside the other unless that is all the
@@ -849,6 +857,23 @@ def _same_part(sa, sb):
     return False
 
 
+HOSPITAL = {"hospital", "universitetshospital", "universitetssygehus", "sygehus", "sjukhus", "sjukhuset",
+            "universitetssjukhuset", "universitetssjukhus", "krankenhaus", "ziekenhuis", "hospitalario", "hospitalar",
+            "hospitalier", "hospitaliere", "chu", "chru", "irccs"}
+
+
+def _has_hospital(segs):
+    """an organisation part names a hospital (any language), not as '... College and Hospital'; in a part read as a
+    place, only a word that is no English word ('Universitetshospital')"""
+    for sg in segs:
+        if sg.kind in ("org", "other", "address"):   # 'Odense Universitetshospital' parses as a place
+            for i, t in enumerate(sg.toks):
+                if t.w in HOSPITAL and (sg.kind != "address" or t.w != "hospital") \
+                        and not (t.conn and i and RANK.get(sg.toks[i - 1].w, 0) >= 3):   # 'Medical College and Hospital'
+                    return True
+    return False
+
+
 def _family2(sa, sb, reasons):
     """level for two strings that are not EXACT: NESTED, SAME_INSTITUTION, RELATED or DIFFERENT"""
     ca, cb = _content(sa), _content(sb)
@@ -884,6 +909,16 @@ def _family2(sa, sb, reasons):
                 if any(typ.get(x) == "healthcare" for x in named(lo) - anc_lo - set(hi)) and \
                         any(typ.get(x) == "education" for x in named(hi)):
                     return "RELATED", ["a hospital and its university (OpenAlex lineage or ROR parent)"]
+                if FEATURES["joint_body"]:   # 'VIB-UGent Center for Inflammation Research' / 'Ghent University': a
+                    # joint body of several parents is not part of one of them (Opus, rubric v3, 16 Dec 2026)
+                    oa2ror = _oa2ror()
+                    par = lambda x: _ror_rel().get(oa2ror.get(x, x), {}).get("parent", set())   # noqa: E731
+                    hi_ror = {oa2ror.get(i, i) for i in hi}
+                    linked = [x for x in named(lo) if lo[x].anc & set(hi)]
+                    # not when the other string prints two of its parents ('Georgia Institute of Technology and Emory
+                    # University' / 'Coulter Department of Biomedical Engineering'; 'INRAE, Oniris, Secalim UMR')
+                    if linked and all(len(par(x)) >= 2 and len(par(x) & hi_ror) < 2 for x in linked):
+                        return "RELATED", ["a joint body of several parents and one of its parents (ROR)"]
                 return "NESTED", ["one institution is part of the other (OpenAlex lineage or ROR parent)"]
         if anc_a & anc_b:
             return "RELATED", ["different institutions with a common parent (OpenAlex or ROR)"]
@@ -916,6 +951,18 @@ def _family2(sa, sb, reasons):
                                                                             # ymparistokeskus') is not a unit
     xa = [u for u in _units(sa, iw) if not _unit_in(u, _units(sb, iw))]
     xb = [u for u in _units(sb, iw) if not _unit_in(u, _units(sa, iw))]
+    if FEATURES["hospital_unit"] and "one string lists more affiliations (;)" not in reasons:
+        # Nick, 16 Dec 2026: a hospital is never NESTED in a university, even when the string prints it under one
+        # ('Second Affiliated Hospital, Zhejiang University' / 'School of Public Health, Zhejiang University'). Not
+        # when a string adds the hospital as another affiliation after ';' (the pair is compared on what they share),
+        # nor when the other string's units are all printed beside the hospital (the hospital is where the unit sits:
+        # 'State Key Laboratory of Reproductive Medicine, [Women's Hospital of] Nanjing Medical University')
+        ha, hb = _has_hospital(sa), _has_hospital(sb)
+        uni_ = not shared or any(_inst_type().get(x) == "education" for x in shared)   # the body in common: a university
+        if ha != hb and uni_:
+            other_units, other_extra = (_units(sb, iw), xb) if ha else (_units(sa, iw), xa)
+            if not (other_units and not other_extra):
+                return "RELATED", ["a hospital and its university (hospital printed in one string only)"]
     if xa and xb:
         return "SAME_INSTITUTION", [f"{why}; units differ"]
     if xa or xb:
