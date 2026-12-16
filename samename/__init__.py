@@ -15,7 +15,10 @@ Scope (Nick, 3 Dec 2026): same NAME, not same person. Levels, strongest first:
   COMPATIBLE    no part conflicts, but one side has less: initials for a full name, a missing middle name
   SURNAME_ONLY  the surnames agree and one side has no given name at all
   CONFLICT      the surnames agree, given names that cannot be the same (Xiangyang / Xiangrong; J. / K.)
-  DIFFERENT     no surname agreement
+  DIFFERENT     no surname agreement, or generation marks that differ (Jr. / Sr., II / III, Filho / Neto; Nick, 16 Dec
+                2026, #3593). A mark on one side only ('Iztok Fister Jr.' / 'Iztok Fister') is at most COMPATIBLE, reason
+                'one name carries a generation mark the other lacks' (one person drops it often; father and son on one
+                byline are the caller's to split). Marks: samename/generation.py
 How likely each level is for one person vs two (likelihood ratios) is measured on OpenAlex pairs, not set here:
 see the oxjob's calibration. Rarity (how many people share a name) is separate: rarity().
 Zero LLM calls.
@@ -52,7 +55,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "greek_romanization": True,  # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
     "korean_syllables": False,   # beside a Korean surname, syllable by syllable one Hangul syllable (Gyu / Kyu: RR / McCune-Reischauer)
     "name_flags": True,          # compare() sets Result.given_names_match and Result.surname_in_other_and_given_names_match (#3503); level unchanged
-    "generation_marks": True,    # #3593: Jr. / Sr., II / III, Filho / Neto are different names (CONFLICT); a mark on one side only caps the level at COMPATIBLE
+    "generation_marks": True,    # #3593: Jr. / Sr., II / III, Filho / Neto are different names (DIFFERENT); a mark on one side only caps the level at COMPATIBLE
     "sio_initials": False,       # #3503: let an initial stand for the first given name in surname_in_other_and_given_names_match
                                  # (S. K. Young / Sara Young-Baird): OFF, LR 40 vs 141 strict; what it adds is mostly hyphenated-surname typos
     # gaps found by #3490 on faculty-list names (#2844 EXPLORE § 26), each measured on its own:
@@ -1390,8 +1393,8 @@ def compare(a, b, hints_a=None, hints_b=None):
     r = _compare(a, b, hints_a, hints_b)
     if rel is None and r.level == "EXACT" and (a, b) != raw:          # 'John Smith Jr.' / 'John Smith Junior'
         r = Result("FOLD_EQUAL", ["generation mark spelled another way"])
-    elif rel == "differ" and RANK[r.level] < RANK["CONFLICT"]:          # Jr. / Sr., II / III, Filho / Neto
-        r = Result("CONFLICT", list(r.reasons) + [f"generation marks differ ({generation.show(ma)} / {generation.show(mb)})"])
+    elif rel == "differ" and r.level != "DIFFERENT":                    # Jr. / Sr., II / III, Filho / Neto: Nick,
+        r = Result("DIFFERENT", list(r.reasons) + [f"generation marks differ ({generation.show(ma)} / {generation.show(mb)})"])
     elif rel == "one" and RANK[r.level] < RANK["COMPATIBLE"]:           # Iztok Fister Jr. / Iztok Fister
         r = Result("COMPATIBLE", list(r.reasons) + [
             f"one name carries a generation mark the other lacks ({generation.show(ma)} / {generation.show(mb)})"])

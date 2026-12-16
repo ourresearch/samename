@@ -68,7 +68,7 @@ def show(marks):
 
 
 def compare_marks(ma, mb):
-    """None when the marks agree; 'differ' when both names carry marks and neither set holds the other (Jr. / Sr.,
+    """None when the marks agree; 'differ' (compare() answers DIFFERENT) when both names carry marks and neither set holds the other (Jr. / Sr.,
     II / III, Filho / Neto); 'one' when one name carries a mark the other lacks (Iztok Fister Jr. / Iztok Fister)"""
     if ma == mb:
         return None

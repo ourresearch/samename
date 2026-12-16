@@ -1,4 +1,4 @@
-"""#3593: generation marks. Nick (16 Dec 2026): "Jr./Sr. should be different names." Two marks that differ -> CONFLICT;
+"""#3593: generation marks. Nick (16 Dec 2026): "Jr./Sr. should be different names." Two marks that differ -> DIFFERENT (Nick's level);
 a mark on one side only -> at most COMPATIBLE; the same mark spelled two ways -> FOLD_EQUAL. Cases from #2186's judged
 pairs (Opus: 15 of 15 Jr./Sr. pairs on one byline are two people), the #2844 ORCID gold set and the P / N pools
 (oxjob #3593 EXPLORE.md), plus look-alikes that are not marks."""
@@ -12,18 +12,18 @@ from samename.generation import split  # noqa: E402
 
 CASES = [
     # two marks that differ: different names
-    ("N. Giordano Jr.", "N. Giordano Sr.", "CONFLICT"),
-    ("Patrick Lightning Sr.", "Patrick Lightning Jr.", "CONFLICT"),
-    ("Smith, John, Jr.", "Smith, John, Sr.", "CONFLICT"),
-    ("Greenwood, James, Sr", "Greenwood, James, Jr.", "CONFLICT"),
-    ("John Smith II", "John Smith III", "CONFLICT"),
-    ("John Smith III", "John Smith IV", "CONFLICT"),
-    ("John Smith Junior", "John Smith Senior", "CONFLICT"),
-    ("John Smith Jnr", "John Smith Snr", "CONFLICT"),
-    ("John Smith 2nd", "John Smith 3rd", "CONFLICT"),
-    ("Albert E. DePrince, Jr.", "A. Eugene DePrince III", "CONFLICT"),
-    ("Silva Filho, José", "José Silva Neto", "CONFLICT"),
-    ("Humbert, François, père", "Humbert, François, fils", "CONFLICT"),
+    ("N. Giordano Jr.", "N. Giordano Sr.", "DIFFERENT"),
+    ("Patrick Lightning Sr.", "Patrick Lightning Jr.", "DIFFERENT"),
+    ("Smith, John, Jr.", "Smith, John, Sr.", "DIFFERENT"),
+    ("Greenwood, James, Sr", "Greenwood, James, Jr.", "DIFFERENT"),
+    ("John Smith II", "John Smith III", "DIFFERENT"),
+    ("John Smith III", "John Smith IV", "DIFFERENT"),
+    ("John Smith Junior", "John Smith Senior", "DIFFERENT"),
+    ("John Smith Jnr", "John Smith Snr", "DIFFERENT"),
+    ("John Smith 2nd", "John Smith 3rd", "DIFFERENT"),
+    ("Albert E. DePrince, Jr.", "A. Eugene DePrince III", "DIFFERENT"),
+    ("Silva Filho, José", "José Silva Neto", "DIFFERENT"),
+    ("Humbert, François, père", "Humbert, François, fils", "DIFFERENT"),
     # one side marked: still the same name, one side has less
     ("Iztok Fister Jr.", "Iztok Fister", "COMPATIBLE"),
     ("E.C. Moulton", "E.C. Moulton JR.", "COMPATIBLE"),

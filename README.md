@@ -14,6 +14,8 @@ Scope (Nick, 3 Dec 2026): **same name, not same person.** "Wei Zhang" / "Wei Zha
 
 Levels, strongest first: EXACT, FOLD_EQUAL, VARIANT, TYPO, COMPATIBLE, SURNAME_ONLY, CONFLICT, DIFFERENT.
 
+Generation marks (oxjob #3593; Nick, 16 Dec 2026: "Jr./Sr. should be different names") are read into their own field, not deleted: two marks that differ are **DIFFERENT** ('N. Giordano Jr.' / 'N. Giordano Sr.', 'John Smith II' / 'III', 'Silva Filho' / 'Silva Neto'); a mark on one side only is at most **COMPATIBLE**, reason 'one name carries a generation mark the other lacks' ('Iztok Fister Jr.' / 'Iztok Fister': one person drops the mark often, 644 pairs under one ORCID iD; a father and son on one byline are the caller's to split); the same mark spelled two ways is FOLD_EQUAL (Jr. / Junior / Júnior / Jnr, Sr. / Senior / Snr, II / 2nd, III / 3rd, fils / père; Filho, Neto, Sobrinho each its own mark). Only a word in a final position with two other name words beside it counts, so 'Hansen, JR' (initials) and 'Mineharu Ii' (a Japanese surname) are not marks. Switch: `FEATURES["generation_marks"]`; rules: `samename/generation.py`.
+
 Two more outputs, set on pairs samename rejects (CONFLICT or DIFFERENT), to find people whose surname changed (marriage, divorce, a kept maiden name), read from the two printed names alone (oxjob #3503). They are attributes, not tuple fields: `level, reasons = compare(a, b)` and `==` work as before, and they never change the level.
 
 ```python
