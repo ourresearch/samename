@@ -51,11 +51,45 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "chain_families": True,      # two romanization families in a row (Arcady / Arkadiy = spelling c/k + Cyrillic iy/y)
     "greek_romanization": True,  # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
     "korean_syllables": False,   # beside a Korean surname, syllable by syllable one Hangul syllable (Gyu / Kyu: RR / McCune-Reischauer)
+    "name_flags": True,          # compare() sets Result.given_names_match and Result.surname_in_other_and_given_names_match (#3503); level unchanged
+    "sio_initials": False,       # #3503: let an initial stand for the first given name in surname_in_other_and_given_names_match
+                                 # (S. K. Young / Sara Young-Baird): OFF, LR 40 vs 141 strict; what it adds is mostly hyphenated-surname typos
 }
 
 LEVELS = ["EXACT", "FOLD_EQUAL", "VARIANT", "TYPO", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT", "DIFFERENT"]
 RANK = {lv: i for i, lv in enumerate(LEVELS)}
-Result = collections.namedtuple("Result", "level reasons")
+_ResultBase = collections.namedtuple("Result", "level reasons")
+
+
+class Result(_ResultBase):
+    """(level, reasons), a two-field tuple as before (callers unpack it and compare it with ==). compare() also sets
+    two extra outputs as attributes, on pairs it rejects (CONFLICT or DIFFERENT), read from the two printed names alone
+    (oxjob #3503, Nick 15-16 Dec 2026: find people whose surname changed, e.g. at marriage). They are not part of the
+    tuple, so unpacking, equality and the SQL function's fields are unchanged, and they never change the level:
+      given_names_match                       the given names agree and no surname word of one relates to a surname
+                                              word of the other (a replaced surname: Marcela Ševčíková / Marcela Janošková)
+      surname_in_other_and_given_names_match  the given names agree and the surname of one name is in the other name,
+                                              outside its first given name (a kept or added surname: Jessica G. Briggs /
+                                              Jessica Briggs Baffoe-Djan; Camila Silveira Cavalheiro / Camila Cavalheiro Pezzin)
+      notes                                   one line per flag that fired, saying which words
+    How strong each flag is (likelihood ratios by given-name rarity) is measured in oxjob #3503, not set here."""
+    given_names_match = False
+    surname_in_other_and_given_names_match = False
+    notes = ()
+    FLAGS = ("given_names_match", "surname_in_other_and_given_names_match")
+
+    def __new__(cls, level, reasons, given_names_match=False, surname_in_other_and_given_names_match=False, notes=()):
+        self = super().__new__(cls, level, reasons)
+        if given_names_match or surname_in_other_and_given_names_match or notes:
+            self.given_names_match = bool(given_names_match)
+            self.surname_in_other_and_given_names_match = bool(surname_in_other_and_given_names_match)
+            self.notes = tuple(notes)
+        return self
+
+    def __repr__(self):
+        extra = "".join(f", {k}=True" for k in self.FLAGS if getattr(self, k))
+        return f"Result(level={self.level!r}, reasons={self.reasons!r}{extra})"
+
 
 CYR = re.compile(r"[Ѐ-ӿ]")
 OTHER_SCRIPT = re.compile(r"[Ͱ-Ͽ֐-ۿ฀-๿ᄀ-ᇿ぀-ヿ가-힯]")
@@ -807,7 +841,7 @@ def _gate_keys(name):
     return frozenset(out)
 
 
-def compare(a, b, hints_a=None, hints_b=None):
+def _compare(a, b, hints_a=None, hints_b=None):
     """Result(level, reasons) for two printed names. hints: {'country': ISO code, 'affiliation': text} per side."""
     a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
     if not a or not b:
@@ -1051,6 +1085,152 @@ def _ukru_nt():
         from . import ukru
         _NT = ukru.NameTest()
     return _NT
+
+
+# ---- oxjob #3503: two extra outputs, read from the printed names alone -------------------------------------------------
+
+DEGREES = ["md", "m\\.d", "phd", "ph\\.d", "mbbs", "fcps", "frcs", "frcp", "msc", "bsc", "mph", "dds", "dmd", "mba"]
+VIET_SURNAMES = {"nguyen", "tran", "le", "pham", "hoang", "huynh", "phan", "vu", "vo", "dang", "bui", "do", "ho", "ngo",
+                 "duong", "ly", "dinh", "truong", "lam", "mai", "trinh", "cao", "doan", "vuong", "luong", "ta"}
+
+
+ORG_WORDS = re.compile(r"\b(museum|garden|universit|institut|society|group|consortium|hospital|committee|team|"
+                       r"laborator|department|center|centre|council|association|foundation|ministry)", re.I)
+
+
+def _family_first(a, b):
+    """both names start with the same Chinese, Korean or Vietnamese surname word: likely printed family name first
+    (Han Xin-ming / Han Xin-ning, Nguyen Thanh Phuong / Nguyen Phuong Anh), so the last word is no surname"""
+    ta, tb = tokens(a), tokens(b)
+    return bool(ta and tb and ta[0] == tb[0] and (_east_asian(ta[0]) or ta[0] in VIET_SURNAMES))
+
+
+def _shape(name):
+    """(given, surname, rest) of a Latin name as printed: given = [(token, is_initial)] in order; surname = the tokens of
+    the surname as printed (the words before a comma; else the last full word, its hyphen parts apart, skipping initials
+    printed after it as in 'Tebeje NB'); rest = the full words outside the first given part (where a kept surname sits)"""
+    if re.search(r"[;:\[\]0-9@/]", name) or len(name.split()) > 6 or ORG_WORDS.search(name):
+        return None                                     # an author list, an organisation, a catalogue entry
+    name = re.sub(r"\s+et\.?\s+al\.?\s*$", "", name, flags=re.I)
+    name = re.sub(r"[()]", " ", name)
+    name = re.sub(r"(,?\s*\b(?:%s)\b\.?)+\s*$" % "|".join(DEGREES), "", name, flags=re.I).strip(" ,")
+    if "," in name:
+        head, tail = name.split(",", 1)
+        sur = [t for t, i in _ordered(head) if not i]
+        given = _ordered(tail)
+        if not sur or not given:
+            return None
+        allw = [t for t, i in given if not i] + sur
+        first = given[0][0] if not given[0][1] else None
+        return given, sur, [w for w in allw if w != first] if first else allw
+    chunks = [c for c in re.split(r"\s+", name.strip()) if c]
+    parsed = [_ordered(c) for c in chunks]
+    k = len(parsed) - 1
+    while k >= 0 and (not parsed[k] or all(i for t, i in parsed[k])):
+        k -= 1                                          # initials after the surname (Tebeje NB, Rajkumar R)
+    if k <= 0:
+        return None                                     # one word, or only initials before it: no given name to read
+    sur = [t for t, i in parsed[k] if not i]
+    given = [x for c in parsed[:k] + parsed[k + 1:] for x in c]
+    while given and not given[-1][1] and given[-1][0] in PARTICLES and len(given) > 1:
+        given = given[:-1]                              # da / van before the surname belongs to it
+    if not given:
+        return None
+    full = [t for t, i in given if not i]
+    rest = full[1:] if not given[0][1] else full
+    return given, sur, rest + sur
+
+
+def _given_agree(ga, gb, need_full=True, need_first=True):
+    """the given parts of two names agree: every part on one side pairs (same or known variant for full words, an initial
+    for a word it starts, the same initial), the other side may have more; the first part of each side pairs; at least
+    one pair of full words. Returns the paired full words, or None"""
+    if need_full and (not any(not i for t, i in ga) or not any(not i for t, i in gb)):
+        return None
+    if not ga or not gb:
+        return None
+    cand = []
+    for x, (t, ti) in enumerate(ga):
+        for y, (u, ui) in enumerate(gb):
+            if not ti and not ui:
+                r, why = _given_rel(t, u)
+                if r is not None and why not in ("xh?", "hg?"):
+                    cand.append((r, x, y))
+            elif ti and ui:
+                if t == u:
+                    cand.append((5, x, y))
+            elif (ti and _init_ok(t, u)) or (ui and _init_ok(u, t)):
+                cand.append((4, x, y))
+    cand.sort()
+    ua, ub, full = set(), set(), []
+    for r, x, y in cand:
+        if x in ua or y in ub:
+            continue
+        ua.add(x); ub.add(y)
+        if r < 4:
+            full.append((ga[x][0], gb[y][0]))
+    if not ua or (need_full and not full) or (need_first and (0 not in ua or 0 not in ub)):
+        return None
+    if len(ua) < len(ga) and len(ub) < len(gb):          # parts left over on both sides: they do not agree
+        return None
+    return full or [(ga[min(ua)][0], gb[min(ub)][0])]
+
+
+def _name_flags(a, b, level):
+    """(given_names_match, surname_in_other_and_given_names_match, notes) for two printed names at CONFLICT or
+    DIFFERENT (Result's extra outputs; #3503)"""
+    no = (False, False, ())
+    if level not in ("CONFLICT", "DIFFERENT"):
+        return no
+    sa, sb = _script(a), _script(b)
+    if {sa, sb} & {"han", "kana", "hangul", "arabic"}:
+        return no
+    if any(s_ != "latin" and re.search(r"[A-Za-z]", x) for s_, x in ((sa, a), (sb, b))):
+        return no                                       # Latin mixed with another script: Hyo Jin 권효진Kwon
+    a2 = _to_latin(a) if sa != "latin" else a
+    b2 = _to_latin(b) if sb != "latin" else b
+    A, B = _shape(a2), _shape(b2)
+    if not A or not B:
+        return no
+    notes = []
+    sio = False
+    unit = lambda X: {t for t in X[1] if t not in PARTICLES}
+    if unit(A) != unit(B) and not _family_first(a2, b2):
+        for (x, X), (y, Y) in (((a, A), (b, B)), ((b, B), (a, A))):
+            hit = [s for s in X[1] if len(s) >= 2 and s not in PARTICLES and s in Y[2]]
+            if not hit:
+                continue
+            # the given parts agree once the shared surname word is taken out of the other side's given parts
+            gx = [g for g in X[0] if g[0] not in hit]
+            gy = [g for g in Y[0] if g[0] not in hit]
+            pairs = _given_agree(gx, gy, need_full=not FEATURES["sio_initials"], need_first=True)
+            if pairs:
+                sio = True
+                notes.append(f"surname_in_other_and_given_names_match: '{hit[0]}', the surname of '{x}', is in '{y}'; "
+                             "given " + ", ".join(f"{p} / {q}" for p, q in pairs))
+                break
+    gnm = False
+    if not any(_surname_rel(s, t)[0] is not None for s in A[1] for t in B[1]):
+        full = _given_agree(A[0], B[0])
+        if full:
+            gnm = True
+            notes.append("given_names_match: " + ", ".join(f"{x} / {y}" for x, y in full) + "; surnames "
+                         f"{'-'.join(A[1])} / {'-'.join(B[1])} differ")
+    return gnm, sio, tuple(notes)
+
+
+def compare(a, b, hints_a=None, hints_b=None):
+    """Result(level, reasons) for two printed names, plus Result.given_names_match and
+    Result.surname_in_other_and_given_names_match on pairs at CONFLICT or DIFFERENT (read from the printed names alone;
+    #3503). hints: {'country': ISO code, 'affiliation': text} per side."""
+    r = _compare(a, b, hints_a, hints_b)
+    if not FEATURES["name_flags"] or r.level not in ("CONFLICT", "DIFFERENT"):
+        return r
+    a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
+    gnm, sio, notes = _name_flags(a, b, r.level)
+    if gnm or sio:
+        return Result(r.level, r.reasons, gnm, sio, notes)
+    return r
 
 
 def rarity(name):

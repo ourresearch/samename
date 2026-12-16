@@ -14,6 +14,28 @@ Scope (Nick, 3 Dec 2026): **same name, not same person.** "Wei Zhang" / "Wei Zha
 
 Levels, strongest first: EXACT, FOLD_EQUAL, VARIANT, TYPO, COMPATIBLE, SURNAME_ONLY, CONFLICT, DIFFERENT.
 
+Two more outputs, set on pairs samename rejects (CONFLICT or DIFFERENT), to find people whose surname changed (marriage, divorce, a kept maiden name), read from the two printed names alone (oxjob #3503). They are attributes, not tuple fields: `level, reasons = compare(a, b)` and `==` work as before, and they never change the level.
+
+```python
+r = compare("Marcela Ševčíková", "Marcela Janošková")
+r.level, r.given_names_match                         # 'DIFFERENT', True: surname replaced
+r = compare("Jessica G. Briggs", "Jessica Briggs Baffoe-Djan")
+r.level, r.surname_in_other_and_given_names_match    # 'CONFLICT', True: surname kept beside a new one
+r.notes                                              # which words fired
+```
+
+How strong they are, measured on OpenAlex name pairs (one person: two names printed with one ORCID iD, 314,003 pairs; two people: a name from another iD in the same country, 301,955 pairs). Likelihood ratio (LR) = share of one-person pairs with the flag / share of two-people pairs with it:
+
+| flag | LR |
+|---|---|
+| surname_in_other_and_given_names_match | ~140 (439 vs 3 pairs) |
+| given_names_match, given name used by < 1,000 printed names (`rarity()`) | ~30 |
+| 1,000-9,999 | ~9 |
+| 10,000-99,999 | ~2.7 |
+| 100,000 or more (Wei, Maria, Ahmed ...) | ~1.3 (no evidence) |
+
+Two people on one byline share a common given name more often than one person's names do (LR 0.4 for given names used by 100,000+ names), so read `given_names_match` with `rarity()`. Names printed family name first (Han Xin-ming, Nguyen Thanh Phuong) are skipped. Full tables: oxjob #3503 EXPLORE.md.
+
 Install (Python 3.11+):
 
 ```bash
