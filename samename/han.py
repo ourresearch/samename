@@ -61,8 +61,11 @@ def repair(name):
     s = html.unescape(name or "")
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", s)                 # (Popova), (Y2-rated Researcher)
     s = re.sub(r"\bM[ªº]\s*", "María ", s)                         # Mª José = María José
-    s = re.sub(r"(?i)(?<![\w])(?:prof|professor|dr|mr|mrs|ms|miss|sir|dame|rev|hon|assoc|asst|emeritus|phd|md\.?d|"
-               r"jr|sr|ii|iii|iv)\.?(?![\w])", " ", s)             # titles, suffixes (Md = Muhammad kept)
+    s = re.sub(r"(?i)(?<![\w])(?:prof|professor|dr|mr|mrs|ms|miss|sir|dame|rev|hon|assoc|asst|emeritus|phd|"
+               r"md\.?d)\.?(?![\w])", " ", s)                    # titles (Md = Muhammad kept); generation marks: generation.py (#3593)
+    import samename
+    if not samename.FEATURES.get("generation_marks"):                     # the switch off: strip them as before #3593
+        s = re.sub(r"(?i)(?<![\w])(?:jr|sr|ii|iii|iv)\.?(?![\w])", " ", s)
     s = re.sub(r"¨([aeiouAEIOU])", lambda m: m.group(1) + "\u0308", s)
     s = re.sub(r"([aeiouAEIOU])¨", lambda m: m.group(1) + "\u0308", s)
     s = unicodedata.normalize("NFC", s)

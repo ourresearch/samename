@@ -25,7 +25,7 @@ import functools
 import re
 import unicodedata
 
-from . import catalan, dialect, han, swaps, xh
+from . import catalan, dialect, generation, han, swaps, xh
 from .text import fold, tokens
 
 FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCID gold set before it is turned on
@@ -52,6 +52,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "greek_romanization": True,  # both spellings of one Greek given name by ELOT 743 / ISO 843 / BGN/PCGN / ALA-LC (Emmanouel / Emmanouil)
     "korean_syllables": False,   # beside a Korean surname, syllable by syllable one Hangul syllable (Gyu / Kyu: RR / McCune-Reischauer)
     "name_flags": True,          # compare() sets Result.given_names_match and Result.surname_in_other_and_given_names_match (#3503); level unchanged
+    "generation_marks": True,    # #3593: Jr. / Sr., II / III, Filho / Neto are different names (CONFLICT); a mark on one side only caps the level at COMPATIBLE
     "sio_initials": False,       # #3503: let an initial stand for the first given name in surname_in_other_and_given_names_match
                                  # (S. K. Young / Sara Young-Baird): OFF, LR 40 vs 141 strict; what it adds is mostly hyphenated-surname typos
     # gaps found by #3490 on faculty-list names (#2844 EXPLORE § 26), each measured on its own:
@@ -1381,10 +1382,26 @@ def compare(a, b, hints_a=None, hints_b=None):
     """Result(level, reasons) for two printed names, plus Result.given_names_match and
     Result.surname_in_other_and_given_names_match on pairs at CONFLICT or DIFFERENT (read from the printed names alone;
     #3503). hints: {'country': ISO code, 'affiliation': text} per side."""
+    a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
+    rel, raw = None, (a, b)
+    if FEATURES["generation_marks"] and a != b:
+        (a, ma), (b, mb) = generation.split(a), generation.split(b)
+        rel = generation.compare_marks(ma, mb)
     r = _compare(a, b, hints_a, hints_b)
+    if rel is None and r.level == "EXACT" and (a, b) != raw:          # 'John Smith Jr.' / 'John Smith Junior'
+        r = Result("FOLD_EQUAL", ["generation mark spelled another way"])
+    elif rel == "differ" and RANK[r.level] < RANK["CONFLICT"]:          # Jr. / Sr., II / III, Filho / Neto
+        r = Result("CONFLICT", list(r.reasons) + [f"generation marks differ ({generation.show(ma)} / {generation.show(mb)})"])
+    elif rel == "one" and RANK[r.level] < RANK["COMPATIBLE"]:           # Iztok Fister Jr. / Iztok Fister
+        r = Result("COMPATIBLE", list(r.reasons) + [
+            f"one name carries a generation mark the other lacks ({generation.show(ma)} / {generation.show(mb)})"])
+    if rel != "differ" and (a, b) != raw and (rel == "one" or RANK[r.level] > RANK["COMPATIBLE"]):
+        kept = _compare(*raw, hints_a, hints_b)     # the mark word read as a name word, as Brazilian citation forms
+        if RANK[kept.level] < min(RANK[r.level], RANK["SURNAME_ONLY"]):   # use it when it accepts: 'Jair B. Neto' /
+            r, (a, b) = kept, raw                   # 'Jair Borges Barbosa Neto', 'MARIA NETO' / 'Maria de Fátima
+                                                    # Canteiro Neto' (Neto a surname); 'Filho, Antonio Pereira'
     if not FEATURES["name_flags"] or r.level not in ("CONFLICT", "DIFFERENT"):
         return r
-    a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
     gnm, sio, notes = _name_flags(a, b, r.level)
     if gnm or sio:
         return Result(r.level, r.reasons, gnm, sio, notes)
