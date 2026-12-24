@@ -863,7 +863,7 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
     return Result(["FOLD_EQUAL", "FOLD_EQUAL", "VARIANT", "TYPO"][worst], reasons)
 
 
-@functools.lru_cache(maxsize=1 << 20)
+@functools.lru_cache(maxsize=1 << 12)       # about 2 KB an entry, filled in every process: kept small (#3973)
 def _word_keys(w):
     """keys that two words share whenever _surname_rel(x, y) can relate them (a necessary condition, never
     sufficient): the word, its folds, one key per romanization family (swaps.same_name), the x / kh / h key, h = g,
@@ -880,7 +880,7 @@ def _word_keys(w):
     return frozenset(ks)
 
 
-@functools.lru_cache(maxsize=1 << 18)
+@functools.lru_cache(maxsize=1 << 12)       # about 2 KB an entry, filled in every process: kept small (#3973)
 def _gate_keys(name):
     """every key a word of this Latin name (and every join of two adjacent words, as _latin_try reads them) can share
     with another name's words; None when the fast gate must not answer (đ / gj readings, a parenthesis, no words)"""

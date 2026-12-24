@@ -17,7 +17,7 @@ import gzip
 import os
 import re
 
-from .text import DATA
+from .text import DATA, SortedTable
 
 ACC_FROM = "áàäâãåéèëêíìïîóòöôõøúùüûñçýćčšžłőűăşţșțđ"          # #1893 rebind_ladder.py, as live
 ACC_TO = "aaaaaaeeeeiiiioooooouuuuncyccszlouastst" + "d"
@@ -27,7 +27,7 @@ JA_SHAPE = re.compile(r"^(?:(?:[kgsztdnhbpmrfjyw]|sh|ch|ts|[kgnhbpmrstzd]y)?[aei
                       r"|([kstp])(?=\1)|t(?=ch))+$")
 
 
-@functools.lru_cache(maxsize=1 << 20)       # per-token functions are pure: cached (speed only, same answers)
+@functools.lru_cache(maxsize=1 << 14)       # per-token functions are pure: cached (speed only, same answers)
 def fold(t):
     """the rebind's fold for one token: lowercase, its accent table, non-letters dropped"""
     return re.sub(r"[^\w]|[\d_]", "", (t or "").lower().translate(_ACC))
@@ -49,7 +49,7 @@ def _foldmaps():
     return one, multi
 
 
-@functools.lru_cache(maxsize=1 << 20)
+@functools.lru_cache(maxsize=1 << 14)
 def fold_ext(t):
     one, multi = _foldmaps()
     t = (t or "").lower()
@@ -100,7 +100,7 @@ def family_key(token, family, statuses=("v1",), trace=None):
     return t
 
 
-@functools.lru_cache(maxsize=1 << 20)
+@functools.lru_cache(maxsize=1 << 14)
 def _family_key(token, family, statuses):
     """(key, rule ids that changed it, in order): family_key's work, cached per token"""
     pre, rw = rules(statuses)[family]
@@ -123,7 +123,7 @@ def same_name(a, b, statuses=("v1",), trace=None):
     return _same_name(a, b, statuses, trace)
 
 
-@functools.lru_cache(maxsize=1 << 20)
+@functools.lru_cache(maxsize=1 << 14)
 def _same_name_cached(a, b, statuses):
     return _same_name(a, b, statuses, None)
 
@@ -154,29 +154,37 @@ def _same_name(a, b, statuses=("v1",), trace=None):
 
 @functools.lru_cache(None)
 def _freq_full():
-    """token -> (n_names, n_given, n_last) from data/name_token_freq.tsv.gz (tokens used by 10+ printed names)"""
-    out = {}
+    """token -> "n_names<tab>n_given<tab>n_last" from data/name_token_freq.tsv.gz (tokens used by 10+ printed names)"""
     path = os.path.join(DATA, "name_token_freq.tsv.gz")
-    if os.path.exists(path):
-        with gzip.open(path, "rt", encoding="utf-8") as f:
-            next(f)
-            for line in f:
-                t, n, g, l = line.rstrip("\n").split("\t")
-                out[t] = (int(n), int(g or 0), int(l or 0))
-    return out
+    if not os.path.exists(path):
+        return {}
+    return SortedTable(gzip.open(path).read(), header=True)      # 40 MB; as dicts of tuples it took 390 MB (#3973)
 
 
-@functools.lru_cache(None)
+class _Freq:
+    """token -> number of printed names, read from _freq_full()"""
+    def __bool__(self):
+        return bool(_freq_full())
+
+    def get(self, token, default=None):
+        v = _freq_full().get(token)
+        return default if v is None else int(v.split("\t", 1)[0])
+
+
+_FREQ = _Freq()
+
+
 def _freq():
-    return {t: v[0] for t, v in _freq_full().items()}
+    return _FREQ
 
 
 def surname_share(token):
     """share of the printed names using this folded token that use it as a surname (None: under 10 names, unknown)"""
     v = _freq_full().get(fold_ext(token))
-    if not v or (v[1] + v[2]) == 0:
+    if not v:
         return None
-    return v[2] / (v[1] + v[2])
+    _, given, last = (int(x or 0) for x in v.split("\t"))
+    return last / (given + last) if given + last else None
 
 
 ABSENT = 9    # tokens missing from the shipped table are used by fewer than 10 printed names
@@ -225,7 +233,7 @@ def is_variant(a, b):
 CHAIN_SKIP = ("fold", "japanese", "korean", "cyrillic_script", "wade_giles")   # Korean + Cyrillic merges Jeong / Young; arabic ch->sh + Wade-Giles shih->shi merges Chih / Chi (two syllables)
 
 
-@functools.lru_cache(maxsize=1 << 20)
+@functools.lru_cache(maxsize=1 << 14)
 def same_name_chain(a, b, statuses=("v1",)):
     """two romanization families in a row (oxjob #3500): 'f1+f2' if a and b get one key from family f1 then f2
     (Arcady / Arkadiy: spelling c -> k, then Cyrillic iy -> y), else None. The pinyin guard holds."""

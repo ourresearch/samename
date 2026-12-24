@@ -16,9 +16,8 @@ import functools
 import itertools
 import os
 import re
-import sys
 
-from .text import DATA, fold
+from .text import DATA, SortedTable, fold
 
 KANJI = re.compile(r"[㐀-鿿]")
 KANA = re.compile(r"[぀-ヿ]")
@@ -65,12 +64,7 @@ def _unihan():
 def _names():
     """kanji spelling -> romaji readings, space-separated (JMnedict surnames, given names, place names, unclassified; EDRDG, CC BY-SA)"""
     import gzip
-    out = {}
-    with gzip.open(os.path.join(DATA, "jmnedict_names.tsv.gz"), "rt", encoding="utf-8") as f:
-        for line in f:
-            kb, rs = line.rstrip("\n").split("\t")
-            out[kb] = rs                      # split when read: lists took 50 MB more (#3973)
-    return out
+    return SortedTable(gzip.open(os.path.join(DATA, "jmnedict_names.tsv.gz")).read())
 
 
 RENDAKU = {"k": "g", "s": "z", "t": "d", "h": "b", "f": "b", "c": "j"}
@@ -156,8 +150,7 @@ def split_name(name):
 def _kinds():
     """kanji spelling -> 's' (surname), 'g' (given name) or 'sg', by JMnedict's name types (EDRDG, CC BY-SA)"""
     import gzip
-    with gzip.open(os.path.join(DATA, "jmnedict_kinds.tsv.gz"), "rt", encoding="utf-8") as f:
-        return {k: sys.intern(v) for k, v in (line.rstrip("\n").split("\t") for line in f)}
+    return SortedTable(gzip.open(os.path.join(DATA, "jmnedict_kinds.tsv.gz")).read())
 
 
 def order_evidence(first, second):

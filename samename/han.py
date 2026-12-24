@@ -24,20 +24,26 @@ SYSTEMS = ("pinyin", "taiwan", "cantonese", "hokkien")
 
 @functools.lru_cache(maxsize=1)
 def _tables():
+    """system -> char -> its spellings, space-separated (spellings() splits them: sets took 80 MB, #3973)"""
     t = {s: {} for s in SYSTEMS + ("korean",)}
+
+    def add(system, ch, sp):
+        old = t[system].get(ch)
+        t[system][ch] = f"{old} {sp}" if old else sp
     for r in csv.reader(open(os.path.join(DATA, "korean_spellings.tsv"), encoding="utf-8"), delimiter="\t"):
-        t["korean"][r[0]] = set(r[1].split())
+        t["korean"][r[0]] = r[1]
     for name in ("cantonese", "hokkien"):
         for r in csv.DictReader(open(os.path.join(DATA, f"han_{name}.csv"), encoding="utf-8")):
-            t[name].setdefault(r["char"], set()).update(r["spellings"].split())
+            add(name, r["char"], r["spellings"])
     for r in csv.DictReader(open(os.path.join(DATA, "han_pinyin.csv"), encoding="utf-8")):
-        t["pinyin"].setdefault(r["char"], set()).update(r["spellings"].split())
-        t["taiwan"].setdefault(r["char"], set()).update(r["taiwan"].split())
+        add("pinyin", r["char"], r["spellings"])
+        add("taiwan", r["char"], r["taiwan"])
     return t
 
 
+@functools.lru_cache(maxsize=1 << 14)
 def spellings(ch, system):
-    return _tables()[system].get(ch, set())
+    return frozenset(_tables()[system].get(ch, "").split())
 
 
 def _spell(chars, s, system):

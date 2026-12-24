@@ -30,3 +30,34 @@ def _pinyin_re():
 def is_pinyin(token):
     """a folded token spelled as 1-3 Hanyu Pinyin syllables (Xiangyang, Hu, Zhiming)"""
     return bool(_pinyin_re().fullmatch(token.replace("ü", "v")))
+
+
+class SortedTable:
+    """Read-only str -> str lookup over the bytes of a "key<tab>value" file sorted by key (UTF-8 byte order), by binary
+    search. It costs the size of the file; a dict of the same rows costs 5-10 times that, in every process. That ran the
+    Databricks SQL function out of memory (oxjob #3973)."""
+
+    def __init__(self, data, header=False):
+        self._d = data if data.endswith(b"\n") else data + b"\n"
+        self._start = data.index(b"\n") + 1 if header else 0
+
+    def __bool__(self):
+        return len(self._d) > self._start
+
+    def get(self, key, default=None):
+        d, k = self._d, key.encode("utf-8", "surrogatepass")
+        lo, hi = self._start, len(d)                       # both always at the start of a line (or the end)
+        while lo < hi:
+            i = d.rfind(b"\n", lo, (lo + hi) // 2) + 1 or lo
+            j = d.index(b"\t", i)
+            row = d[i:j]
+            if row == k:
+                return d[j + 1:d.index(b"\n", j)].decode("utf-8")
+            if row < k:
+                lo = d.index(b"\n", j) + 1
+            else:
+                hi = i
+        return default
+
+    def __contains__(self, key):
+        return self.get(key) is not None

@@ -13,6 +13,6 @@ rows = sql(
            expect_min=4, arrow=True)
 with gzip.open(OUT, "wt", encoding="utf-8") as f:
     f.write("token\tn_names\tn_given\tn_last\n")
-    for r in rows:
+    for r in sorted(rows, key=lambda r: r["token"]):          # swaps._freq_full searches the file: it must be sorted
         f.write(f"{r['token']}\t{r['n_names']}\t{r['n_given']}\t{r['n_last']}\n")
 print(len(rows), "tokens ->", OUT, os.path.getsize(OUT) // 1024, "KB")
