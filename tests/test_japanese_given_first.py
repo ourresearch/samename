@@ -88,3 +88,26 @@ def test_han_switch_off():
             assert compare(a, b).level in ("CONFLICT", "DIFFERENT"), (a, b, compare(a, b))
     finally:
         samename.FEATURES["han_given_first"] = True
+
+
+# another reading of a surname character is not the surname (switch surname_misreadings)
+MISREAD = [("王 晓先", "X. Yu"), ("王晓先", "X. Yu"), ("王 雅静", "YU Ya-jing"), ("王 雅玲", "Y. Yu"), ("任小苹", "Lin, Xiaoping"), ("方燕春", "Y. Wang"),
+           ("叶树明", "S.M. XIE")]
+SURNAMES_KEPT = [("王晓先", "X. Wang"), ("王晓先", "X. Wong"), ("葉 建德", "J. D. Ye"), ("葉 建德", "C. T. Yeh"), ("莊 俊融", "J. R. Zhuang"),
+                 ("彭 慧萍", "Huiping Pang"), ("曾 志强", "Zhiqiang Zeng"), ("單 亞峰", "Y. Shan"), ("呂 俊毅", "J. Lu"), ("建德 葉", "J. D. Ye")]
+
+
+def test_surname_misreadings():
+    for a, b in MISREAD:
+        assert compare(a, b).level in ("CONFLICT", "DIFFERENT"), (a, b, compare(a, b))
+    samename.FEATURES["surname_misreadings"] = False
+    try:
+        for a, b in MISREAD:
+            assert compare(a, b).level in ("COMPATIBLE", "VARIANT"), (a, b, compare(a, b))
+    finally:
+        samename.FEATURES["surname_misreadings"] = True
+
+
+def test_surnames_kept():
+    for a, b in SURNAMES_KEPT:
+        assert compare(a, b).level in ("COMPATIBLE", "TYPO", "VARIANT"), (a, b, compare(a, b))

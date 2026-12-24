@@ -68,6 +68,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "encoding_damage": True,     # gap 6: '?' or U+FFFD printed for a letter (Miros?aw, W?thrich) -> TYPO
     "japanese_given_first": True,  # #3973: a kanji / kana name printed with a space may be given name first (徹 田中 / T. Tanaka)
     "han_given_first": True,     # #3973: the same for Chinese and Korean names (伟 王 / W. Wang, 민수 김 / M. Kim)
+    "surname_misreadings": True, # #3973: a Chinese surname is not read by another reading of its character (王 Wang, not Yu)
     "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 

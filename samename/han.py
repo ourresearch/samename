@@ -217,7 +217,7 @@ def _fit(chars, words, inits, sur_sys, given_sys):
     for sl in ((1, 2) if len(chars) >= 3 else (1,)):
         sur, given = chars[:sl], chars[sl:]
         for w, rest, ins in cands:
-            if not _spell(sur, w, sur_sys):
+            if not _spell(sur, w, sur_sys) or _misread(sur, w, sur_sys):
                 continue
             # at most one Western given name anywhere among the other words (Kit Yu Karen Chan, Ivan W.H. Fung)
             options = [(rest, "")] + [(rest[:d] + rest[d + 1:], "+extra") for d in range(len(rest))]
@@ -276,7 +276,7 @@ def partial(han, latin, systems=SYSTEMS):
     for sl in ((1, 2) if len(chars) >= 3 else (1,)):
         sur, given = chars[:sl], chars[sl:]
         for k, w in enumerate(words):
-            if not any(_spell(sur, w, s) for s in systems):
+            if not any(_spell(sur, w, s) and not _misread(sur, w, s) for s in systems):
                 continue
             rest = words[:k] + words[k + 1:]
             if not rest and not inits:
@@ -306,6 +306,14 @@ def _misreadings():
     """(surname character, pinyin spelling that is another reading of the character, never of the surname): 王 yu"""
     return {(ch, w) for ch, ws in (ln.rstrip("\n").split("\t") for ln in open(
         os.path.join(DATA, "chinese_surname_misreadings.tsv"), encoding="utf-8")) for w in ws.split()}
+
+
+def _misread(sur, w, system):
+    """#3973, samename's surname_misreadings switch: the Latin word spells another reading of the surname character, not the
+    surname (王 晓先 / X. Yu). Mandarin and Taiwanese spellings only: Cantonese, Hokkien and Korean read surnames their own way
+    (彭 Pang, 尹 Yun). Also asked by japanese.py, which reads 王 as yu."""
+    import samename
+    return system in ("pinyin", "taiwan", "japanese") and samename.FEATURES.get("surname_misreadings") and ("".join(sur), w) in _misreadings()
 
 
 def _odds(ch):
@@ -355,7 +363,7 @@ def swapped_level(name, latin, systems=SYSTEMS):
     for k, w in enumerate(words):
         rest = words[:k] + words[k + 1:]
         for sy in systems:
-            if not _spell(sur, w, sy) or sy != "korean" and ("".join(sur), w) in _misreadings():
+            if not _spell(sur, w, sy) or sy in ("pinyin", "taiwan") and ("".join(sur), w) in _misreadings():   # switch or not
                 continue
             if not rest and not inits:
                 lv = "SURNAME_ONLY"

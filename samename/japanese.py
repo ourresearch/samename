@@ -251,7 +251,7 @@ def _given_initial_ok(segment, letter, by):
 def fit_detail(jname, latin):
     """(mode, source): mode 'full' / 'initials'; source the weaker of the surname's and given name's reading sources
     ('kakasi', 'name', 'chars'); (None, None) if no reading fits"""
-    from .han import latin_parts
+    from .han import _misread, latin_parts
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
     best = None
@@ -260,7 +260,7 @@ def fit_detail(jname, latin):
         found = []
         if len(wkeys) >= 2:
             for i in range(len(wkeys)):
-                if swapped is not None and not _swapped_surname_ok(sur, words[i], swapped):
+                if swapped is not None and not _swapped_surname_ok(sur, words[i], swapped) or _misread(sur, words[i], "japanese"):
                     continue
                 a = _source(sur, wkeys[i], bs)
                 if a is None:
@@ -269,7 +269,7 @@ def fit_detail(jname, latin):
                 b = _source(given, rest, bg)
                 if b is not None:
                     found.append(("full", max(a, b)))
-        if len(wkeys) == 1 and inits and (swapped is None or _swapped_surname_ok(sur, words[0], swapped)):
+        if len(wkeys) == 1 and inits and not _misread(sur, words[0], "japanese") and (swapped is None or _swapped_surname_ok(sur, words[0], swapped)):
             a = _source(sur, wkeys[0], bs)
             b = _given_initial_ok(given, inits[0], bg) if a is not None else None
             if b is not None:
@@ -319,13 +319,13 @@ def fit(jname, latin):
 
 def partial(jname, latin):
     """'SURNAME_ONLY' / 'CONFLICT' when a Latin word is a reading of the surname but the rest does not fit; else None"""
-    from .han import latin_parts
+    from .han import _misread, latin_parts
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
     for sur, given, swapped in _orders(jname):
         bs = _by(sur)
         for word, w in zip(words, wkeys):
-            if swapped is not None and not _swapped_surname_ok(sur, word, swapped):
+            if swapped is not None and not _swapped_surname_ok(sur, word, swapped) or _misread(sur, word, "japanese"):
                 continue
             if len(w) >= 2 and _source(sur, w, bs) is not None:
                 return "SURNAME_ONLY" if len(wkeys) == 1 and not inits else "CONFLICT"

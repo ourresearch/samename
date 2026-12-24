@@ -45,17 +45,46 @@ with gzip.GzipFile(D + "jmnedict_kinds.tsv.gz", "wb", mtime=0) as f:
     f.write("".join(f"{k}\t{'sg' if len(v) == 2 else next(iter(v))}\n" for k, v in sorted(kinds.items()) if v).encode())
 print(collections.Counter("".join(sorted(v)) for v in kinds.values()))
 
+# surname misreadings. A surname character keeps (1) its main reading in pypinyin (single reading) and (2) every reading some
+# bearer uses; the pinyin and Taiwanese spellings of its other readings are misreadings, unless a kept reading or a bearer
+# gives the same spelling. Simplified and traditional forms of one surname share their evidence (叶 / 葉).
 import sys
+from pypinyin import Style, pinyin  # noqa: E402
 sys.path.insert(0, os.path.join(D, "../.."))
 from samename import han  # noqa: E402
 from samename.text import fold  # noqa: E402
+HALF = sys.argv[1] if len(sys.argv) > 1 else "dev"
+OUT = sys.argv[2] if len(sys.argv) > 2 else D + "chinese_surname_misreadings.tsv"
+tw = {r["pinyin"]: {w for k in ("wade_giles", "gwoyeu", "tongyong", "tw_surname") for w in (r[k] or "").split()}
+      for r in csv.DictReader(open(D + "taiwan_syllables.tsv", encoding="utf-8"), delimiter="\t")}
+var = collections.defaultdict(set)
+for ln in open(D + "kanji_variants.tsv", encoding="utf-8"):
+    p, qs = ln.rstrip("\n").split("\t")
+    for q in qs.split():
+        var[p].add(q); var[q].add(p)
+
+
+def forms(r):
+    return {r, r.replace("v", "u"), r.replace("v", "yu")} | tw.get(r, set()) | tw.get(r.replace("v", "u") if "v" not in r else r, set())
+
+
 x = pd.read_parquet(O + "samename-japanese-given-name-first/orcid_order.parquet")
-x = x[(x.half == "dev") & (x.kind == "same_full") & x.grp.isin(["zh", "other"]) & (x.sur.str.len() == 1)]
+x = x[(x.half == HALF) & (x.kind == "same_full") & x.grp.isin(["zh", "other"]) & (x.sur.str.len() == 1)]
 use = collections.defaultdict(collections.Counter)
 for su, l in zip(x.sur, x.latin):
     use[su][fold(l.split()[-1])] += 1
-with open(D + "chinese_surname_misreadings.tsv", "w", encoding="utf-8") as f:
+n = 0
+with open(OUT, "w", encoding="utf-8") as f:
     for su in sorted(use):
-        bad = sorted(w for w in han.spellings(su, "pinyin") if not use[su][w])
-        if bad and sum(use[su].values()) >= 10:
-            f.write(su + "\t" + " ".join(bad) + "\n")
+        seen = sum((use[c] for c in {su} | var[su] if c in use), collections.Counter())
+        if sum(seen.values()) < 10:
+            continue
+        sp = han.spellings(su, "pinyin")
+        reads = {r for r in sp if r in tw or "v" in r}
+        main = {pinyin(c, style=Style.NORMAL)[0][0].replace("ü", "v") for c in {su} | var[su] if c in use}
+        kept = {r for r in reads if r in main or seen[r]} | main
+        ok = set(seen).union(*(forms(r) for r in kept))
+        bad = sorted((sp | han.spellings(su, "taiwan")) - ok)
+        if bad:
+            n += len(bad); f.write(su + "\t" + " ".join(bad) + "\n")
+print("misreadings:", n)
