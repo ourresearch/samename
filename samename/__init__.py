@@ -66,6 +66,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "camel_caps": True,          # gap 4: camel-case pinyin with the surname in capitals glued on (WanGuoHOU)
     "connector_join": True,      # gap 5: three words glued over a connector (Anwar-ul-Haq / Anwarulhaq, Abd el Kader)
     "encoding_damage": True,     # gap 6: '?' or U+FFFD printed for a letter (Miros?aw, W?thrich) -> TYPO
+    "japanese_given_first": True,  # #3973: a kanji / kana name printed with a space may be given name first (徹 田中 / T. Tanaka)
     "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 
