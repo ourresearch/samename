@@ -54,3 +54,37 @@ def test_switch_off():
             assert compare(a, b).level == "DIFFERENT", (a, b, compare(a, b))
     finally:
         samename.FEATURES["japanese_given_first"] = True
+
+
+# Chinese and Korean names (switch han_given_first)
+HAN_ACCEPT = [
+    ("伟 王", "W. Wang"), ("立远 盛", "L.Y Sheng"), ("务远 潘", "W.Y. Pan"), ("呈霖 董", "C. Tung"), ("建军 杨", "YANG Jian-jun"),
+    ("怡文 庞", "Y. Pang"), ("林 熊", "L. Xiong"), ("明华 欧阳", "M. Ouyang"), ("민수 김", "M. Kim"), ("민수 김", "M. S. Kim"),
+    ("정현 원", "J. H. Won"),
+]
+HAN_REJECT = [
+    ("王 伟", "W. Wei"),               # surname first: Wei is the given name
+    ("耿 直", "G. Zhi"), ("陶 亮", "T. Liang"), ("윤 선우", "Y. Sunwoo"), ("阿部 新", "A. Shin"),
+    ("伟 王", "W. Zhang"), ("伟 王", "L. Wang"), ("秉顺 张", "B. Y. Zhang"), ("민수 김", "J. Kim"), ("佳 王", "K. Oh"),
+    ("晓先 王", "X. Yu"), ("雅静 王", "YU Ya-jing"),      # 王 is also read yu, but not as a surname
+    ("中山 昌喜", "N. Akiyoshi"),      # Japanese, surname first
+]
+
+
+def test_han_given_first():
+    for a, b in HAN_ACCEPT:
+        assert compare(a, b).level == compare(b, a).level and compare(a, b).level in ("COMPATIBLE", "VARIANT"), (a, b, compare(a, b))
+
+
+def test_han_reject():
+    for a, b in HAN_REJECT:
+        assert compare(a, b).level in ("CONFLICT", "DIFFERENT"), (a, b, compare(a, b))
+
+
+def test_han_switch_off():
+    samename.FEATURES["han_given_first"] = False
+    try:
+        for a, b in HAN_ACCEPT:
+            assert compare(a, b).level in ("CONFLICT", "DIFFERENT"), (a, b, compare(a, b))
+    finally:
+        samename.FEATURES["han_given_first"] = True

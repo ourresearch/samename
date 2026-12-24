@@ -9,6 +9,7 @@ Western given name ("Ivan W.H. Fung" for 冯颖匡).
 """
 import csv
 import functools
+import math
 import os
 import re
 import unicodedata
@@ -284,3 +285,88 @@ def partial(han, latin, systems=SYSTEMS):
                 return "COMPATIBLE"
             return "CONFLICT"
     return None
+
+
+# two-character surnames, Chinese and Korean (Hanja and Hangul): a two-character first part that is one is no given name
+COMPOUND_SURNAMES = set("""欧阳 歐陽 司马 司馬 上官 诸葛 諸葛 夏侯 东方 東方 皇甫 尉迟 尉遲 公孙 公孫 慕容 令狐 司徒 端木 长孙 長孫 宇文 南宫 南宮
+鲜于 鮮于 独孤 獨孤 西门 西門 남궁 황보 제갈 선우 독고 사공 서문""".split())
+
+
+@functools.lru_cache(maxsize=1)
+def _surname_odds():
+    """character -> log odds that it is a surname rather than a given-name character (data/chinese_surname_chars.tsv:
+    counts on faculty lists and ORCID records; build/given_first_tables.py): 王 +6, 高 +2, 方 0, 明 -4"""
+    rows = [ln.rstrip("\n").split("\t") for ln in open(os.path.join(DATA, "chinese_surname_chars.tsv"), encoding="utf-8")]
+    ns, ng = sum(int(r[1]) for r in rows), sum(int(r[2]) for r in rows)
+    return {r[0]: math.log((int(r[1]) + 0.3) / ns * ng / (int(r[2]) + 0.3)) for r in rows}
+
+
+@functools.lru_cache(maxsize=1)
+def _misreadings():
+    """(surname character, pinyin spelling that is another reading of the character, never of the surname): 王 yu"""
+    return {(ch, w) for ch, ws in (ln.rstrip("\n").split("\t") for ln in open(
+        os.path.join(DATA, "chinese_surname_misreadings.tsv"), encoding="utf-8")) for w in ws.split()}
+
+
+def _odds(ch):
+    return _surname_odds().get(ch, 0.0)
+
+
+KOREAN_SURNAME_SYLLABLES = frozenset(          # one-syllable Korean surnames in Hangul
+    "김이박최정강조윤장임한오서신권황안송전홍유고문양손배백허남심노하곽성차주우구민류나진지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육"
+    "인맹제모탁국어은편용예경봉사부가복태목형피두감음빈동온호범좌팽승간상시갈단견당계")
+
+
+def given_first(name):
+    """the surname-first form ('王 伟') of a Chinese or Korean name printed given name first with a space ('伟 王'), or None
+    (#3973, samename's han_given_first switch). The last part must be one character (or a compound surname) used as a
+    surname; when the first part is one character too (方 文), the last must be clearly the more surname-like of the two.
+    A Japanese surname-first name (田中 徹) is left as it is. After a comma the order is known."""
+    parts = re.split(r"[\s　]+", (name or "").strip())
+    if len(parts) != 2 or not all(HAN_OR_HANGUL.fullmatch(c) for p in parts for c in p) or not 1 <= len(parts[0]) <= 3:
+        return None
+    given, sur = parts
+    if given in COMPOUND_SURNAMES:
+        return None
+    if sur in COMPOUND_SURNAMES:
+        if len(given) == 1 and (given in KOREAN_SURNAME_SYLLABLES or _odds(given) > 1):      # 윤 선우: Yoon Sun-woo
+            return None
+    else:
+        if len(sur) != 1:
+            return None
+        if HANGUL.match(sur):
+            if sur not in KOREAN_SURNAME_SYLLABLES or len(given) == 1 and given in KOREAN_SURNAME_SYLLABLES:
+                return None
+        elif _odds(sur) <= -1 or len(given) == 1 and _odds(sur) - _odds(given) <= 1:
+            return None
+        elif len(given) > 1 and _odds(sur) < 2:
+            from . import japanese
+            if japanese.order_evidence(given, sur) > 0:
+                return None
+    return f"{sur} {given}"
+
+
+def swapped_level(name, latin, systems=SYSTEMS):
+    """level of a name given_first() put surname first, stricter than the printed order: surname and given name must be
+    spelled in ONE system (partial() lets a pinyin surname go with a Cantonese initial). 'VARIANT' / 'COMPATIBLE' / 'SURNAME_ONLY' / 'CONFLICT' / None"""
+    sur, given = (tuple(p) for p in name.split())
+    words, inits = latin_parts(latin)
+    best = None
+    for k, w in enumerate(words):
+        rest = words[:k] + words[k + 1:]
+        for sy in systems:
+            if not _spell(sur, w, sy) or sy != "korean" and ("".join(sur), w) in _misreadings():
+                continue
+            if not rest and not inits:
+                lv = "SURNAME_ONLY"
+            elif rest and not inits and _spell(given, "".join(rest), sy):
+                lv = "VARIANT"
+            elif not rest and (_initials(given, inits, sy)
+                               or len(inits) == 1 and any(sp[:1] == inits[0] for sp in spellings(given[0], sy))):
+                lv = "COMPATIBLE"
+            else:
+                lv = "CONFLICT"
+            order = ("VARIANT", "COMPATIBLE", "SURNAME_ONLY", "CONFLICT")
+            if best is None or order.index(lv) < order.index(best):
+                best = lv
+    return best

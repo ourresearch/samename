@@ -151,28 +151,48 @@ def split_name(name):
     return [(chars[:i], chars[i:]) for i in range(1, len(chars))]
 
 
+@functools.lru_cache(maxsize=1)
+def _kinds():
+    """kanji spelling -> 's' (surname), 'g' (given name) or 'sg', by JMnedict's name types (EDRDG, CC BY-SA)"""
+    import gzip
+    with gzip.open(os.path.join(DATA, "jmnedict_kinds.tsv.gz"), "rt", encoding="utf-8") as f:
+        return dict(line.rstrip("\n").split("\t") for line in f)
+
+
+def order_evidence(first, second):
+    """> 0: the parts look surname first (田中 徹); < 0: given name first (徹 田中); 0: no telling (both can be either)"""
+    a, b = _kinds().get(first, ""), _kinds().get(second, "")
+
+    def score(sur, given):
+        return ("s" in sur) - (sur == "g") + ("g" in given) - (given == "s")
+    return score(a, b) - score(b, a)
+
+
 def _given_first(name):
-    """[(surname, given)] with the parts swapped, for a name printed as two parts with a space (徹 田中; #3973, samename's
-    japanese_given_first switch), else []. After a comma the order is known (田中, 徹), and an unspaced name is printed
-    surname first."""
+    """[(surname, given, sure)] with the parts swapped, for a name printed as two parts with a space (徹 田中; #3973,
+    samename's japanese_given_first switch), else []. Not when the parts look surname first (本山 智博). After a comma the
+    order is known (田中, 徹), and an unspaced name is printed surname first."""
     import samename
     parts = re.split(r"[\s　]+", (name or "").strip())
     if not samename.FEATURES.get("japanese_given_first") or len(parts) != 2 or re.search("[,、・，]", name):
         return []
-    return [(parts[1], parts[0])]
+    e = order_evidence(*parts)
+    return [] if e > 0 else [(parts[1], parts[0], e < 0)]
 
 
-SWAPPED_SURNAME_SHARE = 0.25
-
-
-def _swapped_surname_ok(sur, word):
-    """may the Latin word be the surname of a name read given name first? It must be a word used as a surname (Tanaka
-    0.97, Miki 0.32; not Tomohiro 0.04: 本山 智博 / M Tomohiro is not Tomohiro's surname), and a one-character surname
-    must not be spelled as a Chinese surname (佳 王 / K. Oh, 婷 安 / T. An: Chinese names, left as they were)."""
+def _swapped_surname_ok(sur, word, sure):
+    """may the Latin word be the surname of a name read given name first? Without a sign of the order (kana, or two parts
+    that can both be either) it must be a word used almost only as a surname (Sawada 0.97; not Shin 0.75); a one-character
+    surname must not be spelled as a Chinese surname (佳 王 / K. Oh, 婷 安 / T. An: han.given_first's work)."""
     from . import dialect, swaps
     if len(sur) == 1 and word in dialect._surname_spellings():
         return False
-    return (swaps.surname_share(word) or 0) >= SWAPPED_SURNAME_SHARE
+    return sure or (swaps.surname_share(word) or 0) >= 0.9
+
+
+def _orders(name):
+    """[(surname, given, None)] as printed, then [(surname, given, sure)] given name first"""
+    return [(s, g, None) for s, g in split_name(name)] + _given_first(name)
 
 
 def is_japanese(name):
@@ -235,13 +255,12 @@ def fit_detail(jname, latin):
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
     best = None
-    orders = [(s_, g, False) for s_, g in split_name(jname)] + [(s_, g, True) for s_, g in _given_first(jname)]
-    for sur, given, swapped in orders:
+    for sur, given, swapped in _orders(jname):
         bs, bg = _by(sur), _by(given)
         found = []
         if len(wkeys) >= 2:
             for i in range(len(wkeys)):
-                if swapped and not _swapped_surname_ok(sur, words[i]):
+                if swapped is not None and not _swapped_surname_ok(sur, words[i], swapped):
                     continue
                 a = _source(sur, wkeys[i], bs)
                 if a is None:
@@ -250,12 +269,12 @@ def fit_detail(jname, latin):
                 b = _source(given, rest, bg)
                 if b is not None:
                     found.append(("full", max(a, b)))
-        if len(wkeys) == 1 and inits and (not swapped or _swapped_surname_ok(sur, words[0])):
+        if len(wkeys) == 1 and inits and (swapped is None or _swapped_surname_ok(sur, words[0], swapped)):
             a = _source(sur, wkeys[0], bs)
             b = _given_initial_ok(given, inits[0], bg) if a is not None else None
             if b is not None:
                 found.append(("initials", max(a, b)))
-        if len(wkeys) == 1 and not inits and not swapped:       # one glued word: both orders are tried below already
+        if len(wkeys) == 1 and not inits and swapped is None:       # one glued word: both orders are tried below already
             w = wkeys[0]
             for p_ in range(2, len(w) - 1):
                 for x, y in ((w[:p_], w[p_:]), (w[p_:], w[:p_])):
@@ -303,11 +322,10 @@ def partial(jname, latin):
     from .han import latin_parts
     words, inits = latin_parts(latin)
     wkeys = [key(w) for w in words]
-    orders = [(s_, g, False) for s_, g in split_name(jname)] + [(s_, g, True) for s_, g in _given_first(jname)]
-    for sur, given, swapped in orders:
+    for sur, given, swapped in _orders(jname):
         bs = _by(sur)
         for word, w in zip(words, wkeys):
-            if swapped and not _swapped_surname_ok(sur, word):
+            if swapped is not None and not _swapped_surname_ok(sur, word, swapped):
                 continue
             if len(w) >= 2 and _source(sur, w, bs) is not None:
                 return "SURNAME_ONLY" if len(wkeys) == 1 and not inits else "CONFLICT"

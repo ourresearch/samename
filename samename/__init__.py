@@ -67,6 +67,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "connector_join": True,      # gap 5: three words glued over a connector (Anwar-ul-Haq / Anwarulhaq, Abd el Kader)
     "encoding_damage": True,     # gap 6: '?' or U+FFFD printed for a letter (Miros?aw, W?thrich) -> TYPO
     "japanese_given_first": True,  # #3973: a kanji / kana name printed with a space may be given name first (徹 田中 / T. Tanaka)
+    "han_given_first": True,     # #3973: the same for Chinese and Korean names (伟 王 / W. Wang, 민수 김 / M. Kim)
     "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 
@@ -909,13 +910,27 @@ def _compare(a, b, hints_a=None, hints_b=None):
     if RANK[r.level] <= RANK["COMPATIBLE"]:
         return r
     sa, sb = _script(a), _script(b)
-    for rescue in (_rescue_damage, _rescue_taiwan, _rescue_truncated):
+    for rescue in (_rescue_given_first, _rescue_damage, _rescue_taiwan, _rescue_truncated):
         r2 = rescue(a, b, sa, sb, hints_a, hints_b)
         if r2 is not None and RANK[r2.level] < RANK[r.level]:
             r = r2
             if RANK[r.level] <= RANK["COMPATIBLE"]:
                 break
     return r
+
+
+def _rescue_given_first(a, b, sa, sb, hints_a, hints_b):
+    """#3973: a Chinese or Korean name printed given name first (伟 王, 민수 김) against a Latin name"""
+    if not FEATURES["han_given_first"] or "latin" not in (sa, sb) or not {sa, sb} & {"han", "hangul"}:
+        return None
+    h, l = (a, b) if sb == "latin" else (b, a)
+    turned = han.given_first(h)
+    if not turned:
+        return None
+    lv = han.swapped_level(turned, l, ("korean",) if "hangul" in (sa, sb) else han.SYSTEMS + ("korean",))
+    return Result(lv, [f"name printed given name first ({turned})", {
+        "VARIANT": "characters spell the Latin name", "COMPATIBLE": "given name as initials", "SURNAME_ONLY": "given name absent",
+        "CONFLICT": "given name does not fit"}[lv]]) if lv else None
 
 
 DAMAGE = re.compile("[?\ufffd]")       # '?' or the Unicode replacement character printed for a letter
