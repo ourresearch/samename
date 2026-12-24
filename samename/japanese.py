@@ -16,6 +16,7 @@ import functools
 import itertools
 import os
 import re
+import sys
 
 from .text import DATA, fold
 
@@ -62,13 +63,13 @@ def _unihan():
 
 @functools.lru_cache(maxsize=1)
 def _names():
-    """kanji spelling -> romaji readings (JMnedict surnames, given names, place names, unclassified; EDRDG, CC BY-SA)"""
+    """kanji spelling -> romaji readings, space-separated (JMnedict surnames, given names, place names, unclassified; EDRDG, CC BY-SA)"""
     import gzip
     out = {}
     with gzip.open(os.path.join(DATA, "jmnedict_names.tsv.gz"), "rt", encoding="utf-8") as f:
         for line in f:
             kb, rs = line.rstrip("\n").split("\t")
-            out[kb] = rs.split()
+            out[kb] = rs                      # split when read: lists took 50 MB more (#3973)
     return out
 
 
@@ -117,7 +118,7 @@ def readings_by_source(segment):
     out = {"name": set(), "kakasi": set(), "chars": set()}
     k = _kakasi()
     for f in forms:
-        out["name"] |= {key(r) for r in names.get(f, ())}
+        out["name"] |= {key(r) for r in names.get(f, "").split()}
         whole = "".join(x["hepburn"] for x in k.convert(f))
         if whole:
             out["kakasi"].add(key(whole))
@@ -156,7 +157,7 @@ def _kinds():
     """kanji spelling -> 's' (surname), 'g' (given name) or 'sg', by JMnedict's name types (EDRDG, CC BY-SA)"""
     import gzip
     with gzip.open(os.path.join(DATA, "jmnedict_kinds.tsv.gz"), "rt", encoding="utf-8") as f:
-        return dict(line.rstrip("\n").split("\t") for line in f)
+        return {k: sys.intern(v) for k, v in (line.rstrip("\n").split("\t") for line in f)}
 
 
 def order_evidence(first, second):
@@ -305,7 +306,7 @@ def _by(segment):
     out = {"name": set(), "kakasi": set()}
     k = _kakasi()
     for f in forms:
-        out["name"] |= {key(r) for r in names.get(f, ())}
+        out["name"] |= {key(r) for r in names.get(f, "").split()}
         whole = "".join(x["hepburn"] for x in k.convert(f))
         if whole:
             out["kakasi"].add(key(whole))
