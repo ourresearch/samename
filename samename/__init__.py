@@ -69,6 +69,12 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "japanese_given_first": True,  # #3973: a kanji / kana name printed with a space may be given name first (徹 田中 / T. Tanaka)
     "han_given_first": True,     # #3973: the same for Chinese and Korean names (伟 王 / W. Wang, 민수 김 / M. Kim)
     "surname_misreadings": True, # #3973: a Chinese surname is not read by another reading of its character (王 Wang, not Yu)
+    # #3972: gaps found where samename is the first filter over all seat pairs (every rejected true pair read)
+    "clean_marks": True,         # primes and spaced apostrophes (Jin′e, D' Antonio), UTF-8 read as Latin-1 (GÃ¼rlevik)
+    "digraph_initials": True,    # Yu. V. / Y. V., K. Zh. / K. Z.; 'A.Yu.' read as A. + Yu.
+    "han_variants": True,        # 髙橋 / 高橋, 斎藤 / 斉藤 / 齋藤, 王伟 / 王偉; kana names in the other order
+    "consonant_initials": True,  # 'Enticott Jc': two consonants in title case are two initials
+    "near": True,                # compare() sets Result.agreed and Result.near (samename/near.py); level unchanged
     "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 
@@ -92,6 +98,8 @@ class Result(_ResultBase):
     given_names_match = False
     surname_in_other_and_given_names_match = False
     notes = ()
+    agreed = None       # (kind, full, initials): how much of the names agrees (samename/near.py; #3972)
+    near = None         # why a rejected pair could still be one person's bylines: typo, middle, extra, surname, han
     FLAGS = ("given_names_match", "surname_in_other_and_given_names_match")
 
     def __new__(cls, level, reasons, given_names_match=False, surname_in_other_and_given_names_match=False, notes=()):
@@ -154,6 +162,9 @@ def _ordered(name, whole=None):
             continue
         if han._digraph_initial(raw):
             out.append((letters.lower(), True))
+            continue
+        if han._dotted_run(raw):
+            out += [(re.sub("[^a-z]", "", fold(x)), True) for x in raw.split(".") if x.strip("-")]
             continue
         if ("." in raw and len(letters) <= 3) or len(letters) == 1 or han._caps_initials(raw, letters) or raw in forced:
             out += [(c, True) for c in letters.lower()]
@@ -824,6 +835,12 @@ def _align(ga, ia, gb, ib, sur_rank, sur_why, xh_level):
             i = next((i for i in inits if _init_ok(i, w)), None)
             if i is not None:
                 inits.remove(i); words.remove(w); partial = True; by_initial.add(w)
+    if FEATURES["digraph_initials"]:                               # Yu. V. / Y. V.: one initial, two printings
+        for x in [i for i in ia if i not in ib]:
+            y = next((j for j in ib if j not in ia and (min(len(x), len(j)) == 1 and x[0] == j[0]
+                                                        or any(x in c and j in c for c in EQUIV_INITIALS))), None)
+            if y is not None:
+                ia[ia.index(x)] = y; partial = True
     common = collections.Counter(ia) & collections.Counter(ib)
     ia = list((collections.Counter(ia) - common).elements())
     ib = list((collections.Counter(ib) - common).elements())
@@ -1034,12 +1051,21 @@ def _compare_core(a, b, hints_a=None, hints_b=None):
             return Result("DIFFERENT", ["surnames do not agree"])      # what the full Latin path answers here
     if sa == "han" and sb == "han":
         ca, cb = han.HAN.findall(a), han.HAN.findall(b)
+        if FEATURES["han_variants"]:
+            a, b = han.unify(a), han.unify(b)
+            if ca != cb and han.HAN.findall(a) == han.HAN.findall(b):
+                return Result("FOLD_EQUAL", ["the same characters in another form (simplified, old or variant)"])
+            ca, cb = han.HAN.findall(a), han.HAN.findall(b)
         if ca == cb or (sorted(ca) == sorted(cb) and len(re.split(r"[\s,]+", b.strip())) > 1
                         or sorted(ca) == sorted(cb) and len(re.split(r"[\s,]+", a.strip())) > 1):
             return Result("FOLD_EQUAL", ["same characters" + ("" if ca == cb else ", parts in the other order")])
         return Result("CONFLICT" if ca[:1] == cb[:1] else "DIFFERENT", ["Han names differ"])
     if {sa, sb} == {"han", "kana"} or (sa == sb == "kana"):
         from . import japanese
+        if FEATURES["han_variants"]:
+            pa, pb = ([w for w in re.split(r"[\s,、・]+", han.unify(x)) if w] for x in (a, b))
+            if sorted(pa) == sorted(pb) or "".join(pa) == "".join(pb):
+                return Result("FOLD_EQUAL", ["same characters, order or spacing"])
         k_, other = (a, b) if sa == "kana" else (b, a)
         rom = " ".join(x["hepburn"] for x in japanese._kakasi().convert(k_))
         if sa == sb == "kana":
@@ -1398,11 +1424,57 @@ def _name_flags(a, b, level):
     return gnm, sio, tuple(notes)
 
 
+_APOS = str.maketrans({c: "'" for c in "′ʹ＇‵ʾʿˈ՚ꞌ"})
+
+
+def _clean(name):
+    """#3972: marks printed for an apostrophe, a space after an elided article, UTF-8 bytes read as Latin-1"""
+    if re.search("[ÃÅÄÐ][\u0080-\u00bf\u2018-\u203a\u20ac\u0152-\u0178]", name):
+        for enc in ("cp1252", "latin-1"):
+            try:
+                name = name.encode(enc).decode("utf-8"); break
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+    name = re.sub(r"^\W*(?:Principal|Co-?|Senior|Lead)\s*Investigator\s*:\s*", "", name, flags=re.I)
+    return re.sub(r"\b([DdLlOo])['’] (?=[A-ZÀ-Þ])", r"\1'", name.translate(_APOS))
+
+
 def compare(a, b, hints_a=None, hints_b=None):
+    """Result(level, reasons), with the extra outputs given_names_match and surname_in_other_and_given_names_match
+    (#3503), agreed and near (#3972; samename/near.py)."""
+    r = _compare_marks(a, b, hints_a, hints_b)
+    if not FEATURES["near"]:
+        return r
+    a, b = _clean(a or ""), _clean(b or "")
+    sa, sb = _script(a), _script(b)
+    ok = RANK[r.level] <= RANK["SURNAME_ONLY"]
+    if {sa, sb} & {"han", "kana", "hangul", "arabic"}:
+        if ok:
+            short = any("initials" in x for x in r.reasons)
+            r.agreed = ("SURNAME", 1, 0) if r.level == "SURNAME_ONLY" else ("INITIALS", 1, 1) if short else ("FULL", 2, 0)
+        elif sa == sb == "han":
+            from . import near
+            r.near = near.near_han(a, b)
+        return r
+    from . import near
+    x, y = (_ordered(_to_latin(n) if s != "latin" else n) for n, s in ((a, sa), (b, sb)))
+    if ok:
+        r.agreed = near.agreed(x, y)
+    elif not any("generation marks differ" in z for z in r.reasons):
+        r.near = near.near(x, y, "," in a, "," in b) or \
+            ("surname" if (r.given_names_match or r.surname_in_other_and_given_names_match) and near.rare_given(x, y) else None)
+    return r
+
+
+def _compare_marks(a, b, hints_a=None, hints_b=None):
     """Result(level, reasons) for two printed names, plus Result.given_names_match and
     Result.surname_in_other_and_given_names_match on pairs at CONFLICT or DIFFERENT (read from the printed names alone;
     #3503). hints: {'country': ISO code, 'affiliation': text} per side."""
     a, b = unicodedata.normalize("NFC", a or "").strip(), unicodedata.normalize("NFC", b or "").strip()
+    if FEATURES["clean_marks"] and a != b:
+        a, b = _clean(a), _clean(b)
+        if a == b:
+            return Result("FOLD_EQUAL", ["the same letters, damaged or marked differently"])
     rel, raw = None, (a, b)
     if FEATURES["generation_marks"] and a != b:
         (a, ma), (b, mb) = generation.split(a), generation.split(b)

@@ -42,6 +42,22 @@ How strong they are, measured on OpenAlex name pairs (one person: two names prin
 
 Two people on one byline share a common given name more often than one person's names do (LR 0.4 for given names used by 100,000+ names), so read `given_names_match` with `rarity()`. Names printed family name first (Han Xin-ming, Nguyen Thanh Phuong) are skipped. Full tables: oxjob #3503 EXPLORE.md.
 
+Two more outputs on every pair (oxjob #3972, 0.3.0): `r.agreed` says what agreed on an accepted pair, ('FULL' | 'INITIALS' | 'SURNAME', same words, initials), and `r.near` why a rejected pair is still worth a look: 'typo', 'middle', 'extra', 'pinyin', 'surname' or 'han' (None = two names). They don't change `level`.
+
+## samename.block: billions of pairs (oxjob #3972)
+
+`compare()` takes about 1 ms a pair. `samename.block` is the same rules compiled (needs gcc), for filtering before any model: 0.7 microseconds a pair on one thread, after ~50 microseconds a name and ~55 a candidate word pair once.
+
+```python
+from samename.block import Names, CLASSES
+nm = Names(list_of_distinct_names)
+out = nm.pairs(i, j)          # uint8 [n, 8]; CLASSES[out[k, 0]] is the class
+```
+
+Classes, strongest first: FULL, INI2, INI1, INI1P, SUR (the surname and a full given name / 2+ initials / the same single initial / an initial against more / no given name), then the near misses typo, middle, extra, pinyin, surname, and none. It is a filter, not `compare()`: it accepts a little more, and parity is measured, not guaranteed. On all same-surname pairs of OpenAlex it leaves 13T of 115T, and on held-out judged researchers it loses 0.6% of a person's true pairs, mostly wrong labels.
+
+## Install
+
 Install (Python 3.11+):
 
 ```bash

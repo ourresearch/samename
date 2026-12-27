@@ -117,6 +117,10 @@ def _caps_initials(raw, letters):
     """'AG', 'EJ', 'ZL' in capitals are run-together initials; 'LEE', 'MA', 'WU', 'NG', 'JUN' are names. A capital token
     of 2-3 letters is a name word when it is valid pinyin, a common short name, or used as a surname in >= 60% of its
     uses; else initials (token frequency does not tell: 'AG' itself is printed in 11K names, as initials)"""
+    import samename
+    if samename.FEATURES.get("consonant_initials") and re.fullmatch("[B-DF-HJ-NP-TV-XZ][b-df-hj-np-tv-xz]", raw) \
+            and raw not in ("Mc", "Ng", "Md", "Lv", "Hj", "St", "Dr", "Mr", "Ms", "Sr", "Jr", "Kh", "Zh", "Sh", "Ch", "Th", "Ph"):
+        return True                                    # 'Enticott Jc'
     if not (raw.isupper() and 2 <= len(letters) <= 3):
         return False
     t = letters.lower()
@@ -133,6 +137,46 @@ def _caps_initials(raw, letters):
 
 
 DIGRAPHS = {"yu", "ju", "iu", "ye", "je", "ya", "ja", "yo", "jo", "zh", "ch", "sh", "kh", "ts"}
+
+
+def _dotted_run(raw):
+    """'A.Yu.', 'Yu.V.': initials run together, one of them a Cyrillic digraph (#3972)"""
+    import samename
+    return samename.FEATURES.get("digraph_initials") and raw.count(".") >= 2 and \
+        bool(re.fullmatch(r"(?:[A-Z]\.-?|(?:Yu|Ju|Iu|Ye|Je|Ya|Ja|Ia|Yo|Jo|Zh|Ch|Sh|Kh|Ts)\.-?)+", raw)) and bool(re.search("[a-z]", raw))
+
+
+# old and new Japanese forms in names (Joyo / Jinmeiyo kanji tables) and forms bearers swap in print (斎 斉 齋 齊)
+NEW_OLD = ("斎斉齋齊 辺邉邊 沢澤 竜龍 広廣 浜濱濵 桜櫻 桧檜 国國 恵惠 徳德 曽曾 真眞 万萬 寿壽 栄榮 円圓 関關 黒黑 塩鹽 鉄鐵 島嶋 崎﨑嵜 高髙 "
+           "淵渕 瀬瀨 与與 亀龜 静靜 聡聰 蔵藏 滝瀧 条條 来來 豊豐 晋晉 富冨 吉𠮷 峰峯 芦蘆 弥彌 尭堯 礼禮 遥遙 郷鄉 渋澁 実實 宝寶 将將 伝傳 "
+           "芸藝 学學 会會 数數 栃杤 柳栁 桑桒 角⻆ 隆隆 福福 薮藪 頼賴 鶴靏靍")
+PAIRS = {g[0] + v for g in NEW_OLD.split() for v in g[1:]}
+
+
+@functools.lru_cache(maxsize=1)
+def _unify_map():
+    """character -> one form for all its variants: Unihan z-, semantic and simplified variants that also share a pinyin
+    reading (semantic variants alone join 子 / 只 and 光 / 水), plus NEW_OLD"""
+    up = {}
+
+    def root(c):
+        while up.get(c, c) != c:
+            c = up[c]
+        return c
+    from . import japanese
+    for c, vs in list(japanese._variants().items()) + [(g[0], list(g[1:])) for g in NEW_OLD.split()]:
+        for v in vs:
+            if c + v not in PAIRS and not spellings(c, "pinyin") & spellings(v, "pinyin"):
+                continue
+            x, y = root(c), root(v)
+            if x != y:
+                up[max(x, y)] = min(x, y)
+    return {ord(c): root(c) for c in up}
+
+
+def unify(name):
+    """a Han / kana name with every character in one form and bracketed notes ('(翻訳)') dropped"""
+    return re.sub(r"\s*[(（\[][^)）\]]*[)）\]]", "", name).translate(_unify_map())
 
 
 def _digraph_initial(raw):
@@ -208,6 +252,9 @@ def latin_parts(name):
             continue
         if _digraph_initial(raw):
             inits.append(letters.lower())                          # Yu. / Ju. / Ye.: one Cyrillic initial
+            continue
+        if _dotted_run(raw):
+            inits += [re.sub("[^a-z]", "", fold(x)) for x in raw.split(".") if x.strip("-")]
             continue
         if ("." in raw and len(letters) <= 3) or len(letters) == 1 or _caps_initials(raw, letters) or raw in forced:
             inits += list(letters.lower())
