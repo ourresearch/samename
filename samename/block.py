@@ -39,7 +39,7 @@ def _latin_row(name, force=False):
 def rows(name):
     """the ways to read a printed name: [(parts, surname place)]; parts = [(word, 0 word / 1 initial / 2 particle)],
     surname place 0 last, 1 first (before a comma), 2 either"""
-    n = sn._clean(name or "").strip()
+    n = sn._once(sn._clean(name or "").strip())
     sc = sn._script(n)
     if sc in ("han", "kana", "hangul"):
         parts = [p for p in re.split(r"[\s,、・，]+", han.unify(n)) if CJK.search(p)]

@@ -75,6 +75,7 @@ FEATURES = {            # #2844 EXPLORE § 21: each switch validated on the ORCI
     "han_variants": True,        # 髙橋 / 高橋, 斎藤 / 斉藤 / 齋藤, 王伟 / 王偉; kana names in the other order
     "consonant_initials": True,  # 'Enticott Jc': two consonants in title case are two initials
     "near": True,                # compare() sets Result.agreed and Result.near (samename/near.py); level unchanged
+    "doubled_cjk": True,         # #4556: a Chinese, Japanese or Korean name printed twice (王伟 王伟) is read once
     "weak_short_forms": True,    # gap 7: clipped short forms Wiktionary glosses for the other gender too (Chris / Christina) -> TYPO
 }
 
@@ -1043,7 +1044,24 @@ def _rescue_truncated(a, b, sa, sb, hints_a, hints_b):
     return None
 
 
+def _once(name):
+    """#4556: '王伟 王伟', '김민수, 김민수' -> the name once. Only when every part is the same Chinese, Japanese or Korean
+    word of 2+ characters: '李 李' may be a surname and a given name"""
+    if not FEATURES["doubled_cjk"]:
+        return name
+    w = [x for x in re.split(r"[\s,;、・，;]+", name) if re.search(r"\w", x)]
+    if len(w) >= 2 and len(w[0]) >= 2 and len(set(w)) == 1 \
+            and re.fullmatch("[\u3005\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7a3]+", w[0]):
+        return w[0]
+    return name
+
+
 def _compare_core(a, b, hints_a=None, hints_b=None):
+    a1, b1 = _once(a), _once(b)
+    if (a1, b1) != (a, b):
+        if a1 == b1:
+            return Result("FOLD_EQUAL", ["a name printed once and twice"])
+        a, b = a1, b1
     sa, sb = _script(a), _script(b)
     if sa == sb == "latin" and FEATURES["fast_different"] and not hints_a and not hints_b:
         ka, kb = _gate_keys(a), _gate_keys(b)
