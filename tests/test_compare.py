@@ -84,7 +84,7 @@ CASES = [
     ("Jeong Wook Kang", "J. W. Kang", "COMPATIBLE"),
     ("In-Kyung Sung", "Kyung E Sung", "CONFLICT"),
     ("Muhammet Şahal", "Sahal M. Wali", "CONFLICT"),                       # Wali is the other name's surname
-    ("Humaizi Humaizi", "Humaizi", "FOLD_EQUAL"),                          # a single name printed twice
+    ("Humaizi Humaizi", "Humaizi", "COMPATIBLE"),                          # a single name printed twice
     ("Diego Useche Reyes", "Diego H Useche", "COMPATIBLE"),
     ("John Smith", "John Robert Smith", "COMPATIBLE"),
     # Arabic script (#2844 EXPLORE § 18)

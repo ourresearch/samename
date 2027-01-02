@@ -1142,6 +1142,8 @@ def _compare_core(a, b, hints_a=None, hints_b=None):
         b2 = _to_latin(b) if sb != "latin" else b
         if any(sorted(tokens(x)) == sorted(tokens(y)) for x in _dj_forms(a2) for y in _dj_forms(b2)):
             return Result("FOLD_EQUAL", ["transliterated; same parts"])
+        if len(set(tokens(a2))) == 1 and set(tokens(a2)) == set(tokens(b2)):       # Иванов / Иванов Иванов
+            return Result("COMPATIBLE", ["a single name printed once and twice", "transliterated"])
         r = _latin_dj(a2, b2, hints_a, hints_b)
         return Result(r.level if RANK[r.level] >= RANK["VARIANT"] else "VARIANT", r.reasons + ["transliterated"])
     if sorted(tokens(a)) == sorted(tokens(b)):
@@ -1149,7 +1151,7 @@ def _compare_core(a, b, hints_a=None, hints_b=None):
     if any(sorted(tokens(x)) == sorted(tokens(y)) for x in _dj_forms(a) for y in _dj_forms(b)):
         return Result("FOLD_EQUAL", ["case, accents, punctuation or order (đ written dj / gj)"])
     if len(set(tokens(a))) == 1 and set(tokens(a)) == set(tokens(b)):
-        return Result("FOLD_EQUAL", ["a single name printed once and twice (Humaizi / Humaizi Humaizi)"])
+        return Result("COMPATIBLE", ["a single name printed once and twice (Humaizi / Humaizi Humaizi)"])   # Nick, 2 Jan 2027 (#4556): 'Li Li' can be surname + given
     best = _latin_dj(a, b, hints_a, hints_b)
     if "(" in a or "(" in b:                          # Havlíková (Linhartová): the other surname, maiden or married
         for a2 in _paren_forms(a):

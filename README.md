@@ -20,6 +20,8 @@ Names printed given name first (oxjob #3973, switches `japanese_given_first` and
 
 Chinese surname readings (oxjob #3973, switch `surname_misreadings`): a common surname is not read by another reading of its character: 王 is Wang, not Yu ('王 晓先' / 'X. Yu' is DIFFERENT). The main dictionary reading and every reading a bearer uses on ORCID are kept, and Cantonese, Hokkien and Korean spellings are not touched (`data/chinese_surname_misreadings.tsv`, `build/given_first_tables.py`).
 
+Names printed twice (oxjob #4556, 0.3.1): one word once and twice ('Enizar' / 'Enizar Enizar', in any script) is COMPATIBLE, because 'Li Li' can be a surname and a given name; a full Chinese, Japanese or Korean name printed twice ('王伟' / '王伟 王伟', switch `doubled_cjk`) is FOLD_EQUAL.
+
 Two more outputs, set on pairs samename rejects (CONFLICT or DIFFERENT), to find people whose surname changed (marriage, divorce, a kept maiden name), read from the two printed names alone (oxjob #3503). They are attributes, not tuple fields: `level, reasons = compare(a, b)` and `==` work as before, and they never change the level.
 
 ```python
